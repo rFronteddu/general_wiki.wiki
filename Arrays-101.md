@@ -6,3 +6,7 @@ An array is a collection of items stored in contiguous memory locations. Since t
 # Insertion => O(n)
 Inserting may require shifting all the other elements which is an operation proportional to the length.
 
+# Naive Search => O(n)
+If we check each element of the array to find the index of the element we are looking for we are performing a linear search. In the worst case we have to search through all the elements: => O(n).
+
+There are several better search algorithms that can take advantage of sorted arrays to find a specific index faster.
