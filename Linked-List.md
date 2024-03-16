@@ -11,5 +11,7 @@ To ad an element (unlike the array), we only need a ref to prev (O(n)), we can t
 * Add at the end is O(n) unless we store the tail.
 * Add at k is O(k) since we have to go find k.
 
+# Doubly Linked List
+Each node of this list has a val, a next, and a prev.
 
 [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
