@@ -7,9 +7,9 @@ int [] bubbleSort (int[] nums) {
     for (int i = 0; i < nums.length; i++) {
         for (int j = 1; j < nums.length; j++) {
             if (nums[j-1] > nums[j]) {
-                int larger = nums[i-1];
-                nums[i-1] = nums[i];
-                nums[i] = larger;
+                int larger = nums[j-1];
+                nums[j-1] = nums[j];
+                nums[j] = larger;
             }
         }
     }
