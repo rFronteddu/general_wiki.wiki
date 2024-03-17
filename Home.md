@@ -11,4 +11,5 @@ Content:
 * [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
 * [Sort Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Sort-Algorithms)
 * [Recursion](https://github.com/rFronteddu/ds_wiki/wiki/Recursion)
+* [Search Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Search-Algorithms)
 * [Examples](https://github.com/rFronteddu/ds_wiki/wiki/Examples)
