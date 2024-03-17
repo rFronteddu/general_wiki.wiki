@@ -8,6 +8,6 @@ Content:
 * [Hash Table](https://github.com/rFronteddu/ds_wiki/wiki/Hash-Table)
 * [Heaps](https://github.com/rFronteddu/ds_wiki/wiki/Heaps)
 * [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
-* [Search Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Search-Algorithms)
+* [Sort Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Sort-Algorithms)
 * [Recursion](https://github.com/rFronteddu/ds_wiki/wiki/Recursion)
 * [Examples](https://github.com/rFronteddu/ds_wiki/wiki/Examples)
