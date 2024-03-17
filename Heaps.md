@@ -30,3 +30,5 @@ def parent_left_right_indices(i):
 * Min-heap (commonly used to implement priority queues)
   * Min on root
   * A[Parent(i)] <= a[i]
+
+## [Max Heap](https://github.com/rFronteddu/ds_wiki/wiki/Max-Heap)
