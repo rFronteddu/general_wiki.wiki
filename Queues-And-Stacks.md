@@ -27,6 +27,35 @@ int BFS (Node root, Node target) {
 }
 ```
 
+### Template 2:
+Make sure you never visit a node to avoid getting stuck.
+```
+int bfs(Node root, Node target) {
+    Queue<Node> q;
+    Set<Node> visited;
+    int step = 0;
+
+    add root to q and visited
+
+    while (q is not empty) {
+        int size = q.size;
+        for (int i = 0; i < size; i++) {
+            Node curr = first node in q;
+            return step if curr == target;
+
+            for (Node next : curr neighborhood) {
+                if (next is not in visited) {
+                    add next to q and visited;
+                }
+            }
+            remove first from q;
+        }
+        step++;
+    }
+    return -1;
+}
+```
+
 # Stacks
 Stacks are LIFO
 
