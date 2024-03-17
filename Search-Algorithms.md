@@ -1,1 +1,1 @@
-Binary Search
+* [Binary Search](https://github.com/rFronteddu/ds_wiki/wiki/Binary-Search)
