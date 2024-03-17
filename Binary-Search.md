@@ -7,7 +7,7 @@ A successful binary search has 3 parts:
 
 # Templates
 ## First Template
-[SQRT](https://github.com/rFronteddu/ds_wiki/wiki/Example:-SQRT)
+[SQRT](https://github.com/rFronteddu/ds_wiki/wiki/Example:-SQRT), [Search In Rotated Sorted Array](https://github.com/rFronteddu/ds_wiki/wiki/Search-in-Rotated-Sorted-Array)
 
 Template #1 is used to search for an element or condition which can be determined by accessing a single index in the array.
 * Most basic and elementary form of Binary Search
