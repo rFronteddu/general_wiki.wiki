@@ -6,4 +6,5 @@ Content:
 * [Queues and Stacks](https://github.com/rFronteddu/ds_wiki/wiki/Queues-And-Stacks)
 * [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
 * [Search Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Search-Algorithms)
+* [Recursion](https://github.com/rFronteddu/ds_wiki/wiki/Recursion)
 * [Examples](https://github.com/rFronteddu/ds_wiki/wiki/Examples)
