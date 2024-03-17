@@ -6,6 +6,8 @@ A binary tree is a tree in which each node has at most two children, which are r
 # Traversal 
 * Pre-order: left subtree, then right subtree.
 
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Threaded_tree.svg/660px-Threaded_tree.svg.png" alt="drawing" width="200"/>
+
 <img src="[https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Threaded_tree.svg/660px-Threaded_tree.svg.png]()" alt="drawing" width="200"/>
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Threaded_tree.svg/660px-Threaded_tree.svg.png){width=1 height=1}
