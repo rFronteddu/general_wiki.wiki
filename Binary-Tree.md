@@ -5,4 +5,4 @@ A binary tree is a tree in which each node has at most two children, which are r
 
 # Traversal 
 * Pre-order: left subtree, then right subtree.
-![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fen.m.wikipedia.org%2Fwiki%2FFile%3AThreaded_tree.svg&psig=AOvVaw3bUUXBXgMOwNTN_8mTnaBi&ust=1710727317588000&source=images&cd=vfe&opi=89978449&ved=0CBMQjRxqFwoTCJDP9oOa-oQDFQAAAAAdAAAAABAE)
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Threaded_tree.svg/660px-Threaded_tree.svg.png)
