@@ -6,3 +6,4 @@ Welcome to the ds_wiki wiki!
 * [Queues and Stacks](https://github.com/rFronteddu/ds_wiki/wiki/Queues-And-Stacks)
 * [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
 * [Search Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Search-Algorithms)
+* [Examples](https://github.com/rFronteddu/ds_wiki/wiki/Examples)
