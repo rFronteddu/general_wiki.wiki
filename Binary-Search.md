@@ -33,7 +33,7 @@ int binarySearch(int[] nums, int target){
 ```
 
 ## Template 2
-[Find Peak](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Find-Peak)
+[Find Peak](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Find-Peak), [Find Minimum In Rotated Sorted Array](https://github.com/rFronteddu/ds_wiki/wiki/Find-Minimum-In-Rotated-Sorted-Array)
 
 * An advanced way to implement Binary Search.
 * Use the element's right neighbor to determine if the condition is met and decide whether to go left or right
