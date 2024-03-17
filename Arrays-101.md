@@ -1,5 +1,11 @@
 # Intro
-An array is a collection of items stored in contiguous memory locations. Since they are stored together, checking through them is straightforward.
+An array is a basic data structure to store elements sequentially (generally in a contiguous area of memory). Elements can be accessed randomly since each element can be retrieved using an index.
+
+Arrays have fixed capacity, programming languages give the illusion of variable arrays by reallocating and moving the elements. 
+
+Interesting facts:
+* In C++ multidimensional arrays are contiguous while in Java, each dimension is kept in a separate array indexed by a base array.
+* String are arrays of unicode characters. In C++ and JAVA they are immutable (stringBuilder is based on char[]). Moreover, they only support == if the the language supports operator overloading (C++ yes, java no)
 
 * Example: [Maximum Consecutive Ones](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Maximum-Consecutive-Ones)
 
