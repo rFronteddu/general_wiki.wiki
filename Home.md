@@ -5,6 +5,7 @@ Content:
 * [Lists](https://github.com/rFronteddu/ds_wiki/wiki/Linked-List)
 * [Tree](https://github.com/rFronteddu/ds_wiki/wiki/Binary-Tree)
 * [Queues and Stacks](https://github.com/rFronteddu/ds_wiki/wiki/Queues-And-Stacks)
+* [Hash Table](https://github.com/rFronteddu/ds_wiki/wiki/Hash-Table)
 * [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
 * [Search Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Search-Algorithms)
 * [Recursion](https://github.com/rFronteddu/ds_wiki/wiki/Recursion)
