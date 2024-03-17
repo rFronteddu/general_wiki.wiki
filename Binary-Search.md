@@ -1,4 +1,11 @@
-Binary search consists of checking a condition vs mid element and then halving the search space accordingly.
+Because Binary Search operates by applying a condition to the value in the middle of our search space and thus cutting the search space in half, in the worse case, we will have to make O(log n) comparisons, where n is the number of elements in our collection.
+
+Why log n?
+
+* Binary search is performed by dividing the existing array in half.
+* So every time you a call the subroutine ( or complete one iteration ) the size reduced to half of the existing part.
+* First N become N/2, then it become N/4 and go on till it find the element or size become 1.
+* The maximum no of iterations is log N (base 2).
 
 A successful binary search has 3 parts:
 * Collection is sorted
