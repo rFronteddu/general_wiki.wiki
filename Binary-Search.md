@@ -7,6 +7,7 @@ A successful binary search has 3 parts:
 
 # Templates
 ## First Template
+[SQRT](https://github.com/rFronteddu/ds_wiki/wiki/Example:-SQRT)
 Template #1 is used to search for an element or condition which can be determined by accessing a single index in the array.
 * Most basic and elementary form of Binary Search
 * Search Condition can be determined without comparing to the element's neighbors (or use specific elements around it)
