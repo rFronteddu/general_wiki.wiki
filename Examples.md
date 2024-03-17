@@ -1,3 +1,5 @@
+# Binary Search
+* [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
 # 2PT
 ## [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Reverse-elements-in-an-array)
 ## [Remove el from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
