@@ -1,3 +1,43 @@
-A trie, also called prefix tree, is a special form of N-ary tree. Typically used to store, strings, each node represents a string (prefix)
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Trie_example.svg/1280px-Trie_example.svg.png" alt="trie" width="200"/>
 
-https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Trie_example.svg/1280px-Trie_example.svg.png
+A trie, also called prefix tree, is a special form of N-ary tree. Typically used to store, strings, each node represents a string (prefix). Trie are widely used in autocomplete and spell checker.
+
+# Common trie representation
+## Array
+Faster but wastes space if some children are not needed
+```
+class TrieNode {
+    public static final n = 26;
+    public TrieNode[] children = new TrieNode[N];
+}
+// you can return a children char c: root.children[c-'a']
+```
+## Map
+Slower, more flexible, allocates only what is used.
+```
+class TrieNode {
+    public Map<Character, TrieNode> children = new HashMap<>();
+}
+// c: root.children.get(c);
+```
+
+# Operations
+## Insertion
+```
+init: cur = root
+for each char c in target string s:
+    if cur has no children:
+        cur[c] = new TrieNode
+    cur = cur.children[c]
+cur is the node which represent s
+```
+
+## Search
+```
+init: cur = root
+for each c in s:
+    if cur has no children:
+        search fail
+    cur = cur.children[c]
+search success
+```
