@@ -7,6 +7,8 @@ Why log n?
 * First N become N/2, then it become N/4 and go on till it find the element or size become 1.
 * The maximum no of iterations is log N (base 2).
 
+Although Binary Search does require keeping track of 3 indices, the iterative solution does not typically require any other additional space and can be applied directly to the collection itself, therefore warrants O(1) or constant space.
+
 A successful binary search has 3 parts:
 * Collection is sorted
 * Loop or recursion search
