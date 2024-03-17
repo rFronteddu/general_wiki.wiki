@@ -63,7 +63,7 @@ int binarySearch(int[] nums, int target){
 ```
 
 ## Template 3
-
+[Search For Range](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Search-for-a-Range)
 
 * An alternative way to implement Binary Search
 * Use the element's neighbors to determine if the condition is met and decide whether to go left or right
