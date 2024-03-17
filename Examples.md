@@ -1,3 +1,6 @@
+# 2PT
+## [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Reverse-elements-in-an-array)
+
 # Queue
 ## [Moving Average](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Moving-Average-of-size-values)
 
