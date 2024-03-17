@@ -3,7 +3,7 @@ A tree is a data structure used to simulate a hierarchical tree structure. Each 
 
 A binary tree is a tree in which each node has at most two children, which are referred to as the left and the right child.
 
-## Traversal 
+# Traversal 
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Threaded_tree.svg/660px-Threaded_tree.svg.png" alt="drawing" width="200"/>
 
 * **Pre-order**: root, left subtree, then right subtree: F, B, A, D, C, E, G, I, H
