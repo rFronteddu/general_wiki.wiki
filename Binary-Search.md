@@ -33,6 +33,8 @@ int binarySearch(int[] nums, int target){
 ```
 
 ## Template 2
+[Find Peak](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Find-Peak)
+
 * An advanced way to implement Binary Search.
 * Use the element's right neighbor to determine if the condition is met and decide whether to go left or right
 * Guarantees Search Space is at least 2 in size at each step
