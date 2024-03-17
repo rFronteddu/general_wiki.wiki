@@ -4,6 +4,11 @@ An array A representing an heap is characterized by two attributes:
 * len: number of elements/slots
 * heap_size: number of elements stored/valid
 
+The following are also some common characteristics:
+* Height: longest simples downward path
+* If the heap is a binary tree -> height ~ O(log n)
+* Heap operations run O(log n)
+
 If the root of the tree is A[1], given the index i we can easily compute parents and children:
 * parent(i) : floor i/2 (binary shift right)
 * left(i): 2i (binary shift left)
@@ -18,3 +23,10 @@ def parent_left_right_indices(i):
     return parent, left_child, right_child
 ```
 
+# Two types of heaps:
+* Max-heap
+  * Max at root
+  * A[Parent(i)] >= a[i]  this is commonly called heap=property
+* Min-heap (commonly used to implement priority queues)
+  * Min on root
+  * A[Parent(i)] <= a[i]
