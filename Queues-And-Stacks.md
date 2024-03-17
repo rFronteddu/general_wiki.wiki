@@ -57,7 +57,12 @@ int bfs(Node root, Node target) {
 ```
 
 # Stacks
-Stacks are LIFO
+Stacks are LIFO. Elements are added at the end, however pop will remove the last element added (opposite to the queue).
+
+## Depth First Search: DFS
+DFS can be used to find the path from root to target. In DFS, you backtrack only at the deepest node, as a result the path to a target may not be the shortest on.
+
+![DFS](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Depth-first-tree.svg/1920px-Depth-first-tree.svg.png) 
 
 
 [Moving Average](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Moving-Average-of-size-values)
