@@ -26,3 +26,5 @@ Example: [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Rev
 
 # 2PT II
 You can also use two pointers that move at different speed.
+
+Example: [Remove el from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
