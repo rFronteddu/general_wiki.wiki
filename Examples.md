@@ -12,4 +12,4 @@
 ## [Fibonacci and memoization](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Fibonacci)
 
 # Trie
-## 
+## [Maximum XOR](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Maximum-xor)
