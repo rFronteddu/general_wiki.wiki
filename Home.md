@@ -4,6 +4,7 @@ Content:
 * [Arrays 101](https://github.com/rFronteddu/ds_wiki/wiki/Arrays-101)
 * [Lists](https://github.com/rFronteddu/ds_wiki/wiki/Linked-List)
 * [Binary Tree](https://github.com/rFronteddu/ds_wiki/wiki/Binary-Tree)
+* [N-Ary Tree](https://github.com/rFronteddu/ds_wiki/wiki/N%E2%80%90Ary-Tree)
 * [Queues and Stacks](https://github.com/rFronteddu/ds_wiki/wiki/Queues-And-Stacks)
 * [Hash Table](https://github.com/rFronteddu/ds_wiki/wiki/Hash-Table)
 * [Heaps](https://github.com/rFronteddu/ds_wiki/wiki/Heaps)
