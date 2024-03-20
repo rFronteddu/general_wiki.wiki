@@ -1,0 +1,1 @@
+An n-ary tree extends the concept of binary tree to n-ary tree.
