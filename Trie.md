@@ -49,3 +49,7 @@ Store other Data Type
 We use Trie to store strings in most cases but not always. [Maximum XOR of Two Numbers in an Array](https://leetcode.com/explore/learn/card/trie/149/practical-application-ii/1057/) is an interesting example.
 
 There are also some other use cases, such as [IP routing (Longest prefix matching)](https://en.wikipedia.org/wiki/Longest_prefix_match).
+
+[Autocomplete](https://en.wikipedia.org/wiki/Autocomplete)([Design Search Autocomplete System](https://leetcode.com/explore/learn/card/trie/148/practical-application-i/1054/))
+
+[Spell Checker](https://en.wikipedia.org/wiki/Spell_checker)([Add and Search Word](https://leetcode.com/explore/learn/card/trie/148/practical-application-i/1052/))
