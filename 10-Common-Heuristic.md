@@ -1,4 +1,5 @@
-# **If the given input is sorted (array, list, or matrix)**, we will use a variation of **Binary Search or a Two Pointers strategy**.
+# First Heuristic 
+**If the given input is sorted (array, list, or matrix)**, we will use a variation of **Binary Search or a Two Pointers strategy**.
 ## K closest points to the origin:
 Given an array of points in a 2D plane, find K closest points to the origin.
 Example: Input: points = [[1,2],[1,3]], K = 1, Output: [[1,2]]
