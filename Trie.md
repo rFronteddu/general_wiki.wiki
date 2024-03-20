@@ -41,3 +41,11 @@ for each c in s:
     cur = cur.children[c]
 search success
 ```
+## Common Applications:
+Accelerate DFS
+Sometimes, we will use Trie to accelerate DFS especially when we do DFS for word games. We provide two word games ([Word Squares](https://leetcode.com/explore/learn/card/trie/149/practical-application-ii/1055/), [Word Search II](https://leetcode.com/explore/learn/card/trie/149/practical-application-ii/1056/)) for you in this chapter. Try to solve the problem by DFS first and then use Trie to improve the performance.
+
+Store other Data Type
+We use Trie to store strings in most cases but not always. [Maximum XOR of Two Numbers in an Array](https://leetcode.com/explore/learn/card/trie/149/practical-application-ii/1057/) is an interesting example.
+
+There are also some other use cases, such as [IP routing (Longest prefix matching)](https://en.wikipedia.org/wiki/Longest_prefix_match).
