@@ -13,3 +13,4 @@
 
 # Trie
 ## [Maximum XOR](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Maximum-xor)
+## [Word Squares](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Word-Squares)
