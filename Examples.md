@@ -1,16 +1,17 @@
-# Binary Search
+# Examples
+## Binary Search
 * [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
-# 2PT
-## [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Reverse-elements-in-an-array)
-## [Remove el from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
+## 2PT
+### [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Reverse-elements-in-an-array)
+### [Remove el from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
 
-# Queue
-## [Moving Average](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Moving-Average-of-size-values)
+## Queue
+### [Moving Average](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Moving-Average-of-size-values)
 
-# Recursion
-## [Print  a string in reverse order](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Print-a-String-in-Reverse-Order)
-## [Fibonacci and memoization](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Fibonacci)
+## Recursion
+### [Print  a string in reverse order](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Print-a-String-in-Reverse-Order)
+### [Fibonacci and memoization](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Fibonacci)
 
-# Trie
-## [Maximum XOR](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Maximum-xor)
-## [Word Squares](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Word-Squares)
+## Trie
+### [Maximum XOR](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Maximum-xor)
+### [Word Squares](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Word-Squares)
