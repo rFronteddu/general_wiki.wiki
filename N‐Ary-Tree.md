@@ -51,6 +51,9 @@ Level-order traversal in an N-ary tree is the same with a binary tree. Typically
 ## "Top-down" Solution
 "Top-down" means that in each recursion level, we will visit the node first to come up with some values, and pass these values to its children when calling the function recursively.
 
+* [N-Ary Max Depth](https://github.com/rFronteddu/ds_wiki/wiki/Example:-N%E2%80%90Ary-max-depth)
+
+
 ```
 1. return specific value for null node
 2. update the answer if needed                              // answer <-- params
