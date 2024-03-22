@@ -34,24 +34,28 @@ while (!q.empty) {
 # Recursion and Trees
 ## Top-down solution
 Kind of pre-order. Visit the node, come up with some values, and pass them to children.
-
+```
 1. return for null node
 2. update the answer if needed
 3. left_answer = top-down (root.left, left.param)
 4. right_...
 5. return the answer if needed
+```
 
-Example: find max deep
+**Example: find max deep**
+```
 1. return if the root is null
 2. if the root is leaf:
 3.    answer = max (answer, depth)
 4. max_depth (left, depth + 1)
 5. max_depth (right, depth +1)
+```
 
 ## Bottom-up solution
 In this case, we fist call the recursive function for all the children (kind of postorder)
-
+```
 1. return the answer for null
 2. left_Answer = bottom_up(left)
 3. right_answer = bottom_up(right)
 4. return answers.
+```
