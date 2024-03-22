@@ -46,3 +46,25 @@ In an N-ary tree, postorder means traverse the subtree rooted at its children fi
 * [Levelorder Traversal](https://github.com/rFronteddu/ds_wiki/wiki/Example:-N%E2%80%90Ary-Levelorder-Traversal)
 
 Level-order traversal in an N-ary tree is the same with a binary tree. Typically, when we do breadth-first search in a tree, we will traverse the tree in level order. For instance, the level-order of the 3-ary tree above is: A->B->C->D->E->F->G.
+
+# Recursion
+## "Top-down" Solution
+"Top-down" means that in each recursion level, we will visit the node first to come up with some values, and pass these values to its children when calling the function recursively.
+
+```
+1. return specific value for null node
+2. update the answer if needed                              // answer <-- params
+3. for each child node root.children[k]:
+4.      ans[k] = top_down(root.children[k], new_params[k])  // new_params <-- root.val, params
+5. return the answer if needed                              // answer <-- all ans[k]
+```
+
+## "Bottom-up" Solution
+"Bottom-up" means that in each recursion level, we will firstly call the functions recursively for all the children nodes and then come up with the answer according to the return values and the value of the root node itself.
+
+```
+1. return specific value for null node
+2. for each child node root.children[k]:
+3.      ans[k] = bottom_up(root.children[k])    // call function recursively for all children
+4. return answer                                // answer <- root.val, all ans[k]
+```
