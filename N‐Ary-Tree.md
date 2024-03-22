@@ -38,6 +38,8 @@ We assume that the for-loop will iterate through the children in the order they 
 In an N-ary tree, preorder means visit the root node first and then traverse the subtree rooted at its children one by one. For instance, the preorder of the 3-ary tree above is: A->B->C->E->F->D->G.
 
 ## Postorder Traversal
+* [Postorder Traversal](https://github.com/rFronteddu/ds_wiki/wiki/Example:-N%E2%80%90Ary-Postorder-Traversal)
+
 In an N-ary tree, postorder means traverse the subtree rooted at its children first and then visit the root node itself. For instance, the postorder of the 3-ary tree above is: B->E->F->C->G->D->A.
 
 ## Level-order Traversal
