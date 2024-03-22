@@ -69,6 +69,10 @@ In this case, we fist call the recursive function for all the children (kind of 
 ```
 
 # Binary Search Tree (BST)
-A Binary Search Tree is a special form of a binary tree. The value in each node must be greater than (or equal to) any values in its left subtree but less than (or equal to) any values in its right subtree.
+A Binary Search Tree is a special form of a binary tree. 
+* The value in each node must be greater than (or equal to) any values in its left subtree 
+* The value in each node must be less than (or equal to) any values in its right subtree.
+
+It is noteworthy that inorder traversal in BST will be in ascending order. Therefore, the inorder traversal is the most frequent used traversal method of a BST.
 
 ![](https://leetcode.com/explore/learn/card/introduction-to-data-structure-binary-search-tree/140/introduction-to-a-bst/Figures/binary_search_tree/BST_example.png)
