@@ -67,3 +67,8 @@ In this case, we fist call the recursive function for all the children (kind of 
 3. right_depth = maximum_depth(root.right)
 4. return max(left_depth, right_depth) + 1  // return depth of the subtree rooted at root
 ```
+
+# Binary Search Tree (BST)
+A Binary Search Tree is a special form of a binary tree. The value in each node must be greater than (or equal to) any values in its left subtree but less than (or equal to) any values in its right subtree.
+
+![](https://leetcode.com/explore/learn/card/introduction-to-data-structure-binary-search-tree/140/introduction-to-a-bst/Figures/binary_search_tree/BST_example.png)
