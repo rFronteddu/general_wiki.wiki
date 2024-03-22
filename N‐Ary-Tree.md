@@ -48,12 +48,14 @@ In an N-ary tree, postorder means traverse the subtree rooted at its children fi
 Level-order traversal in an N-ary tree is the same with a binary tree. Typically, when we do breadth-first search in a tree, we will traverse the tree in level order. For instance, the level-order of the 3-ary tree above is: A->B->C->D->E->F->G.
 
 # Recursion
-## "Top-down" Solution
-"Top-down" means that in each recursion level, we will visit the node first to come up with some values, and pass these values to its children when calling the function recursively.
 
 * [N-Ary Max Depth](https://github.com/rFronteddu/ds_wiki/wiki/Example:-N%E2%80%90Ary-max-depth)
 * [N-Ary Tree into Binary Tree](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Encode-N%E2%80%90Ary-Tree-into-Binary-Tree)
-* 
+* [Serialize/Deserialize N-Ary Tree](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Serialize-and-Deserialize-an-N%E2%80%90Ary-Tree)
+
+## "Top-down" Solution
+"Top-down" means that in each recursion level, we will visit the node first to come up with some values, and pass these values to its children when calling the function recursively.
+
 
 ```
 1. return specific value for null node
