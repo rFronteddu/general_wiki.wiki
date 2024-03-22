@@ -12,7 +12,6 @@ Also, a binary tree is a special form of a N-ary tree. In the following sections
 # Traversal
 Retrospect - Traverse a Binary Tree:
 * **Preorder Traversal**: Visit the root node, then traverse the left subtree and finally traverse the right subtree.
-  * [Preorder Traversal](https://github.com/rFronteddu/ds_wiki/wiki/Example:-N%E2%80%90Ary-preorder-traversal)
 * **Inorder Traversal**: Traverse the left subtree, then visit the root node and finally traverse the right subtree.
 * **Postorder Traversal**: Traverse the left subtree, then traverse the right subtree and finally visit the root node.
 * **Level-order Traversal**: Traverse the tree level by level.
@@ -34,6 +33,7 @@ We assume that the for-loop will iterate through the children in the order they 
 ![](https://s3-us-west-1.amazonaws.com/s3-lc-upload/explore/cards/n-ary-tree/nary_tree_example.png)
 
 ## Preorder Traversal
+ * [Preorder Traversal](https://github.com/rFronteddu/ds_wiki/wiki/Example:-N%E2%80%90Ary-preorder-traversal)
 In an N-ary tree, preorder means visit the root node first and then traverse the subtree rooted at its children one by one. For instance, the preorder of the 3-ary tree above is: A->B->C->E->F->D->G.
 
 ## Postorder Traversal
