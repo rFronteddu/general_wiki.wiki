@@ -34,6 +34,7 @@ We assume that the for-loop will iterate through the children in the order they 
 
 ## Preorder Traversal
  * [Preorder Traversal](https://github.com/rFronteddu/ds_wiki/wiki/Example:-N%E2%80%90Ary-preorder-traversal)
+
 In an N-ary tree, preorder means visit the root node first and then traverse the subtree rooted at its children one by one. For instance, the preorder of the 3-ary tree above is: A->B->C->E->F->D->G.
 
 ## Postorder Traversal
