@@ -59,3 +59,11 @@ In this case, we fist call the recursive function for all the children (kind of 
 3. right_answer = bottom_up(right)
 4. return answers.
 ```
+
+**Example: find max deep**
+```
+1. return 0 if root is null                 // return 0 for null node
+2. left_depth = maximum_depth(root.left)
+3. right_depth = maximum_depth(root.right)
+4. return max(left_depth, right_depth) + 1  // return depth of the subtree rooted at root
+```
