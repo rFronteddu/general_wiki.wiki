@@ -12,6 +12,7 @@ Also, a binary tree is a special form of a N-ary tree. In the following sections
 # Traversal
 Retrospect - Traverse a Binary Tree:
 * **Preorder Traversal**: Visit the root node, then traverse the left subtree and finally traverse the right subtree.
+  * [Preorder Traversal](https://github.com/rFronteddu/ds_wiki/wiki/Example:-N%E2%80%90Ary-preorder-traversal)
 * **Inorder Traversal**: Traverse the left subtree, then visit the root node and finally traverse the right subtree.
 * **Postorder Traversal**: Traverse the left subtree, then traverse the right subtree and finally visit the root node.
 * **Level-order Traversal**: Traverse the tree level by level.
