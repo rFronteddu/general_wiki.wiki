@@ -113,5 +113,28 @@ According to the property of BST, for each node:
 
 ![](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/01/25/bst_search.png)
 
+```
+    public TreeNode searchBST(TreeNode root, int val) {
+        // Base case: If root is null or root's value matches the search value
+        if (root == null || root.val == val) {
+            return root;
+        }
+        
+        // If the search value is less than the root's value, search in the left subtree
+        if (val < root.val) {
+            return searchBST(root.left, val);
+        }
+        // If the search value is greater than the root's value, search in the right subtree
+        else {
+            return searchBST(root.right, val);
+        }
+    }
+```
+
+The time complexity of the search operation in a Binary Search Tree (BST) is O(h), where h is the height of the tree. This is because the search operation involves traversing from the root of the tree to the target node along a single path, which is bounded by the height of the tree.
+
+The space complexity of the search operation is also O(h), where h is the height of the tree. This is due to the space required for the recursive calls on the stack during the traversal from the root to the target node. In the worst-case scenario, where the tree is unbalanced and resembles a linked list, the height of the tree is equal to the number of nodes in the tree, resulting in O(n) space complexity. However, in a balanced BST, the height of the tree is logarithmic with respect to the number of nodes, resulting in O(log n) space complexity.
+
+
 * [BST In order successor](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Inorder-successor-for-BST)
 * [BST - In Order Iterator](https://github.com/rFronteddu/ds_wiki/wiki/Example:-BST-In-order-iterator)
