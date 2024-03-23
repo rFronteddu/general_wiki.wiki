@@ -146,6 +146,14 @@ Similar to our search strategy, for each node, we will:
 
 In this way, we add a new node and maintain the property of BST.
 
+### Deletion
+Our solution is to replace the target node with a proper child. According to the number of its children, we should consider three different cases:
+
+1. If the target node has no child, we can simply remove the node.
+2. If the target node has one child, we can use its child to replace itself.
+3. If the target node has two children, replace the node with its in-order successor or predecessor node and delete that node.
+
+
 ## Examples:
 * [BST In order successor](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Inorder-successor-for-BST)
 * [BST - In Order Iterator](https://github.com/rFronteddu/ds_wiki/wiki/Example:-BST-In-order-iterator)
