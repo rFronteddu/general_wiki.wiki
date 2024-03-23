@@ -149,3 +149,4 @@ In this way, we add a new node and maintain the property of BST.
 ## Examples:
 * [BST In order successor](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Inorder-successor-for-BST)
 * [BST - In Order Iterator](https://github.com/rFronteddu/ds_wiki/wiki/Example:-BST-In-order-iterator)
+* [BST Insertion](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Insertion-in-BST)
