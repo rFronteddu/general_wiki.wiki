@@ -159,3 +159,4 @@ Our solution is to replace the target node with a proper child. According to the
 * [BST - In Order Iterator](https://github.com/rFronteddu/ds_wiki/wiki/Example:-BST-In-order-iterator)
 * [BST Insertion](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Insertion-in-BST)
 * [Delete in BST](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Delete-in-BST)
+* [Kth-Largest-Element-in-a-Stream-with-bst](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Kth-Largest-Element-in-a-Stream-with-bst)
