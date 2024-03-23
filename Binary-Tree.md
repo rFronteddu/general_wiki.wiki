@@ -75,3 +75,29 @@ A Binary Search Tree is a special form of a binary tree.
 
 It is noteworthy that inorder traversal in BST will be in ascending order. Therefore, the inorder traversal is the most frequent used traversal method of a BST.
 <img src="https://leetcode.com/explore/learn/card/introduction-to-data-structure-binary-search-tree/140/introduction-to-a-bst/Figures/binary_search_tree/BST_example.png" alt="drawing" width="200"/>
+
+## Valid BST - In order traversal
+```
+    public boolean isValidBST(TreeNode root) {
+        if (root == null) {
+            return true;
+        }
+        
+        return validBST(root, null, null);
+    }
+    
+    boolean validBST (TreeNode node, Integer min, Integer max) {
+        if (node == null) {
+            return true;
+        }
+        
+        // Check if the current node's value is within the valid range
+        if ((min != null && node.val <= min) || (max != null && node.val >= max)) {
+            return false;
+        }
+        
+        // Recursively validate the left and right subtrees with updated min and max values
+        return validBST(node.left, min, node.val) && validBST(node.right, node.val, max);
+
+    }
+```
