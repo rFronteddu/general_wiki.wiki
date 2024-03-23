@@ -103,3 +103,4 @@ It is noteworthy that inorder traversal in BST will be in ascending order. There
 ```
 
 * [BST In order successor](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Inorder-successor-for-BST)
+* [BST - In Order Iterator](https://github.com/rFronteddu/ds_wiki/wiki/Example:-BST-In-order-iterator)
