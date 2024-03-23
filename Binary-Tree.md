@@ -102,5 +102,16 @@ It is noteworthy that inorder traversal in BST will be in ascending order. There
     }
 ```
 
+## BST Basic Operations
+BSTs support three main operations: search, insertion and deletion.
+
+### Search
+According to the property of BST, for each node:
+* return the node if the target value is equal to the value of the node;
+* continue searching in the left subtree if the target value is less than the value of the node;
+* continue searching in the right subtree if the target value is larger than the value of the node.
+
+![](https://s3-lc-upload.s3.amazonaws.com/uploads/2018/01/25/bst_search.png)
+
 * [BST In order successor](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Inorder-successor-for-BST)
 * [BST - In Order Iterator](https://github.com/rFronteddu/ds_wiki/wiki/Example:-BST-In-order-iterator)
