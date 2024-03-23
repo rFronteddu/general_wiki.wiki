@@ -135,6 +135,17 @@ The time complexity of the search operation in a Binary Search Tree (BST) is O(h
 
 The space complexity of the search operation is also O(h), where h is the height of the tree. This is due to the space required for the recursive calls on the stack during the traversal from the root to the target node. In the worst-case scenario, where the tree is unbalanced and resembles a linked list, the height of the tree is equal to the number of nodes in the tree, resulting in O(n) space complexity. However, in a balanced BST, the height of the tree is logarithmic with respect to the number of nodes, resulting in O(log n) space complexity.
 
+### Insertion
+We only talk about a typical insertion strategy which minimizes the changes. The main idea is to find out a proper leaf position for the target node and then insert the node as a leaf. Therefore, insertion will begin as a search.
 
+Similar to our search strategy, for each node, we will:
+
+* search the left or right subtrees according to the relation of the value of the node and the value of our target node;
+* repeat STEP 1 until reaching an external node;
+* add the new node as its left or right child depending on the relation of the value of the node and the value of our target node.
+
+In this way, we add a new node and maintain the property of BST.
+
+## Examples:
 * [BST In order successor](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Inorder-successor-for-BST)
 * [BST - In Order Iterator](https://github.com/rFronteddu/ds_wiki/wiki/Example:-BST-In-order-iterator)
