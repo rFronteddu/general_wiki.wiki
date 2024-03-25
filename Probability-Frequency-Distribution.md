@@ -14,6 +14,7 @@ The PFD is the collection of the probabilities for each possible outcome.
 
 * **For example:** What is the expected value of rolling two dice and summing the result? 
   * E(X) = 2 * P(2) + 3 * P(3) + … + 12 * P (12) = 7
+
 | SUM | FREQ | PROB  |
 |-----|------|-------|
 | 2   | 1    | 1/36  |
