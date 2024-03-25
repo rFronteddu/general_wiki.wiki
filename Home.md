@@ -16,3 +16,4 @@ Content:
 * [Search Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Search-Algorithms)
 * [Examples](https://github.com/rFronteddu/ds_wiki/wiki/Examples)
 * [10 Common Patterns](https://github.com/rFronteddu/ds_wiki/wiki/10-Common-Heuristic)
+* [20 Coding Patterns](https://github.com/rFronteddu/ds_wiki/wiki/20-Coding-Patterns)
