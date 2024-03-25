@@ -14,4 +14,4 @@ Probability describes the likelihood of an event occurring. Where:
 * If A is to roll 4 or 3, we get P(A) = 2/6, and so on. 
 * If we want to roll 3 and then 6, since the two events are independent, we have that P(A) = 1/36
 
-Note: Think in terms of preferred vs number of outcomes. That is why combinatorics is very important.
+**Note:** Think in terms of preferred vs number of outcomes. That is why combinatorics is very important.
