@@ -23,7 +23,7 @@
 
 A combination is the number of different ways we can pick certain elements from a set divided by the number of possible permutations of those elements, and it is represented by the formula 
 
-* $$`\( C(n, k) = \frac{{n!}}{{k! \cdot (n - k)!}} \).`$$
+* $$\( C(n, k) = \frac{{n!}}{{k! \cdot (n - k)!}} \).$$
 
 * **Note** that Combinations are symmetrical, we can pick p many elements in as many ways as we can omit n-p many elements.
 
