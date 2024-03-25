@@ -10,3 +10,80 @@
 * If n > k: => $`\frac{n!}{k!}`$ the only numbers remaining after the division are the ones between (k, n]
 
 ## Without Repetitions
+### Permutations
+* Pn is the number of different possible ways we can arrange a set of repetitions (arrange the entire sets of elements in the sample space).
+* Pn = n * (n-1) * (n-2) * … * 1 = n!
+* Each time we pick an element out of n, to pick the next we must choose between n - 1 and so on until there is only one element left.
+
+### Variations without repetitions
+* $`\[ V(n, k) = \frac{n!}{(n - k)!} \]`$
+
+### Combinations Without Repetitions
+* **Definition of Combinations:** In combinatorics, a combination is defined as the selection of a subset of items from a larger set, where the order of selection doesn't matter.
+
+A combination is the number of different ways we can pick certain elements from a set divided by the number of possible permutations of those elements, and it is represented by the formula 
+
+* $`\( C(n, k) = \frac{{n!}}{{k! \cdot (n - k)!}} \).`$
+
+* **Note** that Combinations are symmetrical, we can pick p many elements in as many ways as we can omit n-p many elements.
+
+* The symmetry property arises because, for any valid combination, you can create a corresponding complementary combination. For example, if you have chosen a subset of “k” items, you can also consider the complement of that subset, which consists of the remaining “n - k” items that were not chosen. These two subsets, the chosen subset, and its complement, together form the entire set of “n” items.
+
+* ⇒ If p > n/2 > n - p you can use symmetry to avoid calculating large factorials.
+
+
+### Combinations With Separate Sample Spaces
+You multiply the result of each space.
+
+ex. 3 options for entry dish, 2 for the main course, and 5 for beverages, resulting in 3 * 2 * 5 possible meals.
+
+oss. This is relevant since the likelihood of two independent events occurring simultaneously equals the product of their individual probabilities.
+
+ex. lottery:
+
+First you have to guess the power ball (1 number out of 26) ⇒ P(PB) 1/26
+Then you have to get the correct 5 numbers ⇒ P(CC) = 1/comb where comb = 69!/(5!*(64!)) = 11M
+P(win) > 1/26 * 1/ 11M
+Buying more tickets has a very low return, with two tickets the prob of winning is < 2/(26*11M)
+Edit
+With repetitions
+Edit
+Permutations with repetitions
+n^n
+
+Edit
+Combinations with repetitions
+Pick and choose when order doesn't matter.
+
+C = 
+�
+�
+ = 
+(n + p - 1)!
+p!(n-1)!
+
+Oss: C_rep(n, p) = C(n+p-1,p)
+
+Edit
+Variations with repetitions
+Pick and choose when order matters.
+
+�
+—
+�
+�
+ = 
+�
+�
+ The variations are the number of ways we can pick and arrange some elements of a given set.
+
+In the formula, p is the positions we need to fill, and n is the total number of elements.
+
+ex. 
+�
+—
+3
+2
+ = 
+3
+2
