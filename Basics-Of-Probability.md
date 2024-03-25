@@ -1,3 +1,4 @@
+# Basics Of Probability
 Probability describes the likelihood of an event occurring. Where:
 
 * **Event:**: Outcome of something
@@ -15,3 +16,5 @@ Probability describes the likelihood of an event occurring. Where:
 * If we want to roll 3 and then 6, since the two events are independent, we have that P(A) = 1/36
 
 **Note:** Think in terms of preferred vs number of outcomes. That is why combinatorics is very important.
+
+## [Expected Value](https://github.com/rFronteddu/general_wiki/wiki/Expected-Value): E(A) is the outcome we expect when we run the experiment many times.
