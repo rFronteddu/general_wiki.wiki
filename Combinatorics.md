@@ -54,24 +54,8 @@ Pick and choose when order doesn't matter.
 ## Variations with repetitions
 Pick and choose when order matters.
 
-V(p, n) = $`\bar{V}(p,n) = n^p`$
+* $`\bar{V}(p,n) = n^p`$
+* The variations are the number of ways we can pick and arrange some elements of a given set.
+* In the formula, p is the positions we need to fill, and n is the total number of elements.
 
-�
-—
-�
-�
- = 
-�
-�
- The variations are the number of ways we can pick and arrange some elements of a given set.
-
-In the formula, p is the positions we need to fill, and n is the total number of elements.
-
-ex. 
-�
-—
-3
-2
- = 
-3
-2
+example:  $`\bar{V}(2,3) = 3^2`$
