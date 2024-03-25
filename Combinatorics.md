@@ -16,7 +16,7 @@
 * Each time we pick an element out of n, to pick the next we must choose between n - 1 and so on until there is only one element left.
 
 ### Variations without repetitions
-* $`\[ V(n, k) = \frac{n!}{(n - k)!} \]`$
+* $`V(n, k) = \frac{n!}{(n - k)!}`$
 
 ### Combinations Without Repetitions
 * **Definition of Combinations:** In combinatorics, a combination is defined as the selection of a subset of items from a larger set, where the order of selection doesn't matter.
