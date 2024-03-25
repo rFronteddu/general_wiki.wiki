@@ -8,7 +8,6 @@
 * (n+k)! = n! * (n+1) * … * (n+k)
 * (n-k)! = $`\frac{n!}{(n-k+1)(n-k+2) \cdots (n-k+k)}`$
 * If n > k: => $`\frac{n!}{k!}`$ the only numbers remaining after the division are the ones between (k, n]
-$$ C(n, k) = \frac{{n!}}{{k! \cdot (n - k)!}} $$
 
 ## Without Repetitions
 ### Permutations
@@ -24,7 +23,7 @@ $$ C(n, k) = \frac{{n!}}{{k! \cdot (n - k)!}} $$
 
 A combination is the number of different ways we can pick certain elements from a set divided by the number of possible permutations of those elements, and it is represented by the formula 
 
-* $$\( C(n, k) = \frac{{n!}}{{k! \cdot (n - k)!}} \).$$
+* $$\(C(n, k)= \frac{{n!}}{{k! \cdot (n - k)!}}\).$$
 
 * **Note** that Combinations are symmetrical, we can pick p many elements in as many ways as we can omit n-p many elements.
 
