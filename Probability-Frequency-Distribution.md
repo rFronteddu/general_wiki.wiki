@@ -28,3 +28,5 @@ The PFD is the collection of the probabilities for each possible outcome.
 | 9   | 4    | 4/36  |
 | ... |      |       |
 | 12  | 1    | 1/36  |
+
+**Note** how different intervals have different probabilities of being realized.
