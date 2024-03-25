@@ -1,1 +1,1 @@
-* Basics Of Probability
+* [Basics Of Probability](https://github.com/rFronteddu/general_wiki/wiki/Basics-Of-Probability)
