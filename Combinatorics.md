@@ -23,7 +23,7 @@
 
 A combination is the number of different ways we can pick certain elements from a set divided by the number of possible permutations of those elements, and it is represented by the formula 
 
-* $$\(C(n, k)= \frac{{n!}}{{k! \cdot (n - k)!}}\).$$
+* $`C(n, k)= \frac{{n!}}{{k! \cdot (n - k)!}}.`$
 
 * **Note** that Combinations are symmetrical, we can pick p many elements in as many ways as we can omit n-p many elements.
 
@@ -31,38 +31,25 @@ A combination is the number of different ways we can pick certain elements from 
 
 * ⇒ If p > n/2 > n - p you can use symmetry to avoid calculating large factorials.
 
-
 ### Combinations With Separate Sample Spaces
-You multiply the result of each space.
+* You multiply the result of each space.
+* **example** 3 options for entry dish, 2 for the main course, and 5 for beverages, resulting in 3 * 2 * 5 possible meals.
+* **Note** This is relevant since the likelihood of two independent events occurring simultaneously equals the product of their individual probabilities.
+* **example:** lottery:
+  * First you have to guess the power ball (1 number out of 26) ⇒ P(PB) 1/26
+  * Then you have to get the correct 5 numbers ⇒ P(CC) = 1/comb where comb = 69!/(5!*(64!)) = 11M
+  * P(win) > 1/26 * 1/ 11M
+  * Buying more tickets has a very low return, with two tickets the prob of winning is < 2/(26*11M)
 
-ex. 3 options for entry dish, 2 for the main course, and 5 for beverages, resulting in 3 * 2 * 5 possible meals.
+## With repetitions
+### Permutations with repetitions
+* $`n^n`$
 
-oss. This is relevant since the likelihood of two independent events occurring simultaneously equals the product of their individual probabilities.
-
-ex. lottery:
-
-First you have to guess the power ball (1 number out of 26) ⇒ P(PB) 1/26
-Then you have to get the correct 5 numbers ⇒ P(CC) = 1/comb where comb = 69!/(5!*(64!)) = 11M
-P(win) > 1/26 * 1/ 11M
-Buying more tickets has a very low return, with two tickets the prob of winning is < 2/(26*11M)
-Edit
-With repetitions
-Edit
-Permutations with repetitions
-n^n
-
-Edit
-Combinations with repetitions
+## Combinations with repetitions
 Pick and choose when order doesn't matter.
 
-C = 
-�
-�
- = 
-(n + p - 1)!
-p!(n-1)!
-
-Oss: C_rep(n, p) = C(n+p-1,p)
+* C = V/P = $`\frac{(n+p-1)!}{p!(n-1)!}`$
+* **Note:** C_rep(n, p) = C(n+p-1,p)
 
 Edit
 Variations with repetitions
