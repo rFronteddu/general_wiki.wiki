@@ -1,1 +1,2 @@
 * [Basics Of Probability](https://github.com/rFronteddu/general_wiki/wiki/Basics-Of-Probability)
+* [Combinatorics](https://github.com/rFronteddu/general_wiki/wiki/Combinatorics)
