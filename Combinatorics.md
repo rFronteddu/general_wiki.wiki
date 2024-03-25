@@ -51,9 +51,10 @@ Pick and choose when order doesn't matter.
 * C = V/P = $`\frac{(n+p-1)!}{p!(n-1)!}`$
 * **Note:** C_rep(n, p) = C(n+p-1,p)
 
-Edit
-Variations with repetitions
+## Variations with repetitions
 Pick and choose when order matters.
+
+V(p, n) = $`\bar{V}(p,n) = n^p`$
 
 �
 —
