@@ -153,6 +153,56 @@ Our solution is to replace the target node with a proper child. According to the
 2. If the target node has one child, we can use its child to replace itself.
 3. If the target node has two children, replace the node with its in-order successor or predecessor node and delete that node.
 
+# Height-Balanced BST
+A height-balanced tree is a binary tree in which the height difference between the left and right subtrees of any node is at most one. In other words, for every node in the tree, the heights of its left and right subtrees differ by at most one.
+
+Height balance is important in maintaining the efficiency of various tree-based data structures, such as AVL trees and Red-Black trees, which are specifically designed to ensure height balance.
+
+Efficient Operations: Maintaining height balance ensures that the depth of the tree remains relatively small, which in turn ensures efficient tree traversal and search operations. Operations such as insertion, deletion, and search have time complexities of O(log n) in a height-balanced tree, where n is the number of nodes in the tree.
+
+Prevent Degeneration: Height balance prevents the tree from degenerating into a linear structure, which could happen if one subtree becomes significantly deeper than the other. Degeneration can lead to inefficient tree operations, with worst-case time complexities approaching O(n) for operations like search and traversal.
+
+```
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+
+    TreeNode(int val) {
+        this.val = val;
+    }
+}
+
+public class Solution {
+    public boolean isBalanced(TreeNode root) {
+        if (root == null) {
+            return true;
+        }
+        
+        // Check if the height difference of left and right subtrees is at most one
+        if (Math.abs(height(root.left) - height(root.right)) <= 1) {
+            // Recursively check if both left and right subtrees are balanced
+            return isBalanced(root.left) && isBalanced(root.right);
+        }
+        
+        return false;
+    }
+    
+    // Function to calculate the height of a binary tree
+    private int height(TreeNode root) {
+        if (root == null) {
+            return 0;
+        }
+        
+        // Recursively calculate the height of left and right subtrees
+        int leftHeight = height(root.left);
+        int rightHeight = height(root.right);
+        
+        // Return the maximum height of the left and right subtrees, plus 1 for the current node
+        return Math.max(leftHeight, rightHeight) + 1;
+    }
+}
+```
 
 ## Examples:
 * [BST In order successor](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Inorder-successor-for-BST)
