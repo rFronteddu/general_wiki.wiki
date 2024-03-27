@@ -210,3 +210,4 @@ public class Solution {
 * [BST Insertion](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Insertion-in-BST)
 * [Delete in BST](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Delete-in-BST)
 * [Kth-Largest-Element-in-a-Stream-with-bst](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Kth-Largest-Element-in-a-Stream-with-bst)
+* [From Sorted Array To Balanced BST](https://github.com/rFronteddu/general_wiki/wiki/Example:-From-Sorted-Array-to-Balanced-BST)
