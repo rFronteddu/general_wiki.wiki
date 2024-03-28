@@ -60,3 +60,16 @@ public class MergeSort
     }
 }
 ```
+
+## Bottom-up approach
+In the bottom up approach, we divide the list into sublists of a single element at the beginning. Each of the sublists is then sorted already. Then from this point on, we merge the sublists two at a time until a single list remains.
+
+The bottom up approach can be implemented iteratively.
+
+![](https://assets.leetcode.com/uploads/2019/04/06/mergesort.png)
+
+## Complexity
+The overall time complexity of the merge sort algorithm is O(N log N).
+
+1. We recursively divide the input list into two sublists until a sublist remains: we compute the midpoint O(1) and we repeat this steps N times until a single element remains. Since the array is halved at each level of recurison, this takes O(log n)
+2. We repetively merge sublists until a single one remains, thus the merge operation takes linear time O(N) because it iterates over each element once to merge sorted sublist .
