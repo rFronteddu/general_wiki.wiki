@@ -8,3 +8,11 @@ The merge sort algorithm can be divided into three steps, like all divide-and-co
 
 ## Top-down approach
 ![](https://assets.leetcode.com/uploads/2019/04/15/topdown_mergesort.png)
+
+In the first step, we divide the list into two sublists, then we recursively sort the sublist in the previous step. Finally we merge the sorted sublists in the above step repeatedly to obtain the final list of sorted elements.
+
+The recursion would reach the base case where the input list is either empty or contains a single element.
+
+Merging two sorted lists can be done in linear time complexity O(N) where N is the total lengths of the two lists to merge.
+
+![](https://assets.leetcode.com/uploads/2019/04/06/merge_sort_merge.gif)
