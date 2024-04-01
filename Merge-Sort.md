@@ -73,3 +73,5 @@ The overall time complexity of the merge sort algorithm is O(N log N).
 
 1. We recursively divide the input list into two sublists until a sublist remains: we compute the midpoint O(1) and we repeat this steps N times until a single element remains. Since the array is halved at each level of recurison, this takes O(log n)
 2. We repetively merge sublists until a single one remains, thus the merge operation takes linear time O(N) because it iterates over each element once to merge sorted sublist .
+
+The Space Complexity is O(N), since we need to keep the sublists as well as the buffer to hold the merge results at each round of merge process.
