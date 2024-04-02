@@ -86,6 +86,45 @@ We can also pick a better pivot point
 
 First, we choose the middle point on the column which divides the matrix into two sub-matrices. We then fix on this middle column to further determine an optimal row to divide the matrix. We scan the elements along the chosen middle column, to locate the boundary where the value of the element just goes beyond the target value, i.e. {$`V_{i-1} < target < V_i`$}. From this point, we divide the original matrix into 4 sub-matrices. And we just need to zoom into the bottom left and top right sub-matrices to look for the target value, while ignoring the top left and bottom right sub-matrices. We ignore the top left sub-matrix that ends with the element $V_{i-1}$, because all the elements within this sub-matrix would be less than the target value. Similarly, we ignore the bottom right sub-matrices that starts with the element $V_i$, because we know that all the elements within this sub-matrix would be greater than the target value.
 
+```
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        // Check for edge cases
+        if (matrix == null || matrix.length == 0 || matrix[0].length == 0) {
+            return false;
+        }
+        
+        return search (matrix, 0, matrix.length - 1, 0, matrix[0].length - 1, target);  
+    }
+    
+    boolean search(int[][] matrix, int y0, int y1, int x0, int x1, int target) {
+        if (y0 > y1 || x0 > x1) {
+            return false;
+        }
+        
+        int midY = (y0+y1)/2;
+        int midX = (x1+x0)/2;
+        int midEl = matrix[midY][midX];
+        
+        // If our target is equal to the pivot, we have found our target and 
+        // immediately return the result.
+        if (midEl == target) {
+            return true;
+        }
+        
+ 
+        if (midEl < target) {
+            // Search bottom-right and the remaining submatrices
+            return  search (matrix, midY + 1, y1, x0, x1, target) || 
+                    search (matrix, y0, y1, midX + 1, x1, target);
+        } else {
+            // Search top-left and the remaining submatrices
+            return  search (matrix, y0, midY - 1, x0, x1, target) ||
+                    search (matrix, midY, y1, x0, midX - 1, target);
+        } 
+    }
+}
+```
 
 # Backtracking
 # master theorem
