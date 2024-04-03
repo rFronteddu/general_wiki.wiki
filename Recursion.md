@@ -163,5 +163,6 @@ $$
 \text{then } T(n) = \Theta(f(n)).
 $$
 
+* The conditions for each case correspond to the intuition of whether the work to split problems and combine results, for example, in case 1 the work to split the problems and combine results is dwarfed by the subproblems, therefore the time complexity of the overall recursion algorithm can be reduced to the complexity of the problems (i.e. a*T(...))
 
 # Backtracking
