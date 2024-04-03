@@ -57,4 +57,13 @@ public class Solution {
   }
 }
 ```
+## Complexity
+* Depending on the pivot values, complexity can value from best/average O(NlogN) to worst O($`N^2`$).
+* In the best case, the pivot is the median of the list => results in a BST => height of BST is logN and we need to scan each level once O(N) => O(NlogN)
+* In the worst case the pivot is either the smaller or biggest element in the list, we end up with one partition with only one element, we have to execute this N times and each time scan N elements. 
+
+## Example: 
 ![](https://assets.leetcode.com/uploads/2019/03/24/quicksort.png)
+* First pivot 4
+* Recursively sort resulting sublists
+* Concatenate results
