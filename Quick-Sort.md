@@ -1,0 +1,18 @@
+# Introduction
+Quick sort [[1]](https://en.wikipedia.org/wiki/Quicksort) is another classical divide-and-conquer algorithm for sorting, which was developed by the British computer scientist [Tony Hoare](https://en.wikipedia.org/wiki/Tony_Hoare) in 1959. When implemented well, quick sort algorithm can be two or three times faster than its predecessors and competitors such as merge sort, which is why it gains its name.
+
+# Intuition
+Quick Sort is another typical example of divide-and-conquer. Given a list of values to sort, the quick sort algorithm works in the following steps:
+
+1. **Partitioning**: First, it selects a pivot value to divide the list into two sublists. 
+    * a sublist of the values < pivot value, 
+    * a sublist of the values >= pivot value. 
+This process is also called partitioning. The strategy of choosing a pivot value can vary. Typically, one can choose the first element in the list as the pivot, or randomly pick an element from the list.
+
+2. After the partitioning process, the original list is then reduced into two smaller sublists. We then recursively sort the two sublists.
+
+3. After the partitioning process, we are sure that all elements in one sublist are less or equal than any element in another sublist. Therefore, we can simply concatenate the two sorted sublists that we obtain in step [2] to obtain the final sorted list. 
+
+The base cases of the recursion in step [2] are either when the input list is empty or contains only a single element. In either case, the input list can be considered as sorted already.
+
+Th essential idea of quick sort is the partitioning process, which reduces the problems into smaller scale and meanwhile moves towards the final solution, i.e. after each partitioning, the overall values become more ordered. 
