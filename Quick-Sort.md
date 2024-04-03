@@ -1,7 +1,8 @@
 # Introduction
 Quick sort [[1]](https://en.wikipedia.org/wiki/Quicksort) is another classical divide-and-conquer algorithm for sorting, which was developed by the British computer scientist [Tony Hoare](https://en.wikipedia.org/wiki/Tony_Hoare) in 1959. When implemented well, quick sort algorithm can be two or three times faster than its predecessors and competitors such as merge sort, which is why it gains its name.
 
-# Intuition
+# Algorithm
+## Intuition
 Quick Sort is another typical example of divide-and-conquer. Given a list of values to sort, the quick sort algorithm works in the following steps:
 
 1. **Partitioning**: First, it selects a pivot value to divide the list into two sublists. 
@@ -16,3 +17,44 @@ This process is also called partitioning. The strategy of choosing a pivot value
 The base cases of the recursion in step [2] are either when the input list is empty or contains only a single element. In either case, the input list can be considered as sorted already.
 
 Th essential idea of quick sort is the partitioning process, which reduces the problems into smaller scale and meanwhile moves towards the final solution, i.e. after each partitioning, the overall values become more ordered. 
+
+## Algorithm
+```
+public class Solution {
+
+  public void quickSort(int [] lst) {
+   /* Sorts an array in the ascending order in O(n log n) time */
+    int n = lst.length;
+    qSort(lst, 0, n - 1);
+  }
+
+  private void qSort(int [] lst, int lo, int hi) {
+    if (lo < hi) {
+      int p = partition(lst, lo, hi);
+      qSort(lst, lo, p - 1);
+      qSort(lst, p + 1, hi);
+    }
+  }
+
+  private int partition(int [] lst, int lo, int hi) {
+    /*
+      Picks the last element hi as a pivot
+      and returns the index of pivot value in the sorted array */
+    int pivot = lst[hi];
+    int i = lo;
+    for (int j = lo; j < hi; ++j) {
+      if (lst[j] < pivot) {
+        int tmp = lst[i];
+        lst[i] = lst[j];
+        lst[j] = tmp;
+        i++;
+      }
+    }
+    int tmp = lst[i];
+    lst[i] = lst[hi];
+    lst[hi] = tmp;
+    return i;
+  }
+}
+```
+![](https://assets.leetcode.com/uploads/2019/03/24/quicksort.png)
