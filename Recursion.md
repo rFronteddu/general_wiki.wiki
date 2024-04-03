@@ -12,9 +12,7 @@ There are two important things to figure to implement a recursive function:
 1. **Recurrence Relation**: The relation between the result of a problem and the result of its subproblems.
 2. **Base Case**: The case where one can compute the result directly, also called the bottom case.
 
-# Memoization
-
-
+* [Memoization](https://github.com/rFronteddu/general_wiki/wiki/Memoization)
 * [Divide And Conquer](https://github.com/rFronteddu/general_wiki/wiki/Divide-And-Conquer)
 * [Master Theorem](https://github.com/rFronteddu/general_wiki/wiki/Master-Theorem)
 * [Backtracking](https://github.com/rFronteddu/general_wiki/wiki/Back-Tracking)
