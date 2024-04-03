@@ -20,11 +20,11 @@ Example: [Fibonacci](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Fibonac
 The optimization of recursion through memoization is often called dynamic programming.
 
 # Divide and Conquer
-![]()
+![Divide And Conquer](https://github.com/rFronteddu/general_wiki/wiki/Divide-And-Conquer)
 
 
 # Master Theorem
-![](https://github.com/rFronteddu/general_wiki/wiki/Master-Theorem)
+![Master Theorem](https://github.com/rFronteddu/general_wiki/wiki/Master-Theorem)
 
 # Backtracking
 ![](https://github.com/rFronteddu/general_wiki/wiki/Back-Tracking)
