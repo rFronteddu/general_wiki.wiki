@@ -140,6 +140,28 @@ class Solution {
 
 If we define the time complexity of the above recursion algorithm as T(n), then we can express it as follows:
 
-$`T(n)=a * T(\frac{n}{b}+ f(n)`$
+$`T(n)=a * T(\frac{n}{b}) + f(n)`$
+
+* f(n) is the time complexity that it takes to divide the problem into subproblems and to combine the results from the sub problems
+* f(n) can be represented as O($`n^d`$ with d >= 0
+
+Then, the Master Theorem provides us three formulas to calculate the time complexity of the recursion algorithm, according to the relationship among a,b,d. They are stated as follows:
+
+$$
+\text{If } f(n) = O(n^{\log_b a - \epsilon}), \text{ then } T(n) = \Theta(n^{\log_b a}).
+$$
+
+$$
+\text{If } f(n) = \Theta(n^{\log_b a}), \text{ then } T(n) = \Theta(n^{\log_b a} \log n).
+$$
+
+$$
+\text{If } f(n) = \Omega(n^{\log_b a + \epsilon}) \text{ and } af\left(\frac{n}{b}\right) \leq kf(n) \text{ for some constant } k < 1 \text{ and sufficiently large } n,
+$$
+
+$$
+\text{then } T(n) = \Theta(f(n)).
+$$
+
 
 # Backtracking
