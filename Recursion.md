@@ -125,6 +125,21 @@ class Solution {
     }
 }
 ```
+# Master Theorem
+[Master Theorem](https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms)), also known as Master Method, provides asymptotic analysis (i.e. the time complexity) for many of the recursion algorithms that follow the pattern of divide-and-conquer.
+```
+ function dac( n ):
+   if n < k:  // k: some constant
+     Solve "n" directly without recursion
+   else:
+     [1]. divide the problem "n" into "b" subproblems of equal size.
+       - then the size of each subproblem would be "n/b"
+     [2]. call the function "dac()" recursively "a" times on the subproblems
+     [3]. combine the results from the subproblems
+```
+
+If we define the time complexity of the above recursion algorithm as T(n), then we can express it as follows:
+
+$`T(n)=a * T(\frac{n}{b}+ f(n)`$
 
 # Backtracking
-# master theorem
