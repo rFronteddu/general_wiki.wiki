@@ -132,6 +132,97 @@ The main idea of the game is to fill a grid with only the numbers from 1 to 9, w
 3. Then, among all the suitable candidates, we can try out one by one by filling the cell (i.e. place(candidate)). Later we can revert our decision (i.e. remove(candidate)), so that we could try out the other candidates.
 4. The solver would carry on one step after another, in the form of recursion by the backtrack function. The backtracking would be triggered at the points where either the solver cannot find any suitable candidate (as shown in the above figure), or the solver finds a solution to the problem. At the end of the backtracking, we would enumerate all the possible solutions to the Sudoku game. 
 
+```
+class Solution {
+    public void solveSudoku(char[][] board) {
+        solve(board, 0, 0);
+    }
+    
+    private void solve (char[][] board, int row, int col) {
+        if (row == board.length) {
+            // Reached end of rows, the solution is found
+            return;
+        }
+        
+        if (col == board[0].length) {
+            // Reached end of columns in current row, move to next row
+            solve(board, row + 1, 0);
+            return;
+        }      
+        
+        if (board[row][col] != '.') {
+            // Cell already filled, move to next cell
+            solve(board, row, col + 1);
+            return;
+        }
+        
+        for (char candidate = '1'; candidate <= '9'; candidate++) {
+            board[row][col] = candidate;
+            if (isValid (board, row, col)) {
+                // If valid, move to next cell
+                solve (board, row, col + 1);
+                if (isSolved (board)) {
+                    // If the board is solved, no need to continue
+                    return;
+                }
+            }
+            // Backtrack
+            board[row][col] = '.';
+        }
+    }
+    
+    private boolean isSolved (char[][] board) {
+        for (int row = 0; row < board.length; row++) {
+            for (int col = 0; col < board[0].length; col++) {
+                if (board[row][col] == '.') {
+                    // If any cell is empty, the board is not solved
+                    return false;
+                }
+                if (!isValid(board, row, col)) {
+                    // If any cell violates Sudoku rules, the board is not solved
+                    return false;
+                }
+            }
+        }
+        // If all cells are filled and valid, the board is solved
+        return true;
+    }
+    
+    private boolean isValid (char[][] board, int row, int col) {
+        // Each digits 1-9 once in each row.
+        // Each digits 1-9 once in each column.
+        // Each digits 1-9 once in each 3x3 sub-boxes of the grid.
+        
+        char candidate = board[row][col];
+        
+        // row check
+        for (int i = 0; i < board[0].length; i++) {
+            if (board[row][i] == candidate && i != col) {
+                return false;
+            }
+        }
+        
+        // col check
+        for (int i = 0; i < board.length; i++) {
+            if (board[i][col] == candidate && i != row) {
+                return false;
+            }
+        }
+        
+        // 3x3 square
+        int startRow = row - (row % 3);
+        int startCol = col - (col % 3);
+        for (int i = startRow; i < startRow + 3; i++) {
+            for(int j = startCol; j < startCol + 3; j++) {
+                if (board[i][j] == candidate && (i != row || j != col)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+}
+```
 
 # Template:
 ```
