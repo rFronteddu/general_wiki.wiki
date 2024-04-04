@@ -61,6 +61,78 @@ def backtrack_nqueen(row = 0, count = 0):
     return count
 ```
 
+
+## Third Example: Robot Room Cleaner
+Given a room that is represented as a grid of cells, where each cell contains a value that indicates whether it is an obstacle or not, we are asked to clean the room with a robot cleaner which can turn in four directions and move one step at a time. 
+
+![](https://assets.leetcode.com/uploads/2019/04/06/robot_room_cleaner.png)
+
+1. One can model each step of the robot as a recursive function (i.e. backtrack()).
+2. At each step, the robot has four candidates of direction to explore, e.g. the robot located at the coordinate of (0, 0). Since not each direction is available though, one should check if the cell in the given direction is an obstacle or it has been cleaned before, i.e. is_valid(candidate). Another benefit of the check is that it would greatly reduce the number of possible paths that one needs to explore.
+3. Once the robot decides to explore the cell in certain direction, the robot should mark its decision (i.e. place(candidate)). More importantly, later the robot should be able to revert the previous decision (i.e. remove(candidate)), by going back to the cell and restore its original direction.
+4. The robot conducts the cleaning step by step, in the form of recursion of the backtrack() function. The backtracking would be triggered whenever the robot reaches a point that it is surrounded either by the obstacles (e.g. cell at the row 1 and the column -3) or the cleaned cells. At the end of the backtracking, the robot would get back to the its starting point, and each cell in the grid would be traversed at least once. As a result, the room is cleaned at the end.
+
+* The following dfs method explores all four directions from the current cell, attempting to move in each direction.
+* If the robot can move to a new cell in a particular direction, it proceeds with the exploration recursively.
+* If the robot cannot move in a certain direction (due to obstacles or previously visited cells), it backtracks by rotating to the opposite direction, moving back to the previous cell, and rotating back to the original direction. This effectively implements the backtracking mechanism.
+* Backtracking occurs when the robot exhausts all possible directions from the current cell or when it encounters obstacles. This ensures that the robot explores all reachable cells in the room.
+
+```
+class RobotRoomCleaner {
+    private final Robot robot;
+    private final Set<String> visited;
+    private final int[][] directions = {{-1, 0}, {0, 1}, {1, 0}, {0, -1}}; // Up, Right, Down, Left
+
+    public RobotRoomCleaner(Robot robot) {
+        this.robot = robot;
+        this.visited = new HashSet<>();
+    }
+
+    public void cleanRoom() {
+        dfs(0, 0, 0);
+    }
+
+    private void dfs(int x, int y, int direction) {
+        String position = x + "," + y;
+        if (visited.contains(position)) {
+            return;
+        }
+
+        robot.clean();
+        visited.add(position);
+
+        for (int i = 0; i < 4; i++) {
+            if (robot.canMove()) {
+                int newX = x + directions[direction][0];
+                int newY = y + directions[direction][1];
+
+                dfs(newX, newY, direction);
+
+                // Backtrack
+                robot.turnLeft();
+                robot.turnLeft();
+                robot.move();
+                robot.turnRight();
+                robot.turnRight();
+            }
+
+            // Turn to next direction
+            robot.turnRight();
+            direction = (direction + 1) % 4;
+        }
+    }
+}
+```
+
+## Fourth Example: Sudoku Solver
+The main idea of the game is to fill a grid with only the numbers from 1 to 9, while ensuring that each row and each column as well as each sub-grid of 9 elements does not contain duplicate numbers.
+![](https://assets.leetcode.com/uploads/2019/03/31/sudoku_solver.png)
+1. Given a grid with some pre-filled numbers, the task is to fill the empty cells with the numbers that meet the constraint of Sudoku game. We could model the each step to fill an empty cell as a recursion function (i.e. our famous backtrack() function).
+2. At each step, technically we have 9 candidates at hand to fill the empty cell. Yet, we could filter out the candidates by examining if they meet the rules of the Sudoku game, (i.e. is_valid(candidate)).
+3. Then, among all the suitable candidates, we can try out one by one by filling the cell (i.e. place(candidate)). Later we can revert our decision (i.e. remove(candidate)), so that we could try out the other candidates.
+4. The solver would carry on one step after another, in the form of recursion by the backtrack function. The backtracking would be triggered at the points where either the solver cannot find any suitable candidate (as shown in the above figure), or the solver finds a solution to the problem. At the end of the backtracking, we would enumerate all the possible solutions to the Sudoku game. 
+
+
 # Template:
 ```
 def backtrack(candidate):
