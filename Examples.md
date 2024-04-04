@@ -1,4 +1,6 @@
 # Examples
+## Back tracking
+### [](https://github.com/rFronteddu/general_wiki/wiki/_new)
 ## Binary Search
 ### [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
 ## 2PT
