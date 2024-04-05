@@ -2,6 +2,7 @@
 ## Back tracking
 ### [Combinations](https://github.com/rFronteddu/general_wiki/wiki/Example:-Combinations)
 ### [Generate Parenthesis](https://github.com/rFronteddu/general_wiki/wiki/Example:-Generate-Parenthesis)
+### [ BST Inorder](https://github.com/rFronteddu/general_wiki/wiki/Example:-BST-Inorder-traversal)
 ## Binary Search
 ### [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
 ## 2PT
