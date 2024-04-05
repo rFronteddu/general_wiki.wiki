@@ -5,6 +5,7 @@
 ### [BST Inorder](https://github.com/rFronteddu/general_wiki/wiki/Example:-BST-Inorder-traversal)
 ### [BST Levelorder](https://github.com/rFronteddu/general_wiki/wiki/Example:-BST-Leveorder)
 ### [Largest Rectangle in Histogram](https://github.com/rFronteddu/general_wiki/wiki/Example:-Largest-Rectangle-in-Histogram)
+### [BST To Sorted List](https://github.com/rFronteddu/general_wiki/wiki/Examples:-BST-To-sorted-List)
 ## Binary Search
 ### [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
 ## 2PT
