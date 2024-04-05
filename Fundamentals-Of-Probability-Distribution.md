@@ -16,53 +16,30 @@ A distribution describes the possible values that a variable can take and how fr
 
 **Note:** A constant relationship exists between mean and variance:
 * $`\sigma^2=E({Y-μ}^2)=E(y^2)-μ^2`$
-�
-2
- = E(
-(Y-μ)
-2
-) = E(
-�
-2
-) - 
-�
-2
+
 When we deal with certain known distributions, we can get more precise values.
 
-Edit
-Probability function
+## Probability function
 We call the Probability Function P(Y=y) = p(y), a function that describes the probability of a distinct outcome.
 
-Edit
-Population vs Sample Data
-The population data is all the data
-The Sample data is a part of it
+## Population vs Sample Data
+* The population data is all the data
+* The Sample data is a part of it
 ex. The body count of a department is
+* the population of a department
+* the sample data of a company
 
-population of a department
-sample data of a company
-When using sample data, we indicate:
+When using sample data, we use:
+* $`\overline{V}`$ to indicate the mean
+* $`s^2`$ to indicate the variance
+* s to indicate the standard deviation
 
-�
-—
- to indicate the mean
-�
-2
- to indicate the variance
-s to indicate the standard deviation
-Edit
-Types of probability distributions
+# Types of probability distributions
 Distributions can be
+* **Discrete:** if they have a finite number of outcomes
+* **Continuous:** if they have infinitely many outcomes
 
-Discrete: if they have a finite number of outcomes
-Continuous: if they have infinitely many outcomes
 We describe distributions using:
+* X ~ N (μ,$`\sigma^2`$)
 
-X ~ N (μ, 
-�
-2
-)
-
-Variable X follows a N-typed distribution with mean μ and variance 
-�
-2
+"Variable X follows a N-typed distribution with mean μ and variance $`\sigma^2`$
