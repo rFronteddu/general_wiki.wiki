@@ -18,3 +18,8 @@ There are two important things to figure to implement a recursive function:
 * [Divide And Conquer](https://github.com/rFronteddu/general_wiki/wiki/Divide-And-Conquer)
 * [Master Theorem](https://github.com/rFronteddu/general_wiki/wiki/Master-Theorem)
 * [Backtracking](https://github.com/rFronteddu/general_wiki/wiki/Back-Tracking)
+
+# Divide&Conquer VS. Backtracking
+1. d&c often has a sole solution.
+2. Each step in d&c is indispensable to build a final solution, in bt, they are often attempts.
+3. In bt, we often don't know the exact/favorite path a priori.
