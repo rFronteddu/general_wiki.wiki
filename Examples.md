@@ -1,6 +1,7 @@
 # Examples
 ## Back tracking
 ### [Combinations](https://github.com/rFronteddu/general_wiki/wiki/Example:-Combinations)
+### [Permute](https://github.com/rFronteddu/general_wiki/wiki/Example:-Permute)
 ### [Generate Parenthesis](https://github.com/rFronteddu/general_wiki/wiki/Example:-Generate-Parenthesis)
 ### [BST Inorder](https://github.com/rFronteddu/general_wiki/wiki/Example:-BST-Inorder-traversal)
 ### [BST Levelorder](https://github.com/rFronteddu/general_wiki/wiki/Example:-BST-Leveorder)
