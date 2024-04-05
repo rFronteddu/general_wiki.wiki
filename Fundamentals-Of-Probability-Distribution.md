@@ -6,17 +6,16 @@ A distribution describes the possible values that a variable can take and how fr
 * We call y one of the possible outcomes.
 * We describe distributions in terms of two characteristics:
   * μ (mu/mean): average value
-  * $`\sigma^2`$
- (sigma squared/variance): how spread out the data is.
-OSS: One drawback of the variance is that it is measured in square units and usually, there is no direct interpretation of that value. For that reason, we introduce the:
+  * $`\sigma^2`$ (sigma squared/variance): how spread out the data is.
+  * σ (standard deviation), note that σ is defined in the same unit as the mean and we can interpret it better.
 
-σ (standard deviation), note that σ is defined in the same unit as the mean and we can interpret it better.
-we often say “any value between μ-σ and μ-σ falls within one σ from μ”
+**Note:** One drawback of the variance is that it is measured in square units and usually, there is no direct interpretation of that value. σ is often more informative since it is defined in the same unit as the mean and we can interpret it better.
 
-The more congested the middle of the distribution the more data falls within that interval (of one standard deviation).
+* we often say “any value between μ-σ and μ-σ falls within one σ from μ”
+* The more congested the middle of the distribution the more data falls within that interval (of one standard deviation).
 
-OSS: A constant relationship exists between mean and variance:
-
+**Note:** A constant relationship exists between mean and variance:
+* $`\sigma^2=E({Y-μ}^2)=E(y^2)-μ^2`$
 �
 2
  = E(
