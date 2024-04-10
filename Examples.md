@@ -2,6 +2,7 @@
 ## DP
 ### [Knap Pack](https://github.com/rFronteddu/general_wiki/wiki/01%E2%80%90Knap-Pack)
 ### [LCS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
+### [MED](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Edit-Distance)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
