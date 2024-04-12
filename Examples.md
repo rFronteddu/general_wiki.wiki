@@ -3,6 +3,7 @@
 ### [Coin Change](https://github.com/rFronteddu/general_wiki/wiki/Example:-Coin-Change-Minimum-Number-of-coins)
 ### [Knap Pack](https://github.com/rFronteddu/general_wiki/wiki/01%E2%80%90Knap-Pack)
 ### [LCS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
+### [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
 ### [MED](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Edit-Distance)
 ### [SubSetSum](https://github.com/rFronteddu/general_wiki/wiki/Example:-SubSetSum)
 ## D&Q
