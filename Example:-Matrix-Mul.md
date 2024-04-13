@@ -1,5 +1,9 @@
 Given several matrices, determine the best way to mul them.
 package leetcode_exercises.dp;
+
+m(i,j) = 0 if i==j
+         min[m(i, k) + m(k+1, j) + $`P_{i-1} * P_k * P_k`$] for k in [i, j-1]
+
 ```
 public class MatrixChain
 {
