@@ -3,7 +3,7 @@ package leetcode_exercises.dp;
 
 m(i,j) = 
 * 0 if i==j
-* min[m(i, k) + m(k+1, j) + $`P_{i-1} * P_k * P_k`$] for k in [i, j-1]
+* min[m(i, k) + m(k+1, j) + $`P_{i-1} * P_k * P_j`$] for k in [i, j-1]
 
 ```
 public class MatrixChain
