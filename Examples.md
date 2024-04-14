@@ -5,6 +5,7 @@
 ### [LCS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
 ### [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
 ### Best BST
+### Longest Palindrome Subsequence
 ### [MED](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Edit-Distance)
 ### [SubSetSum](https://github.com/rFronteddu/general_wiki/wiki/Example:-SubSetSum)
 ### [LIS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Subsequence)
