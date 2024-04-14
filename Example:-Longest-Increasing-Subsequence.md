@@ -1,0 +1,1 @@
+Given a sequence, find the longest ordered subsequence. Example: 3, 4, -1, 0, 6, 2, 3 => -1, 0, 2, 3
