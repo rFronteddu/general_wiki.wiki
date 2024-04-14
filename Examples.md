@@ -6,6 +6,7 @@
 ### [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
 ### [MED](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Edit-Distance)
 ### [SubSetSum](https://github.com/rFronteddu/general_wiki/wiki/Example:-SubSetSum)
+### [LIS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Subsequence)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
