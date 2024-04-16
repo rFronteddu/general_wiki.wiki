@@ -1,3 +1,4 @@
+## Explanation
 Given several matrices, determine the best way to multiply them.
 
 * Let $`A_{i..j}`$ be the matrix that results from evaluating the product $`A_{i} * A_{i+1} * ... * A_{j}`$ for i<=j.
@@ -42,12 +43,7 @@ matrixMul(p)
 
 
 
-
-
-m(i,j) = 
-* 0 if i==j
-* min[m(i, k) + m(k+1, j) + $`P_{i-1} * P_k * P_j`$] for k in [i, j-1]
-
+## JAVA Implementation
 ```
 public class MatrixChain
 {
