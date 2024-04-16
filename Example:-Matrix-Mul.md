@@ -1,6 +1,16 @@
 Given several matrices, determine the best way to multiply them.
 
 * Let $`A_{i..j}`$ be the matrix that results from evaluating the product $`A_{i} * A_{i+1} * ... * A_{j}`$ for i<=j.
+* Note that if the problem is not trivial (i<j), we need to split the product between $`A_{k}`$ and $`A_{k+1}`$ for i<= k < j
+* That is we first compute $`A_{i..k}`$ and $`A_{k+1..j}`$ and then multiply them together to produce $`A_{i..j}`$
+* The cost of this multiplication is the cost of computing $`A_{i..k}`$ plus the cost of computing $`A_{k+1..j}`$ plus the cost of multiplying the two together.
+* Observe that if we find an optimal k that minimize this cost, it must also be possible to split optimally the two resulting matrices otherwise k would not be optimal and we would end in a contradiction.
+* We define our recursive problem as determining the minimum cost of parenthesizing $`A_{i} * A_{i+1} * ... * A_{j}`$ for 1 <= i <= j <= n
+* Let m[i,j] be the minimum number of scalar multiplications to compute $`A_{i..j}`$, note that the solution of the full problem for $`A_{1..n}`$ is m[1,n]
+* We can define m[i,j] recursively as follows.
+    * if i==j, m[i,i] = 0 since there is only one matrix and no product to compute
+    * if i<j m[i, j] min (m[i, k] + m[k+1, j] + $`P_{i-1}*P_{k}*P_{j}`$, this last part comes from the fact that a matrix $`A_{i}`$ has dimensions $`P_{i-1}xP_{i}`$
+
 
 
 
