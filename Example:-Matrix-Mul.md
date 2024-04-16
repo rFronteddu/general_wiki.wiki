@@ -1,5 +1,8 @@
-Given several matrices, determine the best way to mul them.
-package leetcode_exercises.dp;
+Given several matrices, determine the best way to multiply them.
+
+* Let $`A_{i..j}`$ be the matrix that results from evaluating the product $`A_{i} * A_{i+1} * ... * A_{j}`$ for i<=j.
+
+
 
 m(i,j) = 
 * 0 if i==j
