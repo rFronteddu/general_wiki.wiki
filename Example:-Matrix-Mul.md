@@ -9,7 +9,37 @@ Given several matrices, determine the best way to multiply them.
 * Let m[i,j] be the minimum number of scalar multiplications to compute $`A_{i..j}`$, note that the solution of the full problem for $`A_{1..n}`$ is m[1,n]
 * We can define m[i,j] recursively as follows.
     * if i==j, m[i,i] = 0 since there is only one matrix and no product to compute
-    * if i<j m[i, j] min (m[i, k] + m[k+1, j] + $`P_{i-1}*P_{k}*P_{j}`$, this last part comes from the fact that a matrix $`A_{i}`$ has dimensions $`P_{i-1}xP_{i}`$
+    * if i<j m[i, j] min (m[i, k] + m[k+1, j] + $`P_{i-1}*P_{k}*P_{j}`$, 
+    * In this notation, matrix $`A_{i}`$ has dimensions $`P_{i-1}*P_{i}`$
+* While we do not know k, we only need to evaluate j-i values for k, namely i, i+1, ..., j-1 since i <= k < j
+* To rebuild the solution, we also need to keep track of each k in a matrix. Let s[i, j] be the optimal split k for the cost m[i, j]
+* We know that the product of j-i+1 matrices depends on less than j-1+1 matrices
+* So for k=1, i+1, ..., j-1 $`A_{i...k}`$ is the product of k-i+1 < j-i+1 matrixes and $`A_{k+1...j}`$ is the product of k-1+1<j-i+1 matrices.
+* It follows that for $`A_{i...j}`$ we consider a subproblem of size j-i+1.
+
+```
+matrixMul(p)
+    n = p.len
+    let m [1..n, 1..n] and s[1..n,2..n] be new tables
+    for i=1 to n 
+        // trivial case
+        m[i,i] = 0
+    // chain of increasing size
+    for len = 2 to n 
+        // i is the starting index of the subsequence
+        for i = 1 to n-l+1
+            // j is the last index of the subsequence starting from i
+            j = i+l-1 
+            m[i,j] = MaxInt
+            for k=i to j-1
+                q = min(m[i,j], m[i,k] + m[k+1, j] + p[i-1] * p[k] * p[j]
+                if q < m[i, j]
+                    m[i, j] = q
+                    s[i, j] = k
+    return m and s
+
+```
+
 
 
 
