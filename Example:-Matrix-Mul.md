@@ -40,8 +40,19 @@ matrixMul(p)
     return m and s
 
 ```
-
-
+* To print the result, observe that the last split is $`A_{1..n}`$ => $`A_{1..s[i,k]}`$ $`A_{s[i,k] + 1, n}`$
+* We can then proceed recursively:
+```
+printMul(s, i, j)
+    if(i == j)
+        print "A"
+    else 
+        print "("
+        printMul(s, i, s[i, j]
+        printMul(s, s[i, j] + 1, j)
+        print ")"
+printMul(s, 1, n)
+```
 
 ## JAVA Implementation
 ```
