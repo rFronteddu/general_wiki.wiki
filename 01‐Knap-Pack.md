@@ -46,3 +46,25 @@ public class KnapSack01
     }
 }
 ```
+
+To print the selected items we backtrack observing that starting from the end, if an item is selected, w[i][j] != w[i-1][j]. Once that is the case,
+we move left of the weight of element j and perform the same check. We keep going until we have no remaining weight.
+```
+        // Backtrack to find selected items
+        List<Integer> selectedItems = new ArrayList<>();
+        int remainingWeight = totalW;
+        for (int i = n; i > 0; i--) {
+            if (dp[i][remainingWeight] != dp[i - 1][remainingWeight]) {
+                // Item i was selected
+                selectedItems.add(i - 1);
+                remainingWeight -= wt[i - 1];
+            }
+        }
+
+        // Print selected items
+        System.out.println("Selected items:");
+        for (int index : selectedItems) {
+            System.out.println("Item " + index + ": Weight = " + wt[index] + ", Value = " + val[index]);
+        }
+
+```
