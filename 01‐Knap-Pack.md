@@ -53,7 +53,7 @@ we move left of the weight of element j and perform the same check. We keep goin
         // Backtrack to find selected items
         List<Integer> selectedItems = new ArrayList<>();
         int remainingWeight = totalW;
-        for (int i = n; i > 0; i--) {
+        for (int i = wt.length; i > 0; i--) {
             if (dp[i][remainingWeight] != dp[i - 1][remainingWeight]) {
                 // Item i was selected
                 selectedItems.add(i - 1);
