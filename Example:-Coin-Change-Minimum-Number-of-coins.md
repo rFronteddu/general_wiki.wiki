@@ -43,8 +43,8 @@ public class CoinChange
 
 ```
 
-To print the selected items we backtrack observing that starting from the end, if an item is selected, w[i][j] == w[i-1][j]. Once that is not the case,
-we move left of the weight if element j and perform the same check. We keep going until we have no remaining weight.
+To print the selected items we backtrack observing that starting from the end, if an item is selected, w[i][j] != w[i-1][j]. Once that is the case,
+we move left of the weight of element j and perform the same check. We keep going until we have no remaining weight.
 ```
         // Backtrack to find selected items
         List<Integer> selectedItems = new ArrayList<>();
