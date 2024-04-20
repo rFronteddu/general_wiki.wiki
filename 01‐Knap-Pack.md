@@ -31,7 +31,7 @@ public class KnapSack01
                     // is less than or equal to the current capacity (j).
 
                     dp[i][j] = Math.max (
-                            dp[i - 1][curCap], // max value without current item
+                            dp[i - 1][j], // max value without current item
                             val[i - 1] + dp[i - 1][j- wt[i - 1]]); // current item val[i - 1] + what is left
                 } else {
                     // the weight of the current item is more than the current capacity.
