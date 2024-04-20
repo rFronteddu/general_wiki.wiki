@@ -24,20 +24,20 @@ public class KnapSack01
         for (int i = 1; i <= wt.length; i++) {
             // for each item
 
-            for (int curCap = 0; j <= totalW; j++) {
+            for (int j = 0; j <= totalW; j++) {
                 // for each weight from 0 to total weight, consider if the item can be included
-                if (wt[i-1] <= curCap ) {
+                if (wt[i-1] <= j) {
                     // the weight of the current item (weights[i - 1])
                     // is less than or equal to the current capacity (j).
 
-                    dp[i][curCap] = Math.max (
+                    dp[i][j] = Math.max (
                             dp[i - 1][curCap], // max value without current item
-                            val[i - 1] + dp[i - 1][curCap - wt[i - 1]]); // current item val[i - 1] + what is left
+                            val[i - 1] + dp[i - 1][j- wt[i - 1]]); // current item val[i - 1] + what is left
                 } else {
                     // the weight of the current item is more than the current capacity.
                     // pick the previously computed max achievable, note that for each item we consider up
                     // to total weight, so we can pick the max value from the previous item
-                    dp[i][j] = dp[i - 1][curCap];
+                    dp[i][j] = dp[i - 1][j];
                 }
             }
         }
