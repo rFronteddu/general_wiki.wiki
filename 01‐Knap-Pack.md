@@ -14,9 +14,9 @@ public class KnapSack01
         //          j
         // V/W    0 1 2 3 4 5 6 7
         // 1/1 i  0 1 1 1 1 1 1 1
-        // 4/3    0 1 1 3 4 5 5 5
-        // 5/4    0 1 1 3 4 6 6 9
-        // 7/5    0 1 1 3 4 6 7 9
+        // 4/3    0 1 1 4 5 5 5 5
+        // 5/4    0 1 1 4 5 6 6 9
+        // 7/5    0 1 1 4 5 7 7 9
 
         // dp is initialized to 0
         int[][] dp = new int[wt.length + 1][totalW + 1];
