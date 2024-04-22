@@ -30,4 +30,4 @@ For a given set of probabilities we are tasked to find the tree whose expected c
 * Consider what happens when a tree becomes a subtree of a node, its depth increases by 1, which means that it increases by the sum of all the probabilities in the tree.
 * let w(i,j) be that probability: $$w(i,j)=\sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l$$ 
 * We can rewrite that as:
-$$w(i,j)=\sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l = w(i, r-1) + p_r + q_r + w(j, r+1)$$ 
+$$w(i,j)=\sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l = w(i, r-1) + p_r + q_r + w(r+1, j)$$ 
