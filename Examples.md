@@ -1,7 +1,7 @@
 # Examples
 ## DP
 ### [Coin Change](https://github.com/rFronteddu/general_wiki/wiki/Example:-Coin-Change-Minimum-Number-of-coins)
-### [01-Knap Sack](https://github.com/rFronteddu/general_wiki/wiki/01%E2%80%90Knap-Pack)
+### [01-Knap Pack](https://github.com/rFronteddu/general_wiki/wiki/01%E2%80%90Knap-Pack)
 ### [LCS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
 ### [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
 ### [Optimal BST](https://github.com/rFronteddu/general_wiki/wiki/Example:-Optimal-BST)
