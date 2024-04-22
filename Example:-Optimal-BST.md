@@ -10,4 +10,6 @@ $$\sum_{i=1}^{n} p_i + \sum_{i=0}^{n} q_i = 1$$
 
 $$E[cost]=\sum_{i=1}^{n} {(depth_{T}(k_i + 1)*p_i)} + \sum_{i=0}^{n} {(depth_{T}(d_i + 1)*q_i)} = \sum_{i=1}^{n} {(depth_{T}(k_i)*p_i)} + \sum_{i=1}^{n} {(depth_{T}(d_i)*q_i)} + \sum_{i=1}^{n} {p_i} + \sum_{i=0}^{n} {q_i}$$
 
-From 
+From [here](#formula-1), we have that the last part is 1 and we can rewrite the formula as:
+
+$$E[cost]= \sum_{i=1}^{n} {(depth_{T}(k_i)*p_i)} + \sum_{i=1}^{n} {(depth_{T}(d_i)*q_i)} + 1$$
