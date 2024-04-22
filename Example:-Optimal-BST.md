@@ -26,7 +26,7 @@ For a given set of probabilities we are tasked to find the tree whose expected c
     * if r == j => the right tree is empty and filled only with the dummy key $`d_{j}`$
 * Let e(i,j) be the expected cost of searching in T
     * if j = i-1, T only contains $`d_{i-1}`$, it follows that e(i, j) = $`q_{i-1}`$
-    * When $`i \let j`$ we must pick r such that it minimize the cost of the left and right subtrees. We do that by searching in the interval for the best r.
+    * When $i \let j$ we must pick r such that it minimize the cost of the left and right subtrees. We do that by searching in the interval for the best r.
 * Consider what happens when a tree becomes a subtree of a node, its depth increases by 1, which means that it increases by the sum of all the probabilities in the tree.
 * let w(i,j) be that probability: $$w(i,j)=\sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l$$ 
 * We can rewrite that as:
