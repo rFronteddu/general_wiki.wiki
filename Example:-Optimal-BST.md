@@ -17,4 +17,4 @@ $$E[cost]= \sum_{i=1}^{n} {(depth_{T}(k_i)*p_i)} + \sum_{i=1}^{n} {(depth_{T}(d_
 For a given set of probabilities we are tasked to find the tree whose expected cost is smallest.
 
 ## Problem Structure
-* Consider any subtree T of a BST. T must contain keys in a contiguous range $`k_i, ..., k_j`$ for some $1 \leq i \leq j \leq n$ 
+* Consider any subtree T of a BST. T must contain keys in a contiguous range $`k_i, ..., k_j`$ for some $1 \leq i \leq j \leq n$ and similarly some dummies $`d_{i-1}, d_{i}, ..., d_{j}`$
