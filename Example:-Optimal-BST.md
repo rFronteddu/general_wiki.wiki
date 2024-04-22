@@ -33,3 +33,45 @@ For a given set of probabilities we are tasked to find the tree whose expected c
 $$w(i,j)=\sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l = w(i, r-1) + p_r + q_r + w(r+1, j)$$ 
 * Finally consider the expected cost for $i \leq j$:
 $$e(i, j)=e(i, r-1) + w(i, r-1) + pr + e(r+1, j) + w(r+1, j)=e(i, r-1) + w(i, j) + e(r+1, j)$$
+* For the algorithm that follows, the table e goes from 1 to n because we need to store $d_n$ in e[n+1, n] and from 0 to n because we need to store $d_0$ in e[1, 0]
+
+## Algorithm
+```
+OptimalBST(p, q, n)
+    let e[1..n, 0..n], root[1..n,1..n], and w[1..n+1, 0..n] be tables
+    for i=1 to n+1
+        // note that i starts from 1
+        w[i,i-1]=q[i-1]
+        e[i,i-1]=q[i-1]
+    for l=1 to n
+        for i = n-l+1
+            j=i+l-1
+            w[i,j]=w[i, j-1] + q[j] + p[j]
+            e[i,j]=max
+            for k = i to j
+                t = e[i, k-1] + w[i,j] + e[k+1, j]
+                if t < e[i, j]
+                    e[i,j] = t
+                    root[i,j]=k
+return e, root
+```
+To print the result, we must first rebuild the tree:
+```
+buildTree(root, keys, start, end)
+    if start > end
+        return null
+    index = root[start, end]
+    Node n = new Node(keys[index]);
+    n.left = buildTree(root, keys, start, index - 1)
+    n.right = buildTree(root, keys, index + 1, end)
+    return n
+```
+
+We can then inorder print as follows:
+```
+printT(root)
+    if(root == null) return
+    printT(root.left)
+    print(root.val)
+    printT(root.right)
+```
