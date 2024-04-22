@@ -24,3 +24,5 @@ For a given set of probabilities we are tasked to find the tree whose expected c
 * We also need to state the following conventions:
     * if r == i => the left tree is empty and filled only with the dummy key $`d_{i-1}`$
     * if r == j => the right tree is empty and filled only with the dummy key $`d_{j}`$
+* Let e[i,j] be the expected cost of searching in T
+    * if j = i-1, T only contains $`d{i-1}`$, it follows that e[i, j] = $`q_{i-1}`$
