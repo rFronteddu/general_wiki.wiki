@@ -18,3 +18,6 @@ For a given set of probabilities we are tasked to find the tree whose expected c
 
 ## Problem Structure
 * Consider any subtree T of a BST. T must contain keys in a contiguous range $`k_i, ..., k_j`$ for some $1 \leq i \leq j \leq n$ and similarly some dummies $`d_{i-1}, d_{i}, ..., d_{j}`$
+* If T' is an optimal subtree of T, T' must be optimal too, otherwise we could find another subtree T'' with a smaller cost than T' and copy and paste it in T to obtain a better tree which would be a contradiction since T was optimal.
+* From this structure, we must show that we can build an optimal solution from optimal solutions of subproblems. 
+* Given T and its keys $`k_i, ..., k_j`$, there must be a key $`k_r`$ ($i \leq r \leq j$)   
