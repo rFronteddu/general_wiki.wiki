@@ -48,7 +48,7 @@ printMul(s, i, j)
         print "A"
     else 
         print "("
-        printMul(s, i, s[i, j]
+        printMul(s, i, s[i, j])
         printMul(s, s[i, j] + 1, j)
         print ")"
 printMul(s, 1, n)
