@@ -40,7 +40,7 @@ matrixMul(p)
     return m and s
 
 ```
-* To print the result, observe that the last split to be computed is $`A_{1..n}`$ => $`A_{1..s[i,k]}`$ $`A_{s[i,k] + 1, n}`$
+* To print the result, observe that the last split to be computed is $`A_{1..n}`$ => $`A_{1..s[1,n]}`$ $`A_{s[1,n] + 1, n}`$
 * We can then proceed recursively:
 ```
 printMul(s, i, j)
