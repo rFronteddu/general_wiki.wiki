@@ -14,7 +14,7 @@ The proof is divided in two parts.
     2. If $`x_{m}`$ != $`y_{n}`$ and $`x_{m}`$ != $`z_{k}`$, then Z is LCS of $`X_{m-1}`$ and $`Y_{n}`$
     3. Symmetrically, If $`x_{m}`$ != $`y_{n}`$ and $`y_{n}`$ != $`z_{k}`$, then Z is LCS of $`X_{m}`$ and $`Y_{n-1}`$
 
-To prove this, we can observe that if Z doesn't contain $`x_{m}`$ but is a LCS of X and Y, then Z must be a LCS of $`X_{m-1}`$ and $`Y_{n} since there can't be a longer sequence without $`x_{m}`$.
+To prove this, we can observe that if Z doesn't contain $`x_{m}`$ but is a LCS of X and Y, then Z must be a LCS of $`X_{m-1}`$ and $`Y_{n}`$ since there can't be a longer sequence without $`x_{m}`$.
 
 * From these three points we see that we must examine one of two problems:
     * If of $`x_{m}`$ != $`y_{n}`$ we must find the LCS of $`X_{m-1}`$ and $`Y_{n-1}`$, appending $`x_{m}`$ to that yields the LCS of X and Y
