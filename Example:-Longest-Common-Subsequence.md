@@ -1,3 +1,8 @@
+Given a sequence X={$x_1$,...,$x_m$}
+
+
+
+
 Given two sequences, you are tasked to find the longest common subsequence. For example if S1 = abcdaf and S2 = acbcf the LCS is abcf
 
 ```
