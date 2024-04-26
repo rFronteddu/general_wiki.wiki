@@ -1,4 +1,11 @@
-Given a sequence X={$`x_1`$,...,$`x_m`$} we say that Z={$`z_1`$,...,$`z_k`$} is a subsequence of X if there is a strictly increasing sequence {$`i_1`$,...,$`i_k`$} of indices of X such that $`X_{i_j}`$ = $`Z_j`$ for each j=1...k.
+* Given a sequence X={$`x_1`$,...,$`x_m`$} we say that Z={$`z_1`$,...,$`z_k`$} is a subsequence of X if there is a strictly increasing sequence {$`i_1`$,...,$`i_k`$} of indices of X such that $`X_{i_j}`$ = $`Z_j`$ for each j=1...k.
+
+* Given two sequences X and Y={$`y_1`$,...,$`y_n`$}, Z is a Common Subsequence if it is a subsequence of both.
+
+* In the Longest Common Subsequence problem we are given X and Y and are tasked to find the Longest Common Subsequence.
+
+* To formulate the problem, we observe that if Z is the LCS of X and Y then:
+    1. If $`x_m`$ == $`y_n`$ then $`z_k`$ == $`x_m`$ == $`y_n`$ and $`Z_{k-1}`$ is the LCS of $`X_{m-1}`$ and $`Y_{n-1}`$.
 
 
 
