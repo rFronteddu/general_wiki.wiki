@@ -7,60 +7,74 @@
 * To formulate the problem, we observe that if Z is the LCS of X and Y then:
     1. If $`x_m`$ == $`y_n`$ then $`z_k`$ == $`x_m`$ == $`y_n`$ and $`Z_{k-1}`$ is the LCS of $`X_{m-1}`$ and $`Y_{n-1}`$.
 
+The proof is divided in two parts.
+* If $`z_k`$ was different than $`x_m`$ then we could append $`x_m`$ to Z obtaining a LCS longer than Z, but that is a contradiction because Z is the LCS.
+* If $`Z_{k-1}`$ was not the LCS of $`X_{m}`$ and $`Y_{n-1}`$, then we could find a common subsequence longer than k-1, but the length of the LCS Z was k so that is not possible.
+
+    2. If $`x_{m}`$ != $`y_{n}`$ and $`x_{m}`$ != $`z_{k}`$, then Z is LCS of $`X_{m-1}`$ and $`Y_{n}`$
+    3. Symmetrically, If $`x_{m}`$ != $`y_{n}`$ and $`y_{n}`$ != $`z_{k}`$, then Z is LCS of $`X_{m}`$ and $`Y_{n-1}`$
+
+To prove this, we can observe that if Z doesn't contain $`x_{m}`$ but is a LCS of X and Y, then Z must be a LCS of $`X_{m-1}`$ and $`Y_{n} since there can't be a longer sequence without $`x_{m}`$.
+
+* From these three points we see that we must examine one of two problems:
+    * If of $`x_{m}`$ != $`y_{n}`$ we must find the LCS of $`X_{m-1}`$ and $`Y_{n-1}`$, appending $`x_{m}`$ to that yields the LCS of X and Y
+    * If $`x_{m}`$ != $`y_{n}`$ we must pick the longest LCS in $`X_{m}`$ $`Y_{n-1}`$ and $`X_{m-1}`$ $`Y_{n}`$
+
+* This formulation shows that we can get the final solution by using solutions of smaller problems.
+
+* Let c[i,j] be the length of the LCS of $`X_{i}`$ and $`Y_{j}`$:
+    * if i == 0 or j == 0 then one of the two sequences is empty thus the len of the LCS is 0
+    * if i,j>0 and $`x_{i}`$ == $`y_{j}`$ then c[i, j] = c[i-1,j-1] + 1
+    * if i,j>0 and $`x_{i}`$ != $`y_{j}`$ then c[i, j] = Max(c[i-1,j], c[i,j-1]
 
 
-
-Given two sequences, you are tasked to find the longest common subsequence. For example if S1 = abcdaf and S2 = acbcf the LCS is abcf
+Template:
+```
+// X = 1..m
+// Y = 1..n
+LCS(X,Y)
+    m = X.len
+    n = Y.len
+    c[0..m, 0..n]
+    b[1..m, 1..n] // we don't really need this
+    for i = 1 to m
+        c[i,0]=0
+    for j = 1 to n
+        c[0,j]=0
+    for i = 1 to m
+        for j = 1 to n
+            if X[i] == X[j]
+                c[i,j] = 1 + c[i-1, j-1]
+                b[i, j] "up-left"       
+            else if c[i-1, j] >= c[i, j-1]
+                c[i, j] = c[i-1,j]
+                b[i, j] "up"  
+            else
+                c[i, j] = c[i,j-1]
+                b[i, j] "left"              
+```
 
 ```
-public class LCS
-{
-    public static String lcs (String s1, String s2) {
-        int m = s1.length ();
-        int n = s2.length ();
-        int[][] dp = new int[m + 1][n + 1];
-        //   0 a b c d a f
-        //   0 0 0 0 0 0 0
-        // a 0 1 1 1 1 1 1
-        // c 0 1 1 2 2 2 2
-        // b 0 1 2 2 2 2 2
-        // c 0 1 2 3 3 3 3
-        // f 0 1 2 3 3 3 4
+PrintLCS_1(b, X, i, j)
+    if b[i,j] == up-left
+        PrintLCS_1(b, X, i-1, j-1)
+        print X[i]
+    else if b[i,j] == "up"
+        PrintLCS_1(b, X, i-1, j)
+    else
+        PrintLCS_1(b, X, i, j-1)
+```
 
-        for (int i = 1; i <= m; i++) {
-            for (int j = 1; j <= n; j++) {
-                if (s1.charAt (i - 1) == s2.charAt (j - 1)) {
-                    // if the characters are the same,
-                    // then the length of the common subsequence increases by 1
-                    dp[i][j] = dp[i - 1][j - 1] + 1;
-                } else {
-                    // max between top and left
-                    dp[i][j] = Math.max (dp[i - 1][j], dp[i][j - 1]);
-                }
-            }
-        }
-
-        int index = dp[m][n];
-        int temp = index;
-        char[] lcs = new char[index + 1];
-        lcs[index] = '\u0000';
-
-        int i = m;
-        int j = n;
-        while (i > 0 && j > 0) {
-            if (s1.charAt (i - 1) == s2.charAt (j - 1)) {
-                lcs[index - 1] = s1.charAt (i - 1);
-                i--;
-                j--;
-                index--;
-            } else if (dp[i - 1][j] > dp[i][j - 1]) {
-                i--;
-            } else {
-                j--;
-            }
-        }
-        return String.copyValueOf (lcs, 0, temp);
-    }
-}
-
+```
+PrintLCS_2(c, X, i, j)
+    if c[i, j] >= c[i-1,j] && c[i, j] >= c[i,j-1]
+        // up left
+        PrintLCS_1(c, X, i-1, j-1)
+        print X[i]
+    else if c[i-1,j] >= c[i,j-1]
+        // up
+        PrintLCS_1(b, X, i-1, j)
+    else
+        // left
+        PrintLCS_1(b, X, i, j-1)
 ```
