@@ -1,4 +1,4 @@
-Given a sequence X={$`x_1`$,...,$`x_m`$}
+Given a sequence X={$`x_1`$,...,$`x_m`$} we say that Z={$`z_1`$,...,$`z_k`$} is a subsequence of X if there is a strictly increasing sequence {$`i_1`$,...,$`i_k`$} of indices of X such that $`X_{i_j}`$ = $`Z_j`$ for each j=1...k.
 
 
 
