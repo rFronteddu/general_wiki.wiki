@@ -1,4 +1,4 @@
-Given a sequence X={$x_1$,...,$x_m$}
+Given a sequence X={$`x_1`$,...,$`x_m`$}
 
 
 
