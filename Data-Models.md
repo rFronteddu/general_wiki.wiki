@@ -59,3 +59,5 @@ Document databases reverted back to the hierarchical model in one aspect: storin
 However, when it comes to representing many-to-one and many-to-many relationships, relational and document databases are not fundamentally different: in both cases, the related item is referenced by a unique identifier, which is called a foreign key in the relational model and a document reference in the document model.
 
 That identifier is resolved at read time by using a join or follow-up queries. To date, document databases have not followed the path of CODASYL.
+
+The main arguments in favor of the document data model are schema flexibility, better performance due to locality, and that for some applications it is closer to the data structures used by the application. The relational model counters by providing better support for joins, and many-to-one and many-to-many relationships.
