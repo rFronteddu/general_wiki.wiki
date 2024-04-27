@@ -43,7 +43,7 @@ LCS(X,Y)
         c[0,j]=0
     for i = 1 to m
         for j = 1 to n
-            if X[i] == X[j]
+            if X[i] == Y[j]
                 c[i,j] = 1 + c[i-1, j-1]
                 b[i, j] "up-left"       
             else if c[i-1, j] >= c[i, j-1]
