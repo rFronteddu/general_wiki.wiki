@@ -32,7 +32,7 @@ For a given set of probabilities we are tasked to find the tree whose expected c
 * We can rewrite that as:
 $$w(i,j)=\sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l = w(i, r-1) + p_r + q_r + w(r+1, j)$$ 
 * Finally consider the expected cost for $i \leq j$:
-$$e(i, j)=e(i, r-1) + w(i, r-1) + pr + e(r+1, j) + w(r+1, j)=e(i, r-1) + w(i, j) + e(r+1, j)$$
+$$e(i, j)=e(i, r-1) + w(i, r-1) + p_r + q_r + e(r+1, j) + w(r+1, j)=e(i, r-1) + w(i, j) + e(r+1, j)$$
 * For the algorithm that follows, the table e goes from 1 to n because we need to store $d_n$ in e[n+1, n] and from 0 to n because we need to store $d_0$ in e[1, 0]
 
 ## Algorithm
