@@ -25,3 +25,49 @@ A graph consists of two kinds of objects:
 * edges (also known as relationships or arcs). 
 
 There are several different, but related, ways of structuring and querying data in graphs. In this section we will mention the property graph model (implemented by Neo4j, Titan, and InfiniteGraph) and the triple-store model (implemented by Datomic, AllegroGraph, and others). We will look at three declarative query languages for graphs: Cypher, SPARQL, and Datalog. Besides these, there are also imperative graph query languages such as Gremlin and graph processing frameworks like Pregel.
+
+### Property Graphs
+In the property graph model, each vertex consists of:
+* A unique identifier
+* A set of outgoing edges
+* A set of incoming edges
+* A collection of properties (key-value pairs)
+
+Each edge consists of:
+* A unique identifier
+* The vertex at which the edge starts (the tail vertex)
+* The vertex at which the edge ends (the head vertex)
+* A label to describe the kind of relationship between the two vertices
+* A collection of properties (key-value pairs)
+
+You can think of a graph store as consisting of two relational tables, one for vertices and one for edges. The head and tail vertex are stored for each edge; if you want the set of incoming or outgoing edges for a vertex, you can query the edges table by head_vertex or tail_vertex, respectively.
+
+Some important aspects of this model are:
+* Any vertex can have an edge connecting it with any other vertex. There is no schema that restricts which kinds of things can or cannot be associated.
+* Given any vertex, you can efficiently find both its incoming and its outgoing edges, and thus traverse the graph—i.e., follow a path through a chain of vertices—both forward and backward.
+* By using different labels for different kinds of relationships, you can store several different kinds of information in a single graph, while still maintaining a clean data model.
+
+Those features give graphs a great deal of flexibility for data modeling, graphs are good for evolvability: as you add features to your application, a graph can easily be extended to accommodate changes in your application’s data structures.
+
+If we put graph data in a relational structure, can we also query it using SQL?
+The answer is yes, but with some difficulty. In a relational database, you usually know in advance which joins you need in your query. In a graph query, you may need to traverse a variable number of edges before you find the vertex you’re looking for—that is, the number of joins is not fixed in advance.
+
+### Triple-Stores and SPARQL
+The triple-store model is mostly equivalent to the property graph model, using differ‐
+ent words to describe the same ideas. It is nevertheless worth discussing, because
+there are various tools and languages for triple-stores that can be valuable additions
+to your toolbox for building applications.
+In a triple-store, all information is stored in the form of very simple three-part state‐
+ments: (subject, predicate, object). For example, in the triple (Jim, likes, bananas), Jim
+is the subject, likes is the predicate (verb), and bananas is the object.
+
+The subject of a triple is equivalent to a vertex in a graph. The object is one of two
+things:
+1. A value in a primitive datatype, such as a string or a number. In that case, the
+predicate and object of the triple are equivalent to the key and value of a property
+on the subject vertex. For example, (lucy, age, 33) is like a vertex lucy with prop‐
+erties {"age":33}.
+2. Another vertex in the graph. In that case, the predicate is an edge in the graph,
+the subject is the tail vertex, and the object is the head vertex. For example, in
+(lucy, marriedTo, alain) the subject and object lucy and alain are both vertices,
+and the predicate marriedTo is the label of the edge that connects them.
