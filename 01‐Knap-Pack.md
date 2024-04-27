@@ -46,6 +46,21 @@ public class KnapSack01
     }
 }
 ```
+Simple Print
+```
+printKS(v, w, dp)
+    i = w.len
+    j = tw
+    list l
+    while(i > 0 && j > 0) 
+        if(dp[i, j] != dp[i-1, j] 
+            l.add(v[i-1])
+            j -= w[i-1]
+        i--
+    l.reverse
+    print l  
+    
+```
 
 To print the selected items we backtrack observing that starting from the end, if an item is selected, w[i][j] != w[i-1][j]. Once that is the case,
 we move left of the weight of element j and perform the same check. We keep going until we have no remaining weight.
