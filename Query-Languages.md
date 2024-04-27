@@ -53,21 +53,12 @@ If we put graph data in a relational structure, can we also query it using SQL?
 The answer is yes, but with some difficulty. In a relational database, you usually know in advance which joins you need in your query. In a graph query, you may need to traverse a variable number of edges before you find the vertex you’re looking for—that is, the number of joins is not fixed in advance.
 
 ### Triple-Stores and SPARQL
-The triple-store model is mostly equivalent to the property graph model, using differ‐
-ent words to describe the same ideas. It is nevertheless worth discussing, because
-there are various tools and languages for triple-stores that can be valuable additions
-to your toolbox for building applications.
-In a triple-store, all information is stored in the form of very simple three-part state‐
-ments: (subject, predicate, object). For example, in the triple (Jim, likes, bananas), Jim
-is the subject, likes is the predicate (verb), and bananas is the object.
+* The triple-store model is mostly equivalent to the property graph model, using different words to describe the same ideas. 
+* In a triple-store, all information is stored in the form of very simple three-part statements: 
+* (subject, predicate, object). 
 
-The subject of a triple is equivalent to a vertex in a graph. The object is one of two
-things:
-1. A value in a primitive datatype, such as a string or a number. In that case, the
-predicate and object of the triple are equivalent to the key and value of a property
-on the subject vertex. For example, (lucy, age, 33) is like a vertex lucy with prop‐
-erties {"age":33}.
-2. Another vertex in the graph. In that case, the predicate is an edge in the graph,
-the subject is the tail vertex, and the object is the head vertex. For example, in
-(lucy, marriedTo, alain) the subject and object lucy and alain are both vertices,
-and the predicate marriedTo is the label of the edge that connects them.
+For example, in the triple (Jim, likes, bananas), Jim is the subject, likes is the predicate (verb), and bananas is the object.
+
+The subject of a triple is equivalent to a vertex in a graph. The object is one of two things:
+1. A value in a primitive datatype, such as a string or a number. In that case, the predicate and object of the triple are equivalent to the key and value of a property on the subject vertex. For example, (lucy, age, 33) is like a vertex lucy with properties {"age":33}.
+2. Another vertex in the graph. In that case, the predicate is an edge in the graph, the subject is the tail vertex, and the object is the head vertex. For example, in (lucy, marriedTo, alain) the subject and object lucy and alain are both vertices, and the predicate marriedTo is the label of the edge that connects them.
