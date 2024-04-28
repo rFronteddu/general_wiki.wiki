@@ -51,3 +51,28 @@ Each segment now has its own in-memory hash table, mapping keys to file offsets.
 However, the hash table index also has limitations:
 • The hash table must fit in memory, so if you have a very large number of keys, you’re out of luck. In principle, you could maintain a hash map on disk, but unfortunately it is difficult to make an on-disk hash map perform well. It requires a lot of random access I/O, it is expensive to grow when it becomes full, and hash collisions require fiddly logic.
 • Range queries are not efficient. For example, you cannot easily scan over all keys between kitty00000 and kitty99999—you’d have to look up each key individually in the hash maps.
+
+## SSTables
+Each log-structured storage segment is a sequence of key-value pairs. These pairs appear in the order that they were written, and values later in the log take precedence over values for the same key earlier in the log. Apart from that, the order of key-value pairs in the file does not matter.
+
+Now we can make a simple change to the format of our segment files: **we require that the sequence of key-value pairs is sorted by key.**
+
+We call this format **Sorted String Table, or SSTable**. 
+
+We also require that each key only appears once within each merged segment file (the compaction process already ensures that). 
+
+SSTables have several big advantages over log segments with hash indexes:
+1. Merging segments is simple and efficient, even if the files are bigger than the available memory. The approach is like the one used in the mergesort algorithm: you start reading the input files side by side, look at the first key in each file, copy the lowest key (according to the sort order) to
+the output file, and repeat. This produces a new merged segment file, also sorted by key.
+
+What if the same key appears in several input segments? Remember that each segment contains all the values written to the database during some period of time. 
+* This means that all the values in one input segment must be more recent than all the values in the other segment (assuming that we always merge adjacent
+segments). 
+* When multiple segments contain the same key, we can keep the value from the most recent segment and discard the values in older segments.
+
+2. In order to find a particular key in the file, you no longer need to keep an index of all the keys in memory. Say you’re looking for the key handiwork, but you don’t know the exact offset of that key in the segment file. However, you do know the offsets for the keys handbag and handsome, and because of the sorting you know that handiwork must appear between those two. 
+  * This means you can jump to the offset for handbag and scan from there until you find handiwork (or not, if the key is not present in the file).
+  * You still need an in-memory index to tell you the offsets for some of the keys, but it can be sparse: one key for every few kilobytes of segment file is sufficient, because a few kilobytes can be scanned very quickly.
+3. Since read requests need to scan over several key-value pairs in the requested range anyway, it is possible to group those records into a block and compress it before writing it to disk. Each entry of the sparse in-memory index then points at the start of a compressed block. Besides saving disk space, compression also reduces the I/O bandwidth use.
+
+### Constructing and maintaining SSTables
