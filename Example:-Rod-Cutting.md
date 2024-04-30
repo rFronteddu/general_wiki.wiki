@@ -21,12 +21,12 @@ RC(p, n)
     let r[0..n] and s[1..n] be two arrays
     r[0] = 0
     for j = 1 to n
-        q = -Inf
+        r[j] = -Inf
         for i = 1 to j
-            if q < p[i] + r[j-i]
-                q = p[i] + r[j-i]
+            q = p[i] + r[j-1]
+            if r[j] < q
+                r[j] = q
                 s[j] = i
-        r[j] = q
     return r and s
 ```
 
