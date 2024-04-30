@@ -13,7 +13,7 @@
 * $r_n$ = max ( $p_n, r_1 + r_{n-1}, r_2 + r_{n-2},...,r_{n-1} + r_{1}$ )
     * The first term corresponds to making no cut obtaining a revenue $p_n$
     * The other terms correspond to the revenue obtained by making a first cut of length i, and then finding the optimal revenue of what is left (each is a smaller problem of size n-i for each i=1..n, we do not know i but we can search for it)
-* The problems becomes finding $r_n$=max ($p_i, r_{n-i}$) for $1 \leq i \leq n$
+* The problems becomes finding $r_n$=max ($p_i + r_{n-i}$) for $1 \leq i \leq n$
 
 
 ```
