@@ -1,0 +1,1 @@
+We are given a rod of length n and a price table $p_i$ for each i=1..n and we are tasked to find the maximum revenue $r_n$.
