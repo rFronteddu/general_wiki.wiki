@@ -1,9 +1,7 @@
-```
-| i    | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| i | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |----------------------------------------------------|
 | r[i] | 0 | 1 | 5 | 8 | 10 | 13 | 17 | 18 | 22 | 25 | 30 |
 | s[i] |   | 1 | 2 | 3 | 2 | 2 | 6 | 1 | 2 | 3 | 10 |
-```
 
 * We are given a rod of length n and a price table $p_i$ for each i=1..n and we are tasked to find the maximum revenue $r_n$.
 * We observe that an optima solution cuts the rod in k ($1 \leq k \leq n$) pieces decomposing the rod n = $i_1 + i_2 + ... + i_k$ in pieces of length $i_1, i_2, ..., i_k$ yielding total revenue $r_n$ = $p_{i_1}+p_{i_2}+...+p_{i_k}$.
