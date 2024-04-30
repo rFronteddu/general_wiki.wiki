@@ -138,4 +138,51 @@ An advantage of B-trees is that each key exists in exactly one place in the inde
 
 Counterintuitively, the performance advantage of in-memory databases is not due to the fact that they don’t need to read from disk. Even a disk-based storage engine may never need to read from disk if you have enough memory, because the operating system caches recently used disk blocks in memory anyway. Rather, they can be faster because they can avoid the overheads of encoding in-memory data structures in a form that can be written to disk.
 
+## Transaction Processing or Analytics
+In the early days of business data processing, a write to the database typically corresponded to a commercial transaction taking place.
+
+As databases expanded into areas that didn’t involve money changing hands, the term transaction nevertheless stuck, referring to a group of reads and writes that form a logical unit.
+
+A transaction needn’t necessarily have ACID properties. Transaction processing just means allowing clients to make low-latency reads and writes—as opposed to batch processing jobs, which only run periodically.
+
+An application
+typically looks up a small number of records by some key, using an index. Records
+are inserted or updated based on the user’s input. Because these applications are
+interactive, the access pattern became known as online transaction processing
+(OLTP).
+
+However, databases also started being increasingly used for data analytics, which has
+very different access patterns. Usually an analytic query needs to scan over a huge
+number of records, only reading a few columns per record, and calculates aggregate
+statistics (such as count, sum, or average) rather than returning the raw data to the
+user.
+
+These queries are often written by business analysts, and feed into reports that help
+the management of a company make better decisions (business intelligence). In order
+to differentiate this pattern of using databases from transaction processing, it has
+been called online analytic processing (OLAP)
+
+| Property Transaction | processing systems (OLTP) | Analytic systems (OLAP)  |
+| -------------------- | ------------------------- | ------------------------ |
+Main read pattern
+Small number of records per query, fetched by key
+Aggregate over large number of records
+Main write pattern
+Random-access, low-latency writes from user input
+Bulk import (ETL) or event stream
+Primarily used by
+End user/customer, via web application
+Internal analyst, for decision support
+What data represents
+Latest state of data (current point in time)
+History of events that happened over time
+Dataset size
+Gigabytes to terabytes
+Terabytes to petabytes
+
+in the late 1980s and early
+1990s, there was a trend for companies to stop using their OLTP systems for analytics
+purposes, and to run the analytics on a separate database instead. This separate data‐
+base was called a data warehouse.
+
 
