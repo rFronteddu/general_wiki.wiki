@@ -9,17 +9,19 @@ In the isSubsetSum method, you are trying to determine whether there exists a su
 // 8  T F T T F T F T T T  F  T
 // 10 T F T T F T F T T T  F  T
 
+// arr index go from 1 to arr.len
 subSetSum(arr, total)
     n = arr.len
+    // index go from 0 to n and from 0 to total
     let dp[0..n, 0..total] be a new table
     for i = 0 to n
         dp[i, 0] = T
     for i = 1 to n
         for j = 1 to total
-            if j < arr[i-1]
+            if j < arr[i]
                 dp[i,j] = dp[i-1,j]
             else
-                dp[i,j] = dp[i-1,j] || dp[i-1, j-arr[i-1]]
+                dp[i,j] = dp[i-1,j] || dp[i-1, j-arr[i]]
 
     // Backtrack to find the elements
     elements = []
@@ -27,8 +29,8 @@ subSetSum(arr, total)
     j = total
     while i > 0 and j > 0
         if dp[i,j] && !dp[i-1,j]
-            elements.push(arr[i-1])
-            j = j - arr[i-1]
+            elements.push(arr[i])
+            j = j - arr[i]
         i = i - 1
 
     // Print the elements
