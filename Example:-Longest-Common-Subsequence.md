@@ -69,12 +69,12 @@ PrintLCS_1(b, X, i, j)
 PrintLCS_2(c, X, i, j)
     if c[i, j] >= c[i-1,j] && c[i, j] >= c[i,j-1]
         // up left
-        PrintLCS_1(c, X, i-1, j-1)
+        PrintLCS_2(c, X, i-1, j-1)
         print X[i]
     else if c[i-1,j] >= c[i,j-1]
         // up
-        PrintLCS_1(b, X, i-1, j)
+        PrintLCS_2(b, X, i-1, j)
     else
         // left
-        PrintLCS_1(b, X, i, j-1)
+        PrintLCS_2(b, X, i, j-1)
 ```
