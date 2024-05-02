@@ -6,9 +6,10 @@
 ### [Coin Change](https://github.com/rFronteddu/general_wiki/wiki/Example:-Coin-Change-Minimum-Number-of-coins)
 ### [Rod Cutting](https://github.com/rFronteddu/general_wiki/wiki/Example:-Rod-Cutting)
 ### [01-Knap Pack](https://github.com/rFronteddu/general_wiki/wiki/01%E2%80%90Knap-Pack)
+### [SubSetSum](https://github.com/rFronteddu/general_wiki/wiki/Example:-SubSetSum)
+
 ### Longest Palindrome Subsequence
 ### [MED](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Edit-Distance)
-### [SubSetSum](https://github.com/rFronteddu/general_wiki/wiki/Example:-SubSetSum)
 ### [LIS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Subsequence)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
