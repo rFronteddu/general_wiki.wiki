@@ -45,13 +45,13 @@ LCS(X,Y)
         for j = 1 to n
             if X[i] == Y[j]
                 c[i,j] = 1 + c[i-1, j-1]
-                b[i, j] "up-left"       
+                // b[i, j] "up-left"       
             else if c[i-1, j] >= c[i, j-1]
                 c[i, j] = c[i-1,j]
-                b[i, j] "up"  
+                // b[i, j] "up"  
             else
                 c[i, j] = c[i,j-1]
-                b[i, j] "left"              
+                 // b[i, j] "left"              
 ```
 
 ```
