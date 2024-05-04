@@ -31,7 +31,7 @@ RC(p, n)
 ```
 
 ```
-PrintRC(r, s, n)
+PrintRC(s, n)
     while n > 0
         print(s[n])
         n = n - s[n]
