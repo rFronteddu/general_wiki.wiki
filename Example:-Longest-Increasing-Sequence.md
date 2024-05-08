@@ -17,8 +17,8 @@ LIS(S)
 
     for i = 2 to n
         for j = 1 to i-1
-            if S[j] < S[i]
-                d[i] = max(1 + d[j], d[i])
+            if S[j] < S[i] && 1 + d[j] > d[i]
+                d[i] = 1 + d[j]
                 prev[i] = j
 
     lis = []
