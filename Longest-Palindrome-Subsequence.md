@@ -17,8 +17,10 @@ a g b d b a
 * i == j -> only one char -> 1
 * We proceed with increasing sequences
 * if v[i] == v[j] the len starts from 2 counting the two characters + the longest from the remaining subsequences
-* for l = 2, if v[i] == v[j] => d[i,j] = 2 + max(d(i+1, j), d(i,j-1)) otherwise max(d(i+1, j), d(i,j-1))
-* for l = 3, if v[i] == v[j] => d[i,j] = 2 + max(d(i+1, j), d(i,j-1)) a g b => a(0) != b(2) => d(0, 2) = max d(0, 1), d(1,2) 
+* for l = 2, 
+    * if v[i] == v[j] => d[i,j] = 2 + d(i+1, j-1) because if i == j, we need to consider the subsequence i+1, j-1
+    * if v[i] != v[j] => d[i,j] = max(d(i+1, j), d(i,j-1))
+* we proceed for l=3, 4 and so on
 
 ```
 // s[0..n-1]
