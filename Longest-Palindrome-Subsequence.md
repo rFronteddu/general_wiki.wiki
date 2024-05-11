@@ -21,7 +21,7 @@ a g b d b a
 * for l = 3, if v[i] == v[j] => d[i,j] = 2 + max(d(i+1, j), d(i,j-1)) a g b => a(0) != b(2) => d(0, 2) = max d(0, 1), d(1,2) 
 
 ```
-// s[0..n]
+// s[0..n-1]
 LPS(s)
     n = s.len
     let d[0..n-1, 0..n-1] be a table
@@ -31,10 +31,10 @@ LPS(s)
         d[i, i] = 1
     
     for l = 2 to n
-        for i = 0 to n-l+1
+        for i = 0 to n-l
             j = i+l-1
             if(s[i] == s[j])
-                d[i,j] = 2 + max (d[i+1, j], d[i, j-1])
+                d[i,j] = 2 + d[i+1, j-1]
             else 
                 d[i,j] = max (d[i+1, j], d[i, j-1])
 
