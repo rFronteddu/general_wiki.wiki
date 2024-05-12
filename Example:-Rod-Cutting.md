@@ -23,7 +23,7 @@ RC(p, n)
     for j = 1 to n
         r[j] = -Inf
         for i = 1 to j
-            q = p[i] + r[j-1]
+            q = p[i] + r[j-i]
             if r[j] < q
                 r[j] = q
                 s[j] = i
