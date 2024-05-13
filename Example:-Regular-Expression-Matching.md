@@ -3,10 +3,16 @@ You are given a pattern consisting of characters and two special characters:
 * "." matches a single char before .
 
 Example:
-    1  2  3  4  5  6
-X = x, a, a, b, y, c
-    1  2  3  4  5  6
-P = x, a, *, b, ., c
+Input X
+| 1   | 2   | 3   | 4   | 5   | 6   |
+| --- | --- | --- | --- | --- | --- |
+|  x  | a   | a   | b   | y   | c   |
+
+Pattern P
+| 1   | 2   | 3   | 4   | 5   | 6   |
+| --- | --- | --- | --- | --- | --- |
+|  x  | a   | *   | b   | .   | c   |
+
 
 |  0  | 1   | 2   | 3   | 4   | 5   | 6   |
 | --- | --- | --- | --- | --- | --- | --- |
