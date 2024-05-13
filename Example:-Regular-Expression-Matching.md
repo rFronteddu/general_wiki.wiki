@@ -26,13 +26,11 @@ Solution Table:
 |  6  |  c  |  F  |  F  |  F  |  F  |  F  | F   |  T  |
 
 * d[0,0] is true because an empty input matches an empty pattern, the rest of the first column and row are false because an empty pattern cannot match a string and vice versa
-* if x[i] == p[j] the overall pattern matches if we input and pattern without these two match -> d[i,j] = d[i-1,j-1]
+* if x[i] == p[j] the overall pattern matches if the input and pattern without these two match -> d[i,j] = d[i-1,j-1]
 * if p[j] == "*" we have two options
-  * 0 occurrences: we have to check if the entry without  the * and the character that precedes it match -> d[i,j] = d[i, j-2]
-  * Other wise, we check if 1 or more occurrences match:
+  * 0 occurrences: we have to check if the entry without the * and the character that precedes it match -> if d[i, j-2] == true -> d[i,j] = d[i, j-2]
+  * Otherwise, we check if 1 or more occurrences match:
     * x[i] == p[j-1] || p[j-1] == "." ? if yes, we consider the pattern without i -> d[i,j] = d[i-1,j]
 * if p[j] == "." we can ignore this and see if the previous pattern string matched d[i,j] = d[i-1,j-1]
-
-
 * if x[i] != p[j] && p[j] is not "*" or "." d[i,j] = false since the two can't match
 
