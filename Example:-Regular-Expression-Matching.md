@@ -34,3 +34,28 @@ Solution Table:
 * if p[j] == "." we can ignore this and see if the previous pattern string matched d[i,j] = d[i-1,j-1]
 * if x[i] != p[j] && p[j] is not "*" or "." d[i,j] = false since the two can't match
 
+```
+// x[1..n]
+// p[1..m]
+reg(x,p)
+    let d[0..n, 0..m] be a table initialized to False
+    d[0,0] = True // empty pattern matches empty string
+    n = x.len
+    m = p.len
+    for i = 1 to n
+        for j = 1 to m
+            if x[i] == p[j]
+                d[i,j] = d[i-1,j-1]
+            else if x[i] != p[j] && p[j] != "." && p[j] != "*"
+                d[i,j] = False
+            else if p[j] == "*"
+                if d[i,j-2] == True // 0 occurrences 
+                    d[i,j] = True
+                else if p[j-1] == x[i] || p[j-1] == "."
+                    d[i,j] = d[i-1,j]
+            else if p[j] == "."
+                d[i,j] = d[i-1,j-1]
+
+    return d[n,m]
+           
+```
