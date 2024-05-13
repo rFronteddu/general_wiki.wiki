@@ -11,6 +11,7 @@
 ### [MED](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Edit-Distance)
 ### [LIS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Subsequence)
 ### [LPS](https://github.com/rFronteddu/general_wiki/wiki/Longest-Palindrome-Subsequence)
+### (Regular Expression Matching)[https://github.com/rFronteddu/general_wiki/wiki/Example:-Regular-Expression-Matching]
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
