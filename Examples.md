@@ -13,6 +13,7 @@
 ### [LPS](https://github.com/rFronteddu/general_wiki/wiki/Longest-Palindrome-Subsequence)
 ### [Regular Expression Matching](https://github.com/rFronteddu/general_wiki/wiki/Example:-Regular-Expression-Matching)
 ### [Minimum Jumps To End](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Jumps-To-end-of-array)
+### [Weighted Job scheduling](https://github.com/rFronteddu/general_wiki/wiki/Example:-Weighted-Job-scheduling)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
