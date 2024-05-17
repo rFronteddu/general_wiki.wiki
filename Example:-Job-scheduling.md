@@ -1,0 +1,40 @@
+You are given several jobs each with a start and end time and a profit. Given than the jobs may overlap, you are tasked to determine the maximum profit.
+
+* First, you sort the jobs by start time
+* job = [start, end, profit]
+* After initializing each d cell to the profit of a job. You increment i each time checking which non overlapping combination gives the maximum profit.
+* You can use that in the future, once you see that a cell fits you already know the maximum job from that cell
+
+```
+// jobs[0..n]
+jobSchedule(jobs)
+    n = jobs.len
+    let d[0..n], p[0..n] be two array as long as the input array
+    for i = 0 to n
+        d[i] = jobs[i].profit
+        p[i] = -1 
+
+    for i = 1 to n
+        for j = 0 to i - 1
+            if(jobs[j].end > jobs[i].start)
+                // jobs overlap
+                continue
+            else    
+                // jobs do not overlap
+                q = v[i] + d[j]
+                if q > d[i]
+                    p[i] = j
+                    d[i] = q
+
+    i = findMaxProfitIndex(d)
+    print("Max Profit: " + d[i])
+    schedule = []
+    while (i != -1) {
+        schedule.push(i)
+        i = p[i]
+    }
+    print("schedule:")
+    for (job : schedule) {
+        print(job)
+    }
+```
