@@ -17,6 +17,7 @@ jobSchedule(jobs)
         d[i] = jobs[i].profit
         p[i] = -1 
 
+    // the search can be optimized to use binary search to find the last non overlapping job before the current job under examination
     for i = 1 to n
         for j = 0 to i - 1
             if (jobs[j].end > jobs[i].start)
