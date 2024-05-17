@@ -10,13 +10,16 @@ You are given several jobs each with a start and end time and a profit. Given th
 jobSchedule(jobs)
     n = jobs.len
     let d[0..n], p[0..n] be two array as long as the input array
+    
+    sortByEndTime(jobs)
+    
     for i = 0 to n
         d[i] = jobs[i].profit
         p[i] = -1 
 
     for i = 1 to n
         for j = 0 to i - 1
-            if(jobs[j].end > jobs[i].start)
+            if (jobs[j].end > jobs[i].start)
                 // jobs overlap
                 continue
             else    
