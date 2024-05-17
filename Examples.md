@@ -1,19 +1,6 @@
 # Examples
 ## DP
-### [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
-### [LCS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
-### [Optimal BST](https://github.com/rFronteddu/general_wiki/wiki/Example:-Optimal-BST)
-### [Coin Change](https://github.com/rFronteddu/general_wiki/wiki/Example:-Coin-Change-Minimum-Number-of-coins)
-### [Rod Cutting](https://github.com/rFronteddu/general_wiki/wiki/Example:-Rod-Cutting)
-### [01-Knap Pack](https://github.com/rFronteddu/general_wiki/wiki/01%E2%80%90Knap-Pack)
-### [SubSetSum](https://github.com/rFronteddu/general_wiki/wiki/Example:-SubSetSum)
-### [LIS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Sequence)
-### [MED](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Edit-Distance)
-### [LIS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Subsequence)
-### [LPS](https://github.com/rFronteddu/general_wiki/wiki/Longest-Palindrome-Subsequence)
-### [Regular Expression Matching](https://github.com/rFronteddu/general_wiki/wiki/Example:-Regular-Expression-Matching)
-### [Minimum Jumps To End](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Jumps-To-end-of-array)
-### [Weighted Job scheduling](https://github.com/rFronteddu/general_wiki/wiki/Example:-Weighted-Job-scheduling)
+[Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul),[LCS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence), [Optimal BST](https://github.com/rFronteddu/general_wiki/wiki/Example:-Optimal-BST),[Coin Change](https://github.com/rFronteddu/general_wiki/wiki/Example:-Coin-Change-Minimum-Number-of-coins),[Rod Cutting](https://github.com/rFronteddu/general_wiki/wiki/Example:-Rod-Cutting), [01-Knap Pack](https://github.com/rFronteddu/general_wiki/wiki/01%E2%80%90Knap-Pack),[SubSetSum](https://github.com/rFronteddu/general_wiki/wiki/Example:-SubSetSum),[LIS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Sequence),[MED](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Edit-Distance),[LIS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Subsequence),[LPS](https://github.com/rFronteddu/general_wiki/wiki/Longest-Palindrome-Subsequence),[Regular Expression Matching](https://github.com/rFronteddu/general_wiki/wiki/Example:-Regular-Expression-Matching),[Minimum Jumps To End](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Jumps-To-end-of-array),[Weighted Job scheduling](https://github.com/rFronteddu/general_wiki/wiki/Example:-Weighted-Job-scheduling)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
