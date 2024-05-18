@@ -5,6 +5,11 @@ You are given several jobs each with a start and end time and a profit. Given th
 * After initializing each d cell to the profit of a job. You increment i each time checking which non overlapping combination gives the maximum profit.
 * You can use that in the future, once you see that a cell fits you already know the maximum job from that cell
 
+| (1,3) | (2,5) | (4,6) | (6,7) | (5,8) | (7,9) |
+| ----  | ----  | ----  | ----  | ----  | ----  |
+| 5     | 6     | 5     | 5     | 4     | 11    |
+
+
 ```
 // jobs[0..n]
 jobSchedule(jobs)
