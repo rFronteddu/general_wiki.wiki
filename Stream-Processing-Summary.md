@@ -19,3 +19,14 @@ Representing dbs as streams opens up opportunities.
 * You can keep derived data systems such as search indexes, caches, and analytics systems updated by consuming the log of changes and applying them to the derived system. 
 * You can build fresh views onto existing data by starting from scratch and consuming the log of changes from the beginning all the way to the present
 
+The facilities to maintaining state as streams and replaying messages are also the basis for the techniques that enable stream joins and fault tolerance in various stream processing frameworks.
+* We can search for event patterns (complex event processing)
+* Computing windowed aggregations (stream analytics)
+* and keeping derived data systems up to date (materialized views)
+
+We can also consider several types of joins that may appear in stream processes:
+* **Stream-stream joins**: Join operator searches for related events that occur within some window of time in one or more streams.
+* **Stream-table joins**: Stream + db changelog: the changelog keeps a local copy of the db up to date, for each activity event, the join queries the db and outputs an enriched activity event.
+* **Table-table joins**: db changelog + db changelog: every change on one side is joined with the latest state of the other side. The result is a stream of changes to the materialized view of the join between the two tables.
+
+Finally, to achieve fault tolerance and exactly-once semantics in stream processors, we need to discard partial outputs of failed tasks, however, since stream are long-running and produce output continuously, we need finer-grained recovery mechanism based on micro batching, checkpointing, transactions, or idempotent writes.
