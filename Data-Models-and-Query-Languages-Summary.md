@@ -6,4 +6,4 @@ Al three models are widely used today, and each is good in its respective domain
 
 One thing graph and document db have in common is that they typically don't enforce a schema for the data they store, this makes it easier to adapt applications to changing requirement but forces application to make assumptions about the data structure. This is the tradeoff between explicit (enforced on write) or implicit (handled on read) schema.
 
-* (RDBMS)[https://github.com/rFronteddu/general_wiki/wiki/RDBMS]
+* [RDBMS](https://github.com/rFronteddu/general_wiki/wiki/RDBMS)
