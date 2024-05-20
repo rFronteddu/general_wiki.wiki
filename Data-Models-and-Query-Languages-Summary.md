@@ -8,3 +8,8 @@ One thing graph and document db have in common is that they typically don't enfo
 
 * [RDBMS](https://github.com/rFronteddu/general_wiki/wiki/RDBMS)
 * [NoSQL](https://github.com/rFronteddu/general_wiki/wiki/Document-Databases-(NoSQL))
+* [Graph](https://github.com/rFronteddu/general_wiki/wiki/Graph-DB)
+
+* Use relational databases for structured data, strong consistency, and complex queries.
+* Use document databases for flexible, schema-less data, and horizontal scalability.
+* Use graph databases for complex relationships and graph-specific algorithms.
