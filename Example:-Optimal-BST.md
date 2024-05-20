@@ -37,6 +37,8 @@ $$e(i, j)=e(i, r-1) + w(i, r-1) + p_r + q_r + e(r+1, j) + w(r+1, j)=e(i, r-1) + 
 
 ## Algorithm
 ```
+// p[1..n]
+// q[0..n]
 OptimalBST(p, q, n)
     let e[1..n, 0..n], root[1..n,1..n], and w[1..n+1, 0..n] be tables
     for i=1 to n+1
