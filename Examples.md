@@ -34,6 +34,8 @@
 
 ## Queue
 ### [Moving Average](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Moving-Average-of-size-values)
+## Stack
+* [Max Rectangle Area With 1D Array Input](https://github.com/rFronteddu/general_wiki/wiki/Example:-Maximum-rectangle%E2%80%90histogram-area)
 
 ## Recursion
 ### [Print  a string in reverse order](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Print-a-String-in-Reverse-Order)
