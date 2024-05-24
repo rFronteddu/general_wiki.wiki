@@ -16,12 +16,12 @@ egg(eggs, floors)
         d[1,j] = j
 
     for i = 2 to eggs
-        d[i,j] = max
         for j = 1 to floors
             if i > j
                 // if the number of eggs is bigger than the number of floors, we can use previously computed solution
                 d[i,j] = d[i-1, j]
             else 
+                d[i,j] = max
                 // we need to find the floor that optimizes the number of trials
                 for k = 1 to j
                     // 1 comes from the fact that we test the current floor k
