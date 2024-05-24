@@ -40,7 +40,6 @@ minJumpToEnd(x)
     print("Number of jumps: " p[n])
 
     l = []
-    n--
     while n != -1
         l.push(n)
         n = p[n]
