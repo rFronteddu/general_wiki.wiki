@@ -15,6 +15,7 @@
 * [Minimum Jumps To End](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Jumps-To-end-of-array)
 * [Weighted Job scheduling](https://github.com/rFronteddu/general_wiki/wiki/Example:-Weighted-Job-scheduling)
 * [Max Sub square matrix](https://github.com/rFronteddu/general_wiki/wiki/Example:-Maximum-sub%E2%80%90square-matrix)
+* [Max Size Rectangle in a Matrix](https://github.com/rFronteddu/general_wiki/wiki/Example:-Max-Size-Rectangle-of-all-1-in-matrix)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
