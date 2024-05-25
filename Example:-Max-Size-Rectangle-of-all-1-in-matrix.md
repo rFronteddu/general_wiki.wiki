@@ -22,7 +22,7 @@ maxSubRect(x)
     let d[0..m] be an array initialized to 0
     maxA = 0
     for i = 0 to n
-        for j = 0 to n
+        for j = 0 to m
             if x[i,j] == 1
                 d[j] = d[j] + 1
             else 
