@@ -4,6 +4,7 @@
 * [LCS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
 * [Optimal BST](https://github.com/rFronteddu/general_wiki/wiki/Example:-Optimal-BST)
 * [Coin Change](https://github.com/rFronteddu/general_wiki/wiki/Example:-Coin-Change-Minimum-Number-of-coins)
+* [Coin Combination](https://github.com/rFronteddu/general_wiki/wiki/Example:-Coin-changing-combination-problem)
 * [Rod Cutting](https://github.com/rFronteddu/general_wiki/wiki/Example:-Rod-Cutting)
 * [01-Knap Pack](https://github.com/rFronteddu/general_wiki/wiki/01%E2%80%90Knap-Pack)
 * [SubSetSum](https://github.com/rFronteddu/general_wiki/wiki/Example:-SubSetSum)
