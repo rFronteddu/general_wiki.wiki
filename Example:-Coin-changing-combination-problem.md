@@ -2,6 +2,7 @@ You are given coins of different dominations and you have to find the number of 
 
 * X = 1,2,3
 * tot = 5
+
 | -- | 0  | 1  | 2  | 3  | 4  | 5  |
 | -- | -- | -- | -- | -- | -- | -- |
 | 1  | 1  | 1  | 1  | 1  | 1  | 1  |
