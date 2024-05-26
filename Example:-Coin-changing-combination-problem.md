@@ -1,5 +1,27 @@
 You are given coins of different dominations and you have to find the number of possible combinations to get to total.
 
-
+* X = 1,2,3
+* tot = 5
 | -- | 0  | 1  | 2  | 3  | 4  | 5  |
 | -- | -- | -- | -- | -- | -- | -- |
+| 1  | 1  | 1  | 1  | 1  | 1  | 1  |
+| 2  | 1  | 1  | 2  | 2  | 3  | 3  |
+| 3  | 1  | 1  | 2  | 3  | 4  | 5  |
+
+
+// x[1..n]
+maxCoinComb(x)
+    let d[1..n, 0..tot] be a table
+    for i = 1 to n
+        d[i,0] = 1 // how many combinations to get 0 total? 1 -> no coins
+    for j = 0 to total
+        d[0,j] = 1 // this assumes there is a coin of value 1
+    for i = 2 to n
+        for j = 1 to total
+            if(x[i] < j)
+                d[i,j] = d[i-1,j]
+            else 
+                d[i,j] = d[i-1,j] + d[i, j - x[i]] // include the coin + exclude the coin
+
+    return d[n,tot]
+          
