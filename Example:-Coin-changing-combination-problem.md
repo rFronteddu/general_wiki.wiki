@@ -9,7 +9,7 @@ You are given coins of different dominations and you have to find the number of 
 | 2  | 1  | 1  | 2  | 2  | 3  | 3  |
 | 3  | 1  | 1  | 2  | 3  | 4  | 5  |
 
-
+```
 // x[1..n]
 maxCoinComb(x)
     let d[1..n, 0..tot] be a table
@@ -25,4 +25,4 @@ maxCoinComb(x)
                 d[i,j] = d[i-1,j] + d[i, j - x[i]] // include the coin + exclude the coin
 
     return d[n,tot]
-          
+```
