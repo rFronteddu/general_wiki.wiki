@@ -6,4 +6,5 @@ Summary and Observations from Designing Data Intensive Applications
 6. [Reliable, Scalable, and Maintainable Applications Summary](https://github.com/rFronteddu/general_wiki/wiki/Reliable,-Scalable,-and-Maintainable-Applications-Summary)
 7. [Data Models Summary](https://github.com/rFronteddu/general_wiki/wiki/Data-Models-and-Query-Languages-Summary)
 8. [Storage And Retrieval Summary](https://github.com/rFronteddu/general_wiki/wiki/Storage-And-Retrieval-Summary)
+9. [Replication](https://github.com/rFronteddu/general_wiki/wiki/Replication)
 12. [Stream Processing Summary](https://github.com/rFronteddu/general_wiki/wiki/Stream-Processing-Summary)
