@@ -5,16 +5,19 @@ Assume to have unlimited coins of different nominations, how many coins to get t
 * Coins: 7, 2, 3, 6
 
 * Stores coins to get to number
+
 | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  | 13  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0   | inf | inf | inf | inf | inf | inf | inf | inf | inf | inf | inf | inf | inf |
 
 * Store previous coin
+
 | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  | 13  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | -1  | -1  | -1  | -1  | -1  | -1  | -1  | -1  | -1  | -1  | -1  | -1  | -1  | -1  |
 
 * j = 0 => coin == 7
+
 | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  | 11  | 12  | 13  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0   | inf | inf | inf | inf | inf | inf | 1   | inf | inf | inf | inf | inf | inf |
