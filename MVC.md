@@ -4,4 +4,4 @@
 * **CONTROLLER:** Java class implemented to handle request mapping. Should be a "traffic cop" and contain minimal business logic. Typically works in conjunction with a service, which contains business logic.
 
 SPRING MVC is a little more sophisticated:
-![SPRING MVC](https://media.geeksforgeeks.org/wp-content/uploads/20231106150237/Spring-MVC-Framework-Control-flow-Diagram.png)
+![SPRING MVC](https://docs.spring.io/spring-framework/docs/3.2.x/spring-framework-reference/html/images/mvc.png)
