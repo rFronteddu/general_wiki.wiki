@@ -1,7 +1,8 @@
 # Examples
 ## DP
 * [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
-* [LCS](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
+* [Longest Common Subsequence](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
+* [Longest Common Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Substring)
 * [Optimal BST](https://github.com/rFronteddu/general_wiki/wiki/Example:-Optimal-BST)
 * [Coin Change](https://github.com/rFronteddu/general_wiki/wiki/Example:-Coin-Change-Minimum-Number-of-coins)
 * [Coin Combination](https://github.com/rFronteddu/general_wiki/wiki/Example:-Coin-changing-combination-problem)
