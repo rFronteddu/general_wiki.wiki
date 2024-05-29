@@ -12,9 +12,10 @@ You are given 2 string are are tasked to find the longest common substring (cons
 
 ```
 lcSubstring(x, y)
-    let d[0..x.len, 0..y.len]
-    maxI = -1
-    maxJ = -1
+    let d[0..x.len, 0..y.len] be a 2D array initialized to 0
+    maxI = 0
+    maxJ = 0
+    
     // we will use i-1 and j-1 to access x and y
     for i = 1 to x.len
         for j = 1 to y.len
@@ -30,8 +31,9 @@ lcSubstring(x, y)
     sel = []
     i = maxI
     j = maxJ
-    while i > 0 && j > 0
-        sel.push(x[i])
+    while i > 0 && j > 0 
+        // insert to head
+        sel.insert(0, x[i-1])
         i--
         j--
     return sel
