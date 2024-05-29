@@ -7,4 +7,5 @@ Summary and Observations from Designing Data Intensive Applications
 7. [Data Models Summary](https://github.com/rFronteddu/general_wiki/wiki/Data-Models-and-Query-Languages-Summary)
 8. [Storage And Retrieval Summary](https://github.com/rFronteddu/general_wiki/wiki/Storage-And-Retrieval-Summary)
 9. [Replication](https://github.com/rFronteddu/general_wiki/wiki/Replication)
+10. [Partitioning](https://github.com/rFronteddu/general_wiki/wiki/Partitioning)
 12. [Stream Processing Summary](https://github.com/rFronteddu/general_wiki/wiki/Stream-Processing-Summary)
