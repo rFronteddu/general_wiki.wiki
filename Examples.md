@@ -19,6 +19,7 @@
 * [Max Sub square matrix](https://github.com/rFronteddu/general_wiki/wiki/Example:-Maximum-sub%E2%80%90square-matrix)
 * [Max Size Rectangle in a Matrix](https://github.com/rFronteddu/general_wiki/wiki/Example:-Max-Size-Rectangle-of-all-1-in-matrix)
 * [Word Break](https://github.com/rFronteddu/general_wiki/wiki/Example:-Word-Break-Problem)
+* [Buy Sell Stock](https://github.com/rFronteddu/general_wiki/wiki/Example:-Stock-Buy-Sell)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
