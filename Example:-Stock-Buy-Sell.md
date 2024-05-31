@@ -29,17 +29,19 @@ Consider d[2,4]
 * m=3 => T[1,3] - price[3] + price[4]
 
 For each j, we can keep track of the maxDiff and update it if the new one is different
-=> d[i,j] = p[j] + max(maxDiff, t[i-1,j] - p[j])
+=> d[i,j] = p[j] + max(maxDiff, t[i-1,j] - p[j-1])
 
 ```
 // p: stock prices per day
 // tr: number of transactions
+// p: [0..n]
 stock(p, tr)
     let d[0..tr, 0..p.len-1]
     for i = 0 to tr
         maxDiff = -inf
         for j = 0 to p.len-1
-            c = d[i-1, j] - p[j]
+            // m can only get to j-1, so the latest m to test is j-1
+            c = d[i-1, j-1] - p[j-1]
             if c > maxDiff
                 maxDif = c
             d[i,j] = max(d[i, j-1], p[j] + maxDiff)
