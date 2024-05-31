@@ -28,8 +28,8 @@ Consider d[2,4]
 * m=2 => T[1,2] - price[2] + price[4]
 * m=3 => T[1,3] - price[3] + price[4]
 
-For each j, we can keep track of the maxDiff and update it if the new one is different
-=> d[i,j] = p[j] + max(maxDiff, t[i-1,j] - p[j-1])
+For each j, we can keep track of the maxDiff and update it with the new value of m=j-1 if the new one is larger
+  *  d[i,j] = p[j] + max(maxDiff, t[i-1,j-1] - p[j-1])
 
 ```
 // p: stock prices per day
