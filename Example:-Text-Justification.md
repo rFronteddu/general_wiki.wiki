@@ -30,26 +30,26 @@ We now compute 2 arrays as long as the number of sentences
 
 * With i,j = 4 we have that the cost is 36 and that there is no split (so we use 5 to indicate that since we have 4 sentences)
 
-|     |  0  |  1  |  2  |  3  |  4  |
-| --- | --- | --- | --- | --- | --- |
-|     |     |     |     |     | 36  |
-|     |     |     |     |     |  5  |
+|  0  |  1  |  2  |  3  |  4  |
+| --- | --- | --- | --- | --- |
+|     |     |     |     | 36  |
+|     |     |     |     |  5  |
 
 * With i = 3 j = 4
-|     |  0  |  1  |  2  |  3  |  4  |
-| --- | --- | --- | --- | --- | --- |
-|     |     |     |     |  9  | 36  |
-|     |     |     |   3 |  5  |  5  |
+|  0  |  1  |  2  |  3  |  4  |
+| --- | --- | --- | --- | --- |
+|     |     |     |  9  | 36  |
+|     |     |   3 |  5  |  5  |
 
 * With i = 2 j = 4
   * 2..4 doesn't fit, we need a split, note that once we consider the first part, we can use a previously computed result from the table to get the best second we found
     * first we consider split = 4 -> 2..3 (4)  4..4 (36) => 40
     * split = 3 => 2..2 (25) 3..4 (9) => 34 FOUND
 
-|     |  0  |  1  |  2  |  3  |  4  |
-| --- | --- | --- | --- | --- | --- |
-|     |     |     |  34 |  9  | 36  |
-|     |     |     |   3 |  5  |  5  |
+|  0  |  1  |  2  |  3  |  4  |
+| --- | --- | --- | --- | --- |
+|     |     |  34 |  9  | 36  |
+|     |     |   3 |  5  |  5  |
 
 * With i = 1 j = 4
   * 1..4 doesn't fit
@@ -57,10 +57,10 @@ We now compute 2 arrays as long as the number of sentences
     * j = 3 ? 1..2 (1) 3..4 (9) => 10 FOUND
     * j = 2 ? 1..1 (49) 2..4 (34) 
 
-|     |  0  |  1  |  2  |  3  |  4  |
-| --- | --- | --- | --- | --- | --- |
-|     |     | 10  |  34 |  9  | 36  |
-|     |     |  3  |   3 |  5  |  5  |
+|  0  |  1  |  2  |  3  |  4  |
+| --- | --- | --- | --- | --- |
+|     | 10  |  34 |  9  | 36  |
+|     |  3  |   3 |  5  |  5  |
 
 * With i = 0 j = 4 
   * 0..4 doesn't fit
@@ -69,10 +69,10 @@ We now compute 2 arrays as long as the number of sentences
     * j=2? 0..1 (0) + 2..4 (34)
     * j=1? 0..0 (16) + 1..4 (10) = 10
 
-|     |  0  |  1  |  2  |  3  |  4  |
-| --- | --- | --- | --- | --- | --- |
-|     |  26 | 10  |  34 |  9  | 36  |
-|     |  1  |  3  |   3 |  5  |  5  |
+|  0  |  1  |  2  |  3  |  4  |
+| --- | --- | --- | --- | --- |
+|  26 | 10  |  34 |  9  | 36  |
+|  1  |  3  |   3 |  5  |  5  |
 
 We interpret the table as following:
 * 26 is the smallest cost we can get from 0..4
