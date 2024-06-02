@@ -2,6 +2,7 @@ Given a sequence of words, and a limit on the number of characters that can be p
 
 Example:
 Tushar Roy likes to code
+
 0. Tushar - 6
 1. Roy - 3
 2. likes - 5
