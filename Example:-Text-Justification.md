@@ -36,7 +36,6 @@ We now compute 2 arrays as long as the number of sentences
 |     |     |     |     |  5  |
 
 * With i = 3 j = 4
-
 |  0  |  1  |  2  |  3  |  4  |
 | --- | --- | --- | --- | --- |
 |     |     |     |  9  | 36  |
@@ -79,3 +78,19 @@ We interpret the table as following:
 * 26 is the smallest cost we can get from 0..4
 * to get 26 we do the following split
   * [0..1), [1..3), [3..5)
+
+
+```
+justify(x, w)
+    n = x.len-1
+    let d[0..n, 0..n] be a table
+    let r[0..n], s[0..n] be an array
+   
+    for i = 0 to n
+      for j = i to n
+              l = len(x[i..j]) // concatenation of words from i to j with 1 space in-between
+              d[i,j] = w >= l ? (w-l) ^ 2 : max
+
+    for i = n to 0
+        
+ ```
