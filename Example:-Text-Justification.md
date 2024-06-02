@@ -9,13 +9,17 @@ Tushar Roy likes to code
 3. to - 2
 4. code - 4
 
-* First we compute the matrix of cost of spaces where the cost is $(w-len(x[i..j]))^2$
-  * 0..0: 10-6 = 4x4
+* First we compute the matrix of cost of spaces where 
+  * the cost is $(w-len(x[i..j]))^2$
+  * x[i..j] is the sentence from word i to word j, note that space between words are not counted
+    * 0..0: 10 - 6 = 4x4
+    * 0..1: 10 - 10 = 0
+    * 0..2: inf because word doesn't fit
 
 |     |  0  |  1  |  2  |  3  |  4  |
 | --- | --- | --- | --- | --- | --- |
-|  0  |  0  |  1  |  2  |  3  |  4  |
-|  1  |     |  1  |  2  |  3  |  4  |
-|  2  |     |     |  2  |  3  |  4  |
-|  3  |     |     |     |  3  |  4  |
-|  4  |     |     |     |  3  |  4  |
+|  0  |  0  |  0  |  max  |  max  |  max  |
+|  1  |     |  49  |  1  |  max  |  max  |
+|  2  |     |     |  24  |  4  |  max  |
+|  3  |     |     |     |  64  |  9  |
+|  4  |     |     |     |     |  36  |
