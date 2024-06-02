@@ -18,8 +18,16 @@ Tushar Roy likes to code
 
 |     |  0  |  1  |  2  |  3  |  4  |
 | --- | --- | --- | --- | --- | --- |
-|  0  |  16  |  0  |  max  |  max  |  max  |
-|  1  |     |  49  |  1  |  max  |  max  |
-|  2  |     |     |  25  |  4  |  max  |
-|  3  |     |     |     |  64  |  9  |
-|  4  |     |     |     |     |  36  |
+|  0  |  16 | 0   | max | max | max |
+|  1  |     |  49 |  1  | max | max |
+|  2  |     |     |  25 |  4  | max |
+|  3  |     |     |     | 64  |  9  |
+|  4  |     |     |     |     |  36 |
+
+We now compute 2 arrays as long as the number of sentences
+* r: for the best cost from i to end
+* s: for the split [i, j) if needed
+
+|     |  0  |  1  |  2  |  3  |  4  |
+| --- | --- | --- | --- | --- | --- |
+|  0  |  16 |  0  |     | max | max |
