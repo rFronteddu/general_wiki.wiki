@@ -18,7 +18,7 @@ Tushar Roy likes to code
 
 |     |  0  |  1  |  2  |  3  |  4  |
 | --- | --- | --- | --- | --- | --- |
-|  0  |  0  |  0  |  max  |  max  |  max  |
+|  0  |  16  |  0  |  max  |  max  |  max  |
 |  1  |     |  49  |  1  |  max  |  max  |
 |  2  |     |     |  24  |  4  |  max  |
 |  3  |     |     |     |  64  |  9  |
