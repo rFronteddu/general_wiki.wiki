@@ -82,15 +82,41 @@ We interpret the table as following:
 
 ```
 justify(x, w)
-    n = x.len-1
-    let d[0..n, 0..n] be a table
-    let r[0..n], s[0..n] be an array
+    n = x.len
+    let cost[0..n-1, 0..n-1] be a table
+    let r[0..-1n] and s[0..n-1] be an array
    
-    for i = 0 to n
-      for j = i to n
+    for i = 0 to n-1
+      for j = i to n-1
               l = len(x[i..j]) // concatenation of words from i to j with 1 space in-between
-              d[i,j] = w >= l ? (w-l) ^ 2 : max
+              cost[i,j] = w >= l ? (w-l) ** 2 : max
 
-    for i = n to 0
-        
+    
+    j = n-1
+    i = n-1
+    while i >=0
+        r[i] = max
+        // segment doesn't fit
+        if cost[i,j] == max
+            // need to check all possible splits [i, j) to find the one with smallest cost
+            while j > i
+                c = cost[i, j - 1] + r[j]
+                if c < r[i]
+                    r[i] = c
+                    s[i] = j
+                j--     
+             i--
+             continue
+        // segment fit
+        r[i] = cost[i,j]
+        s[i] = n
+        i--
+        j = n-1
+
+    print("Minimum cost: " + r[0])
+    print("Splits:\n")
+    i=0
+    while i <= n
+        print ("[" + i + ", " +  s[i]")")
+        i = s[i]        
  ```
