@@ -29,6 +29,7 @@ We now compute 2 arrays as long as the number of sentences
 * s: for the split [i, j) if needed
 
 * With i,j = 4 we have that the cost is 36 and that there is no split (so we use 5 to indicate that since we have 4 sentences)
+
 |     |  0  |  1  |  2  |  3  |  4  |
 | --- | --- | --- | --- | --- | --- |
 |     |     |     |     |     | 36  |
@@ -44,6 +45,7 @@ We now compute 2 arrays as long as the number of sentences
   * 2..4 doesn't fit, we need a split, note that once we consider the first part, we can use a previously computed result from the table to get the best second we found
     * first we consider split = 4 -> 2..3 (4)  4..4 (36) => 40
     * split = 3 => 2..2 (25) 3..4 (9) => 34 FOUND
+
 |     |  0  |  1  |  2  |  3  |  4  |
 | --- | --- | --- | --- | --- | --- |
 |     |     |     |  34 |  9  | 36  |
