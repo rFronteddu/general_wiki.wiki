@@ -36,6 +36,7 @@ We now compute 2 arrays as long as the number of sentences
 |     |     |     |     |  5  |
 
 * With i = 3 j = 4
+
 |  0  |  1  |  2  |  3  |  4  |
 | --- | --- | --- | --- | --- |
 |     |     |     |  9  | 36  |
