@@ -9,3 +9,4 @@
   * 403 Forbidden: User authenticated, not authorized
   * 404 Not Found: Requested Resource Not Found
   * 405 Method Not Allowed: Method Not Supported
+* 500 Server Side Error
