@@ -21,6 +21,7 @@
 * [Word Break](https://github.com/rFronteddu/general_wiki/wiki/Example:-Word-Break-Problem)
 * [Buy Sell Stock](https://github.com/rFronteddu/general_wiki/wiki/Example:-Stock-Buy-Sell)
 * [Text Justification](https://github.com/rFronteddu/general_wiki/wiki/Example:-Text-Justification)
+* [Minimum Cost Path](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Cost-Path)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
