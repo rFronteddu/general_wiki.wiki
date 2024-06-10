@@ -5,7 +5,7 @@ In the isSubsetSum method, you are trying to determine whether there exists a su
 //    0 1 2 3 4 5 6 7 8 9 10 11
 // 2  T F T F F F F F F F  F  F
 // 3  T F T T F T F F F F  F  F
-// 7  T F T T F T F T F T  F  T
+// 7  T F T T F T F T F T  F  F
 // 8  T F T T F T F T T T  F  T
 // 10 T F T T F T F T T T  F  T
 
