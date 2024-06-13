@@ -27,3 +27,40 @@ x: 3, 9, 1, 2
 |  1  |     |(9,0)|(9,1)|(10,2)|
 |  2  |     |     |(1,0)|(2,1) |
 |  3  |     |     |     |(2,0) |
+
+```
+bestStrategy(x)
+    n = x.len
+    let d[0..n-1, 0..n-1] and m[0..n-1, 0..n-1] be two tables
+    for i = 0 to n-1
+        d[i,i] = (x[i],0)
+
+    for l = 2 to n
+        for i = 0 to n-l-1
+            j = i+l
+            a = x[i] + d[i+1,j][1]
+            b = x[j] + d[i, j-1][1]
+            if(a>b)
+                d[i,j] = (a, d[i+1,j][0])
+                m[i,j] = i
+            else
+                d[i,j] = (b, d[i, j-1][0])
+                m[i,j] = j
+    print("Maximum score is: " + d[0,n-1]
+    print("P1 moves:")
+
+    # Retrieve the moves
+    i, j = 0, n - 1
+    moves = []
+    while i <= j:
+        if m[i,j] == i:
+            moves.append(i)
+            i += 1
+        else:
+            moves.append(j)
+            j -= 1
+    print(moves)
+    return d[0][n - 1][0], moves
+
+    
+```
