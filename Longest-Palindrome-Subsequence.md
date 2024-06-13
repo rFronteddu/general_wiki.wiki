@@ -58,6 +58,11 @@ LPS(s)
             i++
         else 
             j--
+
+    # Print first half of the palindrome inorder
+    for el in sel:
+        print(el, end='')
+
     # If the length of the palindrome is odd, print the middle character
     if d[0][n-1] % 2 != 0:
         print(s[i], end='')
