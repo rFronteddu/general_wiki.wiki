@@ -13,6 +13,12 @@ a g b d b a
 | 5 | - | - | - | - | - | 1 |
 ```
 
+* Logic:
+  * If there is only one character (diagonal), the max len is 1. 
+  * In sequence i..j
+    * if x[i] =! x[j], i search for the longest palindrome in i+1..j and i,..,j-1
+    * if x[i] == x[j], I have two new characters + the max palindrome without them (i+1..j-1)
+
 * d[i, j] is the longest palindrome subsequence from char i to j. 
 * i == j -> only one char -> 1
 * We proceed with increasing sequences
