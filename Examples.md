@@ -39,6 +39,7 @@
 ## 2PT
 ### [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Reverse-elements-in-an-array)
 ### [Remove el from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
+### [Best Palindrome Parittion](https://github.com/rFronteddu/general_wiki/wiki/Example:-Palindrome-Partition-Dynamic-Programming)
 
 ## Queue
 ### [Moving Average](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Moving-Average-of-size-values)
