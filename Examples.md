@@ -24,6 +24,7 @@
 * [Minimum Cost Path](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Cost-Path)
 * [Best picking strategy](https://github.com/rFronteddu/general_wiki/wiki/Example:-Optimal-Pick-Strategy)
 * [Burst Balloon](https://github.com/rFronteddu/general_wiki/wiki/Example:-Burst-Balloon-Problem)
+* [Box Stacking](https://github.com/rFronteddu/general_wiki/wiki/Example:-Box-Stacking)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
