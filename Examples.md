@@ -25,6 +25,7 @@
 * [Best picking strategy](https://github.com/rFronteddu/general_wiki/wiki/Example:-Optimal-Pick-Strategy)
 * [Burst Balloon](https://github.com/rFronteddu/general_wiki/wiki/Example:-Burst-Balloon-Problem)
 * [Box Stacking](https://github.com/rFronteddu/general_wiki/wiki/Example:-Box-Stacking)
+* [Staircase](https://github.com/rFronteddu/general_wiki/wiki/Example:-Staircase)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
