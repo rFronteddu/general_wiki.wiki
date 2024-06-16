@@ -26,6 +26,7 @@ You are given boxes of different WxLxH and are tasked of stacking as many as you
 Next we populate 2 arrays, the first one we keep track of the max h, the second the index of the previous box
 
 |  2  |  3  |  1  |  5 | 2  | 4  |
+| --- | --- | --- | --- | --- | --- |
 
 ```
 ```
