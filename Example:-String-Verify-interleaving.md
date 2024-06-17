@@ -31,3 +31,42 @@ ex.
 |  a  |  T  |    |    |    |
 |  x  |  F  |    |    |    |
 |  y  |  F  |    |    |    |
+
+* We then populate row by row, for d[i,j], we check if s3[i+j] == s1[j] or s2[i]
+  * if s3[i+j] == s1[j] => d[i,j] = d[i,j-1]
+  * if s3[i+j] == s2[i] => d[i,j] = d[i-1,j]
+
+* s1: a, a, b
+* s2: a, x, y
+* s3: a, a, x, a, b, y
+
+| --- |  0  |  a  |  a  |  b  |
+| --- | --- | --- | --- | --- |
+|  0  |  T  |  T  |  T  |  F  |
+|  a  |  T  |  T  |  F  |  F  |
+|  x  |  F  |  T  |  T  |  T  |
+|  y  |  F  |  F  |  F  |  T  |
+
+
+```
+isInterleaved(s1, s2, s3)
+    n = s1.len
+    m = s2.len
+    let d[0..n, 0..m] be a map 
+    d[0,0] = T
+    // init first row and column
+    for i = 1 to n
+        if s1[i-1] == s3[i-1]
+            d[i,0] = d[i-1,0]
+        if s2[i-1] == s3[i-1]
+            d[0,i] = d[0,i-1]
+
+    for i = 1 to n
+        for j = 1 to m
+            if x[i-1] == s3[i+j-2]
+                d[i,j] = d[i-1,j]
+            if x[j-1] == s3[i+j-2]
+                d[i,j] = d[i,j-1]           
+
+   return d[n,m]
+```
