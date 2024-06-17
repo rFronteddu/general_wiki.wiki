@@ -27,6 +27,7 @@
 * [Box Stacking](https://github.com/rFronteddu/general_wiki/wiki/Example:-Box-Stacking)
 * [Staircase](https://github.com/rFronteddu/general_wiki/wiki/Example:-Staircase)
 * [String interleaving](https://github.com/rFronteddu/general_wiki/wiki/Example:-String-Verify-interleaving)
+* [Max non adj sum](https://github.com/rFronteddu/general_wiki/wiki/Example:-Max-Sum-of-Non-Adjacent-numbes)
 
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
