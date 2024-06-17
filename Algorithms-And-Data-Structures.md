@@ -6,9 +6,7 @@ Core
 
 * [Basic Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Basic-Data-Structures)
 
-* [Space Complexity 101](https://github.com/rFronteddu/ds_wiki/wiki/Complexity-101)
-* [Arrays 101](https://github.com/rFronteddu/ds_wiki/wiki/Arrays-101)
-* [Lists](https://github.com/rFronteddu/ds_wiki/wiki/Linked-List)
+
 * [Binary Tree](https://github.com/rFronteddu/ds_wiki/wiki/Binary-Tree)
 * [N-Ary Tree](https://github.com/rFronteddu/ds_wiki/wiki/N%E2%80%90Ary-Tree)
 * [Queues and Stacks](https://github.com/rFronteddu/ds_wiki/wiki/Queues-And-Stacks)
