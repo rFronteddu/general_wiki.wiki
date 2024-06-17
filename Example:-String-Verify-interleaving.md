@@ -52,20 +52,27 @@ ex.
 isInterleaved(s1, s2, s3)
     n = s1.len
     m = s2.len
-    let d[0..n, 0..m] be a map 
+    // If the lengths don't add up, s3 can't be an interleaving of s1 and s2
+    if n + m != s3.len
+        return false
+
+    let d[0..n, 0..m] be a 2d array
     d[0,0] = T
+
     // init first row and column
     for i = 1 to n
         if s1[i-1] == s3[i-1]
             d[i,0] = d[i-1,0]
-        if s2[i-1] == s3[i-1]
-            d[0,i] = d[0,i-1]
+
+    for j = 1 to m
+        if s2[j-1] == s3[j-1]
+            d[0,j] = d[0,j-1]
 
     for i = 1 to n
         for j = 1 to m
-            if x[i-1] == s3[i+j-2]
+            if s1[i-1] == s3[i+j-1]
                 d[i,j] = d[i-1,j]
-            if x[j-1] == s3[i+j-2]
+            if s2[j-1] == s3[i+j-1]
                 d[i,j] = d[i,j-1]           
 
    return d[n,m]
