@@ -1,4 +1,4 @@
-You are given boxes of different WxLxH and are tasked of stacking as many as you can with the caveat that a box must have strictly smaller WxL than boxes they sit on.
+You are given boxes of different WxLxH and are tasked of stacking as many as you can with the caveat that a box must have strictly smaller W and L than boxes they sit on.
 
 * Consider 1,2,4 and 3,2,5
 * first we consider all rotations:
@@ -82,7 +82,7 @@ boxStacking(x)
     for i = 1 to y.len-1  
         for j = 0 to i - 1
             // can box i stack on box j?
-            if y[i,0] * y[i,1] < y[j,0] * y[j,1]
+            if y[i,0] < y[j,0]  && y[i,1] < y[j,1]
                 // yes
                 q = x[i,2] + sum[j]
                 if q > sum[i]
