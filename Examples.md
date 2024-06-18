@@ -28,6 +28,7 @@
 * [Staircase](https://github.com/rFronteddu/general_wiki/wiki/Example:-Staircase)
 * [String interleaving](https://github.com/rFronteddu/general_wiki/wiki/Example:-String-Verify-interleaving)
 * [Max non adj sum](https://github.com/rFronteddu/general_wiki/wiki/Example:-Max-Sum-of-Non-Adjacent-numbes)
+* [Number of BST given n keys](https://github.com/rFronteddu/general_wiki/wiki/Example:-Num-of-BST-given-n-keys)
 
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
