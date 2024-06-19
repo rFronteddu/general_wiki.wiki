@@ -31,6 +31,7 @@
 * [Number of BST given n keys](https://github.com/rFronteddu/general_wiki/wiki/Example:-Num-of-BST-given-n-keys)
 * [Longest Bitonic Sequence](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Bitonic-Sequence)
 * [Numbers Without Consecutive 1s in binary representation](https://github.com/rFronteddu/general_wiki/wiki/Example:-Numbers-without-consecutive-1s-in-binary-representation)
+* [Sub rect sum in linear time](https://github.com/rFronteddu/general_wiki/wiki/Sum-Query-in-2D-Immutable-Array-Dynamic-Programming)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
