@@ -30,7 +30,7 @@
 * [Max non adj sum](https://github.com/rFronteddu/general_wiki/wiki/Example:-Max-Sum-of-Non-Adjacent-numbes)
 * [Number of BST given n keys](https://github.com/rFronteddu/general_wiki/wiki/Example:-Num-of-BST-given-n-keys)
 * [Longest Bitonic Sequence](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Increasing-Bitonic-Sequence)
-* [How many numbers without consecutive 1s in binary representation](https://github.com/rFronteddu/general_wiki/wiki/Example:-Numbers-without-consecutive-1s-in-binary-representation)
+* [Numbers Without Consecutive 1s in binary representation](https://github.com/rFronteddu/general_wiki/wiki/Example:-Numbers-without-consecutive-1s-in-binary-representation)
 ## D&Q
 ### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 ## Back tracking
