@@ -19,6 +19,6 @@ We observe that we can prepopulate a dynamic matrix, first we fill the first row
 
 * We can ten calculate the sum of a sub rectangle (i1, j1), (i2,j2) using
   * s = d[ $i_2$ , $j_2$] - 
-  * ($i_1$ > 0 ? d[$i_1$-1, $j_2$] : 0) - 
-  * ($j_1$ > 0 ? d[$i_2$, $j_1$-1] : 0) + 
-  * ($i_1$ > 0 && $j_1$ > 0 ? d[$i_1$-1, $j_1$-1] : 0)
+  * ( $i_1$ > 0 ? d[ $i_1$ - 1, $j_2$] : 0) - 
+  * ( $j_1$ > 0 ? d[ $i_2$, $j_1$ -1] : 0) + 
+  * ($i_1$ > 0 && $j_1$ > 0 ? d[ $i_1$ - 1, $j_1$ - 1] : 0)
