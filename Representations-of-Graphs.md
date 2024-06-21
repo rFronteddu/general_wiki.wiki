@@ -13,3 +13,8 @@ The adjacency-list representation of a graph G = (V,E) consists of an array Adj 
 The adjacency list is quite robust in that we can modify it to support many graph variants (such as weighted graphs, that is, graphs for which each edge has an associated weight)
 
 A disadvantage of the adjacency-list is that we have to search in a list to determine whether a given edge (u,v) is present in the graph. The adjacency-matrix fixes this at the cost of using asymptomatically more memory.
+
+## Adjacency-matrix representation
+For the adjacency-matrix representation of a graph G = (V,E), we assume that the vertices are numbered 1,2,..,|V| in some arbitrary manner. Then the representation consists of a |V|x|V| matrix A = ( $a_{ij}$ ) such that:
+
+* $a_{ij}$ = 1 if (i,j) is in E and 0 otherwise
