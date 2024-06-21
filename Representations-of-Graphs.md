@@ -18,3 +18,7 @@ A disadvantage of the adjacency-list is that we have to search in a list to dete
 For the adjacency-matrix representation of a graph G = (V,E), we assume that the vertices are numbered 1,2,..,|V| in some arbitrary manner. Then the representation consists of a |V|x|V| matrix A = ( $a_{ij}$ ) such that:
 
 * $a_{ij}$ = 1 if (i,j) is in E and 0 otherwise
+
+* This representation requires O( $V^2$ ) memory, independent of the number of edges in the graph. 
+* In an undirected graph, since (u,v) and (v,u) represent the same edge, A = $A^T$, in some applications we can use this to store only half of the entries.
+* To represent a weighted graph, we can store the weight in a cell or max if there is no edge between u and v
