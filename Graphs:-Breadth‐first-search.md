@@ -38,7 +38,24 @@ BFS(G, s)
                 v.p = u
                 q.add(v)
         u.color = BLACK
+
+// runs in linear time in the number of vertices in the path printed, since each recursive call is for a path one vertex shorter
+printPath(G, s, v)
+    if v == s
+        print s
+    elseif v.p == nil
+        print "no path from " s " to " v "exists"
+    else printPath(G, s, v.p)
+
 ```
 
 ## Shortest Path
-Define the shortest-path distance $\delta(s,v)$
+Define the shortest-path distance $\delta(s,v)$ from s to v as the minimum number of edges in any path from vertex s to vertex v; if there is no path this distance is max. We call a shortest path any path of length $\delta(s,v)$ from s to v.
+
+## Breath-first trees
+The procedure BFS builds a BF tree as ait searches the graph. The tree corresponds to the p attributes. More formally. for a graph G = (V,E) with source s, we define the predecessor subgraph of G as 
+$$G_p = (V_p, E_p)$$
+
+Where 
+* $V_p = {v in V : v.p != nil} U {s} $
+* $E_p = {(v.p, v) : v in V_p - {s}}$
