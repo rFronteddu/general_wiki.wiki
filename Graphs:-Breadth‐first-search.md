@@ -61,4 +61,6 @@ Where
 * $V_p$ = { $v \in V : v.p \neq nil$ } U {s}
 * $E_p$ = { $(v.p,v) : v \in V_p$ - {s}}
 
+The predecessor subgraph $G_p$ is a BF tree if $V_p$ consists of the vertices reachable from s and, for all v in $V_p$ the subgraph $G_p$ contains a unique simple path from s to v that is also a shortest path from s to v in G. A BF tree is in fact a tree, since it is connected and | {E_p} | = | $V_p$ | - 1.
+
 
