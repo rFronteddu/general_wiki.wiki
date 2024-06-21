@@ -39,3 +39,6 @@ BFS(G, s)
                 q.add(v)
         u.color = BLACK
 ```
+
+## Shortest Path
+Define the shortest-path distance &\ro&
