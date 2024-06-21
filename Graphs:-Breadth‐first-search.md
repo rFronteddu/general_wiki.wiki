@@ -61,3 +61,7 @@ Where
 * $E_p = {(v.p, v) : v in V_p - \{s\}}$
 
 $V_p = \{v \in V : v.p \neq \text{nil}\} \cup \{s\}$
+
+   $$
+   E_p = \{(v.p, v) : v \in V_p - \{s\}\}
+   $$
