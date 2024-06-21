@@ -39,7 +39,8 @@ BFS(G, s)
                 q.add(v)
         u.color = BLACK
 
-// runs in linear time in the number of vertices in the path printed, since each recursive call is for a path one vertex shorter
+// runs in linear time in the number of vertices in the path printed,
+// since each recursive call is for a path one vertex shorter
 printPath(G, s, v)
     if v == s
         print s
