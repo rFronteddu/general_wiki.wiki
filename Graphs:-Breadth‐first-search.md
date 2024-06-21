@@ -57,5 +57,5 @@ The procedure BFS builds a BF tree as ait searches the graph. The tree correspon
 $$G_p = (V_p, E_p)$$
 
 Where 
-* $V_p = {v in V : v.p != nil} U {s} $
-* $E_p = {(v.p, v) : v in V_p - {s}}$
+* $V_p = {v in V : v.p != nil} U \{s\} $
+* $E_p = {(v.p, v) : v in V_p - \{s\}}$
