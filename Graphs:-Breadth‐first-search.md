@@ -15,7 +15,7 @@ BFS constructs a BF tree, initially containing only its root, which is the sourc
 // G expressed as adjacency list
 // G.p parent/predecessor
 // G.d distance from s
-
+// Note that the running time is O(V) for the initialization + O(E) to explore the adjacency
 BFS(G, s)
     for u in G.V - {s}
         u.color = WHITE
