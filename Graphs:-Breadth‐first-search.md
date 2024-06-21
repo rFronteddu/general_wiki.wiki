@@ -58,7 +58,7 @@ $$G_p = (V_p, E_p)$$
 
 Where 
 
-* $V_p$ = { $ v \in V : v.p \neq nil $ } U {s}
+* $V_p$ = { $v \in V : v.p \neq nil$ } U {s}
 * $E_p$ = { $(v.p,v) : v \in V_p$ - {s}}
 
 
