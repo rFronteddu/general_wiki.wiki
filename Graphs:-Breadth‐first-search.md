@@ -41,4 +41,4 @@ BFS(G, s)
 ```
 
 ## Shortest Path
-Define the shortest-path distance $\ro$
+Define the shortest-path distance $/ro$
