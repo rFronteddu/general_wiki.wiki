@@ -1,7 +1,7 @@
 # Examples
 ##
 * [10 Common Heuristic](https://github.com/rFronteddu/general_wiki/wiki/10-Common-Heuristic)
-
+* [20 Coding Patterns](https://github.com/rFronteddu/ds_wiki/wiki/20-Coding-Patterns)
 ## DP
 * [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
 * [Longest Common Subsequence](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
