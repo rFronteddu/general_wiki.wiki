@@ -53,3 +53,10 @@ We can define four edge types in terms of the DF forest $G_p$ produced by a DFS 
 * **Black edges** are those edges (u,v) connecting a vertex u to an ancestor v in a DF tree. We consider self-loops, which may occur in directed graphs, to be back edges.
 * **Forward edges** are those nontree edges (u,v) connecting a vertex u to a descendant v in a DF tree.
 * **Cross edges** are all other edges. They can go between vertices in the same DF tree, as long as one vertex is not an ancestor of the other, or they can go between vertices in different DF trees.
+
+The DFS algorithm has enough information to classify some edges as it encounters them. The key idea is that when we first explore an edge (u,v), the color of the  vertex v tells us something about the edge:
+* WHITE indicates a tree edge,
+* GRAY indicates a black edge, and
+* BLACK indicates a forward or cross edge.
+
+Note that in a DFS of an undirected graph G, every edge of G is either a tree edge or a black edge.
