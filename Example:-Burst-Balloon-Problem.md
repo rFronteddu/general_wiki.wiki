@@ -38,7 +38,7 @@ ex. 3, 1, 5, 8
 
 ```
 balloon(x)
-    n = x.len-1
+    n = x.len
     d[0..n-1, 0,..n-1]
 
     // Initialize the base cases
@@ -51,7 +51,7 @@ balloon(x)
         for i = 0 to n-l
             j = i+l-1
             // find best split
-            d[i,j] = (min,min)
+            d[i,j] = (0,-1)
             for k = i to j
                 left = k == i ? 0 : d[i, k-1][0]
                 right = k == j ? 0 : d[k+1, j][0]
