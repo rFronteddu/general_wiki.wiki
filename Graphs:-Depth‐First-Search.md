@@ -14,6 +14,7 @@ Depth-first search also timestamps each vertex. Each vertex v has two timestamps
 
 These timestamps are integers between 1 and 2|V|. Since there is one discovery event and one finishing event for each of the |V| vertices u.d < u.f for each u. Note that u is white before u.d, gray between u.d. and u.f, and black after u.f
 
+## Algorithm
 ```
 // Again the cost is O(V+E)
 DFS(G)
@@ -40,7 +41,15 @@ DFS-VISIT(G, u)
 
 An important property of depth-first search is that discovery and finishing times have parenthesis structure (if we represent the discovery of vertex u with a left parenthesis "(u" and its finishing with "u)" then the history of discoveries and finishing makes a well-formed expression in the sense that the parentheses are properly nested.).
 
-Parenthesis theorem: In any DFS of a graph G = (V,E), for any two vertices u and v, exactly one of the following holds:
+## Parenthesis theorem
+In any DFS of a graph G = (V,E), for any two vertices u and v, exactly one of the following holds:
 * [u.d, u.f] and [v.d, v.f] are entirely disjoint, and neither u nor v is a descendant of the other in the depth-first forest
-*  [u.d, u.f] is contained entirely within [v.d, v.f], and u is a descendant of v in a depth-first tree, or
+* [u.d, u.f] is contained entirely within [v.d, v.f], and u is a descendant of v in a depth-first tree, or
 * [v.d, v.f] is contained entirely within [u.d, u.f] and v is a descendant of u in a depth-first tree
+
+## Classification of Edges
+We can define four edge types in terms of the DF forest $G_p$ produced by a DFS on G:
+* **Tree edges** are edges in the DF forest $G_p$. Edge (u,v) is a tree edge if v was first discovered by exploring edge (u,v)
+* **Black edges** are those edges (u,v) connecting a vertex u to an ancestor v in a DF tree. We consider self-loops, which may occur in directed graphs, to be back edges.
+* **Forward edges** are those nontree edges (u,v) connecting a vertex u to a descendant v in a DF tree.
+* **Cross edges** are all other edges. They can go between vertices in the same DF tree, as long as one vertex is not an ancestor of the other, or they can go between vertices in different DF trees.
