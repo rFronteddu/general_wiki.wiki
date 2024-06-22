@@ -7,3 +7,40 @@ We define the predecessor subgraph differently:
 $G_p=(V,E_p)$
 
 $E_p$={(v.p,v) : v $\in$ V and v.p $\neq$ NIL}
+
+The predecessor subgraph of a depth-forest search forms a depth-first forest comprising several depth-first trees. The edges in $E_p$ are tree edges.
+
+Depth-first search also timestamps each vertex. Each vertex v has two timestamps: the first timestamp v.d records when v is first discovered (and grayed), and the second timestamp v.f records when the search finishes examining v's adjacency list (and blackens v).
+
+These timestamps are integers between 1 and 2|V|. Since there is one discovery event and one finishing event for each of the |V| vertices u.d < u.f for each u. Note that u is white before u.d, gray between u.d. and u.f, and black after u.f
+
+```
+// Again the cost is O(V+E)
+DFS(G)
+    for each vertex u in G.V
+        u.color = WHITE
+        u.p = nil
+    global time = 0
+    for each vertex u in G.V
+        if u.color == WHITE
+            DFS-VISIT(G, u)
+
+DFS-VISIT(G, u)
+    time = time + 1
+    u.d = time
+    u.color = GRAY
+    for each v in G.Adj[u]
+        if v.color == WHITE
+        v.p = u
+        DFS-VISIT(G,v)
+    u.color = BLACK
+    time = time + 1
+    u.f = time
+``` 
+
+An important property of depth-first search is that discovery and finishing times have parenthesis structure (if we represent the discovery of vertex u with a left parenthesis "(u" and its finishing with "u)" then the history of discoveries and finishing makes a well-formed expression in the sense that the parentheses are properly nested.).
+
+Parenthesis theorem: In any DFS of a graph G = (V,E), for any two vertices u and v, exactly one of the following holds:
+* [u.d, u.f] and [v.d, v.f] are entirely disjoint, and neither u nor v is a descendant of the other in the depth-first forest
+*  [u.d, u.f] is contained entirely within [v.d, v.f], and u is a descendant of v in a depth-first tree, or
+* [v.d, v.f] is contained entirely within [u.d, u.f] and v is a descendant of u in a depth-first tree
