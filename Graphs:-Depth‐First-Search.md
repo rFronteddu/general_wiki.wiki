@@ -32,8 +32,8 @@ DFS-VISIT(G, u)
     u.color = GRAY
     for each v in G.Adj[u]
         if v.color == WHITE
-        v.p = u
-        DFS-VISIT(G,v)
+            v.p = u
+            DFS-VISIT(G,v)
     u.color = BLACK
     time = time + 1
     u.f = time
