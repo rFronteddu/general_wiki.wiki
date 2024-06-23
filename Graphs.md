@@ -4,3 +4,4 @@ Searching a graph means systematically following the edges of the graph so as to
 * [Breadth-First Search](https://github.com/rFronteddu/general_wiki/wiki/Graphs:-Breadth%E2%80%90first-search)
 * [Depth-First Search](https://github.com/rFronteddu/general_wiki/wiki/Graphs:-Depth%E2%80%90First-Search)
 * [Topological Sort](https://github.com/rFronteddu/general_wiki/wiki/Graph:-Topological-Sort)
+* [SCC](https://github.com/rFronteddu/general_wiki/wiki/Strongly-Connected-Components)
