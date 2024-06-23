@@ -16,4 +16,12 @@ Suppose that G has strongly connected components $C_1$, $C_2$,..., $C_k$ . The v
 
 There is an edge ($v_i$, $v_j$) $\in$ $E^{scc}$ if G contains a directed edge (x,y) for some x $\in$ $C_i$ and some y $\in$ $C_j$.
 
-Looked at another way, by contracting all edges whose incident vertices are within the same scc of G we get $G^{scc}$
+Looked at another way, by contracting all edges whose incident vertices are within the same scc of G we get $G^{scc}$.
+
+$G^{scc}$ is called condensation of a directed graph G and it is a directed graph where:
+* each vertex represents a distinct scc of G
+* There is a directed edge from vertex $C_i$ to vertex $C_j$ in $G^{scc}$ if and only if there is a directed edge in G from some vertex in the scc represented by $C_i$ to some vertex in the scc represented by $C_j$
+
+![example g](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Scc-1.svg/440px-Scc-1.svg.png)
+
+
