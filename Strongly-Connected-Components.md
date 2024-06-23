@@ -24,4 +24,8 @@ $G^{scc}$ is called condensation of a directed graph G and it is a directed grap
 
 ![example g](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Scc-1.svg/440px-Scc-1.svg.png)
 
+The consendation of $G^{scc}$ of this graph would look like 4 nodes:
+* abe -> cd and fg
+* fg -> h
+* cd -> fg and h
 
