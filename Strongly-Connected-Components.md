@@ -2,4 +2,18 @@ A classic application of DFS is to decompose a directed graph into its strongly 
 
 * Recall that a strongly connected component of a directed graph G = (V,E) is a maximal set of vertices C $\subseteq$ V such that for every pair of vertices u and v in C, we have both u->v and v->u; that is, vertices u and v are reachable form each other. 
 
-This algorithm for finding strongly connected components uses the transpose of G, defined to be $G^T=(V,E^T)$, where $E^T$={(u,v) : (v,u) $\in$ E 
+This algorithm for finding strongly connected components uses the transpose of G, defined to be $G^T=(V,E^T)$, where $E^T$={(u,v) : (v,u) $\in$ E}. That is $E^T$ consists of the edges of G with their directions reversed.
+
+```
+stronglyConnectedComponents(G)
+    DFS(G) to compute finishing times u.f for each vertex u
+    compute G^T
+    DFS(G^T), in the main loop consider the vertices in order of decreasing u.f
+    output vertices of each tree in the DF forest formed in the previous step as a separate strongly connected component.
+```
+
+Suppose that G has strongly connected components $C_1$, $C_2$,...,$C_k$. The vertex set $V^{scc}$ is {$v_1$, $v_2$,...,$v_k$}, and it contains a vertex $v_i$ for each scc $C_i$ of G. T
+
+There is an edge ($v_i$, $v_j$) $\in$ $E^scc$ if G contains a directed edge (x,y) for some x $\in$ $C_i$ and some y $\in$ $C_j$.
+
+Looked at another way, by contracting all edges whose incident vertices are within the same scc of G we get $G^scc$
