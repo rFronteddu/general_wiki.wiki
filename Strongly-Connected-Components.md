@@ -29,3 +29,14 @@ The consendation of $G^{scc}$ of this graph would look like 4 nodes:
 * fg -> h
 * cd -> fg and h
 
+Note that the component graph is a dag!
+
+Let C and $C^i$ be distinct strongly connected components in directed graph G = (V,E), let u,v $\in$ C, let u',v' $\in$ C', and suppose that G contains a path u->u'. Then G cannot also contain a path v'->v.
+
+If that wasn't true, C and C' would be the same scc and the vertex would be condensed together.
+
+If U $\subseteq$ V, then we define d(U) = min{u.d} and f(U) = max(u.f) for  u $\in$ U.
+
+That is,  d(U) and f(U) are the earliest discovery time and the latest finishing times of any vertex in U.
+
+Let C and C' be distinct scc in G. Suppose that there is an edge (u,v) $\in$ E, where u $\in$ C and  v $\in$ C'. Then f(C) > f(C').
