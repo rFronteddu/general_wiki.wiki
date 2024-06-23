@@ -14,6 +14,6 @@ stronglyConnectedComponents(G)
 
 Suppose that G has strongly connected components $C_1$, $C_2$,..., $C_k$ . The vertex set $V^{scc}$ is { $v_1$ , $v_2$ ,..., $v_k$}, and it contains a vertex $v_i$ for each scc $C_i$ of G.
 
-There is an edge ($v_i$, $v_j$) $\in$ $E^scc$ if G contains a directed edge (x,y) for some x $\in$ $C_i$ and some y $\in$ $C_j$.
+There is an edge ($v_i$, $v_j$) $\in$ $E^{scc}$ if G contains a directed edge (x,y) for some x $\in$ $C_i$ and some y $\in$ $C_j$.
 
-Looked at another way, by contracting all edges whose incident vertices are within the same scc of G we get $G^scc$
+Looked at another way, by contracting all edges whose incident vertices are within the same scc of G we get $G^{scc}$
