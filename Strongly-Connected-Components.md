@@ -40,3 +40,9 @@ If U $\subseteq$ V, then we define d(U) = min{u.d} and f(U) = max(u.f) for  u $\
 That is,  d(U) and f(U) are the earliest discovery time and the latest finishing times of any vertex in U.
 
 Let C and C' be distinct scc in G. Suppose that there is an edge (u,v) $\in$ E, where u $\in$ C and  v $\in$ C'. Then f(C) > f(C').
+
+Let C and C' be distinct scc in G. Suppose that there is an edge (u,v) $\in$ $E^T$, where u $\in$ C and  v $\in$ C'. Then f(C) < f(C').
+
+We get to this result by observing that since (u,v) $\in$ $E^T$, we have (v,u) $\in$ E. Because the scc of G and $G^T$ are the same, the previous lemma implies f(C) < f(C').
+
+This final corollary explains why the algorithm works. When we do the second DFS on $G^T$ we start with the strongly connected component C whose finishing time f(C) is maximum. The search starts from some vertex x $\in$ C, and it visits all vertices in C. From the previous corollaries and lemmas, $G^T$ contains to edges from C to any other scc, and so the search from x will not visit vertices in any other component. It follows that the tree rooted at x contains exactly the vertices of C. Completed this search, we select as root a vertex from another scc C' whose finishing time f(C') is maximum over all scc other than C. From the previous corollaries, when the DFS of $G^T$ visits any scc, any edges out of that component must be to components that the search already visited. Each DF tree, therefore, will be exactly one scc.
