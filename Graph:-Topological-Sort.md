@@ -1,0 +1,1 @@
+We can use DFS to perform a topological sort of a directed acyclic graph (or DAG). A topological sort of a dag G = (V,E) is a lionear ordering of all its vertices such that if G contains an edge (u,v), then u appears before v in the ordering.
