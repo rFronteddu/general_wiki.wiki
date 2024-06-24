@@ -2,6 +2,10 @@
 ##
 * [10 Common Heuristic](https://github.com/rFronteddu/general_wiki/wiki/10-Common-Heuristic)
 * [20 Coding Patterns](https://github.com/rFronteddu/ds_wiki/wiki/20-Coding-Patterns)
+
+## Arrays
+* [2SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-2SUM)
+
 ## DP
 * [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
 * [Longest Common Subsequence](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Common-Subsequence)
@@ -36,33 +40,38 @@
 * [Numbers Without Consecutive 1s in binary representation](https://github.com/rFronteddu/general_wiki/wiki/Example:-Numbers-without-consecutive-1s-in-binary-representation)
 * [Sub rect sum in linear time](https://github.com/rFronteddu/general_wiki/wiki/Sum-Query-in-2D-Immutable-Array-Dynamic-Programming)
 * [Biggest square with sides with all Xs](https://github.com/rFronteddu/general_wiki/wiki/Example:-Biggest-square-with-sides-with-all-Xs)
+
 ## D&Q
-### [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
+* [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
+
 ## Back tracking
-### [Combinations](https://github.com/rFronteddu/general_wiki/wiki/Example:-Combinations)
-### [Permute](https://github.com/rFronteddu/general_wiki/wiki/Example:-Permute)
-### [Generate Parenthesis](https://github.com/rFronteddu/general_wiki/wiki/Example:-Generate-Parenthesis)
-### [BST Inorder](https://github.com/rFronteddu/general_wiki/wiki/Example:-BST-Inorder-traversal)
-### [BST Levelorder](https://github.com/rFronteddu/general_wiki/wiki/Example:-BST-Leveorder)
-### [Largest Rectangle in Histogram](https://github.com/rFronteddu/general_wiki/wiki/Example:-Largest-Rectangle-in-Histogram)
-### [BST To Sorted List](https://github.com/rFronteddu/general_wiki/wiki/Examples:-BST-To-sorted-List)
-### [Letter Combinations of a Phone Number](https://github.com/rFronteddu/general_wiki/wiki/Example:-Letter-Combinations-of-a-Phone-Number)
+* [Combinations](https://github.com/rFronteddu/general_wiki/wiki/Example:-Combinations)
+* [Permute](https://github.com/rFronteddu/general_wiki/wiki/Example:-Permute)
+* [Generate Parenthesis](https://github.com/rFronteddu/general_wiki/wiki/Example:-Generate-Parenthesis)
+* [BST Inorder](https://github.com/rFronteddu/general_wiki/wiki/Example:-BST-Inorder-traversal)
+* [BST Levelorder](https://github.com/rFronteddu/general_wiki/wiki/Example:-BST-Leveorder)
+* [Largest Rectangle in Histogram](https://github.com/rFronteddu/general_wiki/wiki/Example:-Largest-Rectangle-in-Histogram)
+* [BST To Sorted List](https://github.com/rFronteddu/general_wiki/wiki/Examples:-BST-To-sorted-List)
+* [Letter Combinations of a Phone Number](https://github.com/rFronteddu/general_wiki/wiki/Example:-Letter-Combinations-of-a-Phone-Number)
+
 ## Binary Search
-### [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
+* [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
+
 ## 2PT
-### [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Reverse-elements-in-an-array)
-### [Remove el from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
-### [Best Palindrome Parittion](https://github.com/rFronteddu/general_wiki/wiki/Example:-Palindrome-Partition-Dynamic-Programming)
+* [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Reverse-elements-in-an-array)
+* [Remove el from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
+* [Best Palindrome Parittion](https://github.com/rFronteddu/general_wiki/wiki/Example:-Palindrome-Partition-Dynamic-Programming)
 
 ## Queue
-### [Moving Average](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Moving-Average-of-size-values)
+* [Moving Average](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Moving-Average-of-size-values)
+
 ## Stack
 * [Max Rectangle Area With 1D Array Input](https://github.com/rFronteddu/general_wiki/wiki/Example:-Maximum-rectangle%E2%80%90histogram-area)
 
 ## Recursion
-### [Print  a string in reverse order](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Print-a-String-in-Reverse-Order)
-### [Fibonacci and memoization](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Fibonacci)
+* [Print  a string in reverse order](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Print-a-String-in-Reverse-Order)
+* [Fibonacci and memoization](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Fibonacci)
 
 ## Trie
-### [Maximum XOR](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Maximum-xor)
-### [Word Squares](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Word-Squares)
+* [Maximum XOR](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Maximum-xor)
+* [Word Squares](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Word-Squares)
