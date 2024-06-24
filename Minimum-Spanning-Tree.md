@@ -28,7 +28,7 @@ GenericMST(G, w)
 
 ## Recognizing safe edges
 * A **cut** (S, V-S) of an undirected graph G = (V,E) is a partition of V. 
-* We say that an edge (u,v) \in E **crosses** the cut (S,V-S) if one of its endpoints is in S and the other is in V-S.
+* We say that an edge (u,v) $\in$ E **crosses** the cut (S,V-S) if one of its endpoints is in S and the other is in V-S.
 * We say that a cut **respects** a set A of edges if no edge in A crosses the cut. 
 * An edge is a **light edge** crossing a cut if its weight is the minimum of any edge crossing the cut.
 
