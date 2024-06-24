@@ -17,12 +17,14 @@ At each step, we determine an edge (u,v) that we can add to A without violating 
 
 We call such an edge a safe edge for A, since we can add it safely to A while maintaining the invariant.
 
+```
 GenericMST(G, w)
     A = {}
     while A does not form a spanning tree, 
         find an edge (u,v) safe for A
         A = A U {(u,v)}
     return A
+```
 
 ## Recognizing safe edges
 * A **cut** (S, V-S) of an undirected graph G = (V,E) is a partition of V. 
