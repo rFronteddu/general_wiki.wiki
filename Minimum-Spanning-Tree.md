@@ -14,3 +14,20 @@ Assume a connected, undirected graph G = (V,E) with a weight function w:E->R, an
 Prior to each iteration, A is a subset of some minimum spanning tree.
 
 At each step, we determine an edge (u,v) that we can add to A without violating this invariant, in the sense that A $\cup$ {(u,v)} is also a subset of a minimum spanning tree.
+
+We call such an edge a safe edge for A, since we can add it safely to A while maintaining the invariant.
+
+GenericMST(G, w)
+    A = {}
+    while A does not form a spanning tree, 
+        find an edge (u,v) safe for A
+        A = A U {(u,v)}
+    return A
+
+## Recognizing safe edges
+* A **cut** (S, V-S) of an undirected graph G = (V,E) is a partition of V. 
+* We say that an edge (u,v) \in E **crosses** the cut (S,V-S) if one of its endpoints is in S and the other is in V-S.
+* We say that a cut **respects** a set A of edges if no edge in A crosses the cut. 
+* An edge is a **light edge** crossing a cut if its weight is the minimum of any edge crossing the cut.
+
+Let G = (V,E) be a connected, undirected graph with a real-valued weight function w defined on E. Let A be a subset of E that is included in some minimum spanning tree for G, let (S,V-S) be any cut of G that respects A, and let (u,v) be a light edge crossing (S,V-S). Then, edge (u,v) is safe for A.
