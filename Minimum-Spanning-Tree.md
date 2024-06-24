@@ -13,4 +13,4 @@ Assume a connected, undirected graph G = (V,E) with a weight function w:E->R, an
 
 Prior to each iteration, A is a subset of some minimum spanning tree.
 
-At each step, we determine an edge (u,v) that we can add to A without violating this invariant, in the sense that A $\union$ {(u,v)} is also a subset of a minimum spanning tree.
+At each step, we determine an edge (u,v) that we can add to A without violating this invariant, in the sense that A $\cup$ {(u,v)} is also a subset of a minimum spanning tree.
