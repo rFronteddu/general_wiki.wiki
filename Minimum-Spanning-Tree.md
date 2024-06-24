@@ -34,7 +34,7 @@ GenericMST(G, w)
 
 Let G = (V,E) be a connected, undirected graph with a real-valued weight function w defined on E. Let A be a subset of E that is included in some minimum spanning tree for G, let (S,V-S) be any cut of G that respects A, and let (u,v) be a light edge crossing (S,V-S). Then, edge (u,v) is safe for A.
 
-This theorem gives us a better understanding of the GenericMST method. As the method proceeds, the set A is always acyclic; otherwise, a minimum spanning tree including A would contains cycle, which is a contradiction. at any point in the execution, the graph $G_A$=(V,A) is a forest, and each of the connected components of $G_A$ is a tree. Moreover, any safe edge (u,v) for A connects distinct components of $G_A$ since A $\cup$ {(u,v)} must be acyclic.
+This theorem gives us a better understanding of the GenericMST method. As the method proceeds, the set A is always acyclic; otherwise, a minimum spanning tree including A would contains a cycle, which is a contradiction. at any point in the execution, the graph $G_A$=(V,A) is a forest, and each of the connected components of $G_A$ is a tree. Moreover, any safe edge (u,v) for A connects distinct components of $G_A$ since A $\cup$ {(u,v)} must be acyclic.
 
 The while loop executes |V|-1 times because it finds one of the |V|-1 edges of a mst in each iteration. Initially, when A is empty, there are |V| trees in $G_A$, and each iteration educes that number by 1. When the forest contains only a single tree, the method terminates.
 
