@@ -42,4 +42,6 @@ Consider the following corollary:
 
 Let G=(V,E) be a connected, undirected graph with a real-valued weight function w defined on E. Let A be a subset of E that is included in some minimum spanning tree for G, and let C = ($V_C$, $E_C$) be a connected component in the forest $G_A$=(V,A). if (u,v) is a light edge connecting C to some other component in $G_A$, then (u,v) is safe for A.
 
+Note that since the cut respects A, and (u,v) is a light edge for this cut, (u,v) must be safe for A.
+
 ## Kruskal and Prim
