@@ -38,15 +38,18 @@ Let G = (V,E) be a CUG with a weight function w defined on E. Let A be a subset 
 * Then, edge (u,v) is safe for A.
 
 Proof:
-* (u,v) forms a cycle with the edges on the simple path p from u to v in T (where T is a minimum spanning tree that includes A). 
-* Since u and v are on opposite side of the cut, at least one edge in T lies on p from u to v in T. 
-* And since u and v are on opposite sides of the cut, at least one edge (x,y) in T lies on p and also crosses the cut. 
+* Let T be a MST that includes A, and assume it does not contain the light edge (u,v)
+* Let's built T' another MST that includes A U {(u,v)} to show that it is a safe edge for A.
+* (u,v) forms a cycle with the edges on the unique simple path p from u to v in T. 
+* Since u and v are on opposite side of the cut, at least one edge in T lies on p from u to v. 
+* Since u and v are on opposite sides of the cut, at least one edge (x,y) in T lies on p and also crosses the cut. 
 * (x,y) must not be in A because the cut respects A. 
-* (x,y) is on the unique simple path from u to v in T, removing (x,y) breaks T into two components. 
+* (x,y) is on p from u to v in T so removing (x,y) breaks T into two components. 
 * adding (u,v) reconnects them to form a new spanning tree T' = T - {(x,y)} U {(u,v)}
-* Since (u,v) is a light edge crossing the cut, and (x,y) also crosses this cut, w(u,v) <= w(x,y) => w(T') = w(T) - w(x,y) + w(u,v) <= w(T)
-* T is  MSP, so w(T') must be a MSP
-* A $\subseteq$ T' since  A $\subseteq$ T and (x,y) $\nin$ A, thus, A U {(u,v)} $\subseteq$ T'
+* Since (u,v) is a light edge crossing the cut, and (x,y) also crosses this cut
+  * w(u,v) <= w(x,y) => w(T') = w(T) - w(x,y) + w(u,v) <= w(T)
+* T is  MST, so w(T') must be a MST
+* A $\subseteq$ T' since  A $\subseteq$ T and (x,y) $\notin$ A, thus, A U {(u,v)} $\subseteq$ T'
 * Since T' is a MSP, (u,v) is safe for A
 
 This theorem gives us a better understanding of the GenericMST method. As the method proceeds, the set A is always acyclic; otherwise, a MST including A would contains a cycle, which is a contradiction. at any point in the execution, the graph $G_A$=(V,A) is a forest, and each of the connected components of $G_A$ is a tree. Moreover, any safe edge (u,v) for A connects distinct components of $G_A$ since A $\cup$ {(u,v)} must be acyclic.
