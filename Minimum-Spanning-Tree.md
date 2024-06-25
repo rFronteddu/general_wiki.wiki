@@ -52,8 +52,7 @@ Note that since the cut respects A, and (u,v) is a light edge for this cut, (u,v
 * In Prim's algorithm, the set A forms a single tree. The safe edge added to A is always a least-weight edge connecting the tree to a vertex not in the tree.
 
 ### Kruskal
-* [Kruskal](https://github.com/rFronteddu/general_wiki/wiki/Kruskal)
-Finds a safe edge to add to the growing forest by finding, of all the edges that connect any two trees in the forest, an edge (u,v) of least weight.
+* [Kruskal](https://github.com/rFronteddu/general_wiki/wiki/Kruskal) finds a safe edge to add to the growing forest by finding, of all the edges that connect any two trees in the forest, an edge (u,v) of least weight.
 
 Let $C_1$ and $C_2$ denote the two trees that are connected by (u,v). Since (u,v) must be a light edge connecting $C_1$ to some other tree, from the previous corollary we have that this edge is a safe for $C_1$.
 
