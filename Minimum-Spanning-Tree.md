@@ -9,13 +9,13 @@ is minimized. Since T is acyclic and connects all of the vertices, it must form 
 Two famous algorithm to solve this problem are Krushkal's algorithm and Prim's algorithm.
 
 ## Growing a minimum spanning tree
-Assume a connected, undirected graph G = (V,E) with a weight function w:E->R, and we wish to find a minimum spanning tree for G. The following algorithms using a greedy strategy that grows the minimum spanning tree one edge at a time. The generic method manages a set of edges A, maintaining the following loop invariant:
+Assume a CUG (connected, undirected graph) G = (V,E) with a weight function w:E->R, and we wish to find a MST for G. A generic algorithm can use a greedy strategy to grow the MST one edge at a time. The generic method manages a set of edges A, maintaining the following loop invariant:
 
+```
 Prior to each iteration, A is a subset of some minimum spanning tree.
+```
 
-At each step, we determine an edge (u,v) that we can add to A without violating this invariant, in the sense that A $\cup$ {(u,v)} is also a subset of a minimum spanning tree.
-
-We call such an edge a safe edge for A, since we can add it safely to A while maintaining the invariant.
+At each step, we determine an edge (u,v) that we can add to A without violating this invariant, in the sense that A $\cup$ {(u,v)} is also a subset of a minimum spanning tree. We call such an edge **a safe edge for A**.
 
 ```
 GenericMST(G, w)
