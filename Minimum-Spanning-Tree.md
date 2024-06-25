@@ -34,8 +34,11 @@ GenericMST(G, w)
 * w is a real-valued weight function
 
 ## Theorem
-Let G = (V,E) be a CUG with a weight function w defined on E. Let A be a subset of E that is included in some MST for G, let (S,V-S) be any cut of G that respects A, and let (u,v) be a light edge crossing (S,V-S). 
-* Then, edge (u,v) is safe for A.
+* Let G = (V,E) be a CUG with a weight function w defined on E. 
+* Let A $\subset$ E that is included in some MST for G
+* let (S,V-S) be any cut of G that respects A
+* let (u,v) be a light edge crossing (S,V-S).
+  * Then, edge (u,v) is safe for A.
 
 Proof:
 * Let T be a MST that includes A, and assume it does not contain the light edge (u,v)
@@ -60,7 +63,8 @@ The while loop executes |V|-1 times because it finds one of the |V|-1 edges of a
 ## Corollary
 Consider the following corollary:
 
-Let G=(V,E) be a CUG with a weight function w defined on E. Let A be a subset of E that is included in some MST for G, and let C = ($V_C$, $E_C$) be a connected component in the forest $G_A$=(V,A). 
+* Let G=(V,E) be a CUG with a weight function w defined on E. 
+* Let A be a subset of E that is included in some MST for G, and let C = ($V_C$, $E_C$) be a connected component in the forest $G_A$=(V,A). 
 * if (u,v) is a light edge connecting C to some other component in $G_A$, then (u,v) is safe for A.
 
 Note that since the cut respects A, and (u,v) is a light edge for this cut, (u,v) must be safe for A.
