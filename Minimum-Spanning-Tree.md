@@ -40,7 +40,7 @@ Let G = (V,E) be a CUG with a weight function w defined on E. Let A be a subset 
 Proof:
 * (u,v) forms a cycle with the edges on the simple path p from u to v in T (where T is a minimum spanning tree that includes A). 
 * Since u and v are on opposite side of the cut, at least one edge in T lies on p from u to v in T. 
-* And since u and v are on opposite sides of the cut, at least one edge (x,y) in T lies on p and also crosses the cut and crosses the cut. 
+* And since u and v are on opposite sides of the cut, at least one edge (x,y) in T lies on p and also crosses the cut. 
 * (x,y) must not be in A because the cut respects A. 
 * (x,y) is on the unique simple path from u to v in T, removing (x,y) breaks T into two components. 
 * adding (u,v) reconnects them to form a new spanning tree T' = T - {(x,y)} U {(u,v)}
