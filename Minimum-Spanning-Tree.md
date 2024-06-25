@@ -72,3 +72,8 @@ MST-KRUSKAL(G,w)
             UNION(u,v) 
     return A
 ```
+
+* The first 3 lines initialize the set A to the empty set and create |V| trees, one containing each vertex.
+* The for loop examines edges in order of weight, from lowest to highest. The loop checks for each edge whether its endpoints belong to the same tree. If they do, the edge is discarded. Otherwise, the edge is added to A and the vertices of the two trees are merged.
+* Running time depends on the disjoint-set data structure implementation. Assume to use disjoint-set-forest with union-by-rank and path-compression since it is the asymptotically fastest implementation known.
+* Initializing the set is O(1), sort is O(E lg E). The for performs O(E) FIND-SET and UNION, along with |V| MAKE-SET, these take a total of O((V+E) + $\alpha$ * (V)). Since we assumed that G is connected, we have |E|>=|V|-1 and so the disjoint-set operation takes O(E $\alpha$ (V)). Moreover, since  $\alpha$ |V| == O (lg V) = O(lg E) the total running time is O (E lg E). Observing that |E| < $|V|^2$, we have lg |E| = O (lg V) => we can rewrite the running time as O (E lg V)
