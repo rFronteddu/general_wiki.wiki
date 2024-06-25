@@ -8,6 +8,7 @@
 * [Buy-Sell-Stock](https://github.com/rFronteddu/general_wiki/wiki/Example:-Best-Time-to-Buy-and-Sell-Stock)
 * [Contains Duplicate](https://github.com/rFronteddu/general_wiki/wiki/Example:-Contains-Duplicate)
 * [Product of Array Except Self](https://github.com/rFronteddu/general_wiki/wiki/Example:-Product-of-Array-Except-Self)
+* [Max Sub Array](https://github.com/rFronteddu/general_wiki/wiki/Example:-MaxSubArray)
 
 ## DP
 * [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
