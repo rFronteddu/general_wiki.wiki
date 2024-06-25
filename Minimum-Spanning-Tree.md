@@ -33,13 +33,28 @@ GenericMST(G, w)
 * An edge is a **light edge** crossing a cut if its weight is the minimum of any edge crossing the cut.
 * w is a real-valued weight function
 
+## Theorem
 Let G = (V,E) be a CUG with a weight function w defined on E. Let A be a subset of E that is included in some MST for G, let (S,V-S) be any cut of G that respects A, and let (u,v) be a light edge crossing (S,V-S). 
 * Then, edge (u,v) is safe for A.
+
+Proof:
+* (u,v) forms a cycle with the edges on the simple path p from u to v in T (where T is a minimum spanning tree that includes A). 
+* Since u and v are on opposite side of the cut, at least one edge in T lies on p from u to v in T. 
+* And since u and v are on opposite sides of the cut, at least one edge (x,y) in T lies on p and also crosses the cut and crosses the cut. 
+* (x,y) must not be in A because the cut respects A. 
+* (x,y) is on the unique simple path from u to v in T, removing (x,y) breaks T into two components. 
+* adding (u,v) reconnects them to form a new spanning tree T' = T - {(x,y)} U {(u,v)}
+* Since (u,v) is a light edge crossing the cut, and (x,y) also crosses this cut, w(u,v) <= w(x,y) => w(T') = w(T) - w(x,y) + w(u,v) <= w(T)
+* T is  MSP, so w(T') must be a MSP
+* A $\subseteq$ T' since  A $\subseteq$ T and (x,y) $\nin$ A, thus, A U {(u,v)} $\subseteq$ T'
+* Since T' is a MSP, (u,v) is safe for A
 
 This theorem gives us a better understanding of the GenericMST method. As the method proceeds, the set A is always acyclic; otherwise, a MST including A would contains a cycle, which is a contradiction. at any point in the execution, the graph $G_A$=(V,A) is a forest, and each of the connected components of $G_A$ is a tree. Moreover, any safe edge (u,v) for A connects distinct components of $G_A$ since A $\cup$ {(u,v)} must be acyclic.
 
 The while loop executes |V|-1 times because it finds one of the |V|-1 edges of a MST in each iteration. Initially, when A is empty, there are |V| trees in $G_A$, and each iteration reduces that number by 1. When the forest contains only a single tree, the method terminates.
 
+
+## Corollary
 Consider the following corollary:
 
 Let G=(V,E) be a CUG with a weight function w defined on E. Let A be a subset of E that is included in some MST for G, and let C = ($V_C$, $E_C$) be a connected component in the forest $G_A$=(V,A). 
