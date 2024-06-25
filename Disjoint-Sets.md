@@ -12,3 +12,19 @@ Since the sets are disjoint, each UNION operations educes the number of sets by 
 
 Note that the number of UNION operations is thus at most n-1 and that n $\le$ than m. Finally we assume that the n MAKE-SET are the first operations performed.
 
+### Connected Components
+```
+// build the graph of CCs
+connectedComponents(G)
+    for each vertex v in G.V
+        makeSet(v)
+    for each edge (u,v) in G.E
+        if findSet(u) != findSet(v)
+            union(u,v)
+
+// return true if two vertices are in the same CC
+sameComponent(u,v)
+    return findSet(u) == findSet(v)
+```
+
+## Linked List representation of disjoint sets
