@@ -1,8 +1,10 @@
-You have to find the longest bitonic sequence (longest sequence that first only increases then only decreases.
+You have to find the longest bitonic sequence (longest sequence of numbers that first only increases then only decreases).
 
 2 -1 4 3 5 -1 3 2
 
-* We use two arrays, one where we track the longest increasing sequence from left to right and one were we track the longest decreasing from right to left
+* We use two arrays, 
+  * one where we track the longest increasing sequence from left to right 
+  * one were we track the longest decreasing from right to left
 
 * Increasing 1 1 2 2 3 1 2 2
 * Decreasing 2 1 3 2 3 1 2 1
@@ -29,7 +31,7 @@ maxBitonic(x)
 
     maxL = 0
     for i = 0 to n-1
-        maxL = max(maxL, c[i] + c[i] - 1
+        maxL = max(maxL, c[i] + c[i] - 1)
 
     return maxL
 ```
