@@ -37,7 +37,8 @@ sameComponent(u,v)
 * Since the largest set has at most n elements, each member is updated at most lg n times over all the n UNION operations 
 * Total running time is then O(n lg n)
 * If we consider the previous algorithm, a set of m MAKJE-SET, UNION, and FIND-SET operations, n of which are MAKE-SET, takes O(m + n lg n)
-[code](https://github.com/rFronteddu/general_wiki/wiki/Graph:-Linked-List-Representation-of-a-disjoint%E2%80%90set)
+
+* [code](https://github.com/rFronteddu/general_wiki/wiki/Graph:-Linked-List-Representation-of-a-disjoint%E2%80%90set)
 
 
 ## Disjoing-set forests
