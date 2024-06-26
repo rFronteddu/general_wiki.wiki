@@ -62,12 +62,7 @@ public class KruskalsMST {
 
 	// Sort the edges in non-decreasing order 
 	// (increasing with repetition allowed) 
-	graphEdges.sort(new Comparator<Edge>() { 
-	    @Override public int compare(Edge o1, Edge o2) 
-	    { 
-	        return o1.weight - o2.weight; 
-	    } 
-	}); 
+	graphEdges.sort((e1, e2) -> { return e1.w - e2.w; })
 
 	kruskals(V, graphEdges); 
     } 
