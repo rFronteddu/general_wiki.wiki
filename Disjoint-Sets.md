@@ -28,6 +28,15 @@ sameComponent(u,v)
 ```
 
 ## Linked List representation of disjoint sets
+* If we always append the smaller list to the bigger one, we can get a worst case running time of O(m + n lg n).
+* Consider that each UNION unites two disjoint sets, and we perform at most n-1 UNIONs.
+* and that each time we append a set we must update the representative for each element of the appended list
+* Observe that since we always append the smaller to the bigger list, let's say x to y, the resulting set must have at least 2 elements,
+* In the worst case, we have to append this set to another, the resulting set will then have at least 4 elements and so on.
+* If we do this lg k times, the resulting set must have at least k members.
+* Since the largest set has at most n elements, each member is updated at most lg n times over all the n UNION operations 
+* Total running time is then O(n lg n)
+* If we consider the previous algorithm, a set of m MAKJE-SET, UNION, and FIND-SET operations, n of which are MAKE-SET, takes O(m + n lg n)
 
 ```
 class Node
@@ -59,7 +68,8 @@ class DisjointedSet
         if(node.representative == node) {
             return node;
         }
-        node.representative = findSet(node.representative); // path compression
+        // path compression
+        node.representative = findSet(node.representative); 
         return node.representative;
     }
 
