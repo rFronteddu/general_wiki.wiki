@@ -102,3 +102,11 @@ class DisjointedSet
 ```
 
 ## Disjoing-set forests
+In a faster implementation of disjoint sets, we represent sets by rooted trees, with each node containing one member and each tree representing one set. In a disjoint-set forest, each member points only to its parent. The root of each tree contains the representative and is its own parent.
+
+By introducing "union by rank" and "path compression", we can achieve an asymptotically optimal disjoint-set data structure.
+
+* The three disjoint-set operations are as follows:
+  * MAKE-SET simply creates a tree with just one node.
+  * FIND_SET follows a parent pointer until we find the root of the tree (the nodes visited on this simple path toward the root constitute the find path)
+  * UNION causes the root of one tree to point to the root of the other.
