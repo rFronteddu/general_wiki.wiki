@@ -110,3 +110,36 @@ By introducing "union by rank" and "path compression", we can achieve an asympto
   * MAKE-SET simply creates a tree with just one node.
   * FIND_SET follows a parent pointer until we find the root of the tree (the nodes visited on this simple path toward the root constitute the find path)
   * UNION causes the root of one tree to point to the root of the other.
+
+## Heuristics to improve the running time
+By using two heuristics, we can achieve running time that is almost linear in the total number of operations m.
+
+**Union by rank** is similar to the weighted-union heuristic we used in the linked-list representation. We do this by keeping track of the rank of each node in the tree, which is an upper bound on the height of the node. We then make the root with smaller rank point to the root with larger rank during UNIOn.
+
+**Path Compression** is used during FIND-SET to make each node on the find path point directly to the root (note that this does not change the rank).
+
+## Pseudocode for disjoint-set forests
+* x.rank is an upper bound on the height of x (number of edges in the longest simple path from a descendant leaf to x)
+
+```
+MAKE-SET(x)
+    x.p = x
+    x.rank = 0
+
+UNION(x,y)
+    LINK(FIND-SET(x), FIND-SET(y))
+
+LINK(x, y)
+    if x.rank > y.rank
+        y.p = x
+    else 
+        x.p = y
+        if x.rank == y.rank
+            y.rank = y.rank + 1
+
+FIND-SET(x)
+    if x != x.p
+        // path compression => all nodes point to the parent so we don't have to search for it
+        x.p = FIND-SET(x.p)
+    return x.p
+```
