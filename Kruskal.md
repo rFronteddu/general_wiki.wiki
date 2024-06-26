@@ -1,3 +1,22 @@
+## Pseudocode
+```
+MST-KRUSKAL(G,w)
+    A = {}
+    for each v in G.V
+        MAKE-SET(V)
+    sort G.E in nondecreasing order by weight w
+    
+    for each (u,v) in G.E, taken in nondecreasing order by weight
+        // check whether u,v belong to the same tree i.e. whether we would add a cycle
+        if FIND_SET(u) != FIND_SET(v) // FIND_SET returns a representative element from the set that contains u
+            add (u,v) to A
+            // UNION separates vertices into clusters to determine whether two vertices belong 
+            // to the same cluster and hence if adding an edge will produce a cycle
+            UNION(u,v) 
+    return A
+```
+
+## JAVA
 ```
 // Java program for Kruskal's algorithm 
 
