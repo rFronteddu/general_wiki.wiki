@@ -37,69 +37,8 @@ sameComponent(u,v)
 * Since the largest set has at most n elements, each member is updated at most lg n times over all the n UNION operations 
 * Total running time is then O(n lg n)
 * If we consider the previous algorithm, a set of m MAKJE-SET, UNION, and FIND-SET operations, n of which are MAKE-SET, takes O(m + n lg n)
+[code](https://github.com/rFronteddu/general_wiki/wiki/Graph:-Linked-List-Representation-of-a-disjoint%E2%80%90set)
 
-```
-class Node
-{
-    int data;
-    Node next;
-    Node representative;
-
-    public Node(int data) {
-        this.data = data;
-        this.next = null;
-        this.representative = this;
-    }
-}
-
-class DisjointedSet 
-{
-    private Map<Integer, Node> map = new HashMap<>();
-
-    public void makeSet(int data) {
-        map.put(data, new Node(data))
-    }
-
-    public int findSet(int data) {
-        return findSet(map.get(data)).data;
-    }
-
-    private Node findSet(Node node) {
-        if(node.representative == node) {
-            return node;
-        }
-        // path compression
-        node.representative = findSet(node.representative); 
-        return node.representative;
-    }
-
-    public void union(int data1, int data2) {
-        Node n1 = map.get(data1);
-        Node n2 = map.get(data2);
-
-        Node rep1 = findSet(node1);
-        Node rep2 = findSet(node2);
-
-        if(rep1 == rep2) {
-            return; // already in same set
-        }
-
-        // merge the two lists by attaching one to the other
-        Node tmp = rep1;
-        while (tmp.next != null) {
-            tmp = tmp.next;
-        }
-        tmp.next = rep2;
-
-        // update representatives for all the nodes in the merged list
-        tmp = rep2;
-        while (tmp != null) {
-            tmp.representative = rep1;
-            tmp = tmp.next;
-        }
-    }
-}
-```
 
 ## Disjoing-set forests
 In a faster implementation of disjoint sets, we represent sets by rooted trees, with each node containing one member and each tree representing one set. In a disjoint-set forest, each member points only to its parent. The root of each tree contains the representative and is its own parent.
