@@ -99,3 +99,43 @@ MST-KRUSKAL(G,w)
 * The for loop examines edges in order of weight, from lowest to highest. The loop checks for each edge whether its endpoints belong to the same tree. If they do, the edge is discarded. Otherwise, the edge is added to A and the vertices of the two trees are merged.
 * Running time depends on the disjoint-set data structure implementation. Assume to use disjoint-set-forest with union-by-rank and path-compression since it is the asymptotically fastest implementation known.
 * Initializing the set is O(1), sort is O(E lg E). The for performs O(E) FIND-SET and UNION, along with |V| MAKE-SET, these take a total of O((V+E) + $\alpha$ * (V)). Since we assumed that G is connected, we have |E|>=|V|-1 and so the disjoint-set operation takes O(E $\alpha$ (V)). Moreover, since  $\alpha$ |V| == O (lg V) = O(lg E) the total running time is O (E lg E). Observing that |E| < $|V|^2$, we have lg |E| = O (lg V) => we can rewrite the running time as O (E lg V)
+
+### Prim's
+* Prim's operates much like Dijkstra's algorithm for finding shortest paths in a graph.
+* Prim's algorithms has the property that the edges in A always form a single tree.
+* The tree starts from an arbitrary root vertex r and grows until the tree spans all the vertices in V.
+* Each step adds to A a light edge that connects A to an isolated vertex (one on which no edge of A is incident).
+* By the MST corollary this rule only adds edges safe for A
+* In order to implement Prim's efficiently we need a fast way to select an edge to add to the tree formed by the edges in A.
+* All vertices that are not in the tree reside in a min-priority queue Q based on a key attribute k,
+* k is the minimum weight of any edge connecting v to a vertex in the tree (inf if there is no such edge).
+* The algorithm implicitly maintains the set A from GenericMST as A = {(v, v.p) : v in V - {r} - Q}
+* Once Q is empty, A becomes the MST: A = {(v, v.p) : v in V - {r}}
+
+```
+MST-Prim(G, w, r) {
+    for u in G.V
+        u.k = max
+        u.p = nil
+    r.k = 0
+    Q = G.V
+    while Q not empty
+        u = ExtractMin(Q)
+        for v in G.Adj[u]
+            if v in Q and w(u,v) < v.k
+                v.p = u
+                v.k = w(u,v)
+}
+```
+
+* first we set the key to each v to max, except the root r, whose key is set to 0 so that it will be the first vertex processed. We also set the parent of each vertex to nil, and initialize the min priority queue Q tro contain all the vertices.
+* In the loop we maintain 3 invariants:
+  * A = {(v, v.p} : v in V - {r} - Q}
+  * The vertices already in A are those in V - Q
+  * For v in Q, if v.p != nil, then v.k < inf and v.k is the weight of a light edge (v,v.p) connecting v to some vertex already placed in the MST A.
+* Whenever we extract from Q, we get a vertex u in Q incident on a light edge that crosses the cut (V-Q, Q), which we add to the set V - Q of vertices in the tree, this adding (u, u.p) to A.
+* Running times depends on the implementation of the priority queue, if implemented as binary min heap, we can do the first 5 steps in O(V) (using build min heap), the body of the while executes |V| times and since extract-min takes O (lg V) the total RT for all calls to extract-min is O(v lg v)
+* The nested for executes O (E times) since the sum of the length of all adjacency lists is 2|E|. Within this loop, we can implement the test for membership in Q in constant time by keeping a bit for each vertex from Q. 
+* The last line includes a decrease key taking O(lg V)
+* The total RT is thus O(V lg V + E lg v) = O (E lg V), note that it is asymptotically the same of Kruskal 
+* RT can be improved through fibonacci heaps.
