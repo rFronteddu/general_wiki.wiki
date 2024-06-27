@@ -111,9 +111,9 @@ public class KruskalsMST {
     // Function to find parent of a set 
     private static int findSet(Subset[] subsets, int i) { 
         if (subsets[i].parent == i) 
-	    return subsets[i].parent; 
+	    return i; 
 
-	subsets[i].parent = findRoot(subsets, subsets[i].parent); 
+	subsets[i].parent = findSet (subsets, subsets[i].parent); 
 	return subsets[i].parent; 
     } 
 } 
