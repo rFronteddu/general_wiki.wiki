@@ -12,10 +12,16 @@ class Solution {
         double result = nums[0];
 
         for (int i = 1; i < nums.length; i++) {
-            double temp = maxP ;
-            maxP = Math.max(nums[i], Math.max(nums[i] * maxP , nums[i] * minP ));
-            minP = Math.min(nums[i], Math.min(nums[i] * temp, nums[i] * minP ));
-            result = Math.max(result, maxProduct);
+            if(nums[i] == 0 {
+                maxP = 0;
+                minP = 0;               
+                result = Math.max(result, 0);
+            } else {
+                double temp = maxP;
+                maxP = Math.max (nums[i], Math.max(nums[i] * maxP , nums[i] * minP));
+                minP = Math.min (nums[i], Math.min(nums[i] * temp, nums[i] * minP));
+                result = Math.max(result, maxProduct);
+            }
         }
 
         return (int)result;
