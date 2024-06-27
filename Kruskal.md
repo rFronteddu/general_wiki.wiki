@@ -36,23 +36,18 @@ public class KruskalsMST {
     } 
 
     // Starting point of program execution 
-    public static void main(String[] args) 
-    { 
-        int V = 4; 
-	List<Edge> graphEdges = new ArrayList<Edge>( 
-	List.of(new Edge(0, 1, 10), new Edge(0, 2, 6), new Edge(0, 3, 5), new Edge(1, 3, 15), new Edge(2, 3, 4))); 
-
-	// Sort the edges in non-decreasing order 
-	graphEdges.sort((e1, e2) -> { return e1.w - e2.w; })
+    public static void main(String[] args) { 
+        // ... init edges and vertices 
+        // List<Edge> graphEdges = ...
+        // int V = ...
 	kruskals(V, graphEdges); 
     } 
 
     // Function to find the MST 
-    private static void kruskals(int V, List<Edge> edges) 
-    { 
-        int j = 0; 
-	int noOfEdges = 0; 
- 
+    private static void kruskals(int V, List<Edge> edges) { 
+	// Sort the edges in non-decreasing order 
+	graphEdges.sort((e1, e2) -> { return e1.w - e2.w; })
+
 	Subset subsets[] = new Subset[V]; 
 	Edge results[] = new Edge[V]; 
 
@@ -61,6 +56,9 @@ public class KruskalsMST {
 	    subsets[i] = new Subset(i, 0); 
 	} 
 
+        int j = 0; 
+	int noOfEdges = 0;
+ 
 	// Number of edges to be taken is equal to V-1 
 	while (noOfEdges < V - 1) { 
             // Pick the smallest edge. And increment the index for next iteration 
@@ -78,21 +76,23 @@ public class KruskalsMST {
 	    j++; 
 	} 
 
-	// Print the contents of result[] to display the  built MST 
-	System.out.println("Following are the edges of the constructed MST:"); 
-	int minCost = 0; 
-	for (int i = 0; i < noOfEdges; i++) { 
-	    System.out.println(results[i].src + " -- "
-	        + results[i].dest + " == "
-		+ results[i].weight); 
-	    minCost += results[i].weight; 
-	} 
-        System.out.println("Total cost of MST: " + minCost); 
+        printResult (results, noOfEdges);
     } 
 
+
+    private static void printResult(Edge[] results, int noOfEdges) {
+	// Print the contents of result to display the  built MST 
+	System.out.println ("Following are the edges of the constructed MST:"); 
+	int minCost = 0; 
+	for (int i = 0; i < noOfEdges; i++) { 
+	    System.out.println (results[i].src + " -- "+ results[i].dest + " == "+ results[i].weight); 
+	    minCost += results[i].weight; 
+	} 
+        System.out.println ("Total cost of MST: " + minCost);  
+    }
+
     // Function to unite two disjoint sets 
-    private static void union(Subset[] subsets, int x, int y) 
-    { 
+    private static void union(Subset[] subsets, int x, int y) { 
         int rootX = findSet(subsets, x); 
 	int rootY = findSet(subsets, y); 
 
@@ -109,8 +109,7 @@ public class KruskalsMST {
     } 
 
     // Function to find parent of a set 
-    private static int findSet(Subset[] subsets, int i) 
-    { 
+    private static int findSet(Subset[] subsets, int i) { 
         if (subsets[i].parent == i) 
 	    return subsets[i].parent; 
 
