@@ -16,7 +16,8 @@
 * The connected components of an undirected graph are the equivalence classes of vertices under the is reachable from relation.
 * A undirected graph is connected if it has exactly one connected component.
 * The edges of a component are those that are incident on only the vertices of the component
-* A directed graph is strongly connected if every two vertices are reachable from each other.
-* The strongly connected components of as directed graph are the equivalence classes of vertices under the are mutually reachable relation.
-* A directed graph is strongly connected if it has only oine strongly connected component.
-* Two graphs are isomorphic if we can relabel the vertices of G to be vertices of G' maintaining the corresponding edges in G and G'.
+* A directed graph is **strongly connected** if every two vertices are reachable from each other.
+* The **strongly connected components** of as directed graph are the equivalence classes of vertices under the are mutually reachable relation.
+* A directed graph is **strongly connected** if it has only one strongly connected component.
+* **Two graphs are isomorphic** if we can relabel the vertices of G to be vertices of G' maintaining the corresponding edges in G and G'.
+* **A forest** is an undirected graph in which any two vertices are connected by at most one path. Equivalently, a forest is an undirected acyclic graph, all of whose connected components are trees; in other words, the graph consists of a disjoint union of trees.
