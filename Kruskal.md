@@ -79,17 +79,14 @@ public class KruskalsMST {
         printResult (results, noOfEdges);
     } 
 
+    // Function to find parent of a set 
+    private static int findSet(Subset[] subsets, int i) { 
+        if (subsets[i].parent == i) 
+	    return i; 
 
-    private static void printResult(Edge[] results, int noOfEdges) {
-	// Print the contents of result to display the  built MST 
-	System.out.println ("Following are the edges of the constructed MST:"); 
-	int minCost = 0; 
-	for (int i = 0; i < noOfEdges; i++) { 
-	    System.out.println (results[i].src + " -- "+ results[i].dest + " == "+ results[i].weight); 
-	    minCost += results[i].weight; 
-	} 
-        System.out.println ("Total cost of MST: " + minCost);  
-    }
+	subsets[i].parent = findSet (subsets, subsets[i].parent); 
+	return subsets[i].parent; 
+    } 
 
     // Function to unite two disjoint sets 
     private static void union(Subset[] subsets, int x, int y) { 
@@ -108,13 +105,15 @@ public class KruskalsMST {
 	} 
     } 
 
-    // Function to find parent of a set 
-    private static int findSet(Subset[] subsets, int i) { 
-        if (subsets[i].parent == i) 
-	    return i; 
-
-	subsets[i].parent = findSet (subsets, subsets[i].parent); 
-	return subsets[i].parent; 
-    } 
+    private static void printResult(Edge[] results, int noOfEdges) {
+	// Print the contents of result to display the  built MST 
+	System.out.println ("Following are the edges of the constructed MST:"); 
+	int minCost = 0; 
+	for (int i = 0; i < noOfEdges; i++) { 
+	    System.out.println (results[i].src + " -- "+ results[i].dest + " == "+ results[i].weight); 
+	    minCost += results[i].weight; 
+	} 
+        System.out.println ("Total cost of MST: " + minCost);  
+    }
 } 
 ```
