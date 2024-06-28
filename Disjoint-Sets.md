@@ -1,14 +1,20 @@
-Some applications involve grouping n distinct elements into a collection of disjoint sets. These application often need tro perform two operations in particular: finding the unique set that contains a given element and uniting two sets.
+* Some applications involve grouping n distinct elements into a collection of disjoint sets. 
+* These application often need to perform two operations in particular: 
+  * finding the unique set that contains a given element 
+  * uniting two sets.
 
 ## Disjoint-set operations
-A disjoint-set data structure maintains a collection &={ $S_1$, $S_2$, ..., $S_k$ } of disjoint dynamic sets. We identify each set by a representative, which is some member of the set. 
+A disjoint-set data structure maintains a collection &={ $S_1$, $S_2$, ..., $S_k$ } of disjoint dynamic sets. We identify each set by a representative, which is some member of the set. We may call the representative root.
 
 Letting x denote an object of the set, we wish to support the following operations:
-* MAKE_SET(x) creates a new set whose only member (and thus representative) is x. Since the sets are disjoint, we require that x not already in some other set.
+* MAKE_SET(x) creates a new set whose only member (and thus representative) is x. Since the sets are disjoint, we require that x is not already in some other set.
 * UNION(x, y) unites the dynamic sets that contain x and y, into a new set that is the union of these two. We assume that the two sets are disjoint prior to the operation. In practice, we often absorb the elements of one of the sets into the other set.
 * FIND_SET(x) returns a pointer to the representative of the (unique) set containing x.
 
-Since the sets are disjoint, each UNION operations educes the number of sets by one. We indicate with n the number of MAKE-SET, and with m the total number of MAKE-SET, UNION, and FIND-SET operations.
+Since the sets are disjoint, each UNION operations reduces the number of sets by one. 
+* We indicate 
+  * with n the number of MAKE-SET, 
+  * with m the total number of MAKE-SET, UNION, and FIND-SET operations.
 
 Note that the number of UNION operations is thus at most n-1 and that n $\le$ than m. Finally we assume that the n MAKE-SET are the first operations performed.
 
@@ -28,35 +34,33 @@ sameComponent(u,v)
 ```
 
 ## Linked List representation of disjoint sets
-* If we always append the smaller list to the bigger one, we can get a worst case running time of O(m + n lg n).
-* Consider that each UNION unites two disjoint sets, and we perform at most n-1 UNIONs.
-* and that each time we append a set we must update the representative for each element of the appended list
-* Observe that since we always append the smaller to the bigger list, let's say x to y, the resulting set must have at least 2 elements,
-* In the worst case, we have to append this set to another, the resulting set will then have at least 4 elements and so on.
-* If we do this lg k times, the resulting set must have at least k members.
-* Since the largest set has at most n elements, each member is updated at most lg n times over all the n UNION operations 
-* Total running time is then O(n lg n)
-* If we consider the previous algorithm, a set of m MAKJE-SET, UNION, and FIND-SET operations, n of which are MAKE-SET, takes O(m + n lg n)
+* If we append the smaller list to the bigger one, we can get a worst case running time of O(m + n lg n).
+  * Consider that each UNION unites two disjoint sets, and we perform at most n-1 UNIONs.
+  * Consider that each time we append a set we must update the representative for each element of the appended list
+  * Observe that since we always append the smaller to the bigger list, let's say x to y, the resulting set must have at least 2 elements. In the worst case, we have to append this set to another, the resulting set will then have at least 4 elements and so on.
+  * If we do this lg k times, the resulting set must have at least k members.
+  * Since the largest set has at most n elements, each member is updated at most lg n times over all the n UNION operations 
+  * Total running time is then O(n lg n)
+* If we consider the previous algorithm, a set of m MAKJE-SET, UNION, and FIND-SET operations, n of which are MAKE-SET, takes **O(m + n lg n)**
 
 * [code](https://github.com/rFronteddu/general_wiki/wiki/Graph:-Linked-List-Representation-of-a-disjoint%E2%80%90set)
 
-
 ## Disjoing-set forests
-In a faster implementation of disjoint sets, we represent sets by rooted trees, with each node containing one member and each tree representing one set. In a disjoint-set forest, each member points only to its parent. The root of each tree contains the representative and is its own parent.
+* In a faster implementation of disjoint sets, we represent sets by rooted trees, with each node containing one member and each tree representing one set. * In a disjoint-set forest, each member points only to its parent. The root of each tree contains the representative and is its own parent.
 
-By introducing "union by rank" and "path compression", we can achieve an asymptotically optimal disjoint-set data structure.
+By introducing **"union by rank"** and **"path compression"**, we can achieve an asymptotically optimal disjoint-set data structure.
 
 * The three disjoint-set operations are as follows:
-  * MAKE-SET simply creates a tree with just one node.
-  * FIND_SET follows a parent pointer until we find the root of the tree (the nodes visited on this simple path toward the root constitute the find path)
-  * UNION causes the root of one tree to point to the root of the other.
+  * **MAKE-SET** simply creates a tree with just one node.
+  * **FIND_SET** follows a parent pointer until we find the root of the tree 
+    * The nodes visited on this simple path toward the root constitute the find path
+  * **UNION** causes the root of one tree to point to the root of the other.
 
 ## Heuristics to improve the running time
 By using two heuristics, we can achieve running time that is almost linear in the total number of operations m.
 
-**Union by rank** is similar to the weighted-union heuristic we used in the linked-list representation. We do this by keeping track of the rank of each node in the tree, which is an upper bound on the height of the node. We then make the root with smaller rank point to the root with larger rank during UNIOn.
-
-**Path Compression** is used during FIND-SET to make each node on the find path point directly to the root (note that this does not change the rank).
+* **Union by rank** is similar to the weighted-union heuristic we used in the linked-list representation. We do this by keeping track of the rank of each node in the tree, which is an upper bound on the height of the node. We then make the root with smaller rank point to the root with larger rank during UNION (we increase by one the larger rank).
+* **Path Compression** is used during FIND-SET to make each node on the find path point directly to the root (without changing the rank).
 
 ## Pseudocode for disjoint-set forests
 * x.rank is an upper bound on the height of x (number of edges in the longest simple path from a descendant leaf to x)
