@@ -1,21 +1,21 @@
-We can model the problem of optimally wiring together the pins of several electrical components using a connected, undirected graph G = (V,E), where V is the set of pins, E is the set of possible interconnections, and for each edge (u,v) $\in$ E, we have a weight w(u,v) specifying the cost (amount of wire needed) to connect u and v. We then wish to find an acyclic subset T $\subseteq$ E that connects all of the vertices and whose total weight
+We can model the problem of optimally wiring together the pins of several electrical components using a **connected, undirected graph** G = (V,E), where V is the set of pins, E is the set of possible interconnections, and for each edge (u,v) $\in$ E, we have a weight w(u,v) specifying the cost (amount of wire needed) to connect u and v. We then **wish to find an acyclic subset T $\subseteq$ E** that connects all of the vertices and whose total weight
 
 $$
 w(T) = \sum_{(u,v) \in T} w(u,v)
 $$
 
-is minimized. Since T is acyclic and connects all of the vertices, it must form a tree (called spanning tree since it spans the graph G). The problem of determining T is called the minimum-spanning-tree problem.
+is minimized. Since T is acyclic and connects all of the vertices, it must form a tree (called spanning tree since it spans the graph G). **The problem of determining T is called the minimum-spanning-tree problem**.
 
-Two famous algorithm to solve this problem are Krushkal's algorithm and Prim's algorithm.
+Two famous algorithm to solve this problem are **Krushkal's algorithm and Prim's** algorithm.
 
 ## Growing a minimum spanning tree
-Assume a CUG (connected, undirected graph) G = (V,E) with a weight function w:E->R, and we wish to find a MST for G. A generic algorithm can use a greedy strategy to grow the MST one edge at a time. The generic method manages a set of edges A, maintaining the following loop invariant:
+Assume a **CUG** (connected, undirected graph) G = (V,E) with a weight function w:E->R, and we wish to find a MST for G. A generic algorithm can use a greedy strategy to grow the MST one edge at a time. The generic method manages a set of edges A, maintaining the following loop invariant:
 
 ```
 Prior to each iteration, A is a subset of some minimum spanning tree.
 ```
 
-At each step, we determine an edge (u,v) that we can add to A without violating this invariant, in the sense that A $\cup$ {(u,v)} is also a subset of a minimum spanning tree. We call such an edge **a safe edge for A**.
+At each step, we determine an edge (u,v) that we can add to A without violating this invariant, in the sense that A $\cup$ {(u,v)} is also a subset of a MST. We call such an edge **a safe edge for A**.
 
 ```
 GenericMST(G, w)
@@ -46,19 +46,18 @@ Proof:
 * (u,v) forms a cycle with the edges on the unique simple path p from u to v in T. 
 * Since u and v are on opposite side of the cut, at least one edge in T lies on p from u to v. 
 * Since u and v are on opposite sides of the cut, at least one edge (x,y) in T lies on p and also crosses the cut. 
-* (x,y) must not be in A because the cut respects A. 
-* (x,y) is on p from u to v in T so removing (x,y) breaks T into two components. 
+  * (x,y) must not be in A because the cut respects A. 
+  * (x,y) is on p from u to v in T so removing (x,y) breaks T into two components. 
 * adding (u,v) reconnects them to form a new spanning tree T' = T - {(x,y)} U {(u,v)}
 * Since (u,v) is a light edge crossing the cut, and (x,y) also crosses this cut
   * w(u,v) <= w(x,y) => w(T') = w(T) - w(x,y) + w(u,v) <= w(T)
-* T is  MST, so w(T') must be a MST
+* T is MST, so w(T') must be a MST
 * A $\subseteq$ T' since  A $\subseteq$ T and (x,y) $\notin$ A, thus, A U {(u,v)} $\subseteq$ T'
 * Since T' is a MSP, (u,v) is safe for A
 
 This theorem gives us a better understanding of the GenericMST method. As the method proceeds, the set A is always acyclic; otherwise, a MST including A would contains a cycle, which is a contradiction. at any point in the execution, the graph $G_A$=(V,A) is a forest, and each of the connected components of $G_A$ is a tree. Moreover, any safe edge (u,v) for A connects distinct components of $G_A$ since A $\cup$ {(u,v)} must be acyclic.
 
 The while loop executes |V|-1 times because it finds one of the |V|-1 edges of a MST in each iteration. Initially, when A is empty, there are |V| trees in $G_A$, and each iteration reduces that number by 1. When the forest contains only a single tree, the method terminates.
-
 
 ## Corollary
 Consider the following corollary:
@@ -70,13 +69,16 @@ Consider the following corollary:
 Note that since the cut respects A, and (u,v) is a light edge for this cut, (u,v) must be safe for A.
 
 ## Kruskal and Prim
-* In Kruskal's algorithm, the set A is a forest whose vertices are all those of the given graph. The safe edge added to A is always a least-weight edge in the graph that connects two distinct components.
-* In Prim's algorithm, the set A forms a single tree. The safe edge added to A is always a least-weight edge connecting the tree to a vertex not in the tree.
+* In Kruskal's algorithm, the set A is a forest whose vertices are all those of the given graph. 
+* The safe edge added to A is always a least-weight edge in the graph that connects two distinct components.
+* In Prim's algorithm, the set A forms a single tree. 
+* The safe edge added to A is always a least-weight edge connecting the tree to a vertex not in the tree.
 
 ### Kruskal
 * [Kruskal](https://github.com/rFronteddu/general_wiki/wiki/Kruskal) finds a safe edge to add to the growing forest by finding, of all the edges that connect any two trees in the forest, an edge (u,v) of least weight.
 
-Let $C_1$ and $C_2$ denote the two trees that are connected by (u,v). Since (u,v) must be a light edge connecting $C_1$ to some other tree, from the previous corollary we have that this edge is a safe for $C_1$.
+Let $C_1$ and $C_2$ denote the two trees that are connected by (u,v). 
+* Since (u,v) must be a light edge connecting $C_1$ to some other tree, from the previous corollary we have that this edge is a safe for $C_1$.
 
 ```
 MST-KRUSKAL(G,w)
@@ -96,9 +98,19 @@ MST-KRUSKAL(G,w)
 ```
 
 * The first 3 lines initialize the set A to the empty set and create |V| trees, one containing each vertex.
-* The for loop examines edges in order of weight, from lowest to highest. The loop checks for each edge whether its endpoints belong to the same tree. If they do, the edge is discarded. Otherwise, the edge is added to A and the vertices of the two trees are merged.
-* Running time depends on the disjoint-set data structure implementation. Assume to use disjoint-set-forest with union-by-rank and path-compression since it is the asymptotically fastest implementation known.
-* Initializing the set is O(1), sort is O(E lg E). The for performs O(E) FIND-SET and UNION, along with |V| MAKE-SET, these take a total of O((V+E) + $\alpha$ * (V)). Since we assumed that G is connected, we have |E|>=|V|-1 and so the disjoint-set operation takes O(E $\alpha$ (V)). Moreover, since  $\alpha$ |V| == O (lg V) = O(lg E) the total running time is O (E lg E). Observing that |E| < $|V|^2$, we have lg |E| = O (lg V) => we can rewrite the running time as O (E lg V)
+* The for loop examines edges in order of weight, from lowest to highest. 
+* The loop checks for each edge whether its endpoints belong to the same tree. 
+  * If they do, the edge is discarded. 
+  * Otherwise, the edge is added to A and the vertices of the two trees are merged.
+* Running time depends on the disjoint-set data structure implementation. 
+  * Assume to use disjoint-set-forest with union-by-rank and path-compression since it is the asymptotically fastest implementation known.
+    * Initializing the set is O(1), 
+    * sort is O(E lg E). 
+    * The for performs O(E) FIND-SET and UNION, along with |V| MAKE-SET, these take a total of O((V+E) + $\alpha$ * (V)). 
+    * Since we assumed that G is connected, we have |E|>=|V|-1 and so the disjoint-set operation takes O(E $\alpha$ (V)). 
+    * Moreover, since  $\alpha$ |V| == O (lg V) = O(lg E) the total running time is O (E lg E). 
+    * Observing that |E| < $|V|^2$, we have lg |E| = O (lg V) 
+    * => we can rewrite the running time as O (E lg V)
 
 ### Prim's
 * Prim's operates much like Dijkstra's algorithm for finding shortest paths in a graph.
