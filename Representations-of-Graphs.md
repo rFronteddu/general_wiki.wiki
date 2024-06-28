@@ -7,8 +7,8 @@ Because the adjacency-list representation provides a compact way to represent sp
 ## Adjacency-list representation
 The adjacency-list representation of a graph G = (V,E) consists of an array Adj of |V| lists, one for each vertex in V. for each u in V, the adjacency list Adj[u] contains all the vertices v such that there is an edge (u,v) in E. That is, Adj[u] consists of all the vertices adjacent to u in G (or pointers to that vertices).
 
-* If G is a directed graph, the sum of the lengths of all the adjacency lists is |E|, since an edge of the form (u,v) is represented by having v appear in Adj[u].
-* If G is an undirected graph, the sum of the length of all the adjacency lists is 2|E|, since if (u,v) is an undirected edge, then u appears in v's adjacency list and vice versa.
+* If G is a **directed graph**, the sum of the lengths of all the adjacency lists is |E|, since an edge of the form (u,v) is represented by having v appear in Adj[u].
+* If G is an **undirected graph**, the sum of the length of all the adjacency lists is 2|E|, since if (u,v) is an undirected edge, then u appears in v's adjacency list and vice versa.
 
 The adjacency list is quite robust in that we can modify it to support many graph variants (such as weighted graphs, that is, graphs for which each edge has an associated weight)
 
