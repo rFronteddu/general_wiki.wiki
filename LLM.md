@@ -1,1 +1,1 @@
-* Temperature: Controls how consistent are the model answers to the same prompt.
+* Temperature: Controls how consistent are the model answers to the same prompt (more temperature brings in more randomness in the responses).
