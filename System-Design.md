@@ -1,6 +1,6 @@
 ## Approach
-1. Requirements Clarifications
-  * Design questions are often open-ended and they don't have ONE correct answer, that's why clarifying ambiguities early is critical.
+1. **Requirements Clarifications**
+  - Design questions are often open-ended and they don't have ONE correct answer, that's why clarifying ambiguities early is critical.
 2. System Interface Definition
   * By defining what APIs are expected from the system, we establish a contract for the system and we gain visibility in how to satisfy the requirements.
 3. Back-of-the-envelope estimation
