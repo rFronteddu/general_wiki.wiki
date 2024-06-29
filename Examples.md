@@ -12,6 +12,7 @@
 * [Maximum Product Subarray](https://github.com/rFronteddu/general_wiki/wiki/Example:-Maximum-Product-Subarray)
 * [Find minimum in rotated sorted array](https://github.com/rFronteddu/general_wiki/wiki/Example:-Find-minimum-in-rotated-sorted-array)
 * [Search in rotated sorted array](https://github.com/rFronteddu/general_wiki/wiki/Example:-Search-In-Rotated-Sorted-Array)
+* [3SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-3-SUM)
 
 ## DP
 * [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
