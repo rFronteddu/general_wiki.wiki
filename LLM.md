@@ -1,1 +1,1 @@
----
+* Temperature: Controls how consistent are the model answers to the same prompt.
