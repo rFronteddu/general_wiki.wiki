@@ -16,3 +16,17 @@ Capability of a system to process or a network to grow and manage increased dema
     * scaling may bring downtimes
 
 ### Reliability
+Reliability is the probability a system will fail in a given period. A distributed system is considered reliable if it keeps delivering its services even when one or several of its software or hardware components fail.
+
+### Availability
+Availability is the time a system remains operational to perform its required function in a specific period. Reliability is availability over time considering the full range of possible conditions that can occur.
+
+If a system is reliable, it is available. However, an available system is not necessary reliable. It is possible to achieve high availability even with an unreliable product by minimizing repair time and ensuring that spares are always available when they are needed.
+
+### Efficiency
+Two standard measures of efficiency are response time (or latency, time to get the first item) and throughput (number of items delivered per time unit)
+
+### Serviceability or Manageability
+How easy it is to operate and maintain the system. It describes the simplicity and speed with which a system can be repaired or maintained. How easy is to design and fix problems, making updates and so on.
+
+## Load Balancing
