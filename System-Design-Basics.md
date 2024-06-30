@@ -28,5 +28,3 @@ Two standard measures of efficiency are response time (or latency, time to get t
 
 ### Serviceability or Manageability
 How easy it is to operate and maintain the system. It describes the simplicity and speed with which a system can be repaired or maintained. How easy is to design and fix problems, making updates and so on.
-
-## Load Balancing
