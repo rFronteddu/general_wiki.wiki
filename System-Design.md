@@ -3,3 +3,4 @@
 * [Load Balancing](https://github.com/rFronteddu/general_wiki/wiki/Load-Balancing)
 * [Caching](https://github.com/rFronteddu/general_wiki/wiki/Caching)
 * [Sharding](https://github.com/rFronteddu/general_wiki/wiki/Sharding)
+* [Indexing](https://github.com/rFronteddu/general_wiki/wiki/Indexing)
