@@ -26,6 +26,6 @@ Cache is a limited resource. It is necessary to have eviction policies in place:
 1. **FIFO**: Evict first block accessed first, without regard to how often or how many times it was accessed before.
 2. **LIFO**: Evicts the block accessed most recently without any regard.
 3. **Least Recently Used (LRU)**: Discard the least recently used items first.
-4. Most Recently Used (MRU): Discard the most recently used item first
-5. Lease Frequently Used (LFU): Counts how often an item is needed, evict those used least first.
-6. Random Replacement: Randomly select candidates to evict.
+4. **Most Recently Used** (MRU): Discard the most recently used item first
+5. **Least Frequently Used** (LFU): Counts how often an item is needed, evict those used least first.
+6. **Random Replacement:** Randomly select candidates to evict.
