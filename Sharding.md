@@ -11,4 +11,6 @@ Sharding or Data Partitioning is a technique to break up a big databse into many
 * Directory based Partitioning: Loosely coupled approach to work around previous issues. We query a directory that holds the mapping between each tuple key to its DB server. We can perform tasks like adding servers to the DB pool or changing our partitioning scheme without having an impact on the application.
 
 ### Partitioning Criteria
-* Key or Hash-Based Paritioning
+* **Key or Hash-Based**: Apply a hash function to some key attributes of the entity we are storing; this yields the partition number. This approach must ensure a uniform allocation of data among servers. If the servers number may change, consider using Consistent Hashing.
+* **List Partitioning**: Each partition is assigned a list of values, whenever we insert a new record, we add to the partition that contains the corresponding key (for example store data from Italy in the Italian partition).
+* **Composite partition**: Combine any partitioning scheme to devise new ones.
