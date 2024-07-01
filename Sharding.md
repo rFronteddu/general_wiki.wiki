@@ -1,11 +1,12 @@
-Sharding or Data Partitioning is a technique to break up a big databse into many smaller parts. After a certain point, it is cheaper and more feasible to scale horizontally by adding more machines than to grow vertically by adding beefier servers.
+Sharding or Data Partitioning is a technique to break up a big DB into many smaller parts. After a certain point, it is cheaper and more feasible to scale horizontally by adding more machines than to grow vertically by adding beefier servers.
+
+* [Common Sharding Problems](https://github.com/rFronteddu/general_wiki/wiki/Common-Sharding-Problems)
+
 
 ## Partitioning Methods
 ### Horizontal Partitioning
 * Put different rows into different tables. For example, things that start with A go in one place, things that start with b in another etc. Another example is range based partitioning where entries with a zip smaller than 10000 go one place and bigger in another.
 * The sharding value has to be chosen carefully otherwise the partitioning leads to unbalanced servers (zip would be unbalanced for example because highly dense places would have more entries than lowly populated areas).
-
-* [Common Sharding Problems](https://github.com/rFronteddu/general_wiki/wiki/Common-Sharding-Problems)
 
 ### Vertical Partitioning
 * Divide data based on a feature. For example, data related to users in one place, friends in another and so on.
