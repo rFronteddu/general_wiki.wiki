@@ -16,6 +16,7 @@
 * **A path is simple** if all vertices in the path are distinct.
 * **A undirected graph path is simple** if it contains no simple cycle (all vertices in the path are different excluding the starting and ending)
 * **An undirected graph is connected** if every vertex is reachable from all other vertices
+* A **component** is a connected subgraph of an undirected graph that is not part of a larger connected subgraph.
 * **The connected components of an undirected graph** are the equivalence classes of vertices under the "is reachable from" relation.
 * **A undirected graph is connected** if it has exactly one connected component.
 * **The edges of a component** are those that are incident on only the vertices of the component
