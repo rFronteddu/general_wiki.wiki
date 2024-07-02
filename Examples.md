@@ -15,6 +15,8 @@
 * [3SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-3-SUM)
 * [Water Container](https://github.com/rFronteddu/general_wiki/wiki/Example:-Container-With-Most-Water)
 
+## Bitwise
+* ()[]
 ## Binary Search
 * [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
 
