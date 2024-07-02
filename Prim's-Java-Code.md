@@ -17,6 +17,7 @@ class Edge implements Comparable<Edge> {
 
 public class Prims 
 {
+    // g is the adjacency matrix
     public primMST(int[][] g) {
         int n = g.length;
         boolean[] inMST = new boolean[n];
@@ -36,15 +37,15 @@ public class Prims
         key[0].weight = 0;
         pq.add(new Edge(0,0));
 
-        while(!pq.isEmpty()) {
-            int u = pw.poll().v;
+        while (!pq.isEmpty()) {
+            int u = pq.poll().v;
             inMST[u] = true;
 
-            for(int v = 0; v<n; v++) {
-                if(g[u][v] != 0 && !inMST[v] && graph[u][v] < k[v].w) {
-                    pq.remove(key[v]);
+            for (int v = 0; v < n; v++) {
+                if (g[u][v] != 0 && !inMST[v] && graph[u][v] < k[v].w) {
+                    pq.remove (key[v]);
                     key[v].w = graph[u][v];
-                    pw.add(key[v]);
+                    pw.add (key[v]);
                     parent[v] = u;
                 }
             }
@@ -53,7 +54,10 @@ public class Prims
     }
 
     public void printMST(int[] parent, int[][] g) {
-        
+        System.out.println("Edge \tweight");
+        for (int i = 1; i < g.length; i++) {
+            System.out.println (parent[i] + " - " + i + "\t" + g[i][parent[i]);
+        }
     }
 }
 ```
