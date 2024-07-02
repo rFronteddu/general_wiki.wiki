@@ -1,11 +1,12 @@
 ## Bitwise Operators:
+```
 * & (bitwise AND)
 * | (bitwise OR)
 * ^ (bitwise XOR 1 if different)
 * << (left shift)
 * >> (right shift)
 * ~ (bitwise NOT)
-
+```
 ## Interesting facts:
 * If there is no carry involved, OR is the sum of two numbers, otherwise you need to add the bitwise and of the two numbers
   * a | b gives a preliminary sum ignoring carry bits
