@@ -140,6 +140,9 @@ MST-Prim(G, w, r) {
 }
 ```
 
+* [Prim's java implementation](https://github.com/rFronteddu/general_wiki/wiki/Prim's-Java-Code)
+
+
 * first we set the key to each v to max, except the root r, whose key is set to 0 so that it will be the first vertex processed. We also set the parent of each vertex to nil, and initialize the min priority queue Q tro contain all the vertices.
 * In the loop we maintain 3 invariants:
   * A = {(v, v.p} : v in V - {r} - Q}
