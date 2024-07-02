@@ -4,9 +4,11 @@ Sharding or Data Partitioning is a technique to break up a big DB into many smal
 
 ## Partitioning Methods
 ### Horizontal Partitioning
-Horizontal partitioning, also known as sharding or row partitioning, is a technique that splits a database table into multiple smaller tables, or partitions, based on a partition key. Each partition contains a subset of the original table's rows, but all columns are preserved. For example, a sales table could be partitioned by month, with each partition containing sales records for a specific month. 
+* Also known as sharding or row partitioning, splits a db table into multiple smaller tables, or partitions, based on a partition key. 
+* Each partition contains a subset of the original table's rows, but all columns are preserved. 
+* For example, a sales table could be partitioned by month, with each partition containing sales records for a specific month. 
 
-Horizontal partitioning is often used to improve database performance, scalability, and manageability. It can be useful for handling large volumes of data with many rows, and can offer several advantages, such as:
+It can be useful for handling large volumes of data with many rows, and can offer several advantages, such as:
 * Faster queries: Reduced data size means queries can be faster
 * Higher availability and scalability: Data distribution can improve availability and scalability 
 
@@ -19,10 +21,11 @@ However, horizontal partitioning can also have some drawbacks, such as:
 Horizontal partitioning is different from vertical partitioning, which divides data based on columns, and hybrid partitioning, which combines both horizontal and vertical partitioning.
 
 ### Vertical Partitioning
-Vertical partitioning is a database design technique that splits a table into smaller tables based on columns, rather than rows. Each subset, or partition, contains a different set of columns, which can improve data storage and retrieval efficiency. Vertical partitioning can also help reduce the amount of data that needs to be read from disk, improve query performance, and reduce contention for table locks. 
-
-Vertical partitioning is also known as column partitioning. It can be used even when a table has already been normalized, which also involves splitting columns across tables. 
-
+* Also known as column partitioning
+* Splits a table into smaller tables based on columns, rather than rows.
+* Each partition contains a different set of columns, which can improve data storage and retrieval efficiency. 
+* reduce the amount of data that needs to be read from disk, improve query performance, and reduce contention for table locks. 
+* It can be used even when a table has already been normalized, which also involves splitting columns across tables. 
 * Hard to scale if one of the features scales more than another.
 
 ### Directory Based Partitioning
