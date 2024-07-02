@@ -12,4 +12,5 @@ Core
 * [Search Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Search-Algorithms)
 * [Dynamic Programming](https://github.com/rFronteddu/general_wiki/wiki/Dynamic-Programming)
 * [Graphs](https://github.com/rFronteddu/general_wiki/wiki/Graphs)
+* [Bit Manipulation](https://github.com/rFronteddu/general_wiki/wiki/Bit-Manipulation)
 * [Examples](https://github.com/rFronteddu/ds_wiki/wiki/Examples)
