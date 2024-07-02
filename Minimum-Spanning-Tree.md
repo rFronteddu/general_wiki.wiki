@@ -1,4 +1,4 @@
-We can model the problem of optimally wiring together the pins of several electrical components using a **connected, undirected graph** G = (V,E), where V is the set of pins, E is the set of possible interconnections, and for each edge (u,v) $\in$ E, we have a weight w(u,v) specifying the cost (amount of wire needed) to connect u and v. We then **wish to find an acyclic subset T $\subseteq$ E** that connects all of the vertices and whose total weight
+We can model the problem of optimally wiring together the pins of several electrical components using a **connected (a connected graph is a graph where every pair of vertices are connected by a path of distinct edges), undirected (edges have no direction) graph** G = (V,E), where V is the set of pins, E is the set of possible interconnections, and for each edge (u,v) $\in$ E, we have a weight w(u,v) specifying the cost (amount of wire needed) to connect u and v. We then **wish to find an acyclic subset T $\subseteq$ E** that connects all of the vertices and whose total weight
 
 $$
 w(T) = \sum_{(u,v) \in T} w(u,v)
@@ -47,7 +47,7 @@ Proof:
 * Since u and v are on opposite side of the cut, at least one edge in T lies on p from u to v. 
 * Since u and v are on opposite sides of the cut, at least one edge (x,y) in T lies on p and also crosses the cut. 
   * (x,y) must not be in A because the cut respects A. 
-  * (x,y) is on p from u to v in T so removing (x,y) breaks T into two components. 
+  * (x,y) is on p from u to v in T so removing (x,y) breaks T into two components (a connected subgraph of an undirected graph that is not part of a larger connected subgraph). 
 * adding (u,v) reconnects them to form a new spanning tree T' = T - {(x,y)} U {(u,v)}
 * Since (u,v) is a light edge crossing the cut, and (x,y) also crosses this cut
   * w(u,v) <= w(x,y) => w(T') = w(T) - w(x,y) + w(u,v) <= w(T)
