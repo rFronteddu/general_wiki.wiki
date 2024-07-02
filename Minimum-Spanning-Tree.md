@@ -119,35 +119,35 @@ MST-KRUSKAL(G,w)
 * Each step adds to A a light edge that connects A to an isolated vertex (one on which no edge of A is incident).
 * By the MST corollary this rule only adds edges safe for A
 * In order to implement Prim's efficiently we need a fast way to select an edge to add to the tree formed by the edges in A.
-* All vertices that are not in the tree reside in a min-priority queue Q based on a key attribute k,
-* k is the minimum weight of any edge connecting v to a vertex in the tree (inf if there is no such edge).
+* All vertices that are not in the tree reside in a min-priority queue Q based on a key attribute w,
+  * w is the minimum weight of any edge connecting v to a vertex in the tree (inf if there is no such edge).
 * The algorithm implicitly maintains the set A from GenericMST as A = {(v, v.p) : v in V - {r} - Q}
 * Once Q is empty, A becomes the MST: A = {(v, v.p) : v in V - {r}}
 
 ```
 MST-Prim(G, w, r) {
     for u in G.V
-        u.k = max
+        u.w = max
         u.p = nil
-    r.k = 0
+    r.w = 0
     Q = G.V
     while Q not empty
         u = ExtractMin(Q)
         for v in G.Adj[u]
-            if v in Q and w(u,v) < v.k
+            if v in Q and w(u,v) < v.w
                 v.p = u
-                v.k = w(u,v)
+                v.w = w(u,v)
 }
 ```
 
 * [Prim's java implementation](https://github.com/rFronteddu/general_wiki/wiki/Prim's-Java-Code)
 
-
-* first we set the key to each v to max, except the root r, whose key is set to 0 so that it will be the first vertex processed. We also set the parent of each vertex to nil, and initialize the min priority queue Q tro contain all the vertices.
+* first we set the key to each v to max, except the root r, whose key is set to 0 so that it will be the first vertex processed. 
+* We also set the parent of each vertex to nil, and initialize the min priority queue Q to contain all the vertices.
 * In the loop we maintain 3 invariants:
   * A = {(v, v.p} : v in V - {r} - Q}
   * The vertices already in A are those in V - Q
-  * For v in Q, if v.p != nil, then v.k < inf and v.k is the weight of a light edge (v,v.p) connecting v to some vertex already placed in the MST A.
+  * For v in Q, if v.p != nil, then v.w < inf and v.w is the weight of a light edge (v,v.p) connecting v to some vertex already placed in the MST A.
 * Whenever we extract from Q, we get a vertex u in Q incident on a light edge that crosses the cut (V-Q, Q), which we add to the set V - Q of vertices in the tree, this adding (u, u.p) to A.
 * Running times depends on the implementation of the priority queue, if implemented as binary min heap, we can do the first 5 steps in O(V) (using build min heap), the body of the while executes |V| times and since extract-min takes O (lg V) the total RT for all calls to extract-min is O(v lg v)
 * The nested for executes O (E times) since the sum of the length of all adjacency lists is 2|E|. Within this loop, we can implement the test for membership in Q in constant time by keeping a bit for each vertex from Q. 
