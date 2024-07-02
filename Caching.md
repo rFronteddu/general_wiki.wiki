@@ -19,7 +19,7 @@
 Cache must be kept coherent with the source of truth (e.g., db). This process is known as cache invalidation. There are three main schemes that are used:
 * **Write-through cache**: write data into the cache and corresponding db at the same time. Strong guarantees (minimizes data loss, and ensure consistency) but higher latency since the data has to be written at least two times before returning success to the client.
 * **Write-around cache**: Data is written directly to permanent storage, bypassing the cache. Cache will not be stressed by write requests for data that is not accessed but the first read of data will cause a cache miss to populate the cache.
-* **Write-back cache**: Write to cache alone and return success to the client. Write to permanent storage is done after a specified interval or under certain conditions. Lower latency, higher throughput for write-intensive applications. Increased rink of data loss.
+* **Write-back cache**: Write to cache alone and return success to the client. Write to permanent storage is done after a specified interval or under certain conditions. Lower latency, higher throughput for write-intensive applications. Increased risk of data loss.
 
 ## Cache Eviction Policies
 Cache is a limited resource. It is necessary to have eviction policies in place:
