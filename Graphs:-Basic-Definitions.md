@@ -1,5 +1,9 @@
-* A *Directed Graph** G is a pair (V,E) where V is a finite set and E is a binary relation on V. Edges are represented by arrows.
-* An *Undirected Graph* E consists of unordered pairs of vertices, rather than ordered pair. 
+* A **Directed Graph** G is a pair (V,E) where V is a finite set and E is a binary relation on V. Edges are represented by arrows.
+  * edges have directions
+
+* An **Undirected Graph** E consists of unordered pairs of vertices, rather than ordered pair. 
+  * edges have no directions
+
 * In undirected graphs, self-loops are forbidden.
 * If (u,v) is an edge in a directed graph, 
   * (u,v) is incident from or leaves u 
