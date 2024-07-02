@@ -39,6 +39,10 @@ However, there are also some challenges to consider, such as:
 * Reverting to unsharded architecture: Once a database has been sharded, it can be difficult and expensive to return it to its unsharded state. This is because backups made before sharding won't include data written after partitioning. 
 
 ## Partitioning Criteria
-* **Key or Hash-Based**: Apply a hash function to some key attributes of the entity we are storing; this yields the partition number. This approach must ensure a uniform allocation of data among servers. If the servers number may change, consider using Consistent Hashing.
-* **List Partitioning**: Each partition is assigned a list of values, whenever we insert a new record, we add to the partition that contains the corresponding key (for example store data from Italy in the Italian partition).
+* **Key or Hash-Based**: Distributes data based on a hash function applied to a key attribute. 
+  * must ensure a uniform allocation of data among servers. If the servers number change, consider using Consistent Hashing.
+* **List Partitioning**: divides data into partitions based on predefined lists. Each partition contains a specific list of values that determine which data belongs to that partition. (for example store data from Italy in the Italian partition).
+  * useful when a column can only contain a limited set of values. It allows you to equally distribute the rows by assigning a proper set of values to each partition. 
+  * offers several benefits for businesses, including: Improved performance, Enhanced data organization, Scalability, and Data isolation and security.
+* **Range Partition**: divides data into nonoverlapping ranges based on specified values or value ranges in a table. It's often used when a table has a continuous key, such as time, date, region, or product category. For example, a table of commercial transactions, blog posts, or events could be partitioned by year, month, or week. This can help keep recent data in one partition and distribute historical data across larger partitions stored on slower disks.
 * **Composite partition**: Combine any partitioning scheme to devise new ones.
