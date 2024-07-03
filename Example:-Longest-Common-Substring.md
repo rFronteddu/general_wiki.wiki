@@ -31,7 +31,7 @@ lcSubstring(x, y)
     sel = []
     i = maxI
     j = maxJ
-    while i > 0 && j > 0 
+    while d[i,j] != 0 
         // insert to head
         sel.insert(0, x[i-1])
         i--
