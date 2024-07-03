@@ -17,7 +17,7 @@ public class Prims
         int n = g.length;
 
         boolean[] inMST = new boolean[n]; // insMST[v] true if v is in MST
-        Edge[] k = new Edge[n]; // k[i] smallest edge from i to i.to
+        Edge[] k = new Edge[n]; // k[i] smallest edge from i to MST
 
         // stores the parent vertex for each entry
         int[] parent = new int[n]; // parent[v] is the vertex connected to v by the edge in the MST, can be followed to reach the root of the MST
