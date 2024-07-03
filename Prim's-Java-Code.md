@@ -45,7 +45,7 @@ public class Prims
                 if (g[u][v] != 0 && !inMST[v] && graph[u][v] < k[v].w) {
                     pq.remove (key[v]);
                     key[v].w = graph[u][v];
-                    pw.add (key[v]);
+                    pq.add (key[v]);
                     parent[v] = u;
                 }
             }
