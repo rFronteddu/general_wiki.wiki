@@ -29,14 +29,13 @@ public class Prims
         for (int i = 0; i < n; i++) {
             // set to max because i is not connected to the MST yet
             key[i] = new Edge(i, Integer.MAX_VALUE);
-            pq.add(key[i]);
             parent [i] = -1;
         }
 
         // set to 0 because since we picked this to start, he is the MST
         key[0].weight = 0;
 
-        pq.add(new Edge(0,0));
+        pq.add(k[0]);
 
         while (!pq.isEmpty()) {
             int u = pq.poll().v;
