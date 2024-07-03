@@ -3,16 +3,11 @@ import java.util.*;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
-class Edge implements Comparable<Edge> {
+class Edge implements {
     // vertex
     int v;
     // weight
     int w;
-   
-    @Override
-    public int compareTo(Edge other) {
-        return this.w - other.w;
-    }
 }
 
 public class Prims 
@@ -29,7 +24,7 @@ public class Prims
         // stores the parent vertex for each entry
         int[] parent = new int[n]
 
-        PriorityQueue<Edge> pq = new PriorityQueue<>();
+        PriorityQueue<Edge> pq = new PriorityQueue<>(Comparator.comparingInt(e->e.w));
 
         for (int i = 0; i < n; i++) {
             // set to max because i is not connected to the MST yet
