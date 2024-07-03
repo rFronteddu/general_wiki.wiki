@@ -20,21 +20,27 @@ public class Prims
     // g is the adjacency matrix
     public primMST(int[][] g) {
         int n = g.length;
+
         boolean[] inMST = new boolean[n];
-        // key
+
+        // key, currently smallest weight that connects i to MST
         Edge[] k = new Edge[n];
+
         // parent
         int[] parent = new int[n]
 
         PriorityQueue<Edge> pq = new PriorityQueue<>();
 
         for (int i = 0; i < n; i++) {
+            // set to max because i is not connected to the MST yet
             key[i] = new Edge(i, Integer.MAX_VALUE);
             pq.add(key[i]);
             parent [i] = -1;
         }
 
+        // set to 0 because since we picked this to start, he is the MST
         key[0].weight = 0;
+
         pq.add(new Edge(0,0));
 
         while (!pq.isEmpty()) {
