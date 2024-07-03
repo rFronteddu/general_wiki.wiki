@@ -26,7 +26,7 @@ public class Prims
         // key, currently smallest weight that connects i to MST
         Edge[] k = new Edge[n];
 
-        // parent
+        // stores the parent vertex for each entry
         int[] parent = new int[n]
 
         PriorityQueue<Edge> pq = new PriorityQueue<>();
@@ -49,9 +49,14 @@ public class Prims
 
             for (int v = 0; v < n; v++) {
                 if (g[u][v] != 0 && !inMST[v] && graph[u][v] < k[v].w) {
+                    // there is a edge connecting u,v
+                    // v is not in the MST
+                    // (u,v).w is smaller than the minimum weight we found connecting v to the MST
                     pq.remove (key[v]);
                     key[v].w = graph[u][v];
                     pq.add (key[v]);
+
+                    // mst now contains the edge (u,v)
                     parent[v] = u;
                 }
             }
