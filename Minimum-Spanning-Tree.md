@@ -7,6 +7,7 @@ We can model the problem of optimally wiring together the pins of several electr
 
 * We then **wish to find an acyclic subset T $\subseteq$ E** that connects all of the vertices and whose total weight w(T) is minimized.
 
+
 $$
 w(T) = \sum_{(u,v) \in T} w(u,v)
 $$
