@@ -39,6 +39,9 @@ public class Prims
 
         while (!pq.isEmpty()) {
             int u = pq.poll().v;
+
+            if(inMST[u]) continue;
+
             inMST[u] = true;
 
             for (int v = 0; v < n; v++) {
