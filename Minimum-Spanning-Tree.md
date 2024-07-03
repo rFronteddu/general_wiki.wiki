@@ -5,13 +5,13 @@ We can model the problem of optimally wiring together the pins of several electr
 
 **graph** G = (V,E), where V is the set of pins, E is the set of possible interconnections, and for each edge (u,v) $\in$ E, we have a weight w(u,v) specifying the cost (amount of wire needed) to connect u and v. 
 
-* We then **wish to find an acyclic subset T $\subseteq$ E** that connects all of the vertices and whose total weight
+* We then **wish to find an acyclic subset T $\subseteq$ E** that connects all of the vertices and whose total weight w(T) is minimized.
 
 $$
 w(T) = \sum_{(u,v) \in T} w(u,v)
 $$
 
-is minimized. Since T is acyclic and connects all of the vertices, it must form a tree (called spanning tree since it spans the graph G). **The problem of determining T is called the minimum-spanning-tree problem**.
+Since T is acyclic and connects all of the vertices, it must form a tree (called spanning tree since it spans the graph G). **The problem of determining T is called the minimum-spanning-tree problem**.
 
 Two famous algorithm to solve this problem are **Krushkal's algorithm and Prim's** algorithm.
 
