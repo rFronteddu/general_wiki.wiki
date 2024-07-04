@@ -4,5 +4,6 @@
 * [Caching](https://github.com/rFronteddu/general_wiki/wiki/Caching)
 * [Sharding](https://github.com/rFronteddu/general_wiki/wiki/Sharding)
 * [Indexing](https://github.com/rFronteddu/general_wiki/wiki/Indexing)
+* [Proxies](https://github.com/rFronteddu/general_wiki/wiki/proxies)
 * [Message Queues](https://github.com/rFronteddu/general_wiki/wiki/Message-Queues)
 * [Periodic Tasks](https://github.com/rFronteddu/general_wiki/wiki/Scheduling-Periodic-Tasks)
