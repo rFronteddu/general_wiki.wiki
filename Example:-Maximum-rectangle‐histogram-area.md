@@ -8,8 +8,9 @@ Rationale:
 * After popping, the stack top is our left index and the index of the current item is our right index.
 * It follows that the the current area A = x(curr) * (i - stack.top() - 1)
 
-// x[0..n]
+```
 maxRectArea(x)
+    // x[0..n]
     n = x.len
     i = 0;
     s = stack()
@@ -43,3 +44,4 @@ maxRectArea(x)
             maxArea = currArea
 
     return maxArea
+```
