@@ -10,5 +10,5 @@ $$
 We define the shortest-path weight $\delta(u,v)$ from u to v by
 
 $$
-\delta(u,v) = min{w(p) : u\text{->}^pv\text{ in p}}
+\delta(u,v) = min{w(p) : u\text{->}v\text{ in p if there is a path from u to v or infinite otherwise}}
 $$
