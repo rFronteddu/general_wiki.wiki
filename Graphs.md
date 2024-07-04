@@ -8,3 +8,4 @@ Searching a graph means systematically following the edges of the graph so as to
 * [Topological Sort](https://github.com/rFronteddu/general_wiki/wiki/Graph:-Topological-Sort)
 * [SCC](https://github.com/rFronteddu/general_wiki/wiki/Strongly-Connected-Components)
 * [MST](https://github.com/rFronteddu/general_wiki/wiki/Minimum-Spanning-Tree)
+* [SSSP](https://github.com/rFronteddu/general_wiki/wiki/Single%E2%80%90Source-Shortest-Path)
