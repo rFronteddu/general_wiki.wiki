@@ -4,7 +4,10 @@ set bits it has (also known as the [Hamming weight](http://en.wikipedia.org/wiki
 ```
 class Solution {
     public int hammingWeight(int n) {
-        var i = Integer.toUnsignedLong(n); // ensure correct bit operations even if number is negative
+        // without toUnsignedLong(n), when n is negative the leftmost bit is 1. 
+        // shifting does not remove this 1 thus leading to an infinite loop
+
+        var i = Integer.toUnsignedLong(n);
         var count = 0;
     
         while (i > 0) {
