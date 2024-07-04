@@ -19,7 +19,7 @@
 * [Sum without using + or -](https://github.com/rFronteddu/general_wiki/wiki/Example:-Find-the-sum-of-two-numbers-without-using---or-%E2%80%90)
 * [Number of 1 bits](https://github.com/rFronteddu/general_wiki/wiki/Example:-Number-of-1-Bits)
 * [Counting bits](https://github.com/rFronteddu/general_wiki/wiki/Example:-Counting-Bits)
-
+* [Missing Number](https://github.com/rFronteddu/general_wiki/wiki/Example:-Missing-Number)
 
 ## Binary Search
 * [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
