@@ -6,4 +6,5 @@ $$
 w(p) = \sum_{i=1}^{k} w(v_{i-1}, v_i)
 $$
 
+
 We define the shortest-path weight $\delta$
