@@ -13,6 +13,7 @@ class Solution {
 
         for (int i = 1; i < nums.length; i++) {
             if(nums[i] == 0 {
+                // current max and min will be 0 so the interval is finished
                 maxP = 0;
                 minP = 0;               
                 result = Math.max(result, 0);
