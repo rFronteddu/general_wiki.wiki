@@ -7,4 +7,8 @@ w(p) = \sum_{i=1}^{k} w(v_{i-1}, v_i)
 $$
 
 
-We define the shortest-path weight $\delta$
+We define the shortest-path weight $\delta(u,v)$ from u to v by
+
+$$
+\delta(u,v) = min{w(p) : u -> v}
+$$
