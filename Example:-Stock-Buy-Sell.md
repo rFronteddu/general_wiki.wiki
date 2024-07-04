@@ -7,13 +7,13 @@ Strategy:
   * t[i,j-1] value by not doing a transaction on day j
   * p[j] - p[m] + t[i-1,m] best you can get by completing a transaction on day m. Note that we have to find m = 0..j-1
 
-| --- | --- |  0  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| --- | --- |  2  |  5  |  7  |  1  |  4  |  3  |  1  |  3  |
-|  0  |  0  |  0  |  0  |  0  |  0  |  0  |  0  |  0  |  0  |
-|  1  |  0  |  3  |  5  |  5  |  5  |  5  |  5  |  5  |  5  |
-|  2  |  0  |  3  |  5  |  5  |  8  |  8  |  8  |  8  |  8  |
-|  3  |  0  |  3  |  5  |  5  |  8  |  8  |  8  |  8  |  10 |
+| --- |  0  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- |  2  |  5  |  7  |  1  |  4  |  3  |  1  |  3  |
+|  0  |  0  |  0  |  0  |  0  |  0  |  0  |  0  |  0  |
+|  1  |  0  |  3  |  5  |  5  |  5  |  5  |  5  |  5  |
+|  2  |  0  |  3  |  5  |  5  |  8  |  8  |  8  |  8  |
+|  3  |  0  |  3  |  5  |  5  |  8  |  8  |  8  |  10 |
 
 While we test the relation, we notice that we don't really need to check all the values between 0 and j-1
 
