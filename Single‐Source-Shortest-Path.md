@@ -1,1 +1,7 @@
----
+Given a road map of the US on which the distance between each pair of adjacent intersections is marked, how can on determine the shortest route from Phoenix to Indianapolis?
+
+In a shortest-paths problem, we are given a weighted, directed graph G=(V,E), with weight function w:E->R mapping edges to real-valued weights. The weight w(p) of path p = { $v_0$, $v_1$, ..., $v_k$} is the sum of the weights of its constituent edges:
+
+$$
+w(p) = \sum_{i=1}{k} w(u,v)
+$$
