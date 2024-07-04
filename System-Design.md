@@ -4,3 +4,4 @@
 * [Caching](https://github.com/rFronteddu/general_wiki/wiki/Caching)
 * [Sharding](https://github.com/rFronteddu/general_wiki/wiki/Sharding)
 * [Indexing](https://github.com/rFronteddu/general_wiki/wiki/Indexing)
+* [Message Queues](https://github.com/rFronteddu/general_wiki/wiki/Message-Queues)
