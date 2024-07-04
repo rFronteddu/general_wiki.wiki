@@ -20,6 +20,7 @@
 * [Number of 1 bits](https://github.com/rFronteddu/general_wiki/wiki/Example:-Number-of-1-Bits)
 * [Counting bits](https://github.com/rFronteddu/general_wiki/wiki/Example:-Counting-Bits)
 * [Missing Number](https://github.com/rFronteddu/general_wiki/wiki/Example:-Missing-Number)
+* [Reverse Bits](https://github.com/rFronteddu/general_wiki/wiki/Example:-Reverse-Bits)
 
 ## Binary Search
 * [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
