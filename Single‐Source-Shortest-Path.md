@@ -29,4 +29,42 @@ Shortest-Path (**SP**) algorithms typically rely on the property that a shortest
 * Lemma: Sub-paths of shortest paths are shortest paths: Given a weighted directed graph G, with a weight function w, and a shortest path p = { $v_0$, $v_1$, ..., $v_k$}, any sub path between vertex i and j in p must be a shortest-path between i and j. Otherwise, there would be a path shorter than p which contradicts the hypothesis of this lemma.
 
 ## Negative-weight edges
-If G=(V,E) contains no negative-weight cycles reachable from the source s, then for al v $\in$
+If G=(V,E) contains no negative-weight cycles reachable from the source s, then for al v $\in$ V, the sp-weight remains well defined, even if it has a negative value. If there is a negative cycle, no path from s to a vertex on the cycle can be a ssp since we can always find a path with lower weight by following the proposed sp and going through the cycle.
+
+## Cycles
+Without loss of generality, we can assume that when we are finding shortest paths, they have no cycles, i.e. they are simple paths since as long as a shortest path has 0 weight cycles we can repeatedly remove these cycles form the path until we have a sp that is cycle-free.
+
+Since any acyclic path in a graph G contains at most |V| distinct vertices, it also contains at most |V|-1 edges. Thus, we can restrict our attention to shortest paths of at most |V|-1 edges.
+
+## Representing SPs
+We represent shortest paths similarly to how we represent breadth-first trees. Given a graph, we maintain for each vertex v $\in$ V a predecessor v.p that is either another vertex or nil. 
+
+Note that in the midst of executing a sp algorithm, the p values might not indicate shortest paths. As in breadth-first search, we shal be interested in the predecessor subgraph $G_p = (V_p, E_p)$ induced by the p values. Note that $G_p$ is defined as the vertices in the sp with non nil parents between s and v plus the source s (which being the first in the path has no parent).
+
+To be precise, let G = (V,E) be a weighted, directed graph with weight function w:E->R, and assume that G contains no negative-weight cycles reachable from the source vertex s $\in$ V, so that shortest paths are well defined. A shortest-path tree rooted at s is a directed subgraph G'=(V',E'), where V' $\subseteq$ V and E' $\subseteq$ E, such that:
+* V' is the set of vertices reachable from s in G
+* G' forms a rooted tree with root s, and
+* for each v $\in$ V', the unique simple path from s to v in G' is a shortest path from s to v in G.
+
+## Relaxation
+For each vertex v $\in$ V, we maintain an attribute v.d. which is an upper bound on the weight of a shortest path from source s to v. We call v.d. a shortest-path estimate. We initialize estimate and predecessors using a O(V) procedure:
+
+```
+INIT_SINGLE_SOURCE(G,s)
+    for v in G.V
+        v.d = max
+        v.p = nil
+    s.d = 0
+```
+
+The process of **relaxing** an edge (u,v) consists of testing whether we can improve the shortest path to v found so far by going through u and, if so, updating v.d and v.p.
+
+```
+RELAX(u, v, w)
+    if v.d > u.d + w(u,v)
+        v.d = u.d + w(u,v)
+        v.p = u
+```
+
+Dijkstra and the shortest-paths algorithm for directed acyclic graphs relax each edge exactly once. Bellman-Ford relaxes each edge |V|-1 times.
+
