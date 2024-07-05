@@ -10,7 +10,7 @@
 
 ## Interesting Problems
 * [Find The Missing Number](https://github.com/rFronteddu/general_wiki/wiki/Example:-Missing-Number)
-* [Swap numbers without using a tmp variable]()
+* [Swap numbers without using a tmp variable](https://github.com/rFronteddu/general_wiki/wiki/Example:-Swap-two-numbers-without-using-a-temporary-variable)
 
 ## Important Tactics For Bits Manipulation
 * Set union A | B
