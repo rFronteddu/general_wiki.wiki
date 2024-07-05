@@ -6,5 +6,6 @@
 * [Indexing](https://github.com/rFronteddu/general_wiki/wiki/Indexing)
 * [Proxies](https://github.com/rFronteddu/general_wiki/wiki/proxies)
 * [Redundancy And Replication](https://github.com/rFronteddu/general_wiki/wiki/Redundancy-And-Replication)
+* [SQL vs NOSQL]
 * [Message Queues](https://github.com/rFronteddu/general_wiki/wiki/Message-Queues)
 * [Periodic Tasks](https://github.com/rFronteddu/general_wiki/wiki/Scheduling-Periodic-Tasks)
