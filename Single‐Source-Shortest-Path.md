@@ -78,3 +78,4 @@ Dijkstra and the shortest-paths algorithm for directed acyclic graphs relax each
  
 Dijkstra has a lower running time than Bellman Ford but requires thee edge weights to be non negative. The following algorithms assume that the graph G is stored in the adjacency-list representation. Additionally, stored with each edge is its weight, so that as we traverse each adjacency list, we can determine the edge weights in O(1) time per edge.
 * [Bellman Ford](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm)
+* [SSP In DAGS](https://github.com/rFronteddu/general_wiki/wiki/Single%E2%80%90source-Shortest-paths-in-directed-acyclic-graphs)
