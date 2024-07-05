@@ -8,6 +8,7 @@
 * [Redundancy And Replication](https://github.com/rFronteddu/general_wiki/wiki/Redundancy-And-Replication)
 * [SQL vs NOSQL](https://github.com/rFronteddu/general_wiki/wiki/SQL-VS-NO%E2%80%90SQL)
 * [CAP Theorem](https://github.com/rFronteddu/general_wiki/wiki/CAP)
-* [Consistent Hashing]
+* [Consistent Hashing](https://github.com/rFronteddu/general_wiki/wiki/Consistent-Hashing)
+* [Long-Polling vs WebSocket vs Server-Sent Events]
 * [Message Queues](https://github.com/rFronteddu/general_wiki/wiki/Message-Queues)
 * [Periodic Tasks](https://github.com/rFronteddu/general_wiki/wiki/Scheduling-Periodic-Tasks)
