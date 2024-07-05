@@ -69,4 +69,10 @@ RELAX(u, v, w)
 Dijkstra and the shortest-paths algorithm for directed acyclic graphs relax each edge exactly once. Bellman-Ford relaxes each edge |V|-1 times.
 
 ## Properties of shortest paths and relaxation
-* Triangle Inequality: For each edge $\in$ E we have $\delta$
+* **Triangle Inequality:** For each edge $\in$ E we have $\delta(s,u)\leq\delta(s,u)+w(u,v)$
+* **Upper Bound Property:** $v.d\geq \delta(s,v)$ for each v $\in$ V and once v.d achieves $\delta(s,v)$ it never changes.
+* **No path property**: If there is no path from s to v, then v.d = $\delta(s,v)$ = max
+* **Convergence Property:** If the path from s to u plus the simple path from u to v is a shortest path in G, and u.d = $\delta(s,u)$ at any time prior to relaxing edge (u,v) then v.d = $\delta(s,v)$ at all times afterwards.
+* **Path Relaxation Property**: if p is a shortest pat from $v_0=s$ to $v_k$, after the relaxation $v_k.d=\delta(s,v_k)$ regardless of any other relaxation that happens during the algorithm.
+* **Predecessor-subgraph property:** Once v.d=$\delta(s,v)$ for all v $\in$ V, the predecessor subgraph is a shortest-paths tree rooted at s.
+ 
