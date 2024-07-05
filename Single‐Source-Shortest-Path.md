@@ -76,3 +76,4 @@ Dijkstra and the shortest-paths algorithm for directed acyclic graphs relax each
 * **Path Relaxation Property**: if p is a shortest pat from $v_0=s$ to $v_k$, after the relaxation $v_k.d=\delta(s,v_k)$ regardless of any other relaxation that happens during the algorithm.
 * **Predecessor-subgraph property:** Once v.d=$\delta(s,v)$ for all v $\in$ V, the predecessor subgraph is a shortest-paths tree rooted at s.
  
+* [Bellman Ford](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm)
