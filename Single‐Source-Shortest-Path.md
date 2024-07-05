@@ -76,4 +76,5 @@ Dijkstra and the shortest-paths algorithm for directed acyclic graphs relax each
 * **Path Relaxation Property**: if p is a shortest pat from $v_0=s$ to $v_k$, after the relaxation $v_k.d=\delta(s,v_k)$ regardless of any other relaxation that happens during the algorithm.
 * **Predecessor-subgraph property:** Once v.d=$\delta(s,v)$ for all v $\in$ V, the predecessor subgraph is a shortest-paths tree rooted at s.
  
+Dijkstra has a lower running time than Bellman Ford but requires thee edge weights to be non negative. The following algorithms assume that the graph G is stored in the adjacency-list representation. Additionally, stored with each edge is its weight, so that as we traverse each adjacency list, we can determine the edge weights in O(1) time per edge.
 * [Bellman Ford](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm)
