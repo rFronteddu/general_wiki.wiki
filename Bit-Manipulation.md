@@ -11,6 +11,7 @@
 ## Interesting Problems
 * [Find The Missing Number](https://github.com/rFronteddu/general_wiki/wiki/Example:-Missing-Number)
 * [Swap numbers without using a tmp variable](https://github.com/rFronteddu/general_wiki/wiki/Example:-Swap-two-numbers-without-using-a-temporary-variable)
+* [XOR Linked List](https://github.com/rFronteddu/general_wiki/wiki/Example:-XOR-Linked-List)
 
 ## Important Tactics For Bits Manipulation
 * Set union A | B
