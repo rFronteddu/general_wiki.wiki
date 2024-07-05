@@ -29,3 +29,4 @@ Shortest-Path (**SP**) algorithms typically rely on the property that a shortest
 * Lemma: Sub-paths of shortest paths are shortest paths: Given a weighted directed graph G, with a weight function w, and a shortest path p = { $v_0$, $v_1$, ..., $v_k$}, any sub path between vertex i and j in p must be a shortest-path between i and j. Otherwise, there would be a path shorter than p which contradicts the hypothesis of this lemma.
 
 ## Negative-weight edges
+If G=(V,E) contains no negative-weight cycles reachable fromt he source s, then for al v $\seq$
