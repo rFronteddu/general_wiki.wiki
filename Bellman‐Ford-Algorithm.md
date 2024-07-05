@@ -1,1 +1,1 @@
----
+Dijkstra has a lower running time than Bellman Ford but requires thee edge weights to be non negative. All algorithms
