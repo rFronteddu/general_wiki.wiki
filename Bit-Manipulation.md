@@ -7,25 +7,12 @@
 * >> (right shift)
 * ~ (bitwise NOT)
 ```
-## Interesting facts:
-* If there is no carry involved, OR is the sum of two numbers, otherwise you need to add the "bitwise and" of the two numbers
-  * a | b gives a preliminary sum ignoring carry bits
-  * a & b identifies positions where carry is generated
-  * sum with carry: if a & b is not zero, the final sum needs to account for these carries, either iteratively or using other bitwise methods.
 
-```
-// note the use of xor to get 1 when the bits are different and 0 otherwise instead of or
-// that would leave 1
-int add(int a, int b) {
-    while (b != 0) {
-        int carry = a & b;  // Identifies positions where carry is generated.
-        a = a ^ b;  // Adds without considering carry.
-        b = carry << 1;  // Moves carry to the next higher bit position to be added in the next iteration.
-    }
-    return a;
-}
-```
+## Interesting Problems
+* [Find The Missing Number](https://github.com/rFronteddu/general_wiki/wiki/Example:-Missing-Number)
+* [Swap numbers without using a tmp variable]()
 
+## Important Tactics For Bits Manipulation
 * Set union A | B
 * Set intersection A & B
 * Set subtraction A & ~B
@@ -57,20 +44,6 @@ There is no boolean operator counterpart to bitwise exclusive-or, but there is a
 ## ^ tricks
 Use ^ to remove even exactly same numbers and save the odd, or save the distinct bits and remove the same.
 
-* Missing Number
-  * Given an array containing n distinct numbers taken from 0, 1, 2, ..., n, find the one that is missing from the array. 
-  * For example, Given nums = [0, 1, 3] return 2.
-
-```
-int missingNumber(vector<int>& nums) {
-    int ret = 0;
-    for (int i = 0; i < nums.size(); ++i) {
-        ret ^= i;
-        ret ^= nums[i];
-    }
-    return ret^=nums.size();
-}
-```
 
 ## | tricks
 Keep as many 1-bits as possible
