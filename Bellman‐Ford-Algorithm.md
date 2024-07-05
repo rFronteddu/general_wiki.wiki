@@ -33,5 +33,3 @@ Relax(u,v,w)
 ```
 
 * [Bellman Ford Java](https://github.com/rFronteddu/general_wiki/wiki/Bellman-Ford-Java)
-
-
