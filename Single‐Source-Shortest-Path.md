@@ -69,4 +69,4 @@ RELAX(u, v, w)
 Dijkstra and the shortest-paths algorithm for directed acyclic graphs relax each edge exactly once. Bellman-Ford relaxes each edge |V|-1 times.
 
 ## Properties of shortest paths and relaxation
-* Triangle Inequality: For each edge $\in$ E we have $\gamma$
+* Triangle Inequality: For each edge $\in$ E we have $\delta$
