@@ -4,7 +4,7 @@ Given a weighted, directed graph G = (V,E) which source s and weight function w:
 
 If there is, no solution exists. Otherwise it produces the shortest path and their weights. The algorithm relaxes edges, progressively decreasing an estimate v.d on the weight of a shortest path from the source s to each vertex v until it achieves the actual shortest-path weight. 
 
-BelmanFord runs in O(V)E 
+BelmanFord runs in O(V*E) 
 ```
 BelmanFord(G,w,s)
     InitializeSingleSource(G,s)
