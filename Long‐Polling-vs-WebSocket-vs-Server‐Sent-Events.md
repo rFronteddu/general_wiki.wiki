@@ -10,3 +10,11 @@ Most AJAX applications have the client repeatedly poll a server for data. This c
 
 ## HTTP Long-Polling
 The server does not reply until it his ready. This technique is sometimes referred to as Hanging GET. These calls still have a timeout
+
+## WebSockets
+They provide full duplex communication channels over a single TCP connection. They provide a persistent connection between a client and a server that both parties can use to start sending data at any time.
+
+This connection has lower overheads, facilitating real-time data transfer from and to the server.
+
+## Server-Sent Events (SSEs)
+Under SSEs, the client establishes a persistent and long-term connection with the server which uses this connection to send data to the client. If the client needs to send data it has to use a different technology.
