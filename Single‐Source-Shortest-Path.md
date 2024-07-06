@@ -80,3 +80,4 @@ Dijkstra has a lower running time than Bellman Ford but requires thee edge weigh
 * [Bellman Ford](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm)
 * [SSP In DAGS](https://github.com/rFronteddu/general_wiki/wiki/Single%E2%80%90source-Shortest-paths-in-directed-acyclic-graphs)
 * [Dijkstra's Algorithm](https://github.com/rFronteddu/general_wiki/wiki/SSP:-Dijkstra's-Algorithm)
+* [Difference-Constraints-And-Shortest-Path](https://github.com/rFronteddu/general_wiki/wiki/Difference-Constraints-And-Shortest%E2%80%90Path)
