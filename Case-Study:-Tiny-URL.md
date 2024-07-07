@@ -94,3 +94,23 @@ LastLogin: datetime
 Since we anticipate billions of rows, and we don't need relationship between objects, a NoSQL Key-value store seems like a better choice.
 
 ## Basic System Design And Algorithm
+We need to generate a short and unique key for a given URL. Let's consider 2 solutions:
+
+### Encoding actual URL
+We can compute a unique hash (using MD5 or SHA256) of the given URL and encode the hash for displaying. We can use a base36 ([a-z, 0-9]) or a base62 ([A-Z, a-z, 0-9]) encoding and if we add - and . we can use a base64.
+
+If we use base64:
+* a 6 letter key would result in 64^7 ~= 68B possible strings.
+* a 8 => 281B
+
+Assume the 6 letter encoding to be sufficient for our system.
+
+If we use MD5 for hash, it will produce 128-bits hash value, after base64 encoding, we get a string with more than 21 character (each base64 character encodes 6 bits of the hash value). Since we only have space for 8 characters per short key, we could take the first 6 or 8 letters for the key, this could result in key duplication upon which we can chose some other characters out of the encoding string or swap some characters.
+
+**Some issues:**
+* If multiple users enter the same URL, they can get the same shortened URL, this is not acceptable.
+* What if parts of the URL are URL-encoded? are identical except for the URL encoding (think of accessing REST resources in the shortened URL)
+
+**Workarounds**
+* We can append an increasing ssn to each URL to make it unique, and then generate a hash of it (even if we don't need to store this ssn, it will slow the system a bit and will cause us to manage overflow).
+* We could append userID to the input URL, if the user is not signed in, we can ask him to choose a uniqueness key, if we have a conflict, we have to keep generating a key until we get a unique one. 
