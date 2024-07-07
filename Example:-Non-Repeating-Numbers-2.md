@@ -7,7 +7,7 @@ We remember that
 
 * First, calculate the XOR of all the array elements. xor = arr[0]^arr[1]^arr[2]…..arr[n-1]
 * The xor will only contain the bits that are different between x and y
-* We can use xor & (xor - 1) to isolate the rightmost set bit in xor.
+* We can use xor & (-xor) to isolate the rightmost set bit in xor which identify the difference between x and y.
 * We can now isolate two sets
   * Elements with the same bit set at the chosen position as in xor
   * Elements with the opposite bit at the chosen position as in xor
