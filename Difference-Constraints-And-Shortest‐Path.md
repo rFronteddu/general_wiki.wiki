@@ -63,4 +63,9 @@ More formally, given a system $Ax \leq b$ of difference constraints, the corresp
 * V = { $v_0, v_1,...,v_n$ }
 * E = { $(v_i, v_j)$ : $x_j-x_i \leq b_k$ is a constant } U { $(v_0, v_1), (v_0, v_2), ..., (v_0, v_n)$ }
 
+The constraint graph contains the additional vertex $v_0$ to guarantee that the graph ha some vertex which can reach all other vertices. The vertex set V consists of a vertex $v_i$ for each unknown $x_i$ plus an additional vertex $v_0$. The edge set E contains an edge for each difference constraint, plus an edge $(v_0, v_i)$ for each unknown $x_i$.
 
+If $x_j-x_i \leq b_k$ is a difference constraint, then the weight of edge $(v_i, v_j)$ is  $w(v_i, v_j)=b_k$. The weight of each edge leaving $v_0$ is 0.
+
+Given such a system, and its corresponding constraint graph, if G contains no negative-weight cycles, then 
+$$x=(\delta(v_0,v_1), $$
