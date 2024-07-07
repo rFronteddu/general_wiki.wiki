@@ -61,6 +61,6 @@ We can interpret systems of difference constraints from a graph=theoretic point 
 
 More formally, given a system $Ax \leq b$ of difference constraints, the corresponding constraint graph is a weighted, directed graph G = (V,E), where 
 * V = { $v_0, v_1,...,v_n$ }
-* E = { $(v_i, v_j)$ : $x_j-x_i \leq b_k $ is a constant } U { $(v_0, v_1), (v_0, v_2), ..., (v_0, v_n)$ }
+* E = { $(v_i, v_j)$ : $x_j-x_i \leq b_k$ is a constant } U { $(v_0, v_1), (v_0, v_2), ..., (v_0, v_n)$ }
 
 
