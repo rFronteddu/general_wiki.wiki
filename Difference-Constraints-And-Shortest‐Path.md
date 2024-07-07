@@ -52,4 +52,4 @@ x1 - x5 <= -1
 ...
 x5- x4 <= -3
 ```
-Let x = $(x_1, x_2,...,x_n$
+Let x = $(x_1, x_2,...,x_n)$ be a solution to a system $Ax\leqb$ of difference constraints, and  let d be any constant. Then $x+d=(x_1+d,x_2+d,...,x_n+d$ is a solution to $Ax\leqb$ 
