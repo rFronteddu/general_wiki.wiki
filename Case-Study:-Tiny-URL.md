@@ -114,3 +114,5 @@ If we use MD5 for hash, it will produce 128-bits hash value, after base64 encodi
 **Workarounds**
 * We can append an increasing ssn to each URL to make it unique, and then generate a hash of it (even if we don't need to store this ssn, it will slow the system a bit and will cause us to manage overflow).
 * We could append userID to the input URL, if the user is not signed in, we can ask him to choose a uniqueness key, if we have a conflict, we have to keep generating a key until we get a unique one. 
+
+![TinyURL Approach 1](https://github.com/rFronteddu/general_wiki/blob/main/img/1/tinyURL1.png)
