@@ -16,12 +16,40 @@ $$x_j-x_i\leqb_k$$
 Where 1 $\leq$ i, j $\leq$ n, i $\neq$ j, and 1 $leq$ k $leq$ m.
 
 To clarify, imagine to have a matrix of 1 and -1 multiplied by a column of variables $x_1$,... $x_5$ that has to be $\leq$ of another column. 
-$$
-\[
-  M=
-  \left[ {\begin{array}{ccccc}
-   1 & 2 & 3 & 4 & 5\\
-   3 & 4 & 5 & 6 & 7\\
-  \end{array} } \right]
-\]
-$$
+
+```
+A = [
+1 -1 0 0  0 
+1  0 0 0 -1
+...
+0  0 0 -1 1
+]
+```
+
+```
+x= [
+x1
+x2
+x3
+x4
+x5
+]
+```
+
+```
+b = [
+0 
+-1
+...
+-3
+]
+```
+
+Would Result in a system o 5 equations:
+```
+x1 - x2 <= 0
+x1 - x5 <= -1
+...
+x5- x4 <= -3
+```
+Let x = $(x_1, x_2,...,x_n$
