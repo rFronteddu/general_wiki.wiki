@@ -68,4 +68,6 @@ The constraint graph contains the additional vertex $v_0$ to guarantee that the 
 If $x_j-x_i \leq b_k$ is a difference constraint, then the weight of edge $(v_i, v_j)$ is  $w(v_i, v_j)=b_k$. The weight of each edge leaving $v_0$ is 0.
 
 Given such a system, and its corresponding constraint graph, if G contains no negative-weight cycles, then 
-$$x=(\delta(v_0,v_1), $$
+$$x=(\delta(v_0,v_1), \delta(v_0,v_2), ...,\delta(v_0,v_n)$$
+
+is a feasible solution for the system. if G contains a negative-weight cycle, then there is no feasible solution for the system (we can find a solution by finding the shortest path weights in the corresponding constraint graph.)
