@@ -116,3 +116,32 @@ If we use MD5 for hash, it will produce 128-bits hash value, after base64 encodi
 * We could append userID to the input URL, if the user is not signed in, we can ask him to choose a uniqueness key, if we have a conflict, we have to keep generating a key until we get a unique one. 
 
 ![TinyURL Approach 1](https://github.com/rFronteddu/general_wiki/blob/main/img/1/tinyURL1.png)
+
+### Offline Key generation
+Another approach is to have a standalone Key Generation Service that generates random six letter string beforehand and stores them in a database. This approach is simple and fast, as soon as a key is used, we must mark it in the database to ensure it doesn't get used again. This structure needs to be locked to prevented multiple servers from accessing the same keys.
+
+Assuming we want to generate all 68B unique six letters key, and to need a byte for each character, we can store these keys in:
+* 6 (character per key) * 68B (keys) = 412GB
+
+* **Single point of failure**: Il key generator is a single point of failure, we can have a standby replica of KGS, whenever the primary server dies, the standby server can take over to generate and provide keys.
+
+* **Caching**: Each app server can cache some keys to make things faster.
+* **Key Lookup**: Whenever we get a key lookup, we check the DB and if the key is present we issue a HTTP 302 Redirect back passing the stored URL in the Location field of the request. Otherwise, we issue HTTP 404 Not found or redirect back to the homepage.
+* **Custom Aliases**: We should impose a size limit on custom aliases. Assume at most 16 character key.
+
+## Partitioning and Replication
+To scale our DB, we need to partition it so that it can store information about billions of URLs.
+
+* **Range Based Partitioning**: We could store URLs based on the first letter of the URL or the hash key but this could lead to unbalanced servers.
+* **Hash-Based Partitioning**: We can take an hash of the object and store it in a corresponding partition. The hash function will randomly distribute URL into different partitions. We can use consistent hashing to prevent overloaded partitions.
+
+## Caching
+We can cache frequently accessed URL using some off-the-shelf solution like Memcache, which can store full URLs with their respective hashes. The application server can, before hitting the DB, quickly check if the cache has the desired URL.
+
+* How much cache? If we use the 80-20 empirical rule we can monitor user patterns and store  170GB to cache 20% of daily traffic. We can easily fit that into a single machine or use a couple smaller servers to store all these hot URLs.
+
+* We should use LFU as a cache eviction policy. We can use an hash map or similar data structure to store URLs and hashes and the frequency.
+* To make cache faster we can replicate the caching servers to distribute the load.
+* Cache Invalidation: Whenever there is a cache miss we can update the cache and pass the new entry to all the cache replicas. Each replica can update their cache by adding the new entry.
+
+![TinyURL With Cache](https://github.com/rFronteddu/general_wiki/blob/main/img/1/tinyURL2.png)
