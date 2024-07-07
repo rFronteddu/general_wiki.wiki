@@ -1,5 +1,10 @@
 Given an array arr[] containing 2*N+2 positive numbers, out of which 2*N numbers exist in pairs whereas the other two number occur exactly once and are distinct. Find the other two numbers. Return in increasing order.
 
+We remember that
+* n^n == 0
+* n^0 = n
+* ^ is cumulative and associative
+
 * First, calculate the XOR of all the array elements. xor = arr[0]^arr[1]^arr[2]…..arr[n-1]
 * The xor will only contain the bits that are different between x and y
 * We can use xor & (xor - 1) to isolate the rightmost set bit in xor.
