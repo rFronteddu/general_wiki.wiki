@@ -145,3 +145,21 @@ We can cache frequently accessed URL using some off-the-shelf solution like Memc
 * Cache Invalidation: Whenever there is a cache miss we can update the cache and pass the new entry to all the cache replicas. Each replica can update their cache by adding the new entry.
 
 ![TinyURL With Cache](https://github.com/rFronteddu/general_wiki/blob/main/img/1/tinyURL2.png)
+
+## Load Balancer
+We can add a load balancer in three places:
+1. Between clients and application servers
+2. Between application servers and database servers
+3. Between applications servers and cache servers
+
+Initially we can use a simple RR approach that distributes incoming requests equally among backend servers. We can use this to avoid using servers that died and to balance traffic.
+
+## Purging or DB cleanup
+* We should do a lazy cleanup to avoid needlessly pressing our DB. Our service will only return non-expired results and delete expired ones on detection.
+* A separate cleanup service can run periodically to remove expired links from our storage and cache. This service should be schedule to run when traffic is expected to be low.
+
+## Telemetry
+Some statistics are worth tracking: country of the visitor, date and time of access, we have to be careful not to slow down access of popular pages.
+
+## Security and Permissions
+We can store permission level (public/private) with each URL in the DB. And another table that stores UserID that have permission to see a specific URL.
