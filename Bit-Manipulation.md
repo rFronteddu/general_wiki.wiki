@@ -46,12 +46,25 @@ At the heart of bit manipulation are the bit-wise operators & (and), | (or), ~ (
 
 There is no boolean operator counterpart to bitwise exclusive-or, but there is a simple explanation. The exclusive-or operation takes two inputs and returns a 1 if either one or the other of the inputs is a 1, but not if both are. That is, if both inputs are 1 or both inputs are 0, it returns 0. Bitwise exclusive-or, with the operator of a caret, ^, performs the exclusive-or operation on each pair of bits. Exclusive-or is commonly abbreviated XOR.
 
+## tricks
+* Set a bit in num at the n position? num = num | 1<<n
+* Unset a bit in num at the n position? num = num & ~(1<<n)
+* Toggling a bit in num at the n position? num ^= (1 << pos);
+* Checking if a bit at position n is set/unset? int bit = num & (1 << pos);
+* Inverting every bit of a number (1's complement): ~num
+* 2's complement of a number: ~num + 1 also -num
+* Stripping off the lowest set bit: X = X & (X-1)
+* Getting the lowest set bit of a number: X &(-X)
+* >>1 and <<1 are equivalent to divide and multiply by 2
+* x&1 == 0 only if x is odd
+* is power of 2? x && !(x & x-1)
+* last set bit: log2(n & -n)+1
+
 ## ^ tricks
 * **Even**: Evenly repeated elements xor each other to 0.
 * **Opposite Sign**: The XOR of x and y will have the sign bit as 1 if they have opposite sign. In other words, XOR of x and y will be negative number if x and y have opposite signs. 
 
-## | tricks
-Keep as many 1-bits as possible
+
 
 * Find the largest power of 2 (most significant bit in binary form), which is less than or equal to the given number N.
 ```
