@@ -9,7 +9,7 @@ subject to the m constraints given by Ax $\leq$ b.
 If we know that we can cast a given problem as a polynomial-sized linear-programming problem, then we immediately have a polynomial-time algorithm to solve the problem. Second, faster algorithms exist for many special case of linear programming. Sometimes, we don't really care about the objective function; we just wish to find any feasible solution, that is, any vector x that satisfies Ax $\leq$ b, or to determine that no feasible solution exists.
 
 ## Systems of difference constraints
-In a system of difference constraints, each row of the linear-programming mastrix A contains one 1 and one -1, and all other entries of A are 0. Thus, the constraints given by Ax $\leq$ b are a set of m difference constraints involving n unknowns, in which each constraint is a simple linear inequality of the form 
+In a system of difference constraints, each row of the linear-programming matrix A contains one 1 and one -1, and all other entries of A are 0. Thus, the constraints given by Ax $\leq$ b are a set of m difference constraints involving n unknowns, in which each constraint is a simple linear inequality of the form 
 
 $$x_j-x_i\leqb_k$$ 
 
@@ -52,4 +52,4 @@ x1 - x5 <= -1
 ...
 x5- x4 <= -3
 ```
-Let x = $(x_1, x_2,...,x_n)$ be a solution to a system $Ax\leqb$ of difference constraints, and  let d be any constant. Then $x+d=(x_1+d,x_2+d,...,x_n+d$ is a solution to $Ax\leqb$ 
+Let x = $(x_1, x_2,...,x_n)$ be a solution to a system $Ax\leq b$ of difference constraints, and  let d be any constant. Then $x+d=(x_1+d,x_2+d,...,x_n+d$ is a solution to $Ax\leq b$ 
