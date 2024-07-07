@@ -47,8 +47,8 @@ At the heart of bit manipulation are the bit-wise operators & (and), | (or), ~ (
 There is no boolean operator counterpart to bitwise exclusive-or, but there is a simple explanation. The exclusive-or operation takes two inputs and returns a 1 if either one or the other of the inputs is a 1, but not if both are. That is, if both inputs are 1 or both inputs are 0, it returns 0. Bitwise exclusive-or, with the operator of a caret, ^, performs the exclusive-or operation on each pair of bits. Exclusive-or is commonly abbreviated XOR.
 
 ## ^ tricks
-Use ^ to remove even exactly same numbers and save the odd, or save the distinct bits and remove the same.
-
+* **Even**: Evenly repeated elements xor each other to 0.
+* **Opposite Sign**: The XOR of x and y will have the sign bit as 1 if they have opposite sign. In other words, XOR of x and y will be negative number if x and y have opposite signs. 
 
 ## | tricks
 Keep as many 1-bits as possible
