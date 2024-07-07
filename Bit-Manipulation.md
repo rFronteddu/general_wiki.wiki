@@ -13,6 +13,8 @@
 * [Swap numbers without using a tmp variable](https://github.com/rFronteddu/general_wiki/wiki/Example:-Swap-two-numbers-without-using-a-temporary-variable)
 * [XOR Linked List](https://github.com/rFronteddu/general_wiki/wiki/Example:-XOR-Linked-List)
 * [Two odd numbers](https://github.com/rFronteddu/general_wiki/wiki/Example:-Non-Repeating-Numbers-2)
+* [Swap n bits from position p1 and p2](https://github.com/rFronteddu/general_wiki/wiki/Example:-Swap-bits)
+
 ## Important Tactics For Bits Manipulation
 * Set union A | B
 * Set intersection A & B
