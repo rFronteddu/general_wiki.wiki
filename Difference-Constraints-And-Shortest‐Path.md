@@ -71,3 +71,8 @@ Given such a system, and its corresponding constraint graph, if G contains no ne
 $$x=(\delta(v_0,v_1), \delta(v_0,v_2), ...,\delta(v_0,v_n)$$
 
 is a feasible solution for the system. if G contains a negative-weight cycle, then there is no feasible solution for the system (we can find a solution by finding the shortest path weights in the corresponding constraint graph.)
+
+## Solving systems of difference constraints
+From the previous theorem we can use Bellman-Ford to solve a system of difference constraints.
+
+A system of difference constraints with m constraints of n unknowns produces a graph with n+1 vertices and n+m edges. Thus, using Bellman Ford we can solve the system in O((n+1)(n+m)) time, the algorithm can be modified to solve the problem in O(n*m).
