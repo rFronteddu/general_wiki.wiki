@@ -156,4 +156,4 @@ We need a server that receives paste requests, we can separate metadata (DB) and
 
 ![pastebin with cache](https://github.com/rFronteddu/general_wiki/blob/main/img/1/pastebin2.png)
 
-## Purging, Partitioning, Replication, Cache, LB, Security, similar to TinyURL
+* Purging, Partitioning, Replication, Cache, LB, Security, similar to TinyURL
