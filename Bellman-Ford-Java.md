@@ -5,7 +5,7 @@ import lombock.AllArgsConstructor
 public class BellmanFord 
 {
     @AllArgsConstructor
-    class Edge {
+    static class Edge {
         int source;
         int destination;
         int weight;
@@ -18,11 +18,11 @@ public class BellmanFord
         distance[source] = 0;
 
         // relax edges |V|-1 times
-        for (int i = 1; i < vertices; i++) {
-            for (int j = 0; j < edges.length; j++) {
-                int u = edges[j].source;
-                int v = edges[j].destination;
-                int w = edges[j].weight;
+        for (int i = 1; i < vertices; i++) {  
+            for (var e: edges) {
+                int u = e.source;
+                int v = e.destination;
+                int w = e.weight;
 
                 if (distance[u] != Integer.MAX_VALUE && distance[u] + w < distance[v]) {
                     distance[v] = distance[u] + w;
@@ -31,23 +31,23 @@ public class BellmanFord
         }
 
         // check for negative-weight cycles
-        for (int j = 0; j < edges.length; j++) {
-            int u = edges[j].source;
-            int v = edges[j].destination;
-            int w = edges[j].weight;
+        for (var e : edges) {
+            int u = e.source;
+            int v = e.destination;
+            int w = e.weight;
             if (distance[u] != Integer.MAX_VALUE && distance[u] + w < distance[v]) {
                 // graph contains negative weight cycle
                 return false;
             }
         }
-        printSolution(distance);
+        printSolution(distance, vertices);
         return true;
     }
 
-    printSolution(int[] distance) {
+    static void printSolution(int[] distance, int vertices) {
         System.out.println ("Vertex Distance From Source")
-        for(int i = 0; i < vertices; i++) {
-            System.out.println(i + "\t\t" + distance[i]);
+        for (int i = 0; i < vertices; i++) {
+            System.out.println (i + "\t\t" + distance[i]);
         }
     }
 }
