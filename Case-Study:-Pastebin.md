@@ -1,3 +1,4 @@
+# Pastebin clone
 Let's design a service where users can store plain text. Users of the service will enter a piece of text and get a randomly generated URL to access it.
 
 ## Requirements and Goals of the System
@@ -145,3 +146,5 @@ URIHash is the URL equivalent of the Tiny URL and ContentKey is the object key s
 We need a server that receives paste requests, we can separate metadata (DB) and object storage (S3) so they can scale individually.
 
 ![pastebin1](https://github.com/rFronteddu/general_wiki/blob/main/img/1/pastebin1.png)
+
+## Component Design
