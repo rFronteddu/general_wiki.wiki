@@ -154,7 +154,6 @@ We need a server that receives paste requests, we can separate metadata (DB) and
   * we could also use a key generation server similar to [TinyURL](https://github.com/rFronteddu/general_wiki/wiki/Case-Study:-Tiny-URL) problem
 * Read: Upon receiving a read request, check in the metadata if the key is present, if it is, retrieve key and corresponding object from S3
 
-![pastebin with cache](![pastebin1](https://github.com/rFronteddu/general_wiki/blob/main/img/1/pastebin2.png)
-)
+![pastebin with cache](https://github.com/rFronteddu/general_wiki/blob/main/img/1/pastebin2.png)
 
 ## Purging, Partitioning, Replication, Cache, LB, Security, similar to TinyURL
