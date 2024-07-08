@@ -4,15 +4,19 @@ Given a weighted, directed graph G = (V,E) which source s and weight function w:
 
 If there is, no solution exists. Otherwise it produces the s-p and their weights. The algorithm relaxes edges, progressively decreasing an estimate v.d on the weight of a s-p from the source s to each vertex v until it achieves the actual s-p weight. 
 
-BelmanFord runs in O(V*E) 
 ```
+// O(V*E)
 BelmanFord(G,w,s)
+    // O (V)
     initializeSingleSource (G,s)
+    
+    // O(V*E)
     for i = 1 to |G.V| - 1
         for (u,v) in G.E
             relax (u,v,w)
      
     // check for negative cycles
+    // O (E)
     for (u,v) in G.E
         if v.d > u.d + w(u,v)
             return false
@@ -20,6 +24,7 @@ BelmanFord(G,w,s)
 ```
 
 ```
+// O(V)
 initializeSingleSource (G,s)
     for v in G.V
         v.d = max
