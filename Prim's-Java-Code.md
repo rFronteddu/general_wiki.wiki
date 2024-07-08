@@ -26,12 +26,12 @@ public class Prims
 
         for (int i = 0; i < n; i++) {
             // each i is not connected to MST yet
-            key[i] = new Edge(i, Integer.MAX_VALUE); 
+            k[i] = new Edge(i, Integer.MAX_VALUE); 
             parent [i] = -1;
         }
 
         // we pick 0 as root.
-        key[0].weight = 0;
+        key[0].w = 0;
         pq.add (k[0]);
 
         while (!pq.isEmpty()) {
@@ -41,13 +41,13 @@ public class Prims
             inMST[u] = true;
 
             for (int v = 0; v < n; v++) {
-                if (g[u][v] != 0 && !inMST[v] && graph[u][v] < k[v].w) {
+                if (g[u][v] != 0 && !inMST[v] && g[u][v] < k[v].w) {
                     // there is a edge connecting u,v
                     // v is not in the MST
                     // (u,v).w smaller than minW found connecting v to the MST
-                    pq.remove (key[v]);
-                    key[v].w = graph[u][v];
-                    pq.add (key[v]);
+                    pq.remove (k[v]);
+                    k[v].w = g[u][v];
+                    pq.add (k[v]);
 
                     // mst now contains the edge (u,v)
                     parent[v] = u;
