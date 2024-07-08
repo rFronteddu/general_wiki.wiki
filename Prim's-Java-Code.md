@@ -16,7 +16,7 @@ public class Prims
     public primMST(int[][] g) {
         int n = g.length;
 
-        boolean[] inMST = new boolean[n]; // insMST[v] true if v is in MST
+        boolean[] inMST = new boolean[n]; // inMST[v] true if v is in MST
         Edge[] k = new Edge[n]; // k[i] smallest edge from i to MST
 
         // stores the parent vertex for each entry
