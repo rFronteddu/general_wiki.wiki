@@ -144,4 +144,4 @@ URIHash is the URL equivalent of the Tiny URL and ContentKey is the object key s
 ## High Level Design
 We need a server that receives paste requests, we can separate metadata (DB) and object storage (S3) so they can scale individually.
 
-1[](pastebin1.png)
+![pastebin1](https://github.com/rFronteddu/general_wiki/blob/main/img/1/pastebin1.png)
