@@ -57,7 +57,7 @@ Let x = $(x_1, x_2,...,x_n)$ be a solution to a system $Ax\leq b$ of difference 
 Systems of difference constraints occur in many different applications. For example, if we apply an adhesive that takes 2 hours to set at time $x_1$ and we have to wait until it sets to install a part at time $x_2$, then we have the constraint that $x_2 \geq x_1 + 2$ or equivalently that $x_1-x_2 \leq -2$.
 
 ## Constraints graphs
-We can interpret systems of difference constraints from a graph=theoretic point of view. In a system $Ax \leq b$ of difference constraints, we view the m x n linear-programming matrix A as the transpose of an incidence matrix for a graph with n vertices and m edges. Each vertex $v_i$ in the graph for i=1,2,...,n corresponds to one of the n unknown variables $x_i$. Each directed edge in the graph corresponds to one of the m inequalities involving two unknowns.
+We can interpret systems of difference constraints from a graph-theoretic point of view. In a system $Ax \leq b$ of difference constraints, we view the m x n linear-programming matrix A as the transpose of an incidence matrix for a graph with n vertices and m edges. Each vertex $v_i$ in the graph for i=1,2,...,n corresponds to one of the n unknown variables $x_i$. Each directed edge in the graph corresponds to one of the m inequalities involving two unknowns.
 
 More formally, given a system $Ax \leq b$ of difference constraints, the corresponding constraint graph is a weighted, directed graph G = (V,E), where 
 * V = { $v_0, v_1,...,v_n$ }
@@ -68,11 +68,12 @@ The constraint graph contains the additional vertex $v_0$ to guarantee that the 
 If $x_j-x_i \leq b_k$ is a difference constraint, then the weight of edge $(v_i, v_j)$ is  $w(v_i, v_j)=b_k$. The weight of each edge leaving $v_0$ is 0.
 
 Given such a system, and its corresponding constraint graph, if G contains no negative-weight cycles, then 
+
 $$x=(\delta(v_0,v_1), \delta(v_0,v_2), ...,\delta(v_0,v_n)$$
 
-is a feasible solution for the system. if G contains a negative-weight cycle, then there is no feasible solution for the system (we can find a solution by finding the shortest path weights in the corresponding constraint graph.)
+is a feasible solution for the system. if G contains a negative-weight cycle, then there is no feasible solution for the system (we can find a solution by finding the s-p weights in the corresponding constraint graph).
 
 ## Solving systems of difference constraints
-From the previous theorem we can use Bellman-Ford to solve a system of difference constraints.
+From the previous theorem we can use [Bellman-Ford](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm) to solve a system of difference constraints.
 
 A system of difference constraints with m constraints of n unknowns produces a graph with n+1 vertices and n+m edges. Thus, using Bellman Ford we can solve the system in O((n+1)(n+m)) time, the algorithm can be modified to solve the problem in O(n*m).
