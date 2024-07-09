@@ -23,9 +23,6 @@ Print-APSP(P, i, j)
     else Print-APSP(P, i, P[i,j])
         print j
 
-## Shortest Paths and Matrix Multiplication
-
-
 ## Floyd Warshall Algorithm
 
 ## Johnson's Algorithm
