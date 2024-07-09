@@ -25,4 +25,4 @@ Print-APSP(P, i, j)
 ```
 
 * [Floyd-Warshall Algorithm](https://github.com/rFronteddu/general_wiki/wiki/Floyd%E2%80%90Warshall-Algorithm)
-## Johnson's Algorithm
+* [Johnson's Algorithm For Sparse Graphs](https://github.com/rFronteddu/general_wiki/wiki/Johnson's-Algorithm-For-Sparse-Graphs)
