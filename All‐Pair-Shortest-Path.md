@@ -12,7 +12,7 @@ The tabular output of this algorithm is an n x n matrix D = $(d_{ij})$ where eac
 
 To solve this problem we compute the shortest-path weights but also a predecessor matrix P = $(p_{i,j})$ where an entry is nil if i==j or there is no path from i to j., otherwise it is the predecessor of j on some shortest path from i. 
 
-For each vertex i $\in$ V we define the predecessor subgraph of G for i as $G_{p,i}=(V_{p,i},E_{p,i})$ where V_{p,i} are all the vertices in P_{ij} including i and E_{p,i} are all the edges in V_{p,i} that go from P_{ii} to j excluding i.
+For each vertex i $\in$ V we define the predecessor subgraph of G for i as $G_{p,i}=(V_{p,i},E_{p,i})$ where V_{p,i} are all the vertices in $P_{ij}$ including i and $E_{p,i}$ are all the edges in $V_{p,i}$ that go from $P_{ii}$ to j excluding i.
 
 ```
 Print-APSP(P, i, j)
