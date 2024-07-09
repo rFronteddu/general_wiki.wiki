@@ -9,4 +9,10 @@ Under the assumption that the vertices of G are V = {1, 2, ...,n}, let us consid
 * If k is an intermediate vertex of p, then we decompose p into i->k->j. Since we know that sub-paths of shortest paths are shortest paths, p1 = i->k is a shortest path from i to k with all intermediate vertices in the set {1,2,..,k}. Because k is not an intermediate vertex of p1, all intermediate vertices of p1 are in the set {1,2,...,k-1}, therefore, p1 is a shortest path from i to k with all intermediate vertices in the set {1,2,...,k-1}. Similarly, p2 is a shortest path from vertex k to vertex j with all intermediate vertices in the set {1,2,...,k-1}.
 
 ## A recursive solution to the all-pairs shortest-path problem
-Based on the above observations, we define a recursive formulation of the s-p estimates. Let $d_{ik}^k$
+Based on the above observations, we define a recursive formulation of the s-p estimates. Let $d_{ij}^{(k)}$ be the weight of a shortest path from vertex i to vertex j for which all intermediate vertices are in the set {1,2,..,k}. When k=0 a path from i to j with no intermediate vertex numbered higher than 0- has no intermediate vertices at all. Such a path has at most one edge, and hence $d_{ij}^{(0)}=w_{ij}$. Following the above, $d_{ij}^{(k)}$ can be defined recursively as
+
+* $w_{ij}$ if k=0
+* min( $d_{ij}^{(k-1)}, $d_{ik}^{(k-1)} + d_{kj}^{(k-1)}$ ) if k $\geq$ 1
+
+Because for any path, all intermediate vertices are in the set {1,2,...,n}, the matrix $D^{n}$ = $(d_{ij}^{(n)})$ gives the final answer: 
+* $(d_{ij}^{(n)})$ = $(\delta(i,j)$ for all i,j $\in$ V
