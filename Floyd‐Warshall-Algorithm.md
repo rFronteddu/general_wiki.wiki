@@ -12,7 +12,36 @@ Under the assumption that the vertices of G are V = {1, 2, ...,n}, let us consid
 Based on the above observations, we define a recursive formulation of the s-p estimates. Let $d_{ij}^{(k)}$ be the weight of a shortest path from vertex i to vertex j for which all intermediate vertices are in the set {1,2,..,k}. When k=0 a path from i to j with no intermediate vertex numbered higher than 0- has no intermediate vertices at all. Such a path has at most one edge, and hence $d_{ij}^{(0)}=w_{ij}$. Following the above, $d_{ij}^{(k)}$ can be defined recursively as
 
 * $w_{ij}$ if k=0
-* min( $d_{ij}^{(k-1)}, $d_{ik}^{(k-1)} + d_{kj}^{(k-1)}$ ) if k $\geq$ 1
+* min( $d_{ij}^{(k-1)}$, $d_{ik}^{(k-1)} + d_{kj}^{(k-1)}$ ) if k $\geq$ 1
 
 Because for any path, all intermediate vertices are in the set {1,2,...,n}, the matrix $D^{n}$ = $(d_{ij}^{(n)})$ gives the final answer: 
-* $(d_{ij}^{(n)})$ = $(\delta(i,j)$ for all i,j $\in$ V
+* $(d_{ij}^{(n)})$ = $(\delta(i,j)$ for all i,j $\in$ V.
+
+## Computing the shortest-path weights bottom up
+Based on the previous recurrence, we can use the following procedure to compute $(\delta(i,j)$ in order of increasing values of k.
+
+```
+// Floyd-Warshall algorithm
+FloydWarshall(W)
+    // Input: W, an n x n matrix where W[i][j] is the weight of the edge from vertex i to vertex j
+    n = number of vertices in W
+    D = W // Initialize D with the input weight matrix
+
+    // Iterate through each possible intermediate vertex k
+    for k = 1 to n
+        // Iterate through each pair of vertices (i, j)
+        for i = 1 to n
+            for j = 1 to n
+                // Update D[i][j] to be the minimum distance from i to j
+                // either directly (D[i][j]) or through k (D[i][k] + D[k][j])
+                D[i][j] = min(D[i][j], D[i][k] + D[k][j])
+    
+    // Return the final distance matrix D which contains shortest paths between all pairs of vertices
+    return D
+```
+
+## Constructing a shortest path
+One way is to compute the matrix D of shortest-path weights and then construct the predecessor matrix P form the D matrix. Given the predecessor matrix P, the PrintAllPairsShortestPath will print the vertices on a given shortest path.
+
+## Transitive Closure of a directed graph
+Given a directed graph we might wish to determine whether G contains a path from i to j for all vertex pairs in V. The transitive closure of G is defined as the graph $G^*$
