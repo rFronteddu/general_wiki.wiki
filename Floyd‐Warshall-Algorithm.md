@@ -44,4 +44,6 @@ FloydWarshall(W)
 One way is to compute the matrix D of shortest-path weights and then construct the predecessor matrix P form the D matrix. Given the predecessor matrix P, the PrintAllPairsShortestPath will print the vertices on a given shortest path.
 
 ## Transitive Closure of a directed graph
-Given a directed graph we might wish to determine whether G contains a path from i to j for all vertex pairs in V. The transitive closure of G is defined as the graph $G^*$
+Given a directed graph we might wish to determine whether G contains a path from i to j for all vertex pairs in V. The transitive closure of G is defined as the graph $G^*$=(v, $E^*$), where $E^*$ = {(i,j) : there is a path from i to j in G}.
+
+One way to compute this is to assign a weight of 1 to each edge of E and run F-W algorithm. If there is a path from i to j, we get $d_{ij}$ < n, or max otherwise.
