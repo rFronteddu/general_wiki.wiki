@@ -23,6 +23,5 @@ Print-APSP(P, i, j)
     else Print-APSP(P, i, P[i,j])
         print j
 
-## Floyd Warshall Algorithm
-
+* [Floyd-Warshall Algorithm](https://github.com/rFronteddu/general_wiki/wiki/Floyd%E2%80%90Warshall-Algorithm)
 ## Johnson's Algorithm
