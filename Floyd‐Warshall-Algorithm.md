@@ -1,1 +1,12 @@
-The 
+Floyd-Warshall algorithm is a dynamic-programming formulation to solve the all-pairs shortest-paths problem on a directed graph that runs in $O(V^3)$.
+
+## The structure of a shortest path
+The F-W algorithm considers the intermediate vertices of a sp, where an intermediate vertex of a simple path p={ $v_1, v_2,..,v_l$ } is any vertex of p other than $v_1$ or $v_l$, that is any vertex in the set { $v_2,..,v_l-1$ }.
+
+Under the assumption that the vertices of G are V = {1, 2, ...,n}, let us consider a subset {1,2,...,k} of vertices for some k. For any pair of vertices i,j $\in$ V, consider all paths from i to j whose intermediate vertices are all drawn from {1,2,...,k}, and let p be a minimum-weight path from among them (path p is simple). F-W exploits a relationship between path p and shortest paths from i to j with all intermediate vertices in the set {1,2,...,k-1}. The relationship depends on whether or not k is a n intermediate vertex of path p. 
+
+* if k is not an intermediate vertex of path p, then all intermediate vertices of p are in the set {1,2,...,k-1}. Thus, a shortest path from i to j with all intermediate vertices in the set {1,2,...,k-1} is also a shortest path from i to j with all intermediate vertices in the set {1,2,...,k}.
+* If k is an intermediate vertex of p, then we decompose p into i->k->j. Since we know that sub-paths of shortest paths are shortest paths, p1 = i->k is a shortest path from i to k with all intermediate vertices in the set {1,2,..,k}. Because k is not an intermediate vertex of p1, all intermediate vertices of p1 are in the set {1,2,...,k-1}, therefore, p1 is a shortest path from i to k with all intermediate vertices in the set {1,2,...,k-1}. Similarly, p2 is a shortest path from vertex k to vertex j with all intermediate vertices in the set {1,2,...,k-1}.
+
+## A recursive solution to the all-pairs shortest-path problem
+Based on the above observations, we define a recursive formulation of the s-p estimates. Let $d_{ik}^k$
