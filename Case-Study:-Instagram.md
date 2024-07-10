@@ -97,4 +97,76 @@ Assume a connection limit of 500 at any time (no more tan 500 concurrent uploads
 ## Reliability And Redundancy
 Losing files is not an option for our service, therefore, we will store multiple copies of each file so that if one storage server dies we can retrieve the photo from another.
 
-The same principle applies to other components of the system. If we want high availability we need to have multiple replicas of services running in the system so that if a few services die we have other available. 
+The same principle applies to other components of the system. If we want high availability we need to have multiple replicas of services running in the system so that if a few services die we have other available. Failover can happen automatically or require manual intervention. Through redundancy we remove single points of failure and provide backup or spare functionalities if needed.
+
+![Detailed Design](https://github.com/rFronteddu/general_wiki/blob/main/img/3/dl2.png)
+
+## Data Sharding
+Let's discuss different schemes for metadata sharding:
+
+### Partitioning based on UserID:
+If we partition based on UserID we will keep al photos of a user on  the same shard. If one DB shard is 1TB we will need four shard to store 3.7TB. For better performance and scalability we can assume to keep 10 shards.
+
+We can find the shard number by doing UserID % 10 and then store the data there. To uniquely identify any photo in our system, we can append shard number with each PhotoID.
+
+We can generate PhotoID using each shard own auto-increment sequence since we append ShardId with each PhotoID, this will make it unique throughout the system.
+
+Some issues:
+* Hot users:
+  * db is unbalanced, some users will have more viewers
+  * db is unbalanced, some users will have more pictures
+* What if we cannot store all pics in one shard? If we distribute them will we have higher latencies?
+* One shard can be a bottleneck for availability (one user completely lost) and latency (lots of users can request pictures from hot users)
+
+### Partitioning based on PhotoID:
+If we can generate unique PhotoIDs first and then find a shard number through PhotoID % 10, the above problems will have been solved. We would not need to append ShardID with PhotoID as PhotoID will be itself unique through the system.
+
+We cannot use an auto-incrementing sequence in each shard because we need to know PhotoID to find the shard where it will be stored. We could have a separate DB autogenerate ID. If our PhotoID can fit into 64 bits, we can define a table containing only a 64  bit ID field. Whenever we need to add a photo we can insert a new row in this table and take that ID to be the PhotoID for the new photo.
+
+We could have two, one for even ids and one for odds and use a RR load balancer to pick one or the other. This would remove single point of failure and protect from downtimes. We can use this approach for generating the other IDs too.
+
+Alternatively we can implement a key generation scheme similar to what was discussed in URL Shortening and TinyURL clone.
+
+### Plan for growth
+We can have a large number of logical partitions to accommodate future data growth, such tat in the beginning, multiple logical partitions reside on a single physical db. We can use separate DB for each logical partition, whenever one db has a lot of data we can migrate some logical partitions from it to another server. We can maintain a config file or a separate db that map our logical partitions to db servers. When we want to move a partition, we only have to update the config file to announce the change.
+
+## Ranking and News Feed Generation 
+To create the News Feed for any given user, we need to fetch the latest, most popular and relevant photos of the people the user follows.
+
+For simplicity, assume to need to fetch top 100 photos for a user's news feed.
+
+The applications server will first get a list of people the user follows and then fetch metadata info of the latest 100 photos from each.
+
+In the final step, the server will submit all these photos to our ranking algorithm which will determine the top 100 photos (based on recency, likeness, etc.) and return them to the user.
+
+To reduce latency, we may want to pre-generate the News Feed and store it in a separate table.
+
+### Pre generate News Feed
+We can have a dedicated server that continuously generates users' News Feed and stores them in a "UserNewsFeed" table. Whenever any user needs the latest photos for their Feed, we will simply query this table and return the result to the user.
+
+Whenever these servers need to generate the Feed of a user, they will first query the UserNewsFeed table to find the last time the Feed was generated for that user. The Feed will be generated from that time onwards.
+
+### Approaches for sending News Feed contents to users
+* **Pull**: Clients can pull the Feed from the server on a regular basis or manually whenever they need it. 
+  * Problem1: New data will not be shown until pull
+  * Problem2: Empty responses when nothing happens potentially waste lots of resources
+* **Push**: Server push data to users when it is available. Clients could maintain a Long  Poll with the server. Users who follow lots of people or celebrities with millions of followers push data quite frequently.
+* **Hybrid**: Move users who have a high number of follows to a pull-based model and only push data to those users who have a few hundred follows. We could also push updates to all the users not more than a certain frequency, letting users with a lot of follows/updates to regularly pull data.
+
+### News Feed Creation With Shared Data
+The Feed needs the latest photos from all people the user follows. For this, we need a mechanism to sort photos on their time of creation. We can make this efficient by having this time part of the PhotoID so that we can take advantage of the primary index to make sort fast.
+
+We can use epoch time for this, the PhotoID can then have two parts, the first representing the epoch time and the second an auto incrementing sequence. 
+
+To store the number of seconds for the next 50 years, assuming an epoch that starts now we would need 86400 sec/day * 365 days a yer * 50 years ~= 1.6 billions seconds => 31 bits 
+
+On average we expect 23 new photos per second, we can use 9 bits to store auto incremented sequence. So every second we can store 2^9 => 512 new photos. We can reset the incrementing sequence every second.
+
+## Cache and load balancing
+Service is massive and should push data closer to users geographically using CDNs.
+
+We can introduce a cache for metadata servers to cache hot db rows. We can use Memcache to cache the data before hitting the db. We can use a LRU approach for eviction. Under this policy, we discard the least recently viewed row first.
+
+Using the 80-20 rule, 20% of daily pictures generating 80% of traffic we can assume that certain photos are so popular that the majority of people read them.  We can try caching 20% of them and metadata to make the system faster.
+
+
