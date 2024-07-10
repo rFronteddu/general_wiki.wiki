@@ -31,3 +31,67 @@ Simpler version of IG, where a user can share photos and can also follow other u
 We need to support two scenarios, one to upload photos and one to view/search photos. We need an object storage to store the photos and a db for metadata about the photos.
 
 ![High Level Design](https://github.com/rFronteddu/general_wiki/blob/main/img/3/hl.png)
+
+## Database Schema
+We need to store data about users, their uploaded photos, and people they follow.
+
+```
+Photo
+PK - PhotoID: int
+     PhotoPath: varchar(256)
+     PhotoLat: int
+     PhotoLon: int
+     UserLat: int
+     UserLon: int 
+     CreationDate: datetime
+```
+
+```
+User
+PK - UserID: int
+     Name: varchar(20)
+     email: varchar(32)
+     DateOfBirth: datetime
+     CreationDate: datetime
+     LastLogin: datetime
+     UserLon: int 
+     CreationDate: datetime
+```
+
+```
+UserFollow
+PK - UserID1: int
+PK - UserID2: int
+```
+
+SQL would be straightforward but scaling could be an issue. We can instead use a distributed key-value store enjoy the benefits offered by NoSQL. We can store pictures in S3.
+
+We need to store relationship between users and photos and the list of people a user follows. We can use a wide-column datastore like Cassandra. For the UserPhoto table, the key would be UserID and the value would be the list of PhotoIDs the user owns, stored in different columns. Similarly for UserFollow table.
+
+Key-value stores in general, always maintain a certain number of replicas to offer reliability. In these stores deleting don't get applied instantly, data is retained for certain days to support undeleting.
+
+## Data Size Estimation
+Let's estimate how much data will be going into each table and how much total storage we will need for 10 years.
+
+### User
+Assuming each int and datetime is four bytes, each row in the user's table will be of 68 bytes. If we have 500M users, we will need ~32GB
+
+### Photo
+With the same assumptions, each row will be 284 bytes. If 2M photos are uploaded every day, we will need ~0.5GB of storage per day. For 10 years we will need ~1.88TB
+
+### UserFollow
+Each row in UserFollow table will consist of 8 bytes. If we have 500M users that on average follow 500 users, we would need 1.82TB of storage for the UserFollow table.
+
+### Total
+In total we would need 32GB + 1.88TB + 1.82 TB ~= 3.7TB
+
+## Component Design
+Photo uploads can be slow as they have to go to disk whereas reads will be faster, especially when served from cache.
+
+Uploading users can consume all the available connections, as uploading is a slow process. This means that reads cannot be served if the system gets busy with all the write requests. We should keep in mind that servers have a connection limit and leave space for reads. 
+
+Assume a connection limit of 500 at any time (no more tan 500 concurrent uploads or reads). To handle this bottleneck, split reads and writes into separate services.
+
+![High Level Design](https://github.com/rFronteddu/general_wiki/blob/main/img/3/dl1.png)
+
+## Reliability And Redundancy
