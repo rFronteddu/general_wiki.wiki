@@ -9,4 +9,6 @@ Given a weighted, directed graph G and a weight function w : E -> R, let h : V -
 
 $w^*$(u,v) = w(u,v) + h(u) - h(v)
 
-Let p = { $v_0, v_1, ..., v_k$ ) be any path from $v_0$ to $v_k$ . Then p is a shortest path from $v_0$ to $v_k$ with weight function w if and only if it is a shortest path with weight function $w^*$. That is, w(p) = $\delta(v_0, v_k)$ if and only if $w^*(p) = $\delta^*(v_0, v_k)$. Furthermore, G has a negative-weight cycle using weight function w if and only ig G has a negative-weight cycle using weight function $w^*$.
+Let p = { $v_0, v_1, ..., v_k$ ) be any path from $v_0$ to $v_k$ . Then p is a shortest path from $v_0$ to $v_k$ with weight function w if and only if it is a shortest path with weight function $w^*$. 
+
+That is, w(p) = $\delta (v_0, v_k)$ if and only if $w^*(p)$ = $\delta^* (v_0, v_k)$. Furthermore, G has a negative-weight cycle using weight function w if and only ig G has a negative-weight cycle using weight function $w^*$.
