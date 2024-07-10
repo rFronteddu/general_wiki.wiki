@@ -95,3 +95,6 @@ Assume a connection limit of 500 at any time (no more tan 500 concurrent uploads
 ![High Level Design](https://github.com/rFronteddu/general_wiki/blob/main/img/3/dl1.png)
 
 ## Reliability And Redundancy
+Losing files is not an option for our service, therefore, we will store multiple copies of each file so that if one storage server dies we can retrieve the photo from another.
+
+The same principle applies to other components of the system. If we want high availability we need to have multiple replicas of services running in the system so that if a few services die we have other available. 
