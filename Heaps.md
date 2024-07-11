@@ -1,18 +1,19 @@
-The binary heap is an array that we can view as a nearly complete binary tree. The tree is filled except possibly the lowest part, which is filled from the left up to a point.
+* The binary heap is an array that we can view as a nearly complete binary tree. 
+* The tree is filled except possibly the lowest part, which is filled from the left up to a point.
 
 An array A representing an heap is characterized by two attributes:
-* len: number of elements/slots
-* heap_size: number of elements stored/valid
+* **length**: number of elements/slots
+* **heap_size**: number of elements stored/valid
 
-The following are also some common characteristics:
-* Height: longest simples downward path
-* If the heap is a binary tree -> height ~ O(log n)
-* Heap operations run O(log n)
+The following are other common characteristics:
+* **Height**: longest simples downward path
+  * If the heap is a binary tree -> height ~ O(log n)
+* Heap operations run **O(log n)**
 
 If the root of the tree is A[1], given the index i we can easily compute parents and children:
-* parent(i) : floor i/2 (binary shift right)
-* left(i): 2i (binary shift left)
-* right(i): 2i + 1 
+* **parent(i)**: floor i/2 (binary shift right)
+* **left(i)**: 2i (binary shift left)
+* **right(i)**: 2i + 1 
 
 Note, if root is A[0] =>
 ```
@@ -24,12 +25,10 @@ def parent_left_right_indices(i):
 ```
 
 # Two types of heaps:
-* Max-heap
-  * Max at root
-  * A[Parent(i)] >= a[i]  this is commonly called heap=property
-* Min-heap (commonly used to implement priority queues)
-  * Min on root
-  * A[Parent(i)] <= a[i]
+* **Max-heap** (max at root)
+  * **Heap-property** => A[Parent(i)] $\geq$ a[i]
+* **Min-heap** (Min at root, commonly used to implement priority queues)
+  * **Heap-property** => A[Parent(i)] $\leq$ a[i]
 
 ## [Max Heap](https://github.com/rFronteddu/ds_wiki/wiki/Max-Heap)
 
