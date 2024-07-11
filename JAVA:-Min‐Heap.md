@@ -34,6 +34,9 @@ public class MinHeap {
         heap[spos] = tmp;
     }
 
+    // each parent node must have a value less than or equal to its children's values.
+    // if heap[pos] is bigger, swap with the smallest children
+    // follow the branch and verify heapify is verified
     private void heapify (int pos) { // O(log n)
         if (isLeaf (pos)) {
             return;
