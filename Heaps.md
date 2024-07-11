@@ -1,8 +1,9 @@
 # Heap
-* [Max Heap](https://github.com/rFronteddu/ds_wiki/wiki/Max-Heap)
-* [Heap Sort](https://github.com/rFronteddu/ds_wiki/wiki/Heap-Sort)
 * The binary heap is an array that we can view as a nearly complete binary tree. 
 * The tree is filled except possibly the lowest part, which is filled from the left up to a point.
+
+* [Max Heap](https://github.com/rFronteddu/ds_wiki/wiki/Max-Heap)
+* [Heap Sort](https://github.com/rFronteddu/ds_wiki/wiki/Heap-Sort)
 
 An array A representing an heap is characterized by two attributes:
 * **length**: number of elements/slots
