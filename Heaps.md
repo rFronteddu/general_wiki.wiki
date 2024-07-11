@@ -1,3 +1,4 @@
+# Heap
 * The binary heap is an array that we can view as a nearly complete binary tree. 
 * The tree is filled except possibly the lowest part, which is filled from the left up to a point.
 
@@ -32,4 +33,4 @@ def parent_left_right_indices(i):
 
 ## [Max Heap](https://github.com/rFronteddu/ds_wiki/wiki/Max-Heap)
 
-# [Heap Sort](https://github.com/rFronteddu/ds_wiki/wiki/Heap-Sort)
+## [Heap Sort](https://github.com/rFronteddu/ds_wiki/wiki/Heap-Sort)
