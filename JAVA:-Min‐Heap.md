@@ -1,3 +1,4 @@
+```
 public class MinHeap {
     private int[] heap;
     private int size;
@@ -94,3 +95,4 @@ public class MinHeap {
         }
     }
 }
+```
