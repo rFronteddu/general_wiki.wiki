@@ -1,7 +1,7 @@
-* Max-heapify: O(log n), mantains max-heap property
-* build-max-heap: O(n), from unordered to max heap
-* Heap Sort: O(n log n), sort in place
-* Max-heap-insert, extract, increase-key, maximum; O(log n): to implement a priority queue
+* **Max-heapify**: O(log n), maintains max-heap property
+* **build-max-heap**: O(n), from unordered to max heap
+* **Heap Sort**: O(n log n), sort in place
+* **Max-heap-insert**, **extract**, **increase-key**, **maximum**; O(log n): to implement a priority queue
 
 # Max hepify
 Makes A(i) float down.
