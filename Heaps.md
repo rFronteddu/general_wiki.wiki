@@ -33,4 +33,5 @@ def parent_left_right_indices(i):
 
 * [Max Heap](https://github.com/rFronteddu/ds_wiki/wiki/Max-Heap)
 * [Heap Sort](https://github.com/rFronteddu/ds_wiki/wiki/Heap-Sort)
+* [JAVA: Max-Heap](https://github.com/rFronteddu/general_wiki/wiki/JAVA:-Max-Heap)
 * [JAVA: Min-heap](https://github.com/rFronteddu/general_wiki/wiki/JAVA:-Min%E2%80%90Heap)
