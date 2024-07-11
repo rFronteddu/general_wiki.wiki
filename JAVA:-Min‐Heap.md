@@ -23,6 +23,7 @@ public class MinHeap {
         return 2 * pos + 1;
     }
 
+    // Nodes from size/2 + 1 to size are leaf nodes.
     private boolean isLeaf(int pos) { // O(1)
         return pos > size / 2 && pos <= size;
     }
