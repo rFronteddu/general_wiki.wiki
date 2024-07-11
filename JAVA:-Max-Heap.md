@@ -1,3 +1,4 @@
+```
 public class MaxHeap {
     private int[] heap;
     private int size;
@@ -114,3 +115,4 @@ public class MaxHeap {
         maxHeap.print();
     }
 }
+```
