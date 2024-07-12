@@ -52,8 +52,8 @@ public class Solution {
     
     void swap(int[] lst, int i, int j) {
         int tmp = lst[i];
-        lst[i] = list[j];   
-        list[j] = tmp;
+        lst[i] = lst[j];   
+        lst[j] = tmp;
     }
 
 }
