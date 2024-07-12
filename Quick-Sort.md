@@ -1,5 +1,5 @@
 # Introduction
-Quick sort [[1]](https://en.wikipedia.org/wiki/Quicksort) is another classical divide-and-conquer algorithm for sorting, which was developed by the British computer scientist [Tony Hoare](https://en.wikipedia.org/wiki/Tony_Hoare) in 1959. When implemented well, quick sort algorithm can be two or three times faster than its predecessors and competitors such as merge sort, which is why it gains its name.
+Quick sort [[1]](https://en.wikipedia.org/wiki/Quicksort) is another classical **divide-and-conquer algorithm** for sorting, which was developed by the British computer scientist [Tony Hoare](https://en.wikipedia.org/wiki/Tony_Hoare) in 1959. When implemented well, quick sort algorithm can be two or three times faster than its predecessors and competitors such as merge sort, which is why it gains its name.
 
 # Algorithm
 ## Intuition
