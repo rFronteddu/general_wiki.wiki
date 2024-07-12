@@ -6,6 +6,7 @@
   * Use for in-place sorting and worst-case guarantees O (n log n); avoid for stability (preservation of original relative order between equal elements) and average performance concerns.
 * [Merge Sort](https://github.com/rFronteddu/general_wiki/wiki/Merge-Sort) 
   * Use for stable sorting, linked lists (does not require random access), and external sorting; avoid when memory is limited (requires extra O(n) space).
+* [Selection Sort](https://github.com/rFronteddu/general_wiki/wiki/Selection-Sort)
 * [Quick Sort](https://github.com/rFronteddu/general_wiki/wiki/Quick-Sort)
   * Use for average-case O(n log n) performance, in-place sorting, and randomized data; avoid for worst-case performance and stability.
 
