@@ -7,11 +7,12 @@
 * [Quick Sort](https://github.com/rFronteddu/general_wiki/wiki/Quick-Sort)
   * Use for average-case O(n log n) performance, in-place sorting, and randomized data; avoid for worst-case performance and stability.
 
-| Algorithm       | Best Case   | Average Case | Worst Case  |
-|-----------------|-------------|--------------|-------------|
-| Bubble Sort     | O(n)        | O(n^2)       | O(n^2)      |
-| Selection Sort  | O(n^2)      | O(n^2)       | O(n^2)      |
-| Insertion Sort  | O(n)        | O(n^2)       | O(n^2)      |
-| Merge Sort      | O(n log n)  | O(n log n)   | O(n log n)  |
-| Quick Sort      | O(n log n)  | O(n log n)   | O(n^2)      |
-| Heap Sort       | O(n log n)  | O(n log n)   | O(n log n)  |
+| Algorithm       | Best Case    | Average Case | Worst Case   | Description                                            |
+|-----------------|--------------|--------------|--------------|--------------------------------------------------------|
+| Bubble Sort     | O(n)         | O(n^2)       | O(n^2)       | Best case occurs when the list is already sorted.      |
+| Selection Sort  | O(n^2)       | O(n^2)       | O(n^2)       | No significant advantage in any scenario.              |
+| Insertion Sort  | O(n)         | O(n^2)       | O(n^2)       | Best case occurs when the list is already sorted.      |
+| Merge Sort      | O(n log n)   | O(n log n)   | O(n log n)   | Efficient and stable, always O(n log n) in all cases.  |
+| Quick Sort      | O(n log n)   | O(n log n)   | O(n^2)       | Best case occurs when the pivot divides the list evenly. |
+| Heap Sort       | O(n log n)   | O(n log n)   | O(n log n)   | Always O(n log n) due to its heap-based structure.     |
+
