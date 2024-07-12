@@ -9,15 +9,13 @@
 
 | Algorithm       | Best Case    | Average Case | Worst Case   | Description                                            |
 |-----------------|--------------|--------------|--------------|--------------------------------------------------------|
-| Bubble Sort     | O(n)         | O(n^2)       | O(n^2)       | Best case: Input is already sorted.                    |
-|                 |              |              |              | Average case: Typical performance without assumptions. |
-|                 |              |              |              | Worst case: Input is reverse sorted.                   |
+| Bubble Sort     | O(n)         | O(n^2)       | O(n^2)       | **Best:** Input is already sorted.                     |
+|                 |              |              |              | **Worst:** Input is reverse sorted.                    |
 | Selection Sort  | O(n^2)       | O(n^2)       | O(n^2)       | All cases are the same due to its fixed nature.        |
-| Insertion Sort  | O(n)         | O(n^2)       | O(n^2)       | Best case: Input is already sorted.                    |
-|                 |              |              |              | Average case: Typical performance without assumptions. |
-|                 |              |              |              | Worst case: Input is reverse sorted.                   |
-| Merge Sort      | O(n log n)   | O(n log n)   | O(n log n)   | Always performs in O(n log n) time due to merging.    |
-| Quick Sort      | O(n log n)   | O(n log n)   | O(n^2)       | Best case: Pivot divides array evenly.                 |
-|                 |              |              |              | Average case: Random pivot selection.                  |
-|                 |              |              |              | Worst case: Poor pivot selection (e.g., sorted input). |
-| Heap Sort       | O(n log n)   | O(n log n)   | O(n log n)   | Always O(n log n) due to heap property maintenance.   |
+| Insertion Sort  | O(n)         | O(n^2)       | O(n^2)       | **Best:** Input is already sorted.                     |
+|                 |              |              |              | **Worst:** Input is reverse sorted.                    |
+| Merge Sort      | O(n log n)   | O(n log n)   | O(n log n)   | Always performs in O(n log n) time due to merging.     |
+| Quick Sort      | O(n log n)   | O(n log n)   | O(n^2)       | **Best:** Pivot divides array evenly.                  |
+|                 |              |              |              | **Average:** Random pivot selection.              |
+|                 |              |              |              | **Worst:** Poor pivot selection (e.g., sorted input).  |
+| Heap Sort       | O(n log n)   | O(n log n)   | O(n log n)   | Always O(n log n) due to heap property maintenance.    |
