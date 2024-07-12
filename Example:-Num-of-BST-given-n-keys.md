@@ -15,7 +15,6 @@ maxTrees(n)
     d[1] = 1
     
     for l = 3 to n
-        sum = 0   
         for i = 1 to l
             d[l] += d[i-1] * d[l-i]
     return d[n]
