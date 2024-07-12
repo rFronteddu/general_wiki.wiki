@@ -33,6 +33,7 @@ public class MaxHeap {
         heap[spos] = tmp;
     }
 
+    // O(log n)
     private void heapify(int pos) {
         if (isLeaf(pos)) {
             return;
@@ -51,7 +52,7 @@ public class MaxHeap {
             }
         }
     }
-
+    // O (n), it looks O(log n) but each time is a limited search that approximates to O(n)
     public void buildHeap(int[] arr) {
         if (arr.length > maxSize) {
             throw new IllegalArgumentException("Input array size exceeds heap's maximum capacity");
