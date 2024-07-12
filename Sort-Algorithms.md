@@ -1,4 +1,5 @@
-( [Insertion sort](https://github.com/rFronteddu/general_wiki/wiki/Insertion-Sort)
+* [Insertion sort](https://github.com/rFronteddu/general_wiki/wiki/Insertion-Sort)
+  * Use in very small data sets, especially when nearly sorted, 
 * [Bubble Sort](https://github.com/rFronteddu/ds_wiki/wiki/Bubble-Sort)
   * Use for simplicity and nearly sorted data (best is O(n)); avoid for large datasets.
 * [Heap Sort](https://github.com/rFronteddu/ds_wiki/wiki/Heap-Sort)
