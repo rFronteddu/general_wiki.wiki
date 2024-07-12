@@ -6,3 +6,12 @@
   * Use for stable sorting, linked lists (does not require random access), and external sorting; avoid when memory is limited (requires extra O(n) space).
 * [Quick Sort](https://github.com/rFronteddu/general_wiki/wiki/Quick-Sort)
   * Use for average-case O(n log n) performance, in-place sorting, and randomized data; avoid for worst-case performance and stability.
+
+| Algorithm       | Best Case   | Average Case | Worst Case  |
+|-----------------|-------------|--------------|-------------|
+| Bubble Sort     | O(n)        | O(n^2)       | O(n^2)      |
+| Selection Sort  | O(n^2)      | O(n^2)       | O(n^2)      |
+| Insertion Sort  | O(n)        | O(n^2)       | O(n^2)      |
+| Merge Sort      | O(n log n)  | O(n log n)   | O(n log n)  |
+| Quick Sort      | O(n log n)  | O(n log n)   | O(n^2)      |
+| Heap Sort       | O(n log n)  | O(n log n)   | O(n log n)  |
