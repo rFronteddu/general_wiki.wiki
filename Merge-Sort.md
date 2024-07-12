@@ -17,49 +17,7 @@ Merging two sorted lists can be done in linear time complexity O(N) where N is t
 
 ![](https://assets.leetcode.com/uploads/2019/04/06/merge_sort_merge.gif)
 
-```
-import java.util.Arrays;
-
-public class MergeSort
-{
-    public static int[] mergeSort (int[] input) {
-        if (input.length <= 1) {
-            return input;
-        }
-
-        int midPoint = input.length / 2;
-        int[] left = mergeSort (Arrays.copyOfRange (input, 0, midPoint));
-        int[] right = mergeSort (Arrays.copyOfRange (input, midPoint, input.length));
-        return merge (left, right);
-    }
-
-    public static int[] merge (int[] left, int[] right) {
-        int[] ret = new int[left.length + right.length];
-
-        int leftIndex = 0;
-        int rightIndex = 0;
-        int retIndex = 0;
-
-        // place elements of l and r in order in ret
-        while (leftIndex < left.length && rightIndex < right.length) {
-            if (left[leftIndex] < right[rightIndex]) {
-                ret[retIndex++] = left[leftIndex++];
-            } else {
-                ret[retIndex++] = right[rightIndex++];
-            }
-        }
-        // append the rest of left
-        while (leftIndex < left.length) {
-            ret[retIndex++] = left[leftIndex++];
-        }
-        // append the rest of right
-        while (rightIndex < right.length) {
-            ret[retIndex++] = right[rightIndex++];
-        }
-        return ret;
-    }
-}
-```
+* [Algorithm](https://github.com/rFronteddu/general_wiki/wiki/JAVA:-Merge-Sort)
 
 ## Bottom-up approach
 In the bottom up approach, we divide the list into sublists of a single element at the beginning. Each of the sublists is then sorted already. Then from this point on, we merge the sublists two at a time until a single list remains.
