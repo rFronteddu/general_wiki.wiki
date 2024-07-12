@@ -22,40 +22,40 @@ Th essential idea of quick sort is the partitioning process, which reduces the p
 ## Algorithm
 ```
 public class Solution {
-
-  public void quickSort(int [] lst) {
-   /* Sorts an array in the ascending order in O(n log n) time */
-    int n = lst.length;
-    qSort(lst, 0, n - 1);
-  }
-
-  private void qSort(int [] lst, int lo, int hi) {
-    if (lo < hi) {
-      int p = partition(lst, lo, hi);
-      qSort(lst, lo, p - 1);
-      qSort(lst, p + 1, hi);
+    public void quickSort (int [] lst) {
+        // Sorts an array in the ascending order in O(n log n) time
+        int n = lst.length;
+        qSort (lst, 0, n - 1);
     }
-  }
 
-  private int partition(int [] lst, int lo, int hi) {
-    /*
-      Picks the last element hi as a pivot
-      and returns the index of pivot value in the sorted array */
-    int pivot = lst[hi];
-    int i = lo;
-    for (int j = lo; j < hi; ++j) {
-      if (lst[j] < pivot) {
+    private void qSort (int [] lst, int lo, int hi) {
+        if (lo < hi) {
+            int p = partition (lst, lo, hi);
+            qSort (lst, lo, p - 1);
+            qSort (lst, p + 1, hi);
+        }
+    }
+
+    private int partition(int [] lst, int lo, int hi) {
+        // Picks the last element hi as a pivot and returns the index of pivot value in the sorted array
+        int pivot = lst[hi];
+        int i = lo;
+        for (int j = lo; j < hi; ++j) {
+            if (lst[j] < pivot) {
+            swap(i, j);
+            i++;
+          }
+        }
+        swap(i, hi);
+        return i;
+    }
+    
+    void swap(int[] lst, int i, int j) {
         int tmp = lst[i];
-        lst[i] = lst[j];
-        lst[j] = tmp;
-        i++;
-      }
+        lst[i] = list[j];   
+        list[j] = tmp;
     }
-    int tmp = lst[i];
-    lst[i] = lst[hi];
-    lst[hi] = tmp;
-    return i;
-  }
+
 }
 ```
 ## Complexity
