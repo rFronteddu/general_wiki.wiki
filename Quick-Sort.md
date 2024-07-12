@@ -42,11 +42,11 @@ public class Solution {
         int i = lo;
         for (int j = lo; j < hi; ++j) {
             if (lst[j] < pivot) {
-            swap(i, j);
+            swap(lst, i, j);
             i++;
           }
         }
-        swap(i, hi);
+        swap(lst, i, hi);
         return i;
     }
     
@@ -55,7 +55,6 @@ public class Solution {
         lst[i] = lst[j];   
         lst[j] = tmp;
     }
-
 }
 ```
 ## Complexity
