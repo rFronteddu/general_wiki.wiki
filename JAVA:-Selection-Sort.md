@@ -15,9 +15,7 @@ public class SelectionSort {
             }
             
             // Swap the found minimum element with the first element
-            int temp = array[minIndex];
-            array[minIndex] = array[i];
-            array[i] = temp;
+            swap (minIndex, i);
         }
     }
 
