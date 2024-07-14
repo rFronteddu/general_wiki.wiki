@@ -60,6 +60,9 @@
 * [Sub rect sum in linear time](https://github.com/rFronteddu/general_wiki/wiki/Sum-Query-in-2D-Immutable-Array-Dynamic-Programming)
 * [Biggest square with sides with all Xs](https://github.com/rFronteddu/general_wiki/wiki/Example:-Biggest-square-with-sides-with-all-Xs)
 
+## Ranges
+* [Insert Range](https://github.com/rFronteddu/general_wiki/wiki/Example:-Insert-Interval)
+
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 
