@@ -62,6 +62,7 @@
 
 ## Ranges
 * [Insert Range](https://github.com/rFronteddu/general_wiki/wiki/Example:-Insert-Interval)
+* [Merge Intervals](https://github.com/rFronteddu/general_wiki/wiki/Example:-Merge-Intervals)
 
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
