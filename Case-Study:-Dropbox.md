@@ -18,4 +18,22 @@ We want to design a file hosting service like Dropbox or Google Drive.
 * keeping a local copy of the metadata (file name, size, etc) with the client can save round trip trips to the server.
 * For small changes, client can just upload the diffs
 
-## Cpacity Estimation and Constraints
+## Capacity Estimation and Constraints
+* Assume 500M users, and 100M daily active users (DAU)
+* Assume on avg, each user connects from three devices (pc, tablet, phone)
+* Assume an user has 200 files photo => 100 billion files,
+* assume avg file size 100KB -> 100B * 100KB = 10Peta Bytes
+* Finally assume 1M active connections per minute
+
+## High Level Design
+The user will specify a folder as the workspace on their device. Any file/photo/folder in this folder will be uploaded to the cloud, when a file is modified or deleted, it will be reflected in the same way in the cloud storage.
+
+The user can specify similar workspaces on all their devices and modifications are propagated between same workspaces in different devices.
+
+At a high level, we need to store files and their metadata like file name, file size, directory, etc. and who this file is shared with.
+
+We need server for files and servers for metadata. We also need a mechanism to notify clients whenever updates happen so they can synchronize.
+
+![High Level Dropbox Clone](https://github.com/rFronteddu/general_wiki/blob/main/img/4/dropbox-hl-1.png)
+
+
