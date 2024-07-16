@@ -36,4 +36,68 @@ We need server for files and servers for metadata. We also need a mechanism to n
 
 ![High Level Dropbox Clone](https://github.com/rFronteddu/general_wiki/blob/main/img/4/dropbox-hl-1.png)
 
+## Component Design
+### Client
+* The client application monitors the workspace folder on the user's machine and syncs all files/folders in it with the remote cloud storage. 
+* Client uses storage servers to upload, download, and modify files to backend Cloud Storage.
+* Client interacts with remote synchronization service to handle any file metadata updates (change file name, file size, modification date, etc.).
 
+Essential operations
+* Upload and download files
+* Detect file changes in the workspace folder
+* Handle conflict due to offline or concurrent updates
+
+#### How to efficiently handle file transfer
+We can break each file into smaller chunks so that we transfer only those that are modified and not the whole file. If we keep track of each chunk that constitute a file in the metadata, we can also only retransmit the missing ones if something goes wrong during upload/download. We can optimize the chunk size based on bandwidth, storage, operation per second etc.
+
+#### Copy of metadata in the client
+Keep a local copy enable us to do offline updates and to reduce the number of round trips to update remote metadata.
+
+#### Efficiently listen to changes within other clients
+Clients could periodically check with the server if there are changes, this delays responsiveness compared to the server notifying the clients. If the client checks too often we also waste bw for empty responses. This approach is not scalable.
+
+We could use HTTP long polling, clients can poll with an expectation that the server may not respond immediately, the server generates a response only when there is a change.
+
+Based on these considerations, we can divide the client into the following four parts:
+* **Internal Metadata Database**: Keep track of all files, chunks, their versions, and their location in the file system.
+* **Chunker**: Split files into smaller pieces, reconstruct file from its chunks. Detect parts of file that have been modified.
+* **Watcher**: Monitor local workspace folder and notify Server of any action performed by the users (create, delete, update). Also listens for changes broadcasted by Synchronization Service.
+* **Indexer**: Processes Watcher events and update internal metadata db. Once chunks are submitted/downloaded to the Cloud Storage, Indexer interacts with the Synchronization Service to broadcast changes to other clients and update remote metadata database.
+
+Other considerations:
+* Clients should exponentially back-off if the server is busy/not-responding.
+* Mobile clients should only sync on demand to save user's bandwidth and space.
+
+### Metadata Database
+Responsible for maintaining the versioning and metadata information about files/chunks, users, and workspaces. 
+
+We can use MySQL or NoSQL like Postgres.
+
+The Synchronization Service should provide a consistent view of the files using a db across users. Since NoSQL do not support ACID in favor of scalability and performance, using a relational DB is better in this case.
+
+The metadata DB will store information about the following objects:
+* Chunks
+* Files
+* Users
+* Devices
+* Workspace
+
+### Synchronization Service
+This service processes file updates made by a client and applies changes to other subscribed clients. It also synchronizes clients' local databases with the information stored in the remote Metadata DB.
+
+Clients communicate with this service to either obtain updates from Cloud Storage or send files and updates to the Cloud Storage and, potentially, to other users. 
+
+When this service receives an update request, it checks with the Metadata Database for consistency and then proceeds with the update. Subsequently, all subscribers are notified of the update.
+
+This service must be designed to reduce data transmission to achieve better response time. We can use differencing algorithms to reduce the amount of data that needs to be synchronized so that we can just transmit differences between two versions of a file.
+
+We assumed files are divided into 4MB chunks. Server and clients can calculate a has (SHA-256) to see whether to update the local copy of a chunk or not. On the server, if we already have a chunk with a similar hash (even from another user), we don't need to create another copy. we can use the same chunk.
+
+To provide an efficient scalable synchronization protocol we can consider using a communication middleware between clients and Synchronization Service like KAFKA or NATS, we will call this Message Queueing Service.
+
+### Message Queueing Service
+We will configure two queues:
+* The Request Queue is a global queue and all clients will share it. Client's requests to update the metadata Database will be sent to the Request Queue first, from there, the Synchronization Service will take it to update metadata. 
+* The Response Queues will be used by the Synchronization Service to deliver the update messages to each client. There will be a Response Queue for each subscribed client so that that they can process at their own speed.
+
+### Cloud/Block Storage
