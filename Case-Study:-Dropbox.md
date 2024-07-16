@@ -101,3 +101,4 @@ We will configure two queues:
 * The Response Queues will be used by the Synchronization Service to deliver the update messages to each client. There will be a Response Queue for each subscribed client so that that they can process at their own speed.
 
 ### Cloud/Block Storage
+The Block Storage stores chunks of files uploaded by the user. Clients directly interact with it to send and receive objects.
