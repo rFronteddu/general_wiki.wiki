@@ -27,16 +27,14 @@ DFS(G)
             DFS-VISIT(G, u)
 
 DFS-VISIT(G, u)
-    time = time + 1
-    u.d = time
+    u.d = ++time
     u.color = GRAY
     for each v in G.Adj[u]
         if v.color == WHITE
             v.p = u
             DFS-VISIT(G,v)
     u.color = BLACK
-    time = time + 1
-    u.f = time
+    u.f = ++time
 ``` 
 
 An important property of depth-first search is that discovery and finishing times have parenthesis structure (if we represent the discovery of vertex u with a left parenthesis "(u" and its finishing with "u)" then the history of discoveries and finishing makes a well-formed expression in the sense that the parentheses are properly nested.).
