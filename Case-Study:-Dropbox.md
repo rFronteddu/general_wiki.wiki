@@ -102,3 +102,41 @@ We will configure two queues:
 
 ### Cloud/Block Storage
 The Block Storage stores chunks of files uploaded by the user. Clients directly interact with it to send and receive objects.
+
+## File Processing Workflow
+What happens when A updates a file that is shared with B and C?
+* A uploads chunks to cloud storage
+* A updates metadata and commits changes
+* A gets confirmation and notifications are sent to B and C about the changes
+* B and C receive metadata changes and download updated chunks.
+
+## Data Deduplication
+Deduplication is used to eliminate duplicate copies of data to improve storage and network utilization. For each chunk we can calculate a hash and compare with all the hashes of existing chinks to see if we already have the same chunk.
+
+We can implement
+* Post-process deduplication: New chunks are first storage on storage and later some process analyzes the data looking for duplication. Clients don't need to wait but we need to transport extra data and need extra storage.
+* In-line deduplication: Calculations done in real-time as the clients are entering data on their device. If our system identifies that a chunk is already stored, only a reference to the existing chunk will be added in the metadata, rather than a full copy of the chunk. This approach gives best network and storage usage.
+
+## Metadata partitioning
+To scale the metadata DB we need to partition it so it can store information about millions of users and billions of files/chunks. 
+* **Vertical Partitioning**: We could store tables related to one particular feature on one server, for example, all user related tables in one db and all files/chunks in another, this approach is straightforward but it has scalability issues as the number of entries can go out of control and also performance and consistency issues for joins that will need data from multiple DB.
+* **Range Based Partitioning**:  We could store files/chunks in separate partitions based on the first letter of the file path? This can lead to unbalanced servers as more files could end in servers identified by common named folder.
+* Hash-Based partitioning: We take an hash of the object and we store base on it. We could take an hash of the fileID to determine the partition. The hashing function would randomly distributed objects into different partitions, we can rely on Consistent Hashing to reduce overloading.
+
+## Caching
+We can use two kind of caches.
+* To deal with hot files/chunks we can use Memcached to cache chunks with its respective IDs/Hashes and check if a chunk is already cached before hitting the block storage. If we used 144GB of cache, we could cache 35K chunks.
+* As an eviction policy we could use LRU , discarding least recently used chunks first since it is likely that things that have not been touched in a long time remain untouched while things people are working on may be viewed or updated again sooner.
+
+## Load Balancers
+Two good places to load balance in this system are: 
+* Between clients and block servers
+* Between Clients and metadata servers
+
+We can start with a simple Round Robin to distribute requests. If server loads become too uneven we can switch to a more intelligent algorithm that places requests on less used servers first.
+
+## Security permissions and file sharing
+We need to store permissions for each file in the metadata db to reflect what is visible or modifiable by any user.
+
+
+![Cache Level Dropbox Clone](https://github.com/rFronteddu/general_wiki/blob/main/img/4/dropbox-hl-2.png)
