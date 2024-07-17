@@ -8,7 +8,7 @@ O(n log n)
 heapSort(A) {
     buildMaxHeap(A);
     for i = A.len to 2:
-        swap A[1], A[i]
+        swap (A, i, 1)
         A.size--;
         maxHeapify(A, 1)
 }
