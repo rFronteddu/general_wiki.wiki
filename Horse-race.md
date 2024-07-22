@@ -19,4 +19,7 @@ The final result will give ANSWER. suppose result is a2>a3>b1>c1>b2
 
 hen answer is a1,a2,a3,b1,c1. 
 HENCE ANSWER is 7 RACES 
+
+note that the 7 races work for the case also when all top 3 horses are same group or any top two horses are in same group. The group which has top 3 horses would always have winner in 6th race. In 7th race, we consider 2nd and 3rd horses of the group whose horse is overall winner. We also consider 2nd horse of the group whose horse came 2nd in 6th race. 
+
 ```
