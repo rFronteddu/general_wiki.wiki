@@ -4,5 +4,5 @@
 4. [System Design](https://github.com/rFronteddu/general_wiki/wiki/System-Design)
 5. [LLM](https://github.com/rFronteddu/general_wiki/wiki/LLM)
 6. [Books](https://github.com/rFronteddu/general_wiki/wiki/Books)
-7. [Puzzles](https://github.com/rFronteddu/general_wiki/wiki/Examples)
+7. [Puzzles](https://github.com/rFronteddu/general_wiki/wiki/Puzzles)
 8. [Case Studies](https://github.com/rFronteddu/general_wiki/wiki/Case-Studies)
