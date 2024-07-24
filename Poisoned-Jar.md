@@ -6,6 +6,7 @@ You have 5 jars of pills. Each pill weighs 10 grams, except for contaminated pil
 10g  20g  30g 40g 50g
 
 1-> diff would be 1 gramps
+
 2-> diff would be 2g
 
 ```
