@@ -6,3 +6,4 @@
 * [3 Rooms 3 Switches](https://github.com/rFronteddu/general_wiki/wiki/3-Rooms-3-Switches)
 * [A camel and bananas](https://github.com/rFronteddu/general_wiki/wiki/Camel-and-bananas)
 * [Poisoned Jar](https://github.com/rFronteddu/general_wiki/wiki/Poisoned-Jar)
+* [100 Prisoners](https://github.com/rFronteddu/general_wiki/wiki/100-Prisoners)
