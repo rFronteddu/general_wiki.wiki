@@ -1,15 +1,15 @@
-Given a graph G = (V,E) and a distinguished source vertex s, BFS systematically explores the edges of G to 
+Given a graph G = (V,E) and a source vertex s, BFS systematically explores the edges of G to:
 * discover any vertex that is reachable from s
 * computes the distance from s to each reachable vertex.
-* produces a BF tree with root s that contains all reachable vertices.  
-  * For any vertex v reachable from s, the simple path in the BF tree from s to v corresponds to a shortest path from s to v in G, that is, a path containing the smallest number of edges. 
+* produces a BF tree with root s that contains all reachable vertices.
+  * For any vertex v reachable from s, the simple path in the BF tree from s to v corresponds to a shortest path from s to v in G, that is, a path containing the smallest number of edges.
 * Works on directed and undirected graphs
 
 BFS is so named because it expands the frontier between discovered and undiscovered vertices uniformly across the breadth of the frontier. That is, the algorithm discovers all vertices at distance k from s before discovering any vertices at distance k+1
 
 To keep track of progress, BFS colors each vertex white, gray, or black. All vertices start out white and may later become gray and then black. A vertex is discovered the first time it is encountered during the search, at which time it becomes nonwhite. If (u,v) is in E and u is black, then v is either gray or black; that is, all vertices adjacent to black vertices have been discovered. Gray vertices may have some adjacent white vertices; they represent the frontier between discovered and undiscovered vertices. 
 
-BFS constructs a BF tree, initially containing only its root, which is the source vertex s. Whenever the search discovers a white vertex v in the course of scanning the adjacency list of an already discovered vertex u, the vertex v and the edge (u,v) are added to the tree. We say that u is the predecessor or parent of v in the BF tree. Since a vertex is discovered at most once, it has at most one parent. 
+BFS constructs a BF tree, initially containing only its root, which is the source vertex s. Whenever the search discovers a white vertex v in the course of scanning the adjacency list of an already discovered vertex u, the vertex v and the edge (u,v) are added to the tree. We say that u is the predecessor or parent of v in the BF tree. Since a vertex is discovered at most once, it has at most one parent.
 
 ```
 // G expressed as adjacency list
