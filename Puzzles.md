@@ -10,3 +10,4 @@
 * [10 Coins](https://github.com/rFronteddu/general_wiki/wiki/10-Coins)
 * [Even coins game](https://github.com/rFronteddu/general_wiki/wiki/Even-coins-game)
 * [Pirates and 100 coins](https://github.com/rFronteddu/general_wiki/wiki/Pirates-and-coins)
+* [Gold Bar 2](https://github.com/rFronteddu/general_wiki/wiki/Gold-bar-2)
