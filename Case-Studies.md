@@ -3,3 +3,4 @@
 * [Instagram Clone](https://github.com/rFronteddu/general_wiki/wiki/Case-Study:-Instagram)
 * [Dropbox Clone](https://github.com/rFronteddu/general_wiki/wiki/Case-Study:-Dropbox)
 * [Messenger Clone](https://github.com/rFronteddu/general_wiki/wiki/Case-Study:-Messenger-Clone)
+* [Coins 2](https://github.com/rFronteddu/general_wiki/wiki/Blind-Games)
