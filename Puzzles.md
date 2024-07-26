@@ -13,3 +13,4 @@
 * [Gold Bar 2](https://github.com/rFronteddu/general_wiki/wiki/Gold-bar-2)
 * [Prisoner 1](https://github.com/rFronteddu/general_wiki/wiki/Prisoners-and-police)
 * [Cheating husbands](https://github.com/rFronteddu/general_wiki/wiki/Cheating-husbands)
+* [Chameleons](https://github.com/rFronteddu/general_wiki/wiki/Chameleons)
