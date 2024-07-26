@@ -9,6 +9,7 @@
 * [100 Prisoners](https://github.com/rFronteddu/general_wiki/wiki/100-Prisoners)
 * [10 Coins](https://github.com/rFronteddu/general_wiki/wiki/10-Coins)
 * [Even coins game](https://github.com/rFronteddu/general_wiki/wiki/Even-coins-game)
+* [Coins 2](https://github.com/rFronteddu/general_wiki/wiki/Blind-Games)
 * [Pirates and 100 coins](https://github.com/rFronteddu/general_wiki/wiki/Pirates-and-coins)
 * [Gold Bar 2](https://github.com/rFronteddu/general_wiki/wiki/Gold-bar-2)
 * [Prisoner 1](https://github.com/rFronteddu/general_wiki/wiki/Prisoners-and-police)
