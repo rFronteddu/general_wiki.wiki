@@ -207,3 +207,33 @@ We would still have to query all the servers for timeline generation, but our re
 * While reading, no need to filter on creation-time as the primary key has epoch time include in it.
 
 ## Cache
+We can introduce a cache for db servers to cache hot tweets and users. We can use off-the-shelf solution like Memcache that can store the whole tweet objects.
+
+Applications servers can hit the cache before hitting the DBs and quickly fetch. We can use clients' usage patterns to determine how many cache servers we need.
+
+### Cache replacement policy
+When the cache is full, we could use a LRU policy to discard the least recently viewed tweet first.
+
+### More intelligent cache
+Using the 80-20 rule, we can assume that 20% of tweets is responsible for 80% of traffic, we can try to cache 20% of daily read volume from each shard.
+
+### Cache latest data
+We could try to cache the last three days of data assuming that most users only go that back in time.
+
+If we are getting 100 million new tweets or 30GB of data per day (without photos or videos) to store 3 days we need less than 100GB.
+
+This data can easily fit in one server but we should replicate it to increase availability. We can use a similar design for photos and videos.
+
+Our cache would be like a hash table where key would be the OwnerID and value would be a doubly linked list containing all the tweets from that user in the past three days. Since we want most recent first, we can always insert at the head of the linked list, so that older tweets will be at the end. We can remove from the tail to make more space. 
+
+## Timeline generation
+Similar to Facebook's Newsfeed
+
+## Replication and Fault Tolerance
+System is read-heavy, we can have multiple secondary db servers for each DB partition. Secondary will be used for read only. All writes will go first to primary server and then propagated to secondary servers. If the primary server goes down, the secondary can take over.
+
+## Load Balancing
+We can add LB at three places:
+* Between clients and application servers
+* Between application servers and db replication servers
+* Between aggregation servers and cache servers.
