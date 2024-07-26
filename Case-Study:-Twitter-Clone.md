@@ -163,3 +163,36 @@ PK UserID: int
 We can use the same consideration we used on instagram to figure out which db to pick.
 
 ## Data Sharding
+We need to distributed tweets onto multiple machines to keep good read/write performance. 
+
+### UserID based Sharding
+We could store all the data of a user on one server. We could pass the UserID to an hash function to map each user to a DB to store all of the user's tweets, favorites, follows, etc. This approach has a couple of issues:
+* Hot users are queried a lot by a lot of users
+* Over time some users can end up storing a lot of tweets or having a lot of follows compared to others. Maintaining  a uniform distribution of growing user data can be difficult.
+
+To recover from these situations we either have to repartition/redistribute our data or use consistent hashing.
+
+### TweetID-based sharding
+Map each TweetID to a random server. To search for tweets, we have to query all servers, each return a set of tweets. A centralized server can aggregate these results to return them to the user.
+
+To generate a user's timeline:
+1. app server find all the people the user follows.
+2. app server send query to all db servers to find tweets from these people
+3. Each db server find tweets for each user, sort them by recency and return the top tweets.
+4. app server merge results and sort them again to return the top results to the user
+
+This solve the problem of hot users but we make us query all db partitions to find tweets of a user which can increase latency. We can improve performance by introducing cache to store hot tweets in front of the db servers.
+
+### Tweet-creation-time-based sharding
+We could store based on creation time to get top tweets quickly but that will make an uneven distribution since the server with the more recent data will be queried more.
+
+### Combine TweetID and Tweet creation time
+We can quickly find the latest tweets. W must make each TweetID universally unique in our system and each must also contain a timestamp.
+
+We can use epoch time for this. So a TweetID will have two parts: an epoch seconds and autoincrementing sequence.
+
+To make a new TweetID, we can take the current epoch time and append an auto-incrementing number to it. We can figure out the shard number from this TweetID and store it there.
+
+If our epoch started today and we want to store the number of seconds for the next 50 years,, we would need 86400 sec/dai * 365 days * 50 years => 1.6 billion => 31 bits
+
+Since on average we expect 1150 new tweets per second, we can allocate 17 bits to store auto incremented sequence; this will make our TweetID 48 bits long.
