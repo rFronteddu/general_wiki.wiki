@@ -15,5 +15,5 @@
 * [Prisoner 1](https://github.com/rFronteddu/general_wiki/wiki/Prisoners-and-police)
 * [Cheating husbands](https://github.com/rFronteddu/general_wiki/wiki/Cheating-husbands)
 * [Chameleons](https://github.com/rFronteddu/general_wiki/wiki/Chameleons)
-* [Gatekeepers](https://github.com/rFronteddu/general_wiki/wiki/gatekeepers)
+* [Gatekeepers](https://github.com/rFronteddu/general_wiki/wiki/Heaven-and-hell)
 * [Jars](https://github.com/rFronteddu/general_wiki/wiki/jars)
