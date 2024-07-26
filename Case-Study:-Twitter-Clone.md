@@ -195,4 +195,15 @@ To make a new TweetID, we can take the current epoch time and append an auto-inc
 
 If our epoch started today and we want to store the number of seconds for the next 50 years,, we would need 86400 sec/dai * 365 days * 50 years => 1.6 billion => 31 bits
 
-Since on average we expect 1150 new tweets per second, we can allocate 17 bits to store auto incremented sequence; this will make our TweetID 48 bits long.
+Since on average we expect 1150 new tweets per second, we can allocate 17 bits to store auto incremented sequence; this will make our TweetID 48 bits long. 
+
+* Every second we can store 2^17 = 130K new tweets.
+* We can reset the auto incrementing sequence every second.
+* For performance and fault tolerance, we can have two db generate the auto-incrementing keys, one for even numbers and one for odd numbers.
+* If we make the TweetID 64bits (8 bytes) long, we can store tweets for the next 100 years and store them for milli-seconds granularity.
+
+We would still have to query all the servers for timeline generation, but our reads and writes will be substantially quicker.
+* No secondary index => reduce write latency
+* While reading, no need to filter on creation-time as the primary key has epoch time include in it.
+
+## Cache
