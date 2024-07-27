@@ -261,4 +261,12 @@ With each Tweet object in the DB, we can store the ID of the original Tweet and 
 Fetch most frequently occurring hashtags or search queries in the last N seconds and keep updating them after every M seconds. We can rank trending topics based on the frequency of tweets or search queries or retweets or likes. We can give more weight to topics which are shown to more people.
 
 ### Who to follow/suggestions
-We can suggest friends of people someone follows, give preference to celebrities (people with more followers)
+We can suggest friends of people someone follows, give preference to celebrities (people with more followers).
+
+We could use some algorithm or AI to shuffle and re-prioritize to maximize engage. We could use as signals info about people with growing follow-ship, common followers, location of interests, and more.
+
+### Moments
+We could use ML to get top news for different website for past 1 or 2 hours, figure out related tweets, prioritize them, categorize them (news, support, financial, entertainment, etc). Then we could sho these articles as trending topics in Moments
+
+### Search
+Search involves indexing, ranking, and retrieval of tweets. See Design Twitter Search.
