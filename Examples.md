@@ -75,6 +75,7 @@
 * [Merge to sorted Lists](https://github.com/rFronteddu/general_wiki/wiki/Example:-Merge-two-sorted-lists)
 * [Merge K sorted lists](https://github.com/rFronteddu/general_wiki/wiki/Example:-Merge-k-sorted-lists)
 * [Remove nth node from end of list](https://github.com/rFronteddu/general_wiki/wiki/Example:-Remove-Nth-node-from-end-of-list)
+* [Reorder List](https://github.com/rFronteddu/general_wiki/wiki/Example:-Reorder-List)
 
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
