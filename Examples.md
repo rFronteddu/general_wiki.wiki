@@ -68,6 +68,9 @@
 * [Meeting Room I](https://github.com/rFronteddu/general_wiki/wiki/Example:-Meeting-Room-I)
 * [Meeting Room II](https://github.com/rFronteddu/general_wiki/wiki/Example;-Meeting-Room-II)
 
+## Linked Lists
+
+
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 
