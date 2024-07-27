@@ -5,17 +5,6 @@ class Solution {
     public ListNode reverseList (ListNode head) {
         // recursive
         return reverse (head);
-        
-        // // iterative
-        // var n = head;
-        // ListNode returnHead = null;
-        // while (n != null) {
-        //     var next = n.next;
-        //     n.next = returnHead;
-        //     returnHead = n;
-        //     n = next;
-        // }
-        // return returnHead;
     }
 
     public ListNode reverse (ListNode head) {
