@@ -237,3 +237,28 @@ We can add LB at three places:
 * Between clients and application servers
 * Between application servers and db replication servers
 * Between aggregation servers and cache servers.
+
+Initially we can use a simple Random Robin approach that distributes requests equally. Since this does not take into consideration server loads, we can improve upon this by having the LB query the status of each server and pick the server with lower load.
+
+## Monitoring
+Some important metrics to collect could be:
+* New tweets per day/second, daily peak etc
+* Timeline delivery stats, how many tweets per day/second the service is delivering
+* Avg latency that is seen by the user to refresh timeline
+
+By monitoring these counters we can figure out if we need more replication, lb, or caching.
+
+## Extended Requirements
+### Hot to serve feeds
+We can get the latest tweets from the people someone follows and merge/sort them by time. We can use pagination to fetch/show tweets. Only fetching top N tweets from all the people someone follows. This N could depend on the client's Viewport. We could also cache the next top tweets to sped things up.
+
+Alternatively we can do a pre-generate feed approach similar to the Ranking and Timeline Generation we did in Instagram Clone.
+
+### Retweet
+With each Tweet object in the DB, we can store the ID of the original Tweet and not store any contents on this retweet object.
+
+### Trending Topics
+Fetch most frequently occurring hashtags or search queries in the last N seconds and keep updating them after every M seconds. We can rank trending topics based on the frequency of tweets or search queries or retweets or likes. We can give more weight to topics which are shown to more people.
+
+### Who to follow/suggestions
+We can suggest friends of people someone follows, give preference to celebrities (people with more followers)
