@@ -73,6 +73,8 @@
 * [Reverse LL Iterative](https://github.com/rFronteddu/general_wiki/wiki/Example:-Reverse-Linked-List-%E2%80%90-Iterative)
 * [LL Cycle](https://github.com/rFronteddu/general_wiki/wiki/Example:-LL-Cycle)
 * [Merge to sorted Lists](https://github.com/rFronteddu/general_wiki/wiki/Example:-Merge-two-sorted-lists)
+* [Merge K sorted lists](https://github.com/rFronteddu/general_wiki/wiki/Example:-Merge-k-sorted-lists)
+
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 
