@@ -6,7 +6,7 @@
 | [Insertion sort](https://github.com/rFronteddu/general_wiki/wiki/Insertion-Sort)  | O(n)         | $O(n^2)$     | $O(n^2)$     | **Best:** already sorted.                | Compare values in turn, shift to left until a smaller value is found |
 |                 |              |              |              | **Worst:** reverse sorted.               |
 | [Merge Sort](https://github.com/rFronteddu/general_wiki/wiki/Merge-Sort)       | O(n log n)   | O(n log n)   | O(n log n)   | Always O(n log n) due to merging.        | Divide, sort recursively, merge sorted sublists. |
-| Quick Sort      | O(n log n)   | O(n log n)   | $O(n^2)$     | **Best:** Pivot divides array evenly.    | Recursively partition based on pivot, moving smaller numbers to the left of the partition |
+| [Quick Sort](https://github.com/rFronteddu/general_wiki/wiki/Quick-Sort)      | O(n log n)   | O(n log n)   | $O(n^2)$     | **Best:** Pivot divides array evenly.    | Recursively partition based on pivot, moving smaller numbers to the left of the partition |
 |                 |              |              |              | **Average:** Random pivot selection.     |
 |                 |              |              |              | **Worst:** Poor pivot selection.         |
 | [Heap Sort](https://github.com/rFronteddu/ds_wiki/wiki/Heap-Sort)       | O(n log n)   | O(n log n)   | O(n log n)   | Always O(n log n) due to heap property.  | Remove first element from max heap, place it at the end and reduce size. Heapify and repeat. |
