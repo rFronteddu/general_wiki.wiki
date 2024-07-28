@@ -11,15 +11,15 @@
 * [Quick Sort](https://github.com/rFronteddu/general_wiki/wiki/Quick-Sort)
   * Use for average-case O(n log n) performance, in-place sorting, and randomized data; avoid for worst-case performance and stability.
 
-| Algorithm       | Best Case    | Average Case | Worst Case   | Description                                            |
-|-----------------|--------------|--------------|--------------|--------------------------------------------------------|
-| Bubble Sort     | O(n)         | $O(n^2)$     | $O(n^2)$     | **Best:** Input is already sorted.                     |
-|                 |              |              |              | **Worst:** Input is reverse sorted.                    |
-| Selection Sort  | $O(n^2)$     | $O(n^2)$     | $O(n^2)$     | All cases are the same due to its fixed nature.        |
-| Insertion Sort  | O(n)         | $O(n^2)$     | $O(n^2)$     | **Best:** Input is already sorted.                     |
-|                 |              |              |              | **Worst:** Input is reverse sorted.                    |
-| Merge Sort      | O(n log n)   | O(n log n)   | O(n log n)   | Always performs in O(n log n) time due to merging.     |
-| Quick Sort      | O(n log n)   | O(n log n)   | $O(n^2)$     | **Best:** Pivot divides array evenly.                  |
-|                 |              |              |              | **Average:** Random pivot selection.              |
-|                 |              |              |              | **Worst:** Poor pivot selection (e.g., sorted input).  |
-| Heap Sort       | O(n log n)   | O(n log n)   | O(n log n)   | Always O(n log n) due to heap property maintenance.    |
+| Algorithm       | Best Case    | Average Case | Worst Case   | Note                                     | Description           |
+|-----------------|--------------|--------------|--------------|------------------------------------------| ----------------------|
+| Bubble Sort     | O(n)         | $O(n^2)$     | $O(n^2)$     | **Best:** already sorted.                | Compare values in turn, shift to left until a smaller value is found |
+|                 |              |              |              | **Worst:** reverse sorted.               |
+| Selection Sort  | $O(n^2)$     | $O(n^2)$     | $O(n^2)$     | fixed nature.                            | 
+| Insertion Sort  | O(n)         | $O(n^2)$     | $O(n^2)$     | **Best:** already sorted.                |
+|                 |              |              |              | **Worst:** reverse sorted.               |
+| Merge Sort      | O(n log n)   | O(n log n)   | O(n log n)   | Always O(n log n) due to merging.        |
+| Quick Sort      | O(n log n)   | O(n log n)   | $O(n^2)$     | **Best:** Pivot divides array evenly.    |
+|                 |              |              |              | **Average:** Random pivot selection.     |
+|                 |              |              |              | **Worst:** Poor pivot selection.         |
+| Heap Sort       | O(n log n)   | O(n log n)   | O(n log n)   | Always O(n log n) due to heap property.  | 
