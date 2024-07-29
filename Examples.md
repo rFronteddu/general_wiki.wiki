@@ -77,6 +77,9 @@
 * [Remove nth node from end of list](https://github.com/rFronteddu/general_wiki/wiki/Example:-Remove-Nth-node-from-end-of-list)
 * [Reorder List](https://github.com/rFronteddu/general_wiki/wiki/Example:-Reorder-List)
 
+## Matrix
+* [Zeroing Matrix](https://github.com/rFronteddu/general_wiki/wiki/Example:-Zero-Matrix)
+
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 
