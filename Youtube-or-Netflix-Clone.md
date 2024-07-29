@@ -184,3 +184,14 @@ Headers:
   Content-Range: bytes 1000000-2000000/5000000
   Body: (Binary data of the video chunk starting from the offset)
 ```
+
+## High Level Design
+At a high-level we would need the following components:
+* Processing Queue: Each uploaded video will be pushed to a processing queue to be de-queued later for encoding, thumbnail generation, and storage.
+* Encoder: To encode each video in multiple formats
+* Thumbnails generator: To generate a few thumbnails for each video
+* Video and thumbnail storage: To store video and thumbnail files in some distributed file storage.
+* User Database: To store user's info (name, email, address, etc.)
+* Video metadata storage: DB to store all the info about videos like title, file path in the system, uploading user, total views, likes, dislikes, etc. It will also be used to store video comments.
+
+![HL Design](https://github.com/rFronteddu/general_wiki/blob/main/img/7/HL-1.png)
