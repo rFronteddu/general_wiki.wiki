@@ -236,3 +236,25 @@ New videos are stored on the server which adds an encoding task in the processin
 ![DL Design 1](https://github.com/rFronteddu/general_wiki/blob/main/img/7/DL-1.png)
 
 ### Metadata Sharding
+We have a huge number of new video every day and a high read load rate. Therefore, we need to distribute data into multiple machines so that we can perform read/write operations efficiently.
+
+We have several options for sharding:
+
+#### Based on UserID
+We can try storing all the data for a particular user on one server. We can pass the UserID to the hash function which will map the user to a db server where we will store all the metadata for that user's video. 
+
+* When we query for videos of a user, we can ask our hash function to find the server holding the user's data and then read it from there.
+* To search videos by titles we have to query all servers and each server will return a set of videos. A centralized server can then aggregate and rank these results before returning them to the user.
+
+This approach has a couple of issues:
+* Hot users, lots of queries for a popular users.
+* Over time some users can end up storing a lot of videos compared to others. Maintaining a uniform distribution of growing user data can be tricky.
+
+We then have to repartition/redistribute or have used consistent hashing to balance the load between servers.
+
+#### Based on VideoID
+We could map each VideoID to a random server where we will store that Video's metadata. To find videos of a user we will query all servers and each server will return a set of videos. A centralized server can aggregate and rank these results before returning them to the user. This solves the problem for hot users by shifting it to hot videos.
+
+We can improve performance by introducing a cache to store hot videos in front of the db servers.
+
+#### Video Deduplication
