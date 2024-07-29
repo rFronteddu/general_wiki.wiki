@@ -258,3 +258,38 @@ We could map each VideoID to a random server where we will store that Video's me
 We can improve performance by introducing a cache to store hot videos in front of the db servers.
 
 #### Video Deduplication
+With a huge number of users uploading a massive amount of video data, we will have to deal with widespread duplication. Duplicate videos often differ in aspect rations or encodings, can contain overlays or additional borders, or can be excerpts from a longer video.  This can have an impact on many levels:
+* Wasted data storage
+* Wasted cache
+* Wasted network usage
+* Wasted energy
+
+This will also impact user experience, making it harder to search videos.
+
+For this design, deduplication makes most sense early, inlining deduplication can save a lot of resources. As soon as a user starts uploading as video, we can run video matching algorithms such as (block matching, phase correlation , etc.) to find duplications. 
+
+If we already have a copy we can either stop the upload and use the existing copy or continue and using the new video if it is of higher quality. We could also intelligently divide the video into smaller chunks so that we only upload the parts that are messing.
+
+## Load Balancing
+We should use Consistent Hashing among our cache servers, which will also help in balancing the load between cache servers. Since we will be using a stati cache-based scheme to map videos to hostnames, we have to use dynamic HTTP redirections to even the load between servers hosting popular and unpopular videos. We will redirect a client to a less busy server in the same cache location.
+
+The use of redirection has its drawbacks, first, since our service tries to load balance locally, it leads to multiple redirections if the host that receives the redirection can't serve the vide. Also, each redirection requires a client to make an additional HTTP request; it slows video startup, and can lead clients to distant cache locations.
+
+## Cache
+To serve globally distributed users, we need to push content closer to the user using a large number of geographically distributed video cache servers. 
+
+We can introduce a cache for metadata servers to cache hot db rows using for example MemCache.
+
+We can use LRU policy for cache eviction, to discard least recently viewed rows first.
+
+To build a more intelligent cache, we can use the 80-20 rule, 20% of daily read volume for video is generating 80% of traffic, meaning that certain videos are so popular that the majority of people view them; we can try to cache 20% of daily read volume of videos and metadata.
+
+## CDN
+A CD is a system of distributed servers that deliver web content to a user based in the geographic locations of the user, the origin of the web page and a content delivery server.
+
+We can move popular videos to CDNs which will then replicate them in multiple places increasing the chance that they are closer to the users.
+
+Less popular video can be served directly by our servers.
+
+## Fault tolerance
+We can use Consistent Hashing for distribution among db servers to help us replacing dead server and distributing load among them.
