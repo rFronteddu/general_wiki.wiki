@@ -4,3 +4,4 @@
 * [Dropbox Clone](https://github.com/rFronteddu/general_wiki/wiki/Case-Study:-Dropbox)
 * [Messenger Clone](https://github.com/rFronteddu/general_wiki/wiki/Case-Study:-Messenger-Clone)
 * [Twitter Clone](https://github.com/rFronteddu/general_wiki/wiki/Case-Study:-Twitter-Clone)
+* [Video Streaming Clone](https://github.com/rFronteddu/general_wiki/wiki/Youtube-or-Netflix-Clone)
