@@ -5,11 +5,9 @@ You must do it [in place](https://en.wikipedia.org/wiki/In-place_algorithm).
 
 To solve this problem in place, you can use the first row and first column of the matrix itself to store the zero flags for their respective rows and columns. Here's a step-by-step Java solution:
 
-Initialize flags: Use two boolean variables to track if the first row and the first column should be zeroed.
-
-Mark zeroes: Traverse the matrix to mark zeroes in the first row and first column.
-
-Set zeroes: Use the marks to set entire rows and columns to zero.
+* **Initialize flags**: Use two boolean variables to track if the first row and the first column should be zeroed.
+* **Mark zeroes**: Traverse the matrix to mark zeroes in the first row and first column.
+* **Set zeroes**: Use the marks to set entire rows and columns to zero.
 
 Zero the first row and column if needed: Finally, use the boolean variables to zero out the first row and first column if necessary.
 
