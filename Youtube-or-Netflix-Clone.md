@@ -187,11 +187,50 @@ Headers:
 
 ## High Level Design
 At a high-level we would need the following components:
-* Processing Queue: Each uploaded video will be pushed to a processing queue to be de-queued later for encoding, thumbnail generation, and storage.
-* Encoder: To encode each video in multiple formats
-* Thumbnails generator: To generate a few thumbnails for each video
-* Video and thumbnail storage: To store video and thumbnail files in some distributed file storage.
-* User Database: To store user's info (name, email, address, etc.)
-* Video metadata storage: DB to store all the info about videos like title, file path in the system, uploading user, total views, likes, dislikes, etc. It will also be used to store video comments.
+* **Processing Queue**: Each uploaded video will be pushed to a processing queue to be de-queued later for encoding, thumbnail generation, and storage.
+* **Encoder**: To encode each video in multiple formats
+* **Thumbnails generator**: To generate a few thumbnails for each video
+* **Video and thumbnail storage**: To store video and thumbnail files in some distributed file storage.
+* **User Database**: To store user's info (name, email, address, etc.)
+* **Video metadata storage**: DB to store all the info about videos like title, file path in the system, uploading user, total views, likes, dislikes, etc. It will also be used to store video comments.
 
 ![HL Design](https://github.com/rFronteddu/general_wiki/blob/main/img/7/HL-1.png)
+
+## DB Schema
+### Video Metadata Storage - MySQL
+For each video store:
+* VideoID, Title, Description, Size, Thumbnail, Uploader/User, Total likes, total dislikes, total views
+For each comment:
+* CommentID, VideoID, UserID, Comment, TimeOfCreation
+### User Data Storage - MySQL
+* UserID, Name, email, address, age, registration details etc.
+
+## Detailed Component Design
+Service is read-heavy, so we need to focus on building a system that can retrieve videos quickly. 
+
+We expect read to write ratio to be 200:1, which means that for every video upload there are 200 video views.
+
+### Where do we store videos
+We can use something like HDFS or GlusterFS, or S3.
+
+### How to efficiently manage read traffic
+We can segregate read and write traffic. Since we have multiple copies of each video, we can distribute read traffic on different servers.
+
+For metadata, we can have master-slave configurations where writes go to master first and then get applied to all slaves.
+
+This configuration can cause some staleness that is acceptable as it is short lived and increase performance.
+
+### Where to store thumbnails:
+There will be a lot more thumbnails than videos. 
+* Small files, max 5KB each
+* Read traffic of thumbnails will be huge compared to videos. User will be wathcing one video at a time but they might be looking a ta page that has 20 thumbnails of other videos.
+
+We could use Bigtable, as it combines multiple files into one block to store on the disk and is very efficient in reading small amount of data. Keeping hot thumbnails cached will also help improving latencies, given that they are small, we can store a lot of them.
+
+### Video uploads
+Video can be huge, we need to support resume if connection drops.
+
+### Video Encoding
+New videos are stored on the server which adds an encoding task in the processing queue to encode the video in multiple formats. Once all the encodings are completed, the uploader will be notified and the video made available for view/sharing.
+
+![HL Design](https://github.com/rFronteddu/general_wiki/blob/main/img/7/DL-1.png)
