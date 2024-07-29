@@ -79,6 +79,7 @@
 
 ## Matrix
 * [Zeroing Matrix](https://github.com/rFronteddu/general_wiki/wiki/Example:-Zero-Matrix)
+* [Return elements in a spiral](https://github.com/rFronteddu/general_wiki/wiki/Example:-Spiral)
 
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
