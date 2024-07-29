@@ -233,4 +233,6 @@ Video can be huge, we need to support resume if connection drops.
 ### Video Encoding
 New videos are stored on the server which adds an encoding task in the processing queue to encode the video in multiple formats. Once all the encodings are completed, the uploader will be notified and the video made available for view/sharing.
 
-![HL Design](https://github.com/rFronteddu/general_wiki/blob/main/img/7/DL-1.png)
+![DL Design 1](https://github.com/rFronteddu/general_wiki/blob/main/img/7/DL-1.png)
+
+### Metadata Sharding
