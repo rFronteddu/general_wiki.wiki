@@ -90,7 +90,7 @@
 * [Valid Anagram](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Anagram)
 * [Group Anagrams](https://github.com/rFronteddu/general_wiki/wiki/Example:-Group-Anagrams)
 * [Valid Parentheses](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Parentheses) 
-
+* [Valid Palindrome](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Palindrome)
 
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
