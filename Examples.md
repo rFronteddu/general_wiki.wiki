@@ -89,6 +89,8 @@
 * [Minimum Window Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Window-Substring)
 * [Valid Anagram](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Anagram)
 * [Group Anagrams](https://github.com/rFronteddu/general_wiki/wiki/Example:-Group-Anagrams)
+* [Valid Parentheses](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Parentheses) 
+
 
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
