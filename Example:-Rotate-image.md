@@ -1,4 +1,4 @@
-To rotate an 𝑛×𝑛 n×n 2D matrix (image) by 90 degrees clockwise in place, you can follow these steps:
+To rotate an 𝑛×𝑛 2D matrix (image) by 90 degrees clockwise in place, you can follow these steps:
 
 * **Transpose the matrix:** Convert all rows to columns (swap elements at matrix[i][j] with matrix[j][i]).
 * **Reverse each row:** Reverse the elements in each row to achieve the 90-degree rotation.
