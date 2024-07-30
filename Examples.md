@@ -82,6 +82,7 @@
 * [Return elements in a spiral](https://github.com/rFronteddu/general_wiki/wiki/Example:-Spiral)
 * [Rotate image](https://github.com/rFronteddu/general_wiki/wiki/Example:-Rotate-image)
 * [Word Search](https://github.com/rFronteddu/general_wiki/wiki/Example:-Word-Search)
+* [01 Matrix](https://github.com/rFronteddu/general_wiki/wiki/Example:-01-Matrix)
 
 ## Strings
 * [Longest Substring Without Repeating Characters](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Substring-Without-Repeating-Characters)
