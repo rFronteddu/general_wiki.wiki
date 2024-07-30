@@ -17,3 +17,4 @@
 * [Chameleons](https://github.com/rFronteddu/general_wiki/wiki/Chameleons)
 * [Gatekeepers](https://github.com/rFronteddu/general_wiki/wiki/Heaven-and-hell)
 * [Jars](https://github.com/rFronteddu/general_wiki/wiki/jars)
+* [8 Balls](https://github.com/rFronteddu/general_wiki/wiki/8-Balls)
