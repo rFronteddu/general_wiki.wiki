@@ -91,6 +91,7 @@
 * [Group Anagrams](https://github.com/rFronteddu/general_wiki/wiki/Example:-Group-Anagrams)
 * [Valid Parentheses](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Parentheses) 
 * [Valid Palindrome](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Palindrome)
+* [Longest Palindrome Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Palidrome)
 
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
