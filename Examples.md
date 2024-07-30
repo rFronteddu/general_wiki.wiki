@@ -83,6 +83,9 @@
 * [Rotate image](https://github.com/rFronteddu/general_wiki/wiki/Example:-Rotate-image)
 * [Word Search](https://github.com/rFronteddu/general_wiki/wiki/Example:-Word-Search)
 
+## Strings
+* [Longest Substring Without Repeating Characters](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Substring-Without-Repeating-Characters)
+
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 
