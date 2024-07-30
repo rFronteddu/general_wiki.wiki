@@ -76,6 +76,8 @@
 * [Merge K sorted lists](https://github.com/rFronteddu/general_wiki/wiki/Example:-Merge-k-sorted-lists)
 * [Remove nth node from end of list](https://github.com/rFronteddu/general_wiki/wiki/Example:-Remove-Nth-node-from-end-of-list)
 * [Reorder List](https://github.com/rFronteddu/general_wiki/wiki/Example:-Reorder-List)
+* [Flatten a Multilevel Doubly Linked List](https://github.com/rFronteddu/general_wiki/wiki/Example:-Flatten-a-Multilevel-Doubly-Linked-List)
+* [Add two numbers](https://github.com/rFronteddu/general_wiki/wiki/Example:-Add-Two-Numbers)
 
 ## Matrix
 * [Zeroing Matrix](https://github.com/rFronteddu/general_wiki/wiki/Example:-Zero-Matrix)
@@ -95,8 +97,11 @@
 * [Longest Palindrome Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Palidrome)
 * [Palindromic Substrings](https://github.com/rFronteddu/general_wiki/wiki/Example:-Palindromic-Substrings)
 * [Encoding Decoding Strings](https://github.com/rFronteddu/general_wiki/wiki/Example:-Encode-Decode-Strings)
+* [Binary String SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-Binary-String-SUM)
 
-
+## Others
+* [Top K Frequent Elements](https://github.com/rFronteddu/general_wiki/wiki/Example:--Top-K-Frequent-Elements)
+* [Valid SUDOKU](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-SUDOKU)
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
 
