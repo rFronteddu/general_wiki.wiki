@@ -93,6 +93,8 @@
 * [Valid Palindrome](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Palindrome)
 * [Longest Palindrome Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Palidrome)
 * [Palindromic Substrings](https://github.com/rFronteddu/general_wiki/wiki/Example:-Palindromic-Substrings)
+* [Encoding Decoding Strings](https://github.com/rFronteddu/general_wiki/wiki/Example:-Encode-Decode-Strings)
+
 
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
