@@ -85,6 +85,9 @@
 
 ## Strings
 * [Longest Substring Without Repeating Characters](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Substring-Without-Repeating-Characters)
+* [Longest Repeating Character Replacement](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Repeating-Character-Replacement)
+* [Minimum Window Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Window-Substring)
+
 
 ## D&Q
 * [SkyLine](https://github.com/rFronteddu/general_wiki/wiki/Example:-SkyLine)
