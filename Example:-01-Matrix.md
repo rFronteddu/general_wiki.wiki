@@ -19,10 +19,9 @@ class Solution {
         Queue<int[]> queue = new LinkedList<>();
         
         // Initialize the result matrix with maximum distance
+        int[][] result = new int[m][n];
         for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                result[i][j] = Integer.MAX_VALUE;
-            }
+            Arrays.fill(result[i], Integer.MAX_VALUE);
         }
         
         // Add all 0s to the queue and mark their distance as 0
