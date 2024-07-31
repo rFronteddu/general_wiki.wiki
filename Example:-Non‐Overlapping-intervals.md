@@ -1,5 +1,10 @@
 Given an array of intervals intervals where intervals[i] = [starti, endi], return the minimum number of intervals you need to remove to make the rest of the intervals non-overlapping.
 
+## Solution
+* Sort by end
+* count number of non overlapping
+* return total - count
+
 ```
 class Solution {
     public int eraseOverlapIntervals(int[][] intervals) {
