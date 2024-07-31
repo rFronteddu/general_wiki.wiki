@@ -2,12 +2,13 @@ Given two strings s and t, return true if t is an anagram of s, and false otherw
 
 An Anagram is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.
 
-To determine if one string is an anagram of another, we need to check if both strings contain the same characters with the same frequencies. Here's a simple and efficient way to accomplish this in Java:
+## Solution 
+To determine if one string is an anagram of another, we need to check if both strings contain the same characters with the same frequencies.
 
 Approach:
-Check Lengths: If the lengths of the two strings are not equal, they cannot be anagrams.
-Count Characters: Use an array to count the occurrences of each character in both strings.
-Compare Counts: If the character counts match for both strings, they are anagrams.
+* **Check Lengths:** If the lengths of the two strings are not equal, they cannot be anagrams.
+* **Count Characters:** Use an array to count the occurrences of each character in both strings.
+* **Compare Counts:** If the character counts match for both strings, they are anagrams.
 
 ```
 public class Solution {
