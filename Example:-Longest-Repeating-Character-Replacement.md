@@ -2,20 +2,36 @@ You are given a string s and an integer k. You can choose any character of the s
 
 Return the length of the longest substring containing the same letter you can get after performing the above operations.
 
+## Solution
+
+* We convert it in upper case with k = rightChar - 'A'
+* we use an int[] to store the count of characters in the current window
+* Sliding window expansion 
+  *  for each char (right is end end of sliding window)
+    * increment count of character
+    * update max count
+* Adjust window
+  * While right - left + 1 - maxCount > k
+    * resize window (at most we can replace k characters)
+    * right - left + 1 is the current window size
+    * right - left + 1 - maxCount is th enumber of char in the window that are not the most frequent
+* Update max len
+  * maxLength = Math.max(maxLength, right - left + 1)
 ```
 public class Solution {
     public int characterReplacement(String s, int k) {
         int[] count = new int[26];  // Array to store count of each character
-        int maxCount = 0;           // Max count of a single character in the current window
-        int maxLength = 0;          // The result to store the maximum length of the substring
-        int left = 0;               // Left boundary of the sliding window
+        int maxCount = 0; // Max count of a single character in the current window
+        int maxLength = 0; // The result to store the maximum length of the substring
+        int left = 0; // Left boundary of the sliding window
         
         for (int right = 0; right < s.length(); right++) {
             char rightChar = s.charAt(right);
             count[rightChar - 'A']++;
             maxCount = Math.max(maxCount, count[rightChar - 'A']);
             
-            // If the current window size minus the count of the most frequent character is greater than k
+            // If the current window size minus the count of the most 
+            // frequent character is greater than k
             while (right - left + 1 - maxCount > k) {
                 char leftChar = s.charAt(left);
                 count[leftChar - 'A']--;
