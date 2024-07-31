@@ -88,7 +88,6 @@
 
 ## Strings
 * [Longest Substring Without Repeating Characters](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Substring-Without-Repeating-Characters)
-* [Longest Repeating Character Replacement](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Repeating-Character-Replacement)
 * [Minimum Window Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Window-Substring)
 * [Valid Anagram](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Anagram)
 * [Group Anagrams](https://github.com/rFronteddu/general_wiki/wiki/Example:-Group-Anagrams)
@@ -114,6 +113,9 @@
 * [Largest Rectangle in Histogram](https://github.com/rFronteddu/general_wiki/wiki/Example:-Largest-Rectangle-in-Histogram)
 * [BST To Sorted List](https://github.com/rFronteddu/general_wiki/wiki/Examples:-BST-To-sorted-List)
 * [Letter Combinations of a Phone Number](https://github.com/rFronteddu/general_wiki/wiki/Example:-Letter-Combinations-of-a-Phone-Number)
+
+## Sliding Window
+* [Longest Repeating Character Replacement](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Repeating-Character-Replacement)
 
 ## 2PT
 * [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Reverse-elements-in-an-array)
