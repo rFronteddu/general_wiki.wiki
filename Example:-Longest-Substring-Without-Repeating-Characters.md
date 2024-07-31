@@ -2,7 +2,9 @@ Given a string s, find the length of the longest substring without repeating cha
 
 ## Solution
 We process character by character 
-* Each time we find a repeated character, we advance the left pointer until the previous instance of that character and compute len again.
+* We try to add the current char to the set, if it is not present, we increase current len by 1
+* If we find a repeated character
+  * we advance the left pointer until after the previous instance of that character and compute len again.
 
 ```
 class Solution {
