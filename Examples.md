@@ -90,7 +90,6 @@
 * [Longest Substring Without Repeating Characters](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Substring-Without-Repeating-Characters)
 * [Valid Anagram](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Anagram)
 * [Group Anagrams](https://github.com/rFronteddu/general_wiki/wiki/Example:-Group-Anagrams)
-* [Valid Parentheses](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Parentheses) 
 * [Valid Palindrome](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Palindrome)
 * [Longest Palindrome Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Palidrome)
 * [Palindromic Substrings](https://github.com/rFronteddu/general_wiki/wiki/Example:-Palindromic-Substrings)
@@ -127,6 +126,7 @@
 
 ## Stack
 * [Max Rectangle Area With 1D Array Input](https://github.com/rFronteddu/general_wiki/wiki/Example:-Maximum-rectangle%E2%80%90histogram-area)
+* [Valid Parentheses](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Parentheses) 
 
 ## Recursion
 * [Print  a string in reverse order](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Print-a-String-in-Reverse-Order)
