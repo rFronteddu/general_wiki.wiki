@@ -88,7 +88,6 @@
 
 ## Strings
 * [Longest Substring Without Repeating Characters](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Substring-Without-Repeating-Characters)
-* [Minimum Window Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Window-Substring)
 * [Valid Anagram](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Anagram)
 * [Group Anagrams](https://github.com/rFronteddu/general_wiki/wiki/Example:-Group-Anagrams)
 * [Valid Parentheses](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-Parentheses) 
@@ -116,6 +115,7 @@
 
 ## Sliding Window
 * [Longest Repeating Character Replacement](https://github.com/rFronteddu/general_wiki/wiki/Example:-Longest-Repeating-Character-Replacement)
+* [Minimum Window Substring](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Window-Substring)
 
 ## 2PT
 * [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Reverse-elements-in-an-array)
