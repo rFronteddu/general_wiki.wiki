@@ -2,25 +2,23 @@ Given an m x n binary matrix mat, return the distance of the nearest 0 for each 
 
 The distance between two adjacent cells is 1.
 
+## Solution
+* init res matrix with maximum distance
+* find all zeroes and set their distance to 0
+* for each zero, do a bfs exploration updating distance of neighbors 
+  * if bigger than curr to curr distance + 1 
+  * (if dist is 0 or smaller we have a dist already)
+  * (if it is bigger it was not assigned yet.)
+
 ```
 class Solution {
-    public int[][] updateMatrix(int[][] mat) {
-        // init res matrix with maximum distance
-        // find all zeroes and set their distance to 0
-        // for each zero, do bfs updating distance of neighbors 
-        //  if bigger than curr to curr distance + 1
-        // this works because if dist is 0 or smaller we have a dist already, 
-        // if it is bigger it was not assigned yet. 
-        
-        // bfs
+    public int[][] updateMatrix(int[][] mat) {        
         int m = mat.length;
         int n = mat[0].length;
         int[][] result = new int[m][n];
-     
         // Initialize the result matrix with maximum distance
-        int[][] result = new int[m][n];
         for (int i = 0; i < m; i++) {
-            Arrays.fill(result[i], Integer.MAX_VALUE);
+            Arrays.fill (result[i], Integer.MAX_VALUE);
         }
         
         // Add all 0s to the queue and mark their distance as 0
@@ -37,18 +35,19 @@ class Solution {
         // Define possible directions to move (up, down, left, right)
         int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
         
+        // perform bfs from each 0, update cell if new distance is smaller
         while (!queue.isEmpty()) {
             int[] cell = queue.poll();
             int row = cell[0];
             int col = cell[1];
 
             // Explore neighbors
-            for (int[] dir : directions) {
-                int newRow = row + dir[0];
-                int newCol = col + dir[1];
+            for (int[] direction: directions) {
+                int newRow = row + direction[0];
+                int newCol = col + direction[1];
 
                 if (newRow >= 0 && newRow < m && newCol >= 0 && newCol < n) {
-                    // If the current distance is greater than the distance from the neighbor + 1
+                    // if old dist (already in cell) > cur + 1 (cur cell to closest 0)
                     if (result[newRow][newCol] > result[row][col] + 1) {
                         result[newRow][newCol] = result[row][col] + 1;
                         queue.offer(new int[]{newRow, newCol});
