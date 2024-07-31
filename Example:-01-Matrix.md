@@ -7,7 +7,8 @@ class Solution {
     public int[][] updateMatrix(int[][] mat) {
         // init res matrix with maximum distance
         // find all zeroes and set their distance to 0
-        // for each zero, do bfs updating distance of neighbors if biggeer than curr to curr distance + 1
+        // for each zero, do bfs updating distance of neighbors 
+        //  if bigger than curr to curr distance + 1
         // this works because if dist is 0 or smaller we have a dist already, 
         // if it is bigger it was not assigned yet. 
         
