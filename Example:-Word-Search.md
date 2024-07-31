@@ -2,6 +2,7 @@ Given an m x n grid of characters board and a string word, return true if word e
 
 The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.
 
+## Solution
 To solve the Word Search problem, you can use Depth-First Search (DFS) to explore each cell in the grid to see if you can find the given word by moving horizontally or vertically to adjacent cells. Here's the step-by-step Java solution:
 
 Steps:
