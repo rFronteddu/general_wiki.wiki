@@ -1,5 +1,10 @@
 Given an integer array nums and an integer k, return the k most frequent elements. You may return the answer in any order.
 
+## Solution
+* Create a map of frequencies
+* for each entry, add to a max heap
+* when heal size is > k, remove last element and continue
+
 ```
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
