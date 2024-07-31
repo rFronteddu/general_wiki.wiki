@@ -3,7 +3,7 @@ Given an integer array nums and an integer k, return the k most frequent element
 ```
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
- // Step 1: Count the frequency of each element using a HashMap
+        // Step 1: Count the frequency of each element using a HashMap
         Map<Integer, Integer> frequencyMap = new HashMap<>();
         for (int num : nums) {
             frequencyMap.put(num, frequencyMap.getOrDefault(num, 0) + 1);
