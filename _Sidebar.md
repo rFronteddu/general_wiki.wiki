@@ -2,6 +2,7 @@
 2. [Algorithms And Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Algorithms-And-Data-Structures)
 3. [Data Systems](https://github.com/rFronteddu/general_wiki/wiki/Data-Systems)
 4. [System Design](https://github.com/rFronteddu/general_wiki/wiki/System-Design)
+5. [Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Design-Patterns)
 5. [LLM](https://github.com/rFronteddu/general_wiki/wiki/LLM)
 6. [Books](https://github.com/rFronteddu/general_wiki/wiki/Books)
 7. [Puzzles](https://github.com/rFronteddu/general_wiki/wiki/Puzzles)
