@@ -4,12 +4,13 @@ substring
 
 The testcases will be generated such that the answer is unique.
 
-To solve the problem of finding the minimum window substring in s such that every character in t is included, we can use a sliding window approach combined with a frequency counter. Here's a step-by-step explanation along with the Java implementation:
+## Solution
+To solve the problem of finding the minimum window substring in s such that every character in t is included, we can use a sliding window approach combined with a frequency counter.
 
-Initialize variables to keep track of the required characters and their counts.
-Expand the window by moving the right pointer until all characters from t are included in the window.
-Contract the window by moving the left pointer to find the smallest valid window.
-Track the minimum window length and its start and end positions.
+* **Initialize variables** to keep track of the required characters and their counts.
+* **Expand** the window by moving the right pointer until all characters from t are included in the window.
+* **Contract** the window by moving the left pointer to find the smallest valid window.
+* **Track** the minimum window length and its start and end positions.
 
 ```
 import java.util.HashMap;
