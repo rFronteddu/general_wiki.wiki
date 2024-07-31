@@ -16,8 +16,7 @@ class Solution {
         int m = mat.length;
         int n = mat[0].length;
         int[][] result = new int[m][n];
-        Queue<int[]> queue = new LinkedList<>();
-        
+     
         // Initialize the result matrix with maximum distance
         int[][] result = new int[m][n];
         for (int i = 0; i < m; i++) {
@@ -25,6 +24,7 @@ class Solution {
         }
         
         // Add all 0s to the queue and mark their distance as 0
+        Queue<int[]> queue = new LinkedList<>();
         for (int i = 0; i < m; i++) {
             for (int j = 0; j < n; j++) {
                 if (mat[i][j] == 0) {
