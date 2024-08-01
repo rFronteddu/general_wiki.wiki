@@ -10,12 +10,11 @@ Every close bracket has a corresponding open bracket of the same type.
 o determine if a string containing just the characters '(', ')', '{', '}', '[' and ']' is valid, we can use a stack to keep track of the opening brackets. The string is valid if every opening bracket has a corresponding closing bracket in the correct order.
 
 Approach:
-* Initialize a Stack: Use a stack to keep track of the opening brackets.
-* Traverse the String: For each character in the string:
+* **Initialize a Stack**: Use a stack to keep track of the opening brackets.
+* **Traverse the String**: For each character in the string:
   * If it is an opening bracket ('(', '{', '['), push it onto the stack.
   * If it is a closing bracket (')', '}', ']'), check if the stack is not empty and if the top of the stack is the matching opening bracket. If it matches, pop the stack; otherwise, the string is invalid.
-* Final Check: After processing all characters, the stack should be empty if the string is valid.
-
+* **Final Check**: After processing all characters, the stack should be empty if the string is valid.
 
 ```
 class Solution {
