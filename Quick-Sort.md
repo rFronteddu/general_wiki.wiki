@@ -42,8 +42,7 @@ public class Solution {
         int i = lo;
         for (int j = lo; j < hi; ++j) {
             if (lst[j] < pivot) {
-                swap(lst, i, j);
-                i++;
+                swap(lst, i++, j);
             }
         }
         swap(lst, i, hi);
