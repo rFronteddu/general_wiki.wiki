@@ -9,9 +9,9 @@ A substring is a contiguous sequence of characters within the string.
 To count the number of palindromic substrings in a given string s, you can use the "Expand Around Center" technique. This approach involves expanding around each possible center of the palindrome and counting all the palindromic substrings.
 
 Approach:
-* Expand Around Center: For each character and each pair of characters in the string, consider it as the center of a palindrome.
-* Expand: From each center, expand outwards as long as the characters on both sides are the same.
-* Count Palindromes: Increment the count for each valid palindrome found during the expansions.
+* **Expand Around Center**: For each character and each pair of characters in the string, consider it as the center of a palindrome.
+* **Expand**: From each center, expand outwards as long as the characters on both sides are the same.
+* **Count Palindromes**: Increment the count for each valid palindrome found during the expansions.
 
 ```
 public class Solution {
