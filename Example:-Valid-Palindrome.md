@@ -5,8 +5,8 @@ Given a string s, return true if it is a palindrome, or false otherwise.
 ## Solution
 To determine if a given string is a palindrome after converting all uppercase letters to lowercase and removing all non-alphanumeric characters, you can follow these steps:
 
-* Normalize the String: Convert all characters to lowercase and remove non-alphanumeric characters.
-* Check for Palindrome: Use two pointers to compare characters from the start and end of the string, moving towards the center.
+* **Normalize the String**: Convert all characters to lowercase and remove non-alphanumeric characters.
+* **Check for Palindrome**: Use two pointers to compare characters from the start and end of the string, moving towards the center.
 
 ```
 public class Solution {
