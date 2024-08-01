@@ -29,7 +29,7 @@ class Solution {
             }
             
             // array starts from 0 so need to add 1
-            longest = Math.max(longest, right - left + right);
+            longest = Math.max(longest, right - left + 1);
         }
         return longest;
     }
