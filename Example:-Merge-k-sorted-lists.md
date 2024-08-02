@@ -2,6 +2,9 @@ You are given an array of k linked-lists lists, each linked-list is sorted in as
 
 Merge all the linked-lists into one sorted linked-list and return it.
 
+## Solution
+Place the head of each list in a priority queue 
+
 ```
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
