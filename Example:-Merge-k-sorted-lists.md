@@ -9,11 +9,7 @@ class Solution {
             return null;
         }
 
-        PriorityQueue<ListNode> minHeap = new PriorityQueue<>(new Comparator<ListNode>() {
-            public int compare(ListNode a, ListNode b) {
-                return Integer.compare(a.val, b.val);
-            }
-        });
+        PriorityQueue<ListNode> minHeap = new PriorityQueue<>((a,b)->Integer.compare(a.val, b.val));
 
         // Add the head nodes of all lists to the min heap
         for (ListNode list : lists) {
