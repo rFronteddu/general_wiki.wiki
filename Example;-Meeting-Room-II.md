@@ -1,6 +1,8 @@
-Determining the minimum number of meeting rooms required to accommodate all meetings without overlaps. This problem can be solved using a combination of sorting and a min-heap (priority queue).
+Determining the minimum number of meeting rooms required to accommodate all meetings without overlaps. 
 
 Given an array of meeting time intervals consisting of start and end times [[s1,e1],[s2,e2],...] (si < ei), find the minimum number of conference rooms required.
+
+This problem can be solved using a combination of sorting and a min-heap (priority queue).
 
 ```
 import java.util.Arrays;
