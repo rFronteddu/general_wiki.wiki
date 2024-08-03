@@ -2,7 +2,7 @@ Given two strings s and t of lengths m and n respectively, return the minimum wi
 substring
  of s such that every character in t (including duplicates) is included in the window. If there is no such substring, return the empty string "".
 
-The testcases will be generated such that the answer is unique.
+Assume an unique answer.
 
 ## Solution
 To solve the problem of finding the minimum window substring in s such that every character in t is included, we can use a sliding window approach combined with a frequency counter.
