@@ -1,4 +1,12 @@
+Given several matrices, determine the best way to multiply them.
+
 ## Explanation
+* Let $M[i,j]$ be the matrix that results from evaluating the product of matrices from index i to j (inclusive).
+  * If i < j, we need to split the product between M[i,k] and M[k+1, j] for $i \leq k \le j$. That is, we first compute M[i,k] and M[k+1,j] and then multiply them together to produce M[i,j]. 
+  * The cost of this multiplication is the cost of computing M[i,k] plus the cost of computing M[k+1,j] plus the cost of multiplying the two together.
+
+
+
 Given several matrices, determine the best way to multiply them.
 
 * Let $`A_{i..j}`$ be the matrix that results from evaluating the product $`A_{i} * A_{i+1} * ... * A_{j}`$ for i<=j.
