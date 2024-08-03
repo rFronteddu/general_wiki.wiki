@@ -20,9 +20,13 @@ Return the length of the longest substring containing the same letter you can ge
 ```
 public class Solution {
     public int characterReplacement(String s, int k) {
-        int[] count = new int[26];  // Array to store count of each character
-        int maxCount = 0; // Max count of a single character in the current window
-        int maxLength = 0; // The result to store the maximum length of the substring
+        // Array to store count of each character
+        int[] count = new int[26];   
+        // Max count of a single character in the current window
+        int maxCount = 0;  
+        // The result to store the maximum length of the substring
+        int maxLength = 0;
+        // Left boundary of the sliding window
         int left = 0; // Left boundary of the sliding window
         
         for (int right = 0; right < s.length(); right++) {
