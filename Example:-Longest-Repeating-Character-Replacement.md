@@ -4,7 +4,7 @@ Return the length of the longest substring containing the same letter you can ge
 
 ## Solution
 
-* **Upper case conversion** We convert it in upper case with k = rightChar - 'A'
+* **Index conversion** Convert character to index by removing 'A'
 * **Frequency count** we use an int[] to store the count of characters in the current window
 * **Sliding window expansion** 
   *  for each char (right is end end of sliding window)
