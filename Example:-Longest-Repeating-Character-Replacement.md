@@ -4,18 +4,18 @@ Return the length of the longest substring containing the same letter you can ge
 
 ## Solution
 
-* We convert it in upper case with k = rightChar - 'A'
-* we use an int[] to store the count of characters in the current window
-* Sliding window expansion 
+* **Upper case conversion** We convert it in upper case with k = rightChar - 'A'
+* **Frequency count** we use an int[] to store the count of characters in the current window
+* **Sliding window expansion** 
   *  for each char (right is end end of sliding window)
     * increment count of character
     * update max count
-* Adjust window
+* **Adjust window**
   * While right - left + 1 - maxCount > k
     * resize window (at most we can replace k characters)
     * right - left + 1 is the current window size
     * right - left + 1 - maxCount is th enumber of char in the window that are not the most frequent
-* Update max len
+* **Update max len**
   * maxLength = Math.max(maxLength, right - left + 1)
 ```
 public class Solution {
