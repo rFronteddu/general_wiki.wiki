@@ -5,7 +5,7 @@ substring
 Assume an unique answer.
 
 ## Solution
-To solve the problem of finding the minimum window substring in s such that every character in t is included, we can use a sliding window approach combined with a frequency counter.
+We can use a sliding window approach combined with a frequency counter.
 
 * **Initialize variables** to keep track of the required characters and their counts.
 * **Expand** the window by moving the right pointer until all characters from t are included in the window.
