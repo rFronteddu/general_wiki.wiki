@@ -4,9 +4,9 @@
 To find the longest palindromic substring in a given string s, we can use several approaches. One of the most efficient methods is the "Expand Around Center" technique, which takes advantage of the fact that a palindrome mirrors around its center.
 
 Approach:
-* Expand Around Center: For each character in the string, consider it as the center of a palindrome. There are 2n-1 centers for a string of length n (each character and each pair of characters between characters).
-* Expand: From each center, expand outwards as long as the characters on both sides are the same.
-* Track the Longest Palindrome: Keep track of the longest palindrome found during the expansions.
+* **Expand Around Center**: For each character in the string, consider it as the center of a palindrome. There are 2n-1 centers for a string of length n (each character and each pair of characters between characters).
+* **Expand**: From each center, expand outwards as long as the characters on both sides are the same.
+* **Track the Longest Palindrome**: Keep track of the longest palindrome found during the expansions.
 
 ```
 public class Solution {
