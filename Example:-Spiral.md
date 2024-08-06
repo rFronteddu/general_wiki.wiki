@@ -1,5 +1,10 @@
 Given an m x n matrix, return all elements of the matrix in spiral order.
 
+## Solution
+* Prepare four directions, 
+* Each time you reach the limit of the current direction, reduce it by on
+* Continue until you do all the mxn cells.
+
 ```
 class Solution {
     public List<Integer> spiralOrder(int[][] matrix) {
