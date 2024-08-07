@@ -103,6 +103,7 @@
 * [Tree Max Path Sum](https://github.com/rFronteddu/general_wiki/wiki/Binary-Tree-Maximum-Path-Sum)
 * [Level Order Traversal](https://github.com/rFronteddu/general_wiki/wiki/Binary-Tree-Level-Order-Traversal)
 * [Serialize Deserialize Tree](https://github.com/rFronteddu/general_wiki/wiki/Examples)
+* [Subtree of another tree](https://github.com/rFronteddu/general_wiki/wiki/Subtree-of-another-tree)
 
 ## Others
 * [Top K Frequent Elements](https://github.com/rFronteddu/general_wiki/wiki/Example:--Top-K-Frequent-Elements)
