@@ -100,6 +100,7 @@
 * [Max Deepth](https://github.com/rFronteddu/general_wiki/wiki/Maximum-Depth-Of-Binary-Tree)
 * [Same tree](https://github.com/rFronteddu/general_wiki/wiki/Same-Tree)
 * [Flip a tree](https://github.com/rFronteddu/general_wiki/wiki/Flip-tree)
+* [Tree Max Path Sum](https://github.com/rFronteddu/general_wiki/wiki/Binary-Tree-Maximum-Path-Sum)
 
 ## Others
 * [Top K Frequent Elements](https://github.com/rFronteddu/general_wiki/wiki/Example:--Top-K-Frequent-Elements)
