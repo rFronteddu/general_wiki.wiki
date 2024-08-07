@@ -96,6 +96,11 @@
 * [Encoding Decoding Strings](https://github.com/rFronteddu/general_wiki/wiki/Example:-Encode-Decode-Strings)
 * [Binary String SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-Binary-String-SUM)
 
+## Binary Tree
+* [Max Deepth](https://github.com/rFronteddu/general_wiki/wiki/Maximum-Depth-Of-Binary-Tree)
+* [Same tree](https://github.com/rFronteddu/general_wiki/wiki/Same-Tree)
+
+
 ## Others
 * [Top K Frequent Elements](https://github.com/rFronteddu/general_wiki/wiki/Example:--Top-K-Frequent-Elements)
 * [Valid SUDOKU](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-SUDOKU)
