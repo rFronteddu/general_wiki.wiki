@@ -14,7 +14,7 @@ Return the length of the longest substring containing the same letter you can ge
   * While right - left + 1 - maxCount > k
     * resize window (at most we can replace k characters)
     * right - left + 1 is the current window size
-    * right - left + 1 - maxCount is th enumber of char in the window that are not the most frequent
+    * right - left + 1 - maxCount is the number of char in the window that are not the most frequent
 * **Update max len**
   * maxLength = Math.max(maxLength, right - left + 1)
 ```
