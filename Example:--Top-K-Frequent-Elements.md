@@ -21,7 +21,8 @@ class Solution {
         for (Map.Entry<Integer, Integer> entry : frequencyMap.entrySet()) {
             minHeap.offer(entry);
             if (minHeap.size() > k) {
-                minHeap.poll(); // Remove the least frequent element in the heap
+                // Remove the least frequent element in the heap
+                minHeap.poll(); 
             }
         }
 
