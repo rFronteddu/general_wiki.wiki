@@ -4,6 +4,7 @@ Probability describes the likelihood of an event occurring. Where:
 * **A:**: The event under evaluation, is also defined as preferred outcomes.
 * **P(A):** Probability of event A, also defined as $`P(A)=\frac{\text{preferred outcomes}}{outcomes}`$
 * If A and B are independent: P(A and B) = P(A) * P(B)
+* If A and B are mutually exclusive: P(A or B) = P(A) + P(B)
 
 **Example**: Coin Flip
 * A could be to obtain head. 
