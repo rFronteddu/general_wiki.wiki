@@ -32,8 +32,7 @@ public class Solution {
         // Number of unique characters in t that need to be present in the desired window
         int required = dictT.size();
 
-        // Left and Right pointer
-        int l = 0, r = 0;
+
 
         // Formed is used to keep track of how many unique characters in t
         // are present in the current window in their desired frequency
@@ -44,8 +43,10 @@ public class Solution {
 
         // (window length, left, right)
         int[] ans = {-1, 0, 0};
-
-        while (r < s.length()) {
+        
+        // Left pointer
+        int l = 0;
+        for (int r = 0; r < s.length(); r++) {
             // Add one character from the right to the window
             char c = s.charAt(r);
             windowCounts.put(c, windowCounts.getOrDefault(c, 0) + 1);
@@ -77,7 +78,6 @@ public class Solution {
             }
 
             // Keep expanding the window once we are done contracting
-            r++;   
         }
 
         return ans[0] == -1 ? "" : s.substring(ans[1], ans[2] + 1);
