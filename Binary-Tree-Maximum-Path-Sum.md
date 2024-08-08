@@ -4,6 +4,12 @@ The path sum of a path is the sum of the node's values in the path.
 
 Given the root of a binary tree, return the maximum path sum of any non-empty path.
 
+## Solution
+* The algorithm performs a post-order traversal (left, right, root) of the tree. At each node, it calculates the maximum sum path that passes through the node and possibly extends to its left or right children.
+* The key insight is that the path can either "pass through" the current node (using both its left and right children) or "extend down" to either of its children (but not both).
+* The global maxSum is updated whenever a path sum that includes the current node as the highest point is greater than the previously recorded maximum.
+* Finally, the algorithm returns maxSum, which holds the largest sum of any path in the tree.
+
 ```
 class Solution {
     private int maxSum;
