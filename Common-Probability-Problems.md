@@ -1,0 +1,1 @@
+* [The birthday problem](https://github.com/rFronteddu/general_wiki/wiki/The-birthday-problem)
