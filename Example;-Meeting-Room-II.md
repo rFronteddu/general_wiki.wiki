@@ -18,24 +18,24 @@ public class MeetingRoomsII {
         Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]);
 
         // Min-heap to keep track of end times of meetings
-        PriorityQueue<Integer> heap = new PriorityQueue<>();
+        PriorityQueue<Integer> mheap = new PriorityQueue<>();
 
         // Add the end time of the first meeting
-        heap.add(intervals[0][1]);
+        mheap .add(intervals[0][1]);
 
         // Iterate over remaining intervals
         for (int i = 1; i < intervals.length; i++) {
-            // If the room with the earliest end time is free, remove it from the heap
-            if (intervals[i][0] >= heap.peek()) {
-                heap.poll();
+            // If the room with the earliest end time is free, remove it from the mheap 
+            if (intervals[i][0] >= mheap .peek()) {
+                mheap .poll();
             }
 
             // Add the current meeting's end time to the heap
-            heap.add(intervals[i][1]);
+            mheap .add(intervals[i][1]);
         }
 
         // The size of the heap is the minimum number of rooms required
-        return heap.size();
+        return mheap .size();
     }
 
     public static void main(String[] args) {
