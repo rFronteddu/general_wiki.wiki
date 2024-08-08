@@ -24,17 +24,5 @@ The core question of the birthday problem is:
   * This means the probability that at least two people share a birthday is about 50.7%, which is just over 50%.
 
 ## Why is it Counterintuitive?
-* Large Number of Pairs: The key reason for the paradox is the number of pairs of people you can form in a group. With 23 people, you can form 23 over 2 = 253 unique pairs $\binom{23}{2}$ 
-(
-23
-2
-)
-=
-253
-( 
-2
-23
-​
- )=253 unique pairs. Each pair is a chance for a shared birthday, so even though there are 365 possible birthdays, the large number of comparisons makes a match likely.
-Human Intuition: People often think of 365 days and assume you'd need a large group to get a match, but they underestimate how quickly probabilities compound with more pairs.
-In essence, while it might seem like you'd need a much larger group to have a shared birthday, the probability of a match grows surprisingly fast as you add more people. This is the essence of the birthday paradox.
+* Large Number of Pairs: The key reason for the paradox is the number of pairs of people you can form in a group. With 23 people, you can form $\binom{23}{2}$ = 253 unique pairs.
+* Each pair is a change for a shared birthday, so even though there are 365 possible birthdays, the large number of comparisons make a match likely. 
