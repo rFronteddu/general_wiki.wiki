@@ -15,7 +15,7 @@ public class MeetingRoomsII {
         }
 
         // Sort the intervals by start time
-        Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
+        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]);
 
         // Min-heap to keep track of end times of meetings
         PriorityQueue<Integer> heap = new PriorityQueue<>();
