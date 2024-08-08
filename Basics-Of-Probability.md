@@ -17,6 +17,7 @@ Probability describes the likelihood of an event occurring. Where:
 
 **Note:** Thinking in terms of preferred vs number of outcomes is why combinatorics is very important.
 
+## More concepts:
 * [Expected Value](https://github.com/rFronteddu/general_wiki/wiki/Expected-Value): E(A) is the outcome we expect when we run the experiment many times.
 * [PFD](https://github.com/rFronteddu/general_wiki/wiki/Probability-Frequency-Distribution): Collection of the probabilities for each possible outcome.
 * [Events and their complements](https://github.com/rFronteddu/general_wiki/wiki/Events-and-their-complements): The complement of A is everything A is not.
