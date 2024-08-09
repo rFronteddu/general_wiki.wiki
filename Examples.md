@@ -22,6 +22,7 @@
 * [Missing Number](https://github.com/rFronteddu/general_wiki/wiki/Example:-Missing-Number)
 * [Reverse Bits](https://github.com/rFronteddu/general_wiki/wiki/Example:-Reverse-Bits)
 * [Swap Without Temporary Variable](https://github.com/rFronteddu/general_wiki/wiki/Example:-Swap-two-numbers-without-using-a-temporary-variable)
+
 ## Binary Search
 * [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
 
