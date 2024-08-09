@@ -81,6 +81,7 @@
 ## Heap
 * [Merge K sorted lists](https://github.com/rFronteddu/general_wiki/wiki/Example:-Merge-k-sorted-lists)
 * [Top K Frequent Elements](https://github.com/rFronteddu/general_wiki/wiki/Example:--Top-K-Frequent-Elements)
+* [Find Median from Data Stream](https://github.com/rFronteddu/general_wiki/wiki/Find-Median-from-Data-Stream)
 
 
 ## Matrix
