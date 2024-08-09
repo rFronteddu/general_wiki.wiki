@@ -105,6 +105,15 @@
 * [Serialize Deserialize Tree](https://github.com/rFronteddu/general_wiki/wiki/Examples)
 * [Subtree of another tree](https://github.com/rFronteddu/general_wiki/wiki/Subtree-of-another-tree)
 
+* [Kth Smallest Element in BST](https://github.com/rFronteddu/general_wiki/wiki/Kth-Smallest-Element-in-BST)
+* [Lowest Common Ancestor of a Binary Search Tree](https://github.com/rFronteddu/general_wiki/wiki/Lowest-Common-Ancestor-of-a-Binary-Search-Tree)
+* [Implement Trie (Prefix Tree)](https://github.com/rFronteddu/general_wiki/wiki/Implement-Trie-(Prefix-Tree))
+* [Validate Binary Search Tree](https://github.com/rFronteddu/general_wiki/wiki/Validate-Binary-Search-Tree)
+* [Design Add and Search Words Data Structure](https://github.com/rFronteddu/general_wiki/wiki/Design-Add-and-Search-Words-Data-Structure)
+* [Word Search II](https://github.com/rFronteddu/general_wiki/wiki/Word-Search-II)
+* [Construct Binary Tree from Preorder and Inorder Traversal](https://github.com/rFronteddu/general_wiki/wiki/Construct-Binary-Tree-from-Preorder-and-Inorder-Traversal) 
+
+
 ## Others
 * [Top K Frequent Elements](https://github.com/rFronteddu/general_wiki/wiki/Example:--Top-K-Frequent-Elements)
 * [Valid SUDOKU](https://github.com/rFronteddu/general_wiki/wiki/Example:-Valid-SUDOKU)
