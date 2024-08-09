@@ -6,7 +6,9 @@ Given several matrices, determine the best way to multiply them.
   * That is, we first compute $M[i,k]$ and $M[k+1,j]$ and then multiply them together to produce $M[i,j]$. 
   * The cost of this multiplication is the cost of computing $M[i,k]$ plus the cost of computing $M[k+1,j]$ plus the cost of multiplying the two together.
 * Observe that if we find an optimal k that minimizes this cost, it must also be possible to split optimally the two resulting matrices; otherwise, k would not be optimal, leading to a contradiction.
-* We define our recursive problem as determining the minimum cost of parenthesizing $M[i,j]$ for $1 \leq i \leq j \leq n$. let $m[i,j]$ be the minimum number of scalar multiplications to compute $M[i,j]$. Note that the solution of the full problem for $M[1,n]$ is $m[1,n]$.
+* We define our recursive problem as determining the minimum cost of parenthesizing $M[i,j]$ for $1 \leq i \leq j \leq n$. 
+  * let $m[i,j]$ be the minimum number of scalar multiplications to compute $M[i,j]$. 
+  * Note that the solution of the full problem for $M[1,n]$ is $m[1,n]$.
 * We can define $m[i,j]$ recursively as follows:
   * if i == j, $m[i,j]=0$ since there is only one matrix and no product to compute.
   * If $i\leq$, $m[i,j]$ = min in $i \leq k \le j$ of ($m[i,k]$ + $m[k+1,j]$ + p[i-1] * p[k] * p[j])
