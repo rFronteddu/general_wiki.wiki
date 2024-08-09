@@ -12,6 +12,10 @@ Given several matrices, determine the best way to multiply them.
 * We can define $m[i,j]$ recursively as follows:
   * if i == j, $m[i,j]=0$ since there is only one matrix and no product to compute.
   * If $i\leq$, $m[i,j]$ = min in $i \leq k \le j$ of ($m[i,k]$ + $m[k+1,j]$ + p[i-1] * p[k] * p[j])
+  * 
+
+  * $m[i,j] = \min_{i \leq k \leq j} \left( m[i,k] + m[k+1,j] + p[i-1] \cdot p[k] \cdot p[j] \right)$
+
   * In this notation, matrix M has dimensions p. We only need to evaluate j-i values for k, namely i, i+1, ..., j - 1 since $i \leq k \le j$
   * To rebuild the solution, we also need to keep track of each k in a matrix. Let s[i,j] be the optimal split k for the cost m[i,j]. We know that the product j-i+1 matrices depends on less than j-1+1 matrices.
 
