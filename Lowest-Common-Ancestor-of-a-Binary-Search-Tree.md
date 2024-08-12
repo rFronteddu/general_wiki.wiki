@@ -13,13 +13,9 @@ class Solution {
         while(true) {
             if (p.val > cur.val && q.val > cur.val) {
                 cur = cur.right; 
-                continue;
-            }
-            if (p.val < cur.val && q.val < cur.val) {
+            } else if (p.val < cur.val && q.val < cur.val) {
                 cur = cur.left;
-                continue;
-            }
-            return cur;
+            } else return cur;
         }
     }
 }
