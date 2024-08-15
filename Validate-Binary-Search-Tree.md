@@ -26,6 +26,14 @@ class Solution {
             return false;
         }
         
+        // Left Subtree Constraint: When you go to the left child, you update the max value 
+        // because all nodes in the left subtree must be less than the current node's value. 
+        // Hence, you check if the left child respects this constraint.
+
+        // Right Subtree Constraint: When you go to the right child, you update the min value 
+        // because all nodes in the right subtree must be greater than the current node's value. 
+        // Hence, you check if the right child respects this constraint.
+
         // Recursively validate the left and right subtrees with updated min and max values
         return validBST(node.left, min, node.val) && validBST(node.right, node.val, max);
 
