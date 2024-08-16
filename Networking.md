@@ -1,0 +1,1 @@
+* [OSI](https://github.com/rFronteddu/general_wiki/wiki/OSI-Model)
