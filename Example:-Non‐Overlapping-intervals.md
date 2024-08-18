@@ -10,6 +10,9 @@ class Solution {
     public int eraseOverlapIntervals(int[][] intervals) {
         if (intervals.length == 0) return 0;
 
+        // Greedy Choice: By sorting the intervals by their end times, you ensure 
+        // that you are always considering the interval that finishes the earliest first. 
+        // This allows you to "free up" as much room as possible for subsequent intervals to fit without overlapping.
         Arrays.sort(intervals, (a, b) -> Integer.compare(a[1], b[1]));
 
         int end = intervals[0][1];
