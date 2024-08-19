@@ -1,4 +1,7 @@
-Given two integer arrays preorder and inorder where preorder is the preorder traversal of a binary tree and inorder is the inorder traversal of the same tree, construct and return the binary tree.
+Given two integer arrays representing preorder (root, left sub-t, right sub-t) and inorder (left sub-t, root, right sub-t) traversal of the same binary tree, construct and return the binary tree.
+
+* Preorder determines the root
+* Inorder determines the structure (left and right subtrees)
 
 ```
 class Solution {
