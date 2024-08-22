@@ -50,7 +50,7 @@ Next we populate 2 arrays, the first one we keep track of the max h, the second 
 
 * we continue until: 
 
-|  2  |  3  |  3  |  5  | 5   | 11   |
+|  2  |  3  |  3  |  7  | 5   | 11   |
 | --- | --- | --- | --- | --- | --- |
 
 |  0  |  1  |  0  |  3  | 1   | 3   |
