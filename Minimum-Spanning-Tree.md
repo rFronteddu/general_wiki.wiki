@@ -1,11 +1,9 @@
-We can model the problem of optimally wiring together the pins of several electrical components using 
+We can model the problem of optimally wiring together the pins of several electrical components using a **connected** (each pair of vertices are connected by a path of distinct edges), **undirected** (edges have no direction) **graph** G = (V,E), 
+* where V is the set of pins, 
+* E is the set of possible interconnections, 
+* and for each edge (u,v) $\in$ E, we have a weight w(u,v) specifying the cost (amount of wire needed) to connect u and v. 
 
-* a **connected** (every pair of vertices are connected by a path of distinct edges), 
-* **undirected** (edges have no direction) 
-
-**graph** G = (V,E), where V is the set of pins, E is the set of possible interconnections, and for each edge (u,v) $\in$ E, we have a weight w(u,v) specifying the cost (amount of wire needed) to connect u and v. 
-
-* We then **wish to find an acyclic subset T $\subseteq$ E** that connects all of the vertices and whose total weight w(T) is minimized.
+We then **wish to find an acyclic subset T $\subseteq$ E** that connects all of the vertices and whose total weight w(T) is minimized.
 
 
 $$
