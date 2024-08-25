@@ -1,3 +1,4 @@
+[MSP](https://github.com/rFronteddu/general_wiki/wiki/Minimum-Spanning-Tree)
 ```
 import java.util.*;
 import lombok.AllArgsConstructor;
