@@ -15,6 +15,21 @@ We remember that
 * Now we XOR all elements in each group, and you are left with x and y.
 * We now xor x and y to remove the common part
 
+## More on 
+
+### Two's Complement Representation:
+* In binary, a negative number is represented using two's complement. 
+* The two's complement of a number is obtained by inverting all the bits (performing a bitwise NOT) and then adding 1 to the result.
+* For example, if diff = 6 (which is 0110 in binary), then -diff would be the two's complement of 6, which is -6 = 1001 + 1 = 1010 in binary.
+
+### Bitwise AND with Two's Complement:
+* When you perform diff & -diff, you're effectively isolating the rightmost set bit (the lowest bit that is 1) in the original number.
+* This is because diff & -diff will have a single 1 bit at the position of the lowest set bit in diff, and all other bits will be 0.
+
+### Why This Is Useful:
+* If x and y are two numbers, and diff = x ^ y, then diff will have 1 bits in positions where x and y differ.
+* The expression diff &= -diff; will leave only the lowest set bit in diff, which corresponds to the rightmost position where x and y differ.
+
 ```
 public static int[] get2NonRepeatingNos(int[] nums) {
     int diff = 0;
