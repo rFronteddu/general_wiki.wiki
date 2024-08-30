@@ -1,3 +1,4 @@
+* [Sort comparison](https://github.com/rFronteddu/general_wiki/wiki/Sort-Algorithms)
 ```
 public class InsertionSort {
     public static void insertionSort(int[] array) {
