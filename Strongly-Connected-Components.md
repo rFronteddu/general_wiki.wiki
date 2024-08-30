@@ -10,7 +10,7 @@ stronglyConnectedComponents(G)
     DFS(G) to compute finishing times u.f for each vertex u
     compute G^T
     DFS(G^T), in the main loop consider the vertices in order of decreasing u.f
-    output vertices of each tree in the DF forest formed in the previous step as a separate strongly connected component.
+    output vertices of each tree in the DF forest formed in the previous step as a separate SCC.
 ```
 
 * Suppose that G has strongly connected components $C_1$, $C_2$,..., $C_k$ . 
