@@ -119,6 +119,8 @@ MST-KRUSKAL(G,w)
     * => we can rewrite the running time as O (E lg V)
 
 ### Prim's
+![Prim Algorithm Demo](https://upload.wikimedia.org/wikipedia/commons/9/9b/PrimAlgDemo.gif)
+
 * Prim's operates much like Dijkstra's algorithm for finding shortest paths in a graph.
 * Prim's algorithms has the property that the edges in A always form a single tree.
 * The tree starts from an arbitrary root vertex r and grows until the tree spans all the vertices in V.
