@@ -1,6 +1,6 @@
 <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/Bellman%E2%80%93Ford_algorithm_example.gif" alt="Bellman Ford" width="300"/>
 
-This algorithm solves the single-source shortest-path problem (**s-ss-p**) in the general case (edge weights may be negative).
+This algorithm solves the [single-source shortest-path problem](https://github.com/rFronteddu/general_wiki/wiki/Single%E2%80%90Source-Shortest-Path) (**s-ss-p**) in the general case (edge weights may be negative).
 
 Given a weighted, directed graph G = (V,E) which source s and weight function w:E->R, this algorithm returns whether or not there is a negative-weight cycle that is reachable from the source.
 
