@@ -1,3 +1,4 @@
+* [Bellman Ford](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm)
 ```
 import java.util.Arrays;
 import lombock.AllArgsConstructor 
