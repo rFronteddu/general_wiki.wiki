@@ -1,4 +1,5 @@
-![Bellman Ford](https://upload.wikimedia.org/wikipedia/commons/7/77/Bellman%E2%80%93Ford_algorithm_example.gif)
+![Bellman Ford](https://upload.wikimedia.org/wikipedia/commons/7/77/Bellman%E2%80%93Ford_algorithm_example.gif){width=300px}
+
 
 This algorithm solves the single-source shortest-path problem (**s-ss-p**) in the general case (edge weights may be negative).
 
