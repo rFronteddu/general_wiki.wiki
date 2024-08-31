@@ -4,6 +4,19 @@ Given an array of meeting time intervals consisting of start and end times [[s1,
 
 This problem can be solved using a combination of sorting and a min-heap (priority queue).
 
+## Approach
+* **Processing in Order:**
+  * By sorting the intervals by their start times, you can iterate through the meetings in chronological order. 
+  * This way, you can determine whether the next meeting can use an already allocated room (based on end times) or if a new room is needed.
+* **Efficient Room Allocation:**
+  * The min-heap (priority queue) keeps track of the end times of the ongoing meetings. 
+  * By always looking at the meeting with the earliest end time (the root of the heap), you can decide whether the current meeting can reuse that room or if a new room is required.
+* **Minimizing Rooms:**
+  * The goal is to minimize the number of meeting rooms. 
+  * Sorting by start time and managing the end times with a min-heap allows you to release rooms as soon as they are free and allocate them to the next meeting that starts afterward.
+
+Without sorting by start time, you'd be checking meetings in a potentially arbitrary order, making it much harder to determine when rooms become available and potentially leading to inefficient room allocation and incorrect results.
+
 ```
 import java.util.Arrays;
 import java.util.PriorityQueue;
