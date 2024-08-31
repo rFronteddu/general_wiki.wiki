@@ -1,6 +1,7 @@
 Content:
 
 * [Data Science](https://github.com/rFronteddu/general_wiki/wiki/Data-Science) 
+* [ML](https://github.com/rFronteddu/general_wiki/wiki/Machine-Learning)
 * [Algorithms And Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Algorithms-And-Data-Structures)
 * [Puzzles](https://github.com/rFronteddu/general_wiki/wiki/Puzzles)
 * [Probability Puzzles](https://github.com/rFronteddu/general_wiki/wiki/Common-Probability-Problems)
