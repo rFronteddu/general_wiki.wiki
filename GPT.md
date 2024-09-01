@@ -20,5 +20,12 @@ In broad strokes, when a transformer model generates the next words this is what
 * **To make a tool like this into a chatbot**, you can add some text that establishes the setting such as "What follows is a conversation between a user and a helpful, knowledgeable AI assistant." (often called **system prompt**, add to it the user input and let the model predict a response.
 * Note that there is an added step of training to make this work well (fine-tuning)
 
+## Embedding
+The model has a predefined vocabulary, some list of all possible tokens and the embedding matrix has a column for each of these, these columns determine what each token turns into.
+
+$W_E$
 
 ## Attention Block
+
+
+## Multi-Layer 
