@@ -1,4 +1,6 @@
 # Generative Pre-Trained Transformer
+* [GPT](https://www.3blue1brown.com/lessons/gpt)
+
 * **Generative:** Models that generate new text.
 * **Pre-Trained:** Models went through the process of learning from a massive amount of data. The prefix insinuates there is more room for fine tuning on specific tasks with additional training.
 * **Transformer:**: A transformer is a specific kind of architectural model.
@@ -21,11 +23,22 @@ In broad strokes, when a transformer model generates the next words this is what
 * Note that there is an added step of training to make this work well (fine-tuning)
 
 ## Embedding
-The model has a predefined vocabulary, some list of all possible tokens and the embedding matrix has a column for each of these, these columns determine what each token turns into.
+The model has a predefined vocabulary, some list of all possible tokens and the embedding matrix has a column for each of these, these columns determine what each token turns into. We label it $W_E$ and it is the first weight matrix encountered, its values begin random but are then changed/learned based on data. The model learns relationship between tokens during training that can then be used to encode/embed inputs.
 
-$W_E$
+Understand that the embeddings do not represent singular tokens, the try to embed the general context of a token. The model can change this embedding to encodes into each other meanings based on the training data. This is also geometrically "balanced" during training by the model. That is why dimensions shouldn't be taken singularly to figure out what they express. The relationship is the important thing.
+
+The meaning of a token is often determined by other tokens that may be far away (think about describing something and then giving it a name). The model needs then a component to figure out what are the parts of the input that are relevant to obtain a better prediction.
+
+Initially $W_E$ only encodes the tokens. Though subsequent layers the model will attempt change this so that tokens influence each other.
 
 ## Attention Block
+The network can only process a subset of the tokens at a time, known as **context size** (GP3 for example had ~2K tokens). The context size limits the size of the input the model can use to make a prediction.
 
+## Multi-Layer
 
-## Multi-Layer 
+## Unembedding
+The unembedding matrix $W_U$ has a row for each token in the vocabulary and each row has the same number of elements as the embedding dimension. 
+
+## SoftMax
+* SoftMax is a standard way to take an arbitrary list of numbers in a probability distribution in such a way that the largest values end up closer to 1.`
+* Takes the unembedding map and creates the probability distribution.
