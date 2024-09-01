@@ -1,18 +1,24 @@
-Depth-first search explores edges out of the most recently discovered vertex v that still has unexplored edges leaving it. Once all of v's edges have been explored, the search "backtracks" to explore edges leaving the vertex from which v was discovered. This process continues until we have discovered all the vertices that are reachable form the original source vertex. If any undiscovered vertices remain, then depth-first search selects one of them as a new source, and it repeats the search from that source. The algorithm repeats this entire process until it has discovered every vertex.
+* Depth-first search explores edges out of the most recently discovered vertex v that still has unexplored edges leaving it.
+* Once all of v's edges have been explored, the search "backtracks" to explore edges leaving the vertex from which v was discovered. 
+* This process continues until we have discovered all the vertices that are reachable form the original source vertex. 
+* If any undiscovered vertices remain, then depth-first search selects one of them as a new source, and it repeats the search from that source. 
+* The algorithm repeats this entire process until it has discovered every vertex.
 
 Unlike breadth-first search, whose predecessor subgraph forms a tree, the predecessor subgraph produced by a depth-first search may be composed of several trees, because the search may repeat from multiple sources.
 
 We define the predecessor subgraph differently:
+* $G_p=(V,E_p)$
+* $E_p$={(v.p,v) : v $\in$ V and v.p $\neq$ NIL}
+* The predecessor subgraph of a depth-forest search forms a **depth-first forest** comprising several depth-first trees. 
+* The edges in $E_p$ are tree edges.
 
-$G_p=(V,E_p)$
-
-$E_p$={(v.p,v) : v $\in$ V and v.p $\neq$ NIL}
-
-The predecessor subgraph of a depth-forest search forms a depth-first forest comprising several depth-first trees. The edges in $E_p$ are tree edges.
-
-Depth-first search also timestamps each vertex. Each vertex v has two timestamps: the first timestamp v.d records when v is first discovered (and grayed), and the second timestamp v.f records when the search finishes examining v's adjacency list (and blackens v).
-
-These timestamps are integers between 1 and 2|V|. Since there is one discovery event and one finishing event for each of the |V| vertices u.d < u.f for each u. Note that u is white before u.d, gray between u.d. and u.f, and black after u.f
+* Depth-first search also timestamps each vertex. 
+* Each vertex v has two timestamps: 
+  * the first timestamp v.d records when v is first discovered (and grayed), 
+  * and the second timestamp v.f records when the search finishes examining v's adjacency list (and blackens v).
+* These timestamps are integers between 1 and 2|V|. 
+* Since there is one discovery event and one finishing event for each of the |V| vertices u.d < u.f for each u. 
+* Note that u is white before u.d, gray between u.d. and u.f, and black after u.f
 
 ## Algorithm
 ```
@@ -37,7 +43,9 @@ DFS-VISIT(G, u)
     u.f = ++time
 ``` 
 
-An important property of depth-first search is that discovery and finishing times have parenthesis structure (if we represent the discovery of vertex u with a left parenthesis "(u" and its finishing with "u)" then the history of discoveries and finishing makes a well-formed expression in the sense that the parentheses are properly nested.).
+* An important property of depth-first search is that discovery and finishing times have parenthesis structure,
+  * if we represent the discovery of vertex u with a left parenthesis "(u" and its finishing with "u)" 
+  * then the history of discoveries and finishing makes a well-formed expression in the sense that the parentheses are properly nested.
 
 ## Parenthesis theorem
 In any DFS of a graph G = (V,E), for any two vertices u and v, exactly one of the following holds:
