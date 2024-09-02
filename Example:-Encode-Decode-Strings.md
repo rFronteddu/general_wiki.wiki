@@ -44,6 +44,7 @@ public class Codec {
             while (s.charAt(j) != '#') {
                 j++;
             }
+            // preferred to valueOf because valueOf uses parseInt internally and then boxes it into an Integer.
             int length = Integer.parseInt(s.substring(i, j));
             String str = s.substring(j + 1, j + 1 + length);
             decoded.add(str);
