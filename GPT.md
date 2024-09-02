@@ -31,10 +31,34 @@ The meaning of a token is often determined by other tokens that may be far away 
 
 Initially $W_E$ only encodes the tokens. Though subsequent layers the model will attempt change this so that tokens influence each other.
 
+An embedding initially encodes all possible meaning of a word that the model as learnt.
+
+The aim of a transformer is to progressively adjust these embeddings so they don't merely encode an individual word but instead they bake in some much richer contextual meaning.
+
 ## Attention Block
 The network can only process a subset of the tokens at a time, known as **context size** (GP3 for example had ~2K tokens). The context size limits the size of the input the model can use to make a prediction.
 
-## Multi-Layer
+The attention block enable to move information encoded in one embedding to that of another (potentially far away, and potentially with information that is much richer than a single word).
+
+### Single-headed attention
+* Initially, each embedding only encodes the meaning of each specific token regardless of context and the position of each word.
+* Imagine wanting to create another embedding that bakes nouns and adjectives present in the input together.
+* Imagine each noun asking whether there is any adjective in front of it. Two other tokes may be able to say yes to this. 
+* This question is encoded in a weight vector that the model learnt. By multiplying the embeddings and these weights we obtain a representation of the question called **Query Vector**.
+* In reality, in deep-learning style, the question doesn't have a single objectives but it is trying to optimize a number of aspects/question of the problem that will help the model make better predictions.
+
+* There is also a second matrix called Key Matrix that we multiply with the embeddings to obtain the **Key Vector.** This Vector tries to potentially answer the previous question.
+* The more the Key of an embedding matches the Question of an embedding the more the first embedding answer to the question of the second. If we do the dot product between the two, the higher the product the more they match, or in lingo **the first embedding attends (if they are related) to the second**.
+
+We get a vector that tells us how relevant is each token in updating the meaning of another token.
+
+Finally we have another Vector called the **Value Matrix** that is used to modify an embedding that attends to a question.
+
+### Multi-headed attention
+The single-head attention process is done in parallel multiple times. By running many attention blocks in parallel, the model can learn many ways in which the context changes the meaning of tokens.
+
+
+## Multi-Layer Perception
 
 ## Unembedding
 The unembedding matrix $W_U$ has a row for each token in the vocabulary and each row has the same number of elements as the embedding dimension. 
@@ -42,3 +66,4 @@ The unembedding matrix $W_U$ has a row for each token in the vocabulary and each
 ## SoftMax
 * SoftMax is a standard way to take an arbitrary list of numbers in a probability distribution in such a way that the largest values end up closer to 1.`
 * Takes the unembedding map and creates the probability distribution.
+
