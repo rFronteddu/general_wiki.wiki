@@ -1,3 +1,5 @@
+* [Merge Sort](https://github.com/rFronteddu/general_wiki/wiki/Merge-Sort)
+
 ```
 import java.util.Arrays;
 
