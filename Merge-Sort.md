@@ -1,4 +1,6 @@
 # Merge Sort
+![Merge Sort](https://miro.medium.com/v2/resize:fit:912/1*o60kOps3Vkm7xAyKlad5jA.gif)
+
 A classic examples of the divide-and-conquer algorithm.
 
 The merge sort algorithm can be divided into three steps, like all divide-and-conquer algorithms:
