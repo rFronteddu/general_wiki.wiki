@@ -19,19 +19,19 @@ Given several matrices, determine the best way to multiply them.
 ```
 matrixMul(p)
     // number of matrices
-    n = p.len - 1 
-    let m [0..n, 0..n] and s[0..n,0..n] be new tables
+    n = p.len 
+    let m [0..n-1, 0..n-1] and s[0..n-1,0..n-1] be new tables
     
-    for i= 1 to n 
+    for i= 1 to n-1
         // trivial case
         m[i,i] = 0
 
     // chain of increasing size
     for len = 2 to n 
         // i is the starting index of the subsequence
-        for i = 1 to n - len + 1
+        for i = 1 to n - len
             // j is the last index of the subsequence starting from i
-            j = i + len - 1 
+            j = i + len - 1
             m[i,j] = MaxInt
             for k = i to j - 1
                 q = m[i,k] + m[k + 1, j] + p[i - 1] * p[k] * p[j]
