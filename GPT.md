@@ -57,8 +57,25 @@ Finally we have another Vector called the **Value Matrix** that is used to modif
 ### Multi-headed attention
 The single-head attention process is done in parallel multiple times. By running many attention blocks in parallel, the model can learn many ways in which the context changes the meaning of tokens.
 
-
 ## Multi-Layer Perception
+Although a full mechanism on how fact as stored remains unsolved, there are some interesting partial results. Including the high level conclusion that the facts seem to live inside a very specific part of these networks known fancifully as the Multi-Layer Perceptron (MLP).
+
+The previous block allowed input tokens to pass information between one-another. Next is the MLP.
+
+By passing through several of Attention and MLP blocks the hope is that the input will have soaked enough context from other tokens in the context and from the "general knowledge" baked into the model through training that it can be used to make a prediction of on what token comes next.
+
+A majority of the model parameters live inside the MLP blocks.
+
+To get an intuitive understanding, consider the embedding space where
+* There is the idea of the first name Michael (if we are on that vector we encode the idea of Michael more or less based on the vector magnitude).
+* There is an idea on a perpendicular direction of the last name Jordan.
+* There is another direction that represents the idea of Basketball.
+
+If we have an input vector with full name Michael Jordan, the dot product of the idea of Michael and Jordan should be close to 1 after the attention block.
+
+By going through the MLP block, we can add to that resulting vector knowledge that the model was trained on, such as that Michael Jordan is associated with the idea of Basketball.
+
+This is done in parallel for all the outputs of the Multi-attention block adding a variety of information.
 
 ## Unembedding
 The unembedding matrix $W_U$ has a row for each token in the vocabulary and each row has the same number of elements as the embedding dimension. 
