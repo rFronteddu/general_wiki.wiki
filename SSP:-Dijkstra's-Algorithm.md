@@ -1,4 +1,4 @@
-![Dijkstra](https://upload.wikimedia.org/wikipedia/commons/e/e4/DijkstraDemo.gif)
+!(Dijkstra)[https://upload.wikimedia.org/wikipedia/commons/e/e4/DijkstraDemo.gif]
 
 This algorithm solves the (single-source shortest-path problem) **s-ss-p** problem on a weighted, directed graph for the case in which **all edge weights** **are non negative**. A good implementation of this algorithm is faster than [BF](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm).
 
