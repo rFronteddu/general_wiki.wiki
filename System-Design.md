@@ -8,6 +8,8 @@ https://codahale.com/you-cant-sacrifice-partition-tolerance/
 
 https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing
 
+https://en.wikipedia.org/wiki/Multitier_architecture
+
 * [Approach](https://github.com/rFronteddu/general_wiki/wiki/Approach)
 * [System Design Basics](https://github.com/rFronteddu/general_wiki/wiki/System-Design-Basics)
 * [Load Balancing](https://github.com/rFronteddu/general_wiki/wiki/Load-Balancing)
