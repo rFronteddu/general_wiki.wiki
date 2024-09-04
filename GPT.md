@@ -2,7 +2,7 @@
 [GPT](https://www.3blue1brown.com/lessons/gpt), [Attention is All You Need](https://arxiv.org/abs/1706.03762)
 
 * **Generative:** Models that generate new text.
-* **Pre-Trained:** Models went through the process of learning from a massive amount of data. The prefix insinuates there is more room for fine tuning on specific tasks with additional training.
+* **Pre-Trained:** Models trained on a massive amount of data. The prefix insinuates there is more room for additional training.
 * **Transformer:**: A transformer is a specific kind of architectural model.
 
 The original transformer that was introduced by the paper [Attention is All You Need](https://arxiv.org/abs/1706.03762) was intended to be used just for text translation. Current models like GPT are transformed-based model trained to take text as an input and produce a prediction for what comes next in a passage. That prediction takes the form of a probability distribution over many chunks of text that may follow.
