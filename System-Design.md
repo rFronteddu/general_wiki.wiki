@@ -1,3 +1,13 @@
+https://www.somethingsimilar.com/2013/01/14/notes-on-distributed-systems-for-young-bloods/
+
+https://en.wikipedia.org/wiki/Two_Generals%27_Problem
+
+https://en.wikipedia.org/wiki/Byzantine_fault
+
+https://codahale.com/you-cant-sacrifice-partition-tolerance/
+
+https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing
+
 * [Approach](https://github.com/rFronteddu/general_wiki/wiki/Approach)
 * [System Design Basics](https://github.com/rFronteddu/general_wiki/wiki/System-Design-Basics)
 * [Load Balancing](https://github.com/rFronteddu/general_wiki/wiki/Load-Balancing)
