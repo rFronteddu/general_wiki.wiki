@@ -14,7 +14,7 @@ import java.util.Collections;
 
 class MedianFinder {
     // To store the smaller half of the numbers
-    private PriorityQueue<Integer> maxHeap; // To store the larger half of the numbers
+    private PriorityQueue<Integer> maxHeap;
  
     // To store the larger half of the numbers
     private PriorityQueue<Integer> minHeap; 
