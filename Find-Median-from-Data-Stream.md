@@ -42,6 +42,7 @@ class MedianFinder {
     public double findMedian() {
         // If maxHeap has more elements, the median is the root of maxHeap
         // remember that here maxHeap stores the smaller half of the numbers
+        // since we have odd numbers, the top of the max heap is the median.
         if (maxHeap.size() > minHeap.size()) {
             return maxHeap.peek();
         }
