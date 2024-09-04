@@ -15,9 +15,9 @@ import java.util.Collections;
 class MedianFinder {
     // To store the smaller half of the numbers
     private PriorityQueue<Integer> maxHeap;
- 
     // To store the larger half of the numbers
     private PriorityQueue<Integer> minHeap; 
+
     public MedianFinder() {
         // maxHeap is a max-heap, but Java provides a min-heap by default, 
         // so we use Collections.reverseOrder() to simulate a max-heap.
