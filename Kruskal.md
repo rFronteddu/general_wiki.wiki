@@ -2,7 +2,6 @@
 
 ![Kruskal](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/MST_kruskal_en.gif/480px-MST_kruskal_en.gif)
 
-
 ## Pseudocode
 ```
 MST-KRUSKAL(G,w)
