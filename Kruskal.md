@@ -1,5 +1,5 @@
-* [MST](https://github.com/rFronteddu/general_wiki/wiki/Minimum-Spanning-Tree)
 ![Kruskal](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/MST_kruskal_en.gif/480px-MST_kruskal_en.gif)
+* [MST](https://github.com/rFronteddu/general_wiki/wiki/Minimum-Spanning-Tree)
 
 ## Pseudocode
 ```
