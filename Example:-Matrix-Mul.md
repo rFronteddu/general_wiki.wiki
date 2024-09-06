@@ -1,7 +1,7 @@
 Given several matrices, determine the best way to multiply them.
 
 ## Explanation
-* Assume a chain of matrices $A_1$, $A_2$, ..., $A_n$, where matrix $A_i$ has dimensions $p_{i-1}xp_i$, the goal is to find the most efficient way to multiply these matrices together.
+* Assume a chain of matrices $A_1$, $A_2$, ..., $A_n$, where matrix $A_i$ has dimensions $p_{i-1}*p_i$, the goal is to find the most efficient way to multiply these matrices together.
 * Let $M[i,j]$ be the matrix that results from evaluating the product of matrices from index i to j (inclusive).
   * If $i \le j$, we need to split the product between $M[i,k]$ and $M[k+1, j]$ for $i \leq k \le j$. 
   * That is, we first compute $M[i,k]$ and $M[k+1,j]$ and then multiply them together to produce $M[i,j]$. 
