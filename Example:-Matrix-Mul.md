@@ -2,6 +2,18 @@ Given several matrices, determine the best way to multiply them.
 
 ## Explanation
 * Assume a chain of matrices $A_1$, $A_2$, ..., $A_n$, where matrix $A_i$ has dimensions $p_{i-1}*p_i$, the goal is to find the most efficient way to multiply these matrices together.
+
+* The multiplication cost between two matrices is dependent on:
+  * The number of rows of the first matrix in the chain.
+  * The number of columns of the last matrix in the chain.
+  * The shared dimension between the two matrices being multiplied.
+
+* dims is typically an array of dimensions where dims[i] represents the number of rows of matrix A and dims[i+1] represents the number of columns of matrix $A_i$
+* For 3 matrices $A_1$, $A_2$, $A_3$
+  * $A_1$ has dimensions $p_0*p_1$
+  * $A_2$ has dimensions $p_1*p_2$
+  * $A_3$ has dimensions $p_2*p_3$
+
 * Let $M[i,j]$ be the matrix that results from evaluating the product of matrices from index i to j (inclusive).
   * If $i \le j$, we need to split the product between $M[i,k]$ and $M[k+1, j]$ for $i \leq k \le j$. 
   * That is, we first compute $M[i,k]$ and $M[k+1,j]$ and then multiply them together to produce $M[i,j]$. 
@@ -18,6 +30,9 @@ Given several matrices, determine the best way to multiply them.
 
 
 ```
+// dims[i-1][0] gives the number of rows of the first matrix in the current subproblem (A_i).
+// dims[k][1] gives the number of columns of the k-th matrix.
+// dims[j][1] gives the number of columns of the last matrix (A_j) in the subproblem.
 matrixMul(p)
     // number of matrices
     n = p.len 
@@ -71,6 +86,7 @@ public class MatrixChain
                 int j = i + len - 1;
                 dp[i][j] = Integer.MAX_VALUE;
                 for (int k = i; k < j; k++) {
+                    // note that dims[i] refers to the dimensions of matrix A_i+1
                     int cost = dp[i][k] + dp[k + 1][j] + dims[i - 1][0] * dims[k][1] * dims[j][1];
                     if (cost < dp[i][j]) {
                         dp[i][j] = cost;
