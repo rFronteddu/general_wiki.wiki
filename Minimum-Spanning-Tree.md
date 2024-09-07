@@ -40,7 +40,7 @@ GenericMST(G, w)
 * w is a real-valued weight function
 
 ## Theorem
-* Given a CUG G=(V,E), if $A \seq E$ is contained in some MST for G
+* Given a CUG G=(V,E), if $A \subseteq E$ is contained in some MST for G
 * Any light edge crossing a cut of G that respects A is safe for A.
 
 Proof:
@@ -65,7 +65,7 @@ The while loop executes |V|-1 times because it finds one of the |V|-1 edges of a
 ## Corollary
 Consider the following corollary:
 
-* Given a CUG G=(V,E), if $A \seq E$ is contained in some MST for G and C is a C.C. in $G_A$=(V,A)
+* Given a CUG G=(V,E), if $A \subseteq E$ is contained in some MST for G and C is a C.C. in $G_A$=(V,A)
 * any light edge connecting C to some other C.C. in $G_A$ is safe for A.
 
 Note that since the cut respects A, and (u,v) is a light edge for this cut, (u,v) must be safe for A.
