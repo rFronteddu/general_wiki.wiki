@@ -3,12 +3,12 @@
 
 ## SELECT
 ```
-SELECT column_name FROM table_name
+SELECT column_name FROM table_name;
 ```
 
 You can select multiple columns:
 ```
-SELECT c1, c2, c3 FROM table_1
+SELECT c1,c2,c3 FROM table_1;
 ```
 
 You can use * to select all the columns (only do this if you need all the columns):
@@ -20,16 +20,28 @@ SELECT * FROM table_1
 Returns only distinct values on a column
 
 ```
-SELECT DISTINCT column_name FROM table_name
+SELECT DISTINCT column_name FROM table_name;
 ```
 
 ## SELECT COUNT()
 The COUNT function returns the number of input rows that match a specific condition of a query.
 
 ```
-SELECT COUNT (column_name) FROM table_name
+SELECT COUNT (column_name) FROM table_name;
 ```
 
 ```
-SELECT COUNT (DISTINCT column_name) FROM table_name
+SELECT COUNT (DISTINCT column_name) FROM table_name;
 ```
+
+## SELECT and WHERE
+The where statement allows to specify conditions on columns for the rows to be returned.
+
+```
+SELECT col_1,col_2 FROM table WHERE conditions;
+```
+
+```
+SELECT name,choice FROM table WHERE name = 'David' AND choice='Red';
+```
+
