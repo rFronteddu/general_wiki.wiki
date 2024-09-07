@@ -29,3 +29,7 @@ The COUNT function returns the number of input rows that match a specific condit
 ```
 SELECT COUNT (column_name) FROM table_name
 ```
+
+```
+SELECT COUNT (DISTINCT column_name) FROM table_name
+```
