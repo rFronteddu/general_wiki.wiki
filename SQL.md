@@ -10,3 +10,8 @@ You can select multiple columns:
 ```
 SELECT c1, c2, c3 FROM table_1
 ```
+
+You can use * to select all the columns:
+```
+SELECT * FROM table_1
+```
