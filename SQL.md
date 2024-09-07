@@ -5,3 +5,8 @@
 ```
 SELECT column_name FROM table_name
 ```
+
+You can select multiple columns:
+```
+SELECT c1, c2, c3 FROM table_1
+```
