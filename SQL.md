@@ -22,3 +22,10 @@ Returns only distinct values on a column
 ```
 SELECT DISTINCT column_name FROM table_name
 ```
+
+## SELECT COUNT()
+The COUNT function returns the number of input rows that match a specific condition of a query.
+
+```
+SELECT COUNT (column_name) FROM table_name
+```
