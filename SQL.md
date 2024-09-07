@@ -15,3 +15,10 @@ You can use * to select all the columns (only do this if you need all the column
 ```
 SELECT * FROM table_1
 ```
+
+## SELECT DISTINCT
+Returns only distinct values on a column
+
+```
+SELECT DISTINCT column_name FROM table_name
+```
