@@ -62,6 +62,16 @@ SELECT company,sales FROM table ORDER BY company,sales
 Can be used to limit the number of rows returned for a query.
 
 ```
-SELECT company,sales FROM table ORDER BY company,sales LIMIT 3
+SELECT company,sales FROM table ORDER BY company,sales LIMIT 3;
+```
+
+## BETWEEN
+Can be used to match a value against a range of values.
+
+Same as writing value >= low AND value <= HIGH
+
+Can be used with date (formatted in ISO 8601 'YYYY-MM-DD') too! 
+```
+SELECT * FROM payment WHERE amount BETWEEN 8 AND 9;
 ```
 
