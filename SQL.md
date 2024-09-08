@@ -58,3 +58,10 @@ You can also ORDER BY multiple columns when one column has duplicate entries.
 SELECT company,sales FROM table ORDER BY company,sales
 ```
 
+## LIMIT
+Can be used to limit the number of rows returned for a query.
+
+```
+SELECT company,sales FROM table ORDER BY company,sales LIMIT 3
+```
+
