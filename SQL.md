@@ -52,3 +52,9 @@ Sort rows based on a column value, in either ascending or descending order.
 SELECT col_1,col_2 FROM table ORDER BY column_1 ASC/DESC
 ```
 
+You can also ORDER BY multiple columns when one column has duplicate entries.
+
+```
+SELECT company,sales FROM table ORDER BY company,sales
+```
+
