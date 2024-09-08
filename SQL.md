@@ -106,3 +106,9 @@ LIKE (case-sensitive) and ILIKE (case-insensitive) can be used to match against 
 * _ matches any single character ('Version#_ _' the last two underscores can be filled by any character)
 
 Note that PostgreSQL also supports full regex capabilities.
+
+```
+SELECT * FROM customer
+WHERE first_name LIKE 'A%' AND last_name NOT LIKE ('B%')
+ORDER BY last_name;
+```
