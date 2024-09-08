@@ -31,12 +31,42 @@ FROM film;
 ## GROUP BY
 GROUP BY allows us to aggregate columns per some category.
 
+Note that GROUP BY must appear right after a FROM or WHERE statement.
+
+Note that in the SELECT statement, columns must either have an aggregate function or be in the GROUP BY call.
+* If we are selecting a category_column in the GROUP BY it must be in the SELECT statement.
+* If a column has an aggregate function, it does need to be included in the GROUP BY call.
+* WHERE statements should not refer to the aggregation result (you should use HAVING for that).
+
+```
+# this will show sum of sales grouped by company first and then division
+SELECT company, division, SUM(sales)
+FROM finance_table
+GROUP BY company, division
+```
+
+* If you want to sort results based on the aggregate, make sure to reference the entire function
+
+```
+SELECT company, SUM(sales)
+FROM finance_table
+GROUP BY company
+ORDER BY SUM(sales)
+LIMIT 5;
+```
+
 ```
 SELECT category_col, AGG(data_col)
 FROM table
-GROUP BY category_col
+GROUP BY category_col;
 ```
 
+```
+SELECT category_col, AGG(data_col)
+FROM table
+WHERE category_col != 'A'
+GROUP BY category_col;
+```
 
 
 
