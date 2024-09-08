@@ -84,3 +84,25 @@ Note that the the dates assume 0:00 hour so the following select will not return
 SELECT * FROM payment WHERE payment_date BETWEEN '2007-02-01' AND '2007-02-15';
 ```
 
+## IN
+The IN operator can be used to create a condition that checks if a value is included in a list of multiple options.
+
+```
+SELECT * FROM table WHERE value IN (option_1, option_2);
+```
+
+```
+SELECT color FROM table WHERE color IN ('red', 'blue', 'brown');
+```
+
+Can be combined with other operators such as NOT
+```
+SELECT color FROM table WHERE color NOT IN ('red', 'blue', 'brown');
+```
+
+## LIKE and ILIKE
+LIKE (case-sensitive) and ILIKE (case-insensitive) can be used to match against a specific pattern using wildcards:
+* % matches any sequence of characters ('A%' matches all characters that start with A)
+* _ matches any single character ('Version#_ _' the last two underscores can be filled by any character)
+
+Note that PostgreSQL also supports full regex capabilities.
