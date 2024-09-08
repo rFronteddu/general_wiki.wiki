@@ -45,3 +45,10 @@ SELECT col_1,col_2 FROM table WHERE conditions;
 SELECT name,choice FROM table WHERE name = 'David' AND choice='Red';
 ```
 
+## ORDER BY
+Sort rows based on a column value, in either ascending or descending order.
+
+```
+SELECT col_1,col_2 FROM table ORDER BY column_1 ASC/DESC
+```
+
