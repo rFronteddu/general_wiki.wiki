@@ -90,7 +90,7 @@ The HAVING clause allows us to filter **after** an aggregation has taken place.
 ```
 # We could filter before executing the GROUP BY with a where, but if we need to wait for an aggregate, we can use having.
 * We cannot use WHERE to filter based of aggregates results, because those happen after WHERE is executed.
-
+* whenever you can is better to do the WHERE first to filter out rows to process.
 ```
 SELECT company, SUM(sales)
 FROM finance_table
