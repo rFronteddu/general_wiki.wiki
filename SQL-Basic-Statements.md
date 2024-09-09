@@ -109,3 +109,23 @@ SELECT * FROM customer
 WHERE first_name LIKE 'A%' AND last_name NOT LIKE ('B%')
 ORDER BY last_name;
 ```
+
+## AS
+The AS statement allows us to create an "alias" for a column or result.
+* Note that the AS operator is executed at the end of a query, we cannot use the ALIAS inside a WHERE operator.
+
+```
+SELECT column AS new_name
+FROM table
+```
+
+```
+SELECT SUM(column) AS new_name
+FROM table
+```
+
+```
+SELECT customer_id , SUM(amount) AS total_spent
+FROM payment
+GROUP BY customer_id;
+```
