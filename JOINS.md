@@ -40,7 +40,26 @@ WHERE table_a.id IS null OR table_b.id IS null
 ```
 
 ### Left Outer JOIN
+* Results in the set of records that are in the left table, if there is no match with the right table, the results are null (A + intersection).
+* Note that the order here matters. 
+* It either belongs to both table or to the left one
+
+```
+SELECT * FROM table_a
+LEFT OUTER JOIN table_b
+ON table_a.col_match=table_b.col_match;
+```
+
+We can get things unique to table_a doing:
+```
+SELECT * FROM table_a
+LEFT OUTER JOIN table_b
+ON table_a.col_match=table_b.col_match
+WHERE table_b.id IS null;
+```
 
 ### Right Outer JOIN
+* It either belongs to both table or to the right one
+
 
 ## UNIONS
