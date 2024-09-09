@@ -68,5 +68,11 @@ WHERE category_col != 'A'
 GROUP BY category_col;
 ```
 
+```
+SELECT customer_id, SUM(amount)
+FROM payment
+GROUP BY customer_id
+ORDER BY SUM(amount);
+```
 
 
