@@ -1,24 +1,26 @@
-* Some applications involve grouping n distinct elements into a collection of disjoint sets. 
-* These application often need to perform two operations in particular: 
-  * finding the unique set that contains a given element 
-  * uniting two sets.
+Disjoint sets are used to group distinct elements into a collection of non-overlapping sets. Key operations include:
+1. **Finding the Set:**: Determine the unique set containing a given element
+2. **Uniting Sets**: Merge two sets into a single set.
 
 ## Disjoint-set operations
-A disjoint-set data structure maintains a collection &={ $S_1$, $S_2$, ..., $S_k$ } of disjoint dynamic sets. We identify each set by a representative, which is some member of the set. We may call the representative root.
+A disjoint-set data structure maintains a collection of disjoint sets, where each set has a representative, or "root". The primary operations are:
+* **MAKE_SET(x)**: Creates a new set with x as its sole member and representative. x must not already be in another set.
+* **UNION(x, y)**: Merges the sets containing x and y. Typically, the elements of one set are merged into the other.
+* **FIND_SET(x)**: Returns the representative of the set containing x.
 
-Letting x denote an object of the set, we wish to support the following operations:
-* MAKE_SET(x) creates a new set whose only member (and thus representative) is x. Since the sets are disjoint, we require that x is not already in some other set.
-* UNION(x, y) unites the dynamic sets that contain x and y, into a new set that is the union of these two. We assume that the two sets are disjoint prior to the operation. In practice, we often absorb the elements of one of the sets into the other set.
-* FIND_SET(x) returns a pointer to the representative of the (unique) set containing x.
+Each **UNION** operation reduces the number of sets by one.
 
-Since the sets are disjoint, each UNION operations reduces the number of sets by one. 
-* We indicate 
-  * with n the number of MAKE-SET, 
-  * with m the total number of MAKE-SET, UNION, and FIND-SET operations.
+## Complexity Analysis
+  * let n be the number of MAKE-SET operations, 
+  * let m the total number of MAKE-SET, UNION, and FIND-SET operations. Note $m \geq n$, and UNION operations are at most n-1.
 
-Note that the number of UNION operations is thus at most n-1 and that n $\le$ than m. Finally we assume that the n MAKE-SET are the first operations performed.
+### Connected Components Algorithm
+To find the connected components in a graph G:
+1. Initialize ```makeSet(v)``` for each vertex v.
+2. Process edges: if ```findset(u) != findSet(v) then union(u, v)```
 
-### Connected Components
+To check if two vertices u and v are in the same connected component, use ```sameComponent(u, v)```, which returns ```findSet(u) == findSet(v)```
+
 ```
 // build the graph of CCs
 connectedComponents(G)
