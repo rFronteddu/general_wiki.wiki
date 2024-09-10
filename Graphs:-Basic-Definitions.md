@@ -12,3 +12,5 @@
 * A **directed graph** is **strongly connected** if every vertex is reachable from every other vertex. Its **strongly connected components** are equivalence classes of vertices under the "are mutually reachable" relation.
 * Two graphs are **isomorphic** if their vertices can be relabeled such that the edges in one graph correspond to the edges in the other.
 * A **forest** is an undirected, acyclic graph where each connected component is a tree. It can also be seen as a collection of disjoint trees.
+* The **adjacency matrix** of a graph is a 2D array where matrix[i][j] represents the presence or weight of an edge between vertices i and j.
+* The **adjacency list** of a graph is an array of lists where each list contains the neighbors of a vertex.
