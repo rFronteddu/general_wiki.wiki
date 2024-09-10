@@ -22,43 +22,30 @@ To find the connected components in a graph G:
 To check if two vertices u and v are in the same connected component, use ```sameComponent(u, v)```, which returns ```findSet(u) == findSet(v)```
 
 ## Linked List representation of disjoint sets
-* If we append the smaller list to the bigger one, we can get a worst case running time of O(m + n lg n).
-  * Consider that each UNION unites two disjoint sets, and we perform at most n-1 UNIONs.
-  * Consider that each time we append a set we must update the representative for each element of the appended list
-  * Observe that since we always append the smaller to the bigger list, let's say x to y, the resulting set must have at least 2 elements. In the worst case, we have to append this set to another, the resulting set will then have at least 4 elements and so on.
-  * If we do this lg k times, the resulting set must have at least k members.
-  * Since the largest set has at most n elements, each member is updated at most lg n times over all the n UNION operations 
-  * Total running time is then O(n lg n)
-* If we consider the previous algorithm, a set of m MAKJE-SET, UNION, and FIND-SET operations, n of which are MAKE-SET, takes **O(m + n lg n)**
+In a linked-list implementation of disjoint-sets:
+* **union operation**: Append the smaller list to the larger one.
+* **time complexity**: The worst-case running time is O(m+ n log n) because each UNION updates representatives and handles lists efficiently.
 
 * [code](https://github.com/rFronteddu/general_wiki/wiki/Graph:-Linked-List-Representation-of-a-disjoint%E2%80%90set)
 
-## Disjoing-set forests
-* In a faster implementation of disjoint sets, we represent sets by rooted trees, with each node containing one member and each tree representing one set. * In a disjoint-set forest, each member points only to its parent. The root of each tree contains the representative and is its own parent.
+## Disjoint-set forests
+In a optimized implementation:
+* **representation**: sets are represented by rooted trees (forests). Each node points to its parent, and the root is its own parent.
+* **operations**:
+ * **MAKE_SET(x)**: creates a tree with x as the root.
+ * **FIND_SET(x)**: Follows parent pointers to the root.
+ * **UNION(x, y)**: Makes the root of one tree point to the root of the other.
 
-By introducing **"union by rank"** and **"path compression"**, we can achieve an asymptotically optimal disjoint-set data structure.
-
-* The three disjoint-set operations are as follows:
-  * **MAKE-SET** simply creates a tree with just one node.
-  * **FIND_SET** follows a parent pointer until we find the root of the tree 
-    * The nodes visited on this simple path toward the root constitute the find path
-  * **UNION** causes the root of one tree to point to the root of the other.
-
-## Heuristics to improve the running time
-By using two heuristics, we can achieve running time that is almost linear in the total number of operations m.
-
-* **Union by rank** is similar to the weighted-union heuristic we used in the linked-list representation. We do this by keeping track of the rank of each node in the tree, which is an upper bound on the height of the node. We then make the root with smaller rank point to the root with larger rank during UNION (we increase by one the larger rank).
-* **Path Compression** is used during FIND-SET to make each node on the find path point directly to the root (without changing the rank).
-
-## Pseudocode for disjoint-set forests
-* x.rank is an upper bound on the height of x (number of edges in the longest simple path from a descendant leaf to x)
+## Heuristics for Efficiency
+1. **Union by Rank**: keep track of the rank (approximate height) of each tree. During UNION, attach the smaller rank tree to the larger one, and increase the rank if they are equal.
+2. **Path Compression**: During FIND_SET, make all nodes on the path point directly to the root, reducing future lookup times.
 
 ```
 MAKE-SET(x)
     x.p = x
     x.rank = 0
 
-UNION(x,y)
+UNION(x, y)
     LINK(FIND-SET(x), FIND-SET(y))
 
 LINK(x, y)
@@ -71,7 +58,6 @@ LINK(x, y)
 
 FIND-SET(x)
     if x != x.p
-        // path compression => all nodes point to the parent so we don't have to search for it
-        x.p = FIND-SET(x.p)
+        x.p = FIND-SET(x.p) // Path compression
     return x.p
 ```
