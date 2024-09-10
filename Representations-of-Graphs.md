@@ -19,7 +19,7 @@ The adjacency matrix is a |V| x |V| matrix A where:
 * A[i,j] = 1 if there is an edge (i,j) in E, and 0 otherwise.
 * **Memory Requirement**: O($|V|^2$), regardless of the number of edges.
 
-For **undirected graphs**, the matrix is symmetric ( A=$A^T$ ), and in some cases, only half of the matrix need to be stored.
+For **undirected graphs**, the matrix is symmetric ( A= $A^T$ ), and in some cases, only half of the matrix need to be stored.
 
 Advantages:
 * O(1) access to whether an edge exists between two vertices.
