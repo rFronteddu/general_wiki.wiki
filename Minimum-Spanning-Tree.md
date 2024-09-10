@@ -66,7 +66,7 @@ The while loop executes |V|-1 times because it finds one of the |V|-1 edges of a
 Consider the following corollary:
 
 * Given a CUG G=(V,E), if $A \subseteq E$ is contained in some MST for G and C is a C.C. in $G_A$=(V,A)
-* any light edge connecting C to some other C.C. in $G_A$ is safe for A.
+* any light edge connecting C to some other component in $G_A$ is safe for A.
 
 Note that since the cut respects A, and (u,v) is a light edge for this cut, (u,v) must be safe for A.
 
