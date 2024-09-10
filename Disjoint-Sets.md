@@ -21,20 +21,6 @@ To find the connected components in a graph G:
 
 To check if two vertices u and v are in the same connected component, use ```sameComponent(u, v)```, which returns ```findSet(u) == findSet(v)```
 
-```
-// build the graph of CCs
-connectedComponents(G)
-    for each vertex v in G.V
-        makeSet(v)
-    for each edge (u,v) in G.E
-        if findSet(u) != findSet(v)
-            union(u,v)
-
-// return true if two vertices are in the same CC
-sameComponent(u,v)
-    return findSet(u) == findSet(v)
-```
-
 ## Linked List representation of disjoint sets
 * If we append the smaller list to the bigger one, we can get a worst case running time of O(m + n lg n).
   * Consider that each UNION unites two disjoint sets, and we perform at most n-1 UNIONs.
