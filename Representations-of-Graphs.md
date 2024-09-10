@@ -1,24 +1,30 @@
 There are two standard ways of representing a graph G = (V,E):
 1. **Adjacency List**: Efficient for sparse graphs (when |E| << $|V|^2$
-2. **Adjacency Matrix**: Useful for dense graphs or when we need to quickly check if an edge exists between two vertices.
-
-Because the adjacency-list representation provides a compact way to represent sparse graphs (those for which $|E|$ << $|V^2|$) it is usually the method of choice. Conversely, we prefer the adjacency matrix when the graph is dense or when we need to tell quickly if there is an edge between two vertices.
+2. **Adjacency Matrix**: Useful for dense (|E| ~ $|V|^2$) graphs or when we need to quickly check if an edge exists between two vertices.
 
 ## Adjacency-list representation
-The adjacency-list representation of a graph G = (V,E) consists of an array Adj of |V| lists, one for each vertex in V. for each u in V, the adjacency list Adj[u] contains all the vertices v such that there is an edge (u,v) in E. That is, Adj[u] consists of all the vertices adjacent to u in G (or pointers to that vertices).
+In this approach, each vertex u in V has a list Adj[u], which contains all vertices v such that there is an edge (u,v) in E.
+* **Directed Graph**: The sum of the lengths of all adjacency lists equals |E|, as each edge (u,v) appears once in Adj[u]
+* **Undirected Graph**: The total length is 2*|E|, since an edge (u,v) appears in both Adj[u] and Adj[v].
 
-* If G is a **directed graph**, the sum of the lengths of all the adjacency lists is |E|, since an edge of the form (u,v) is represented by having v appear in Adj[u].
-* If G is an **undirected graph**, the sum of the length of all the adjacency lists is 2|E|, since if (u,v) is an undirected edge, then u appears in v's adjacency list and vice versa.
+Advantages:
+* Compact and flexible for sparse graphs.
+* Easily extendable for variants like weighted graphs, where edge weights can be stored in the list.
 
-The adjacency list is quite robust in that we can modify it to support many graph variants (such as weighted graphs, that is, graphs for which each edge has an associated weight)
+Disadvantages:
+* Checking for the existence of an edge (u,v) requires searching the list, which can be inefficient.
 
-A disadvantage of the adjacency-list is that we have to search in a list to determine whether a given edge (u,v) is present in the graph. The adjacency-matrix fixes this at the cost of using asymptomatically more memory.
+## Adjacency Matrix representation
+The adjacency matrix is a |V| x |V| matrix A where:
+* A[i,j] = 1 if there is an edge (i,j) in E, and 0 otherwise.
+* **Memory Requirement**: O($|V|^2$), regardless of the number of edges.
 
-## Adjacency-matrix representation
-For the adjacency-matrix representation of a graph G = (V,E), we assume that the vertices are numbered 1,2,..,|V| in some arbitrary manner. Then the representation consists of a |V|x|V| matrix A = ( $a_{ij}$ ) such that:
+For **undirected graphs**, the matrix is symmetric (A=$A^T$), and in some cases, only half of the matrix need to be stored.
 
-* $a_{ij}$ = 1 if (i,j) is in E and 0 otherwise
+Advantages:
+* O(1) access to whether an edge exists between two vertices.
+* Suitable for dense graphs
 
-* This representation requires O( $V^2$ ) memory, independent of the number of edges in the graph. 
-* In an undirected graph, since (u,v) and (v,u) represent the same edge, A = $A^T$, in some applications we can use this to store only half of the entries.
-* To represent a weighted graph, we can store the weight in a cell or max if there is no edge between u and v
+Disadvantages:
+* Memory-intensive, especially for sparse graphs.
+* Inefficient in space for graphs with few edges.
