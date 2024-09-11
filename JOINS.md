@@ -59,7 +59,28 @@ WHERE table_b.id IS null;
 ```
 
 ### Right Outer JOIN
-* It either belongs to both table or to the right one
+* It either belongs to both table or to the right one exclusively.
 
+
+``
+SELECT * FROM table_a
+RIGHT OUTER JOIN table_b
+ON table_a.col_match = table_b.col_match
+```
+
+* We can add a clarifying statement here too
+``
+SELECT * FROM table_a
+RIGHT OUTER JOIN table_b
+ON table_a.col_match = table_b.col_match
+WHERE table_a.id IS null
+```
 
 ## UNIONS
+The UNION operator is used to combine the result-set of two or more SELECT statements. 
+* Results should stack on top of each other
+```
+SELECT column_name(s) FROM table_1
+UNION
+SELECT column_name(s) FROM table_2
+```
