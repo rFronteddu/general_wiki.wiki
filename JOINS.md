@@ -58,6 +58,13 @@ ON table_a.col_match=table_b.col_match
 WHERE table_b.id IS null;
 ```
 
+```
+SELECT film.title, first_name, last_name FROM film
+LEFT OUTER JOIN film_actor ON (film.film_id = film_actor.film_id)
+LEFT OUTER JOIN actor ON (actor.actor_id = film_actor.actor_id)
+WHERE first_name='Nick' AND last_name='Wahlberg'
+```
+
 ### Right Outer JOIN
 * It either belongs to both table or to the right one exclusively.
 
