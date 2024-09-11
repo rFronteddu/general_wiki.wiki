@@ -1,25 +1,30 @@
-Given a graph G = (V,E) and a source vertex s, BFS systematically explores the edges of G to:
-* discover any vertex that is reachable from s
-* computes the distance from s to each reachable vertex.
-* produces a BF tree with root s that contains all reachable vertices.
-  * For any vertex v reachable from s, the simple path in the BF tree from s to v corresponds to a shortest path from s to v in G, that is, a path containing the smallest number of edges.
-* Works on directed and undirected graphs
+Given a graph G = (V,E) and a source vertex s, BFS explores the graph to:
+* Discover all vertices reachable from s
+* Computes the shortest distance from s to each reachable vertex.
+* produces a BFS tree rooted at s, containing all reachable vertices.
 
-BFS is so named because it expands the frontier between discovered and undiscovered vertices uniformly across the breadth of the frontier. That is, the algorithm discovers all vertices at distance k from s before discovering any vertices at distance k+1
+For any reachable vertex v, the path from s to v in the BFS tree corresponds to the shortest path (minimum edges) from s to v in G. BFS works on both directed and undirected graphs.
 
-To keep track of progress, BFS colors each vertex white, gray, or black. All vertices start out white and may later become gray and then black. A vertex is discovered the first time it is encountered during the search, at which time it becomes nonwhite. If (u,v) is in E and u is black, then v is either gray or black; that is, all vertices adjacent to black vertices have been discovered. Gray vertices may have some adjacent white vertices; they represent the frontier between discovered and undiscovered vertices. 
+**Key Characteristics**:
+* BFS expands outward uniformly from the source, discovering all vertices at distance k before moving to distance k+1.
+* Each vertex is assigned a color to track its status:
+  * **White**: Undiscovered.
+  * **Gray**: Discovered but not fully explored. 
+  * **Black**: Fully explored.
 
-BFS constructs a BF tree, initially containing only its root, which is the source vertex s. Whenever the search discovers a white vertex v in the course of scanning the adjacency list of an already discovered vertex u, the vertex v and the edge (u,v) are added to the tree. We say that u is the predecessor or parent of v in the BF tree. Since a vertex is discovered at most once, it has at most one parent.
+As BFS progresses, discovered vertices and their edges are added to the BFS tree. Each vertex has at most one parent, determined when it's first discovered.
+
 
 ```
 // G expressed as adjacency list
-// G.p parent/predecessor
-// G.d distance from s
-// Note that the running time is O(V) for the initialization + O(E) to explore the adjacency
+// G.p is parent/predecessor
+// G.d is distance from s
+// The running time is O(V) for the initialization + O(E) for adjacency exploration
+
 BFS(G, s)
     for u in G.V - {s}
         u.color = WHITE
-        u.d = max
+        u.d = ∞
         u.p = nil
 
     s.color = GRAY
@@ -39,29 +44,37 @@ BFS(G, s)
                 q.add(v)
         u.color = BLACK
 
-// runs in linear time in the number of vertices in the path printed,
-// since each recursive call is for a path one vertex shorter
+// runs in linear time relative to the number of vertices in the path printed
+// since each recursive call processes one vertex at a time
 printPath(G, s, v)
     if v == s
         print s
     elseif v.p == nil
         print "no path from " s " to " v "exists"
-    else printPath(G, s, v.p)
-
+    else 
+        printPath(G, s, v.p)
+        print v
 ```
 
 ## Shortest Path
 Define the shortest-path distance $\delta(s,v)$ from s to v as the minimum number of edges in any path from vertex s to vertex v; if there is no path this distance is max. We call a shortest path any path of length $\delta(s,v)$ from s to v.
 
 ## Breath-first trees
-The procedure BFS builds a BF tree as ait searches the graph. The tree corresponds to the p attributes. More formally. for a graph G = (V,E) with source s, we define the predecessor subgraph of G as 
+The BFS algorithm constructs a BF tree while exploring the graph. This tree corresponds to the parent (or predecessor) attributes of each vertex. For graph G = (V, E) with a source vertex s, the predecessor $G_p$ is defined as: 
+
 $$G_p = (V_p, E_p)$$
 
-Where 
+Where:
 
 * $V_p$ = { $v \in V : v.p \neq nil$ } U {s}
 * $E_p$ = { $(v.p,v) : v \in V_p$ - {s}}
 
-The predecessor subgraph $G_p$ is a BF tree if $V_p$ consists of the vertices reachable from s and, for all v in $V_p$ the subgraph $G_p$ contains a unique simple path from s to v that is also a shortest path from s to v in G. A BF tree is in fact a tree, since it is connected and | ${E_p}$ | = | $V_p$ | - 1.
+The subgraph $G_p$ forms a BF tree if:
+* $V_p$ consists of all vertices reachable from s
+* For every vertex $v \in V_p$ $G_p$ contains a unique simple path from s to v, which is also the shortest path from s to v in G.
+
+Since the BF tree is connected and contains no cycle, it satisfies the property that $|E_p|=|V_p| - 1$, making it a proper tree.
+
+A proper tree is a connected, acyclic graph that has exactly n-1 edges for n vertices. In a BFS context, the predecessor subgraph forms a proper tree, meaning it includes all vertices reachable from the source and has the minimum number of edges to remain connected.
 
 
