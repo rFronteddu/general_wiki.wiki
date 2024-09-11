@@ -8,3 +8,4 @@
 8. [Puzzles](https://github.com/rFronteddu/general_wiki/wiki/Puzzles)
 9. [Case Studies](https://github.com/rFronteddu/general_wiki/wiki/Case-Studies)
 10. [SQL](https://github.com/rFronteddu/general_wiki/wiki/SQL)
+11. [Graphs](https://github.com/rFronteddu/general_wiki/wiki/Graphs)
