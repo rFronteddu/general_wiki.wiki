@@ -46,6 +46,29 @@ ON table_a.col_match = table_b.col_match
 WHERE table_a.id IS null OR table_b.id IS null
 ```
 
+A+A∩B (extra A elements are filled with null for B data)
+```
+SELECT * FROM TableA
+LEFT OUTER JOIN TableB
+ON TableA.name = TableB.name
+```
+
+AuB - B
+```
+SELECT * FROM TableA
+LEFT OUTER JOIN TableB
+ON TableA.name = TableB.name
+WHERE TableB.id IS null
+```
+
+AuB - A∩B
+```
+SELECT * FROM TableA
+FULL OUTER JOIN TableB
+ON TableA.name = TableB.name
+WHERE TableA.id IS null
+OR TableB.id IS null
+```
 ### Left Outer JOIN
 * Results in the set of records that are in the left table, if there is no match with the right table, the results are null (A + intersection).
 * Note that the order here matters. 
