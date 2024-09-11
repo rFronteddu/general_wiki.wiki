@@ -17,6 +17,13 @@ INNER JOIN logins
 ON registrations.name = logins.name
 ```
 
+```
+SELECT film.title, first_name, last_name FROM film
+INNER JOIN film_actor ON (film.film_id = film_actor.film_id)
+INNER JOIN actor ON (actor.actor_id = film_actor.actor_id)
+WHERE first_name='Nick' AND last_name='Wahlberg'
+```
+
 ## OUTER JOINS
 OUTER JOINS allow us to specify how to deal with values only present in one of the tables being joined.
 
@@ -56,13 +63,6 @@ SELECT * FROM table_a
 LEFT OUTER JOIN table_b
 ON table_a.col_match=table_b.col_match
 WHERE table_b.id IS null;
-```
-
-```
-SELECT film.title, first_name, last_name FROM film
-LEFT OUTER JOIN film_actor ON (film.film_id = film_actor.film_id)
-LEFT OUTER JOIN actor ON (actor.actor_id = film_actor.actor_id)
-WHERE first_name='Nick' AND last_name='Wahlberg'
 ```
 
 ### Right Outer JOIN
