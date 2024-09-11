@@ -47,3 +47,8 @@ Calculates and returns the current age given a timestamp
 ### TO _CHAR
 Convert data types to text.
 * ```TO_CHAR(date_col, 'mm-dd-yyyy')```
+
+```
+SELECT TO_CHAR(payment_Date, 'mon/dd/YYYY'
+FROM payment;
+```
