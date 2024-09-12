@@ -114,3 +114,22 @@ SELECT column_name(s) FROM table_1
 UNION
 SELECT column_name(s) FROM table_2
 ```
+
+## SELF-JOIN
+A self-join is a query in which a table is joined to itself. They are useful for comparing values in a column of rows within the same table.
+
+We can do self-join using the JOIN command and we must use an alias for the table, otherwise the table names would be ambiguous.
+
+```
+SELECT table_a.col, table_b.col
+FROM table AS table_a
+JOIN table AS table_b ON table_a.some_col=table_b.other_col
+```
+
+Assume to want to match employee name and their reports recipient name
+```
+SELECT emp.name, report.name AS rep
+FROM employees AS emp
+JOIN employees AS report ON
+emp.emp_id = report.report_id
+```
