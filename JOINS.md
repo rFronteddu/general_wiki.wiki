@@ -133,3 +133,10 @@ FROM employees AS emp
 JOIN employees AS report ON
 emp.emp_id = report.report_id
 ```
+
+Find films with same length
+```
+SELECT f1.title, f2.title, f1.length 
+FROM film as f1
+JOIN film AS f2 ON 
+f1.film_id != f2.film_id AND f1.length = f2.length
