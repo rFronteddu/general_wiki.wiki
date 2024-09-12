@@ -36,11 +36,11 @@ ORDER BY film_id
 ```
 
 ## Exists
-EXIST is used to check if there is any value.
+EXIST is used to check if there is any value. You can check if something doesn't exist by adding the NOT operator in fromt of EXISTS.
 ```
 SELECT first_name, last_name
 FROM customer AS c
-WHERE EXISTS
+WHERE NOT EXISTS
 (SELECT * FROM payment as p 
 WHERE p.customer_id = c.customer_id
 AND amount > 11)
