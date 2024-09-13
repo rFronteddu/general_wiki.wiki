@@ -9,11 +9,7 @@ The sum of all probabilities must equal 1:
 $$\sum_{i=1}^{n} p_i + \sum_{i=0}^{n} q_i = 1$$
 
 **Objective**
-The goal is to construct a BST that minimizes the **expected cost** of searching for a key or dummy, where the cost is defined by the depth of the node in the tree.
-
-
-* The cost of searching for $`k_i`$ in a BST T, is the number of nodes that are examined, which is the depth in T of $`k_i`$.
-* Since we have the probabilities for searches in K and in D, we can write the expected cost of a search in T as:
+The goal is to construct a BST that minimizes the [expected cost of searching](https://github.com/rFronteddu/general_wiki/wiki/Expected-Cost-Of-a-BST) for a key or dummy, where the cost is defined by the depth of the node in the tree.
 
 $$E[cost]=\sum_{i=1}^{n} {(depth_{T}(k_i) + 1)*p_i} + \sum_{i=0}^{n} {(depth_{T}(d_i) + 1)*q_i} = \sum_{i=1}^{n} {depth_{T}(k_i)*p_i} + \sum_{i=0}^{n} {depth_{T}(d_i)*q_i} + \sum_{i=1}^{n} {p_i} + \sum_{i=0}^{n} {q_i}$$
 
@@ -21,10 +17,18 @@ From the previous formula, we have that the last part is 1 and we can rewrite th
 
 $$E[cost]= \sum_{i=1}^{n} {(depth_{T}(k_i)*p_i)} + \sum_{i=0}^{n} {(depth_{T}(d_i)*q_i)} + 1$$
 
-## The problem
-For a given set of probabilities we are tasked to find the tree whose expected cost is smallest.
+The problem is to find an optimal BST that minimizes the expected cost.
 
-## Problem Structure
+**Dynamic Programming Approach**
+We use dynamic programming to solve the problem efficiently by breaking it down into smaller subproblems:
+1. Consider any subtree T with keys in the range $`k_i, ..., k_j`$. The root of the subtree must be one of these keys, and we aim to select the root that minimizes the combined cost of the left and right subtrees.
+2. Define e(i, j) as the expected cost of the optimal subtree for keys in the range $`k_i, ..., k_j`$, and w(i,j) as the total probability of searching within this range.
+
+**Key Recurrence Relations**
+* If i > j, the tree contains only a dummy key, and thus e(i,j) = $q_{i-1}$.
+* Otherwise, the expected cost for subtree T$(k_i,...,k_j$ is computed by minimizing the cost over all possible root choices r:
+$$e(i, j) = \min_{i \leq r \leq j} \left( e(i, r-1) + e(r+1, j) + w(i, j) \right)$$
+
 * Consider any subtree T of a BST. T must contain keys in a contiguous range $`k_i, ..., k_j`$ for some $1 \leq i \leq j \leq n$ and similarly some dummies $`d_{i-1}, d_{i}, ..., d_{j}`$
 * If T' is an optimal subtree of T, T' must be optimal too, otherwise we could find another subtree T'' with a smaller cost than T' and copy and paste it in T to obtain a better tree which would be a contradiction since T was optimal.
 * From this structure, we must show that we can build an optimal solution from optimal solutions of subproblems. 
