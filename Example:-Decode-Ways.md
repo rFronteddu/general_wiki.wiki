@@ -27,7 +27,7 @@ The test cases are generated so that the answer fits in a 32-bit integer.
             }
 
             if(twoDigit >= 10 && twoDigit <= 26) {
-                res[i] = res[i] + res[i-2];
+                res[i] += res[i-2];
             }
         }
 
