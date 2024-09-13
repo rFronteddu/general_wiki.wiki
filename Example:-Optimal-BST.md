@@ -1,11 +1,12 @@
 # Optimal BST
 ## Description
-* We are given a sequence of ```n``` sorted keys $`k_i`$ in K = [$`k_1`$, $`k_2`$, ..., $`k_n`$] and associated probabilities [ $p_1,p_2,\ldots,p_n]$ that a search is in K. Additionally, there are ```n+1``` dummy keys [ $`d_0`$, $`d_1`$, ..., $`d_n`$] and associated probabilities $`q_i`$ that searches are not in K. Specfically:
-* $`d_0`$ represents searches smaller than $`k_1`$
-* $`d_n`$ represents searches larger than $`k_n`$
-* $`d_i`$ represents searches between $`k_i`$ and $`k_{i+1}`$
+* We are given a sequence of ```n``` sorted keys $`k_i`$ in K = $[k_1,k_2,\ldots,k_n]$ and associated probabilities $[p_1,p_2,\ldots,p_n]$ that a search is in K. Additionally, there are ```n+1``` dummy keys $[d_0,d_1,\ldots,d_n]$ and associated probabilities $q_i$ that searches are not in K. Specifically:
+* $d_0$ represents searches smaller than $k_1$
+* $d_n$ represents searches larger than $k_n$
+* $d_i$ represents searches between $k_i$ and $k_{i+1}$
 
 The sum of all probabilities must equal 1:
+
 $$\sum_{i=1}^{n} p_i + \sum_{i=0}^{n} q_i = 1$$
 
 **Objective**
@@ -21,12 +22,12 @@ The problem is to find an optimal BST that minimizes the expected cost.
 
 **Dynamic Programming Approach**
 We use dynamic programming to solve the problem efficiently by breaking it down into smaller subproblems:
-1. Consider any subtree T with keys in the range $`k_i, ..., k_j`$. The root of the subtree must be one of these keys, and we aim to select the root that minimizes the combined cost of the left and right subtrees.
-2. Define e(i, j) as the expected cost of the optimal subtree for keys in the range $`k_i, ..., k_j`$, and w(i,j) as the total probability of searching within this range.
+1. Consider any subtree T with keys in the range $[k_i,\ldots,k_j]$. The root of the subtree must be one of these keys, and we aim to select the root that minimizes the combined cost of the left and right subtrees.
+2. Define e(i, j) as the expected cost of the optimal subtree for keys in the range $[k_i,\ldots,k_j]$, and w(i,j) as the total probability of searching within this range.
 
 **Key Recurrence Relations**
 * If i > j, the tree contains only a dummy key, and thus e(i,j) = $q_{i-1}$.
-* Otherwise, the expected cost for subtree T$(k_i,...,k_j$ is computed by minimizing the cost over all possible root choices r:
+* Otherwise, the expected cost for subtree $T(k_i,\ldots,k_j)$ is computed by minimizing the cost over all possible root choices r:
 
 $$e(i, j) = \min_{i \leq r \leq j} \left( e(i, r-1) + e(r+1, j) + w(i, j) \right)$$
 
