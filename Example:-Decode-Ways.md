@@ -19,8 +19,8 @@ The test cases are generated so that the answer fits in a 32-bit integer.
         res[1] = s.charAt(0) == '0' ? 0 : 1;
 
         for (int i = 2; i <= n; i++) {
-            int oneDigit = Integer.valueOf(s.substring (i-1, i));
-            int twoDigit = Integer.valueOf(s.substring (i-2, i));
+            int oneDigit = Integer.parseInt(s.substring (i-1, i));
+            int twoDigit = Integer.parseInt(s.substring (i-2, i));
 
             if (oneDigit >= 1) {
                 res[i] = res[i-1];
