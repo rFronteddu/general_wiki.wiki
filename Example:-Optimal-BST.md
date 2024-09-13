@@ -27,25 +27,12 @@ We use dynamic programming to solve the problem efficiently by breaking it down 
 **Key Recurrence Relations**
 * If i > j, the tree contains only a dummy key, and thus e(i,j) = $q_{i-1}$.
 * Otherwise, the expected cost for subtree T$(k_i,...,k_j$ is computed by minimizing the cost over all possible root choices r:
+
 $$e(i, j) = \min_{i \leq r \leq j} \left( e(i, r-1) + e(r+1, j) + w(i, j) \right)$$
 
-* Consider any subtree T of a BST. T must contain keys in a contiguous range $`k_i, ..., k_j`$ for some $1 \leq i \leq j \leq n$ and similarly some dummies $`d_{i-1}, d_{i}, ..., d_{j}`$
-* If T' is an optimal subtree of T, T' must be optimal too, otherwise we could find another subtree T'' with a smaller cost than T' and copy and paste it in T to obtain a better tree which would be a contradiction since T was optimal.
-* From this structure, we must show that we can build an optimal solution from optimal solutions of subproblems. 
-* Given T and its keys $`k_i, ..., k_j`$, there must be a key $`k_r`$ ($i \leq r \leq j$) that can be used as a root to create two sub tree. Left of $`k_r`$ will have keys $`k_i, ..., k_{r-1}`$ and dummies $`d_{i-1}, ..., d_{r-1}`$ and Right of $`k_r`$ will have keys $`k_{r+1}, ..., k_{j}`$ and dummies $`d_{r}, ..., d_{j}`$
-* We also need to state the following conventions:
-    * if r == i => the left tree is empty and filled only with the dummy key $`d_{i-1}`$
-    * if r == j => the right tree is empty and filled only with the dummy key $`d_{j}`$
-* Let e(i,j) be the expected cost of searching in T
-    * if j = i-1, T only contains $`d_{i-1}`$, it follows that e(i, j) = $`q_{i-1}`$
-    * When $i \leq j$ we must pick r such that it minimize the cost of the left and right subtrees. We do that by searching in the interval for the best r.
-* Consider what happens when a tree becomes a subtree of a node, its depth increases by 1, which means that it increases by the sum of all the probabilities in the tree.
-* let w(i,j) be that probability: $$w(i,j)=\sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l$$ 
-* We can rewrite that as:
+Where:
+
 $$w(i,j)=\sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l = w(i, r-1) + p_r + q_r + w(r+1, j)$$ 
-* Finally consider the expected cost for $i \leq j$:
-$$e(i, j)=e(i, r-1) + w(i, r-1) + p_r + q_r + e(r+1, j) + w(r+1, j)=e(i, r-1) + w(i, j) + e(r+1, j)$$
-* For the algorithm that follows, the table e goes from 1 to n because we need to store $d_n$ in e[n+1, n] and from 0 to n because we need to store $d_0$ in e[1, 0]
 
 ## Algorithm
 ```
@@ -54,11 +41,10 @@ $$e(i, j)=e(i, r-1) + w(i, r-1) + p_r + q_r + e(r+1, j) + w(r+1, j)=e(i, r-1) + 
 OptimalBST(p, q, n)
     let e[1..n, 0..n], root[1..n,1..n], and w[1..n+1, 0..n] be tables
     for i=1 to n+1
-        // note that i starts from 1
         w[i,i-1]=q[i-1]
         e[i,i-1]=q[i-1]
     for l=1 to n
-        for i = n-l+1
+        for i = 1 to n-l+1
             j=i+l-1
             w[i,j]=w[i, j-1] + q[j] + p[j]
             e[i,j]=max
@@ -69,7 +55,8 @@ OptimalBST(p, q, n)
                     root[i,j]=k
 return e, root
 ```
-To print the result, we must first rebuild the tree:
+
+To print the result:
 ```
 buildTree(root, keys, start, end)
     if start > end
