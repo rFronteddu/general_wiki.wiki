@@ -1,6 +1,6 @@
 # Optimal BST
 ## Description
-* We are given a sequence of ```n``` sorted keys $`k_i`$ in K = [$`k_1`$, $`k_2`$, ..., $`k_n`$] and associated probabilities [ $`p_1`$, $`p_2`$, ..., $`p_n`$ ] that a search is in K. Additionally, there are ```n+1``` dummy keys [ $`d_0`$, $`d_1`$, ..., $`d_n`$] and associated probabilities $`q_i`$ that searches are not in K. Specfically:
+* We are given a sequence of ```n``` sorted keys $`k_i`$ in K = [$`k_1`$, $`k_2`$, ..., $`k_n`$] and associated probabilities [ $p_1,p_2,\ldots,p_n]$ that a search is in K. Additionally, there are ```n+1``` dummy keys [ $`d_0`$, $`d_1`$, ..., $`d_n`$] and associated probabilities $`q_i`$ that searches are not in K. Specfically:
 * $`d_0`$ represents searches smaller than $`k_1`$
 * $`d_n`$ represents searches larger than $`k_n`$
 * $`d_i`$ represents searches between $`k_i`$ and $`k_{i+1}`$
