@@ -1,4 +1,4 @@
-**Problem Definition**
+## Problem Definition
 Given a weighted, directed graph G = (V, E) with a weight function w: E→R that maps edges to real numbers, the goal is to find the shortest path from a source vertex s to all other vertices. The weight of a path p = ${v_0, v_1,\ldots,v_k}$ is defined as the sum of the weights of its edges:
 
 $$
@@ -11,48 +11,34 @@ $$
 \delta(u,v) = min(w(p) : \text{u → v in p) or ∞ if no path exists})
 $$
 
-In the previous example, we can model the road map as a graph: 
-* vertices represent intersections, 
-* edges road segments between intersections, 
-* and edge weights represent road distances. 
+## Example
+A road map between cities like Phoenix and Indianapolis can be modeled as a graph:
 
-The goal becomes to find a shortest path from a  given intersection In Phoenix to a given intersection in Indianapolis.
+* **Vertices**: Intersections
+* **Edges**: Road segments between intersections
+* **Edge Weights**: Distances, travel times, or other metrics.
 
-Edge weights can represent other metrics such as time, cost, penalties, loss, or any other quantity that accumulates linearly along a path and that we would want to minimize. 
 
-Observe that the [BF-S](https://github.com/rFronteddu/general_wiki/wiki/Graphs:-Breadth%E2%80%90first-search) is a shortest-path algorithm that works on unweighted graphs, that is graphs in which each edge has unit weight.
 
-## Variants
-The single-source shortest-paths problem can solve many other problems including:
-* **Single-destination shortest-paths problem:** Find the s-p to a given destination vertex t from each vertex v. By reversing the direction of each edge in the graph, we can reduce this problem to a single-source problem (**ssp**).
-* **Single-pair shortest-path problem:** Find a s-p from u to v for given vertices u and v. If we solve the **ssp** with source vertex u, we solve this problem also. 
-* **All-pairs shortest-paths problem:** Find a s-p from u to v for every pair of vertices u and v. Although we can solve this problem by running a single source algorithm once from each vertex, we usually can solve it faster.
+## Algorithm Variants
+* **Single-Destination Shortest-Paths**: Find the s-p from every vertex to a single destination vertex t. This can be reduced to SSSP by reversing the direction of the graph's edges.
+* **Single-Pair Shortest-Path**: Find the s-p between two specific vertices u and v. Solving SSSP for source u also solves this. 
+* **All-Pairs Shortest-Paths**: Find the shortest path between every pair of vertices. This can be done by running the SSSP algorithm from each vertex, though there are faster methods.
 
-## Optimal Substructure of a shortest path
-s-p algorithms typically rely on the property that a s-p between two vertices contains other s-p within it. Note that this is also a condition for greedy and dynamic programming algorithms.
+## Optimal Substructure
+Shortest path algorithms rely on the **optimal substructure** property, meaning that any sub-path of a shortest path is also a shortest path. This property is crucial for greedy algorithms like **Dijkstra's** and dynamic programming algorithms like **Bellman-Ford**.
 
-* **Lemma:** Sub-paths of s-p are s-p: Given a weighted directed graph G, with a weight function w, and a shortest path p = { $v_0$, $v_1$, ..., $v_k$}, any sub path between vertex i and j in p must be a shortest-path between i and j. Otherwise, there would be a path shorter than p which would contradict the hypothesis of this lemma.
+## Negative-Weight Edges and Cycles:
+* **Negative Weights: As long as there are no negative-weight cycles, the shortest path is well defined, even if some edge weights are negative.
+* **Cycles**: Shortest paths can be assumed to be simple (i.e., no cycles), and can contain at most |V| - 1 edges.
 
-## Negative-weight edges
-If G=(V,E) contains no negative-weight cycles reachable from the source s, then for al v $\in$ V, the s-p-weight remains well defined, even if it has a negative value. If there is a negative cycle, no path from s to a vertex on the cycle can be a s-p since we can always find a path with lower weight by following the proposed s-p and going through the cycle.
+## Representation of Shortest Paths:
+Shortest paths are represented similarly to **breadth-first search** (BFS) trees, where each vertex v has a predecessor v.p, forming a **shortest-path tree** rooted at the source s.
 
-## Cycles
-* Without loss of generality, we can assume that when we are finding shortest paths, they have no cycles, i.e. they are simple paths since as long as a s-p has 0 weight cycles we can repeatedly remove these cycles form the path until we have a s-p that is cycle-free.
-* Since any acyclic path in a graph G contains at most |V| distinct vertices, it also contains at most |V|-1 edges. Thus, we can restrict our attention to shortest paths of at most |V|-1 edges.
+## Relaxation Process:
+The relaxation process updates the shortest path estimate v.d. for a vertex v by checking if it can be improved via another vertex u:
 
-## Representing shortest paths
-We represent s-p similarly to how we represent breadth-first trees. Given a graph, we maintain for each vertex v $\in$ V a predecessor v.p that is either another vertex or nil. 
-
-Note that in the midst of executing a s-p algorithm, the p values might not indicate shortest paths. As in breadth-first search, we shall be interested in the predecessor subgraph $G_p = (V_p, E_p)$ induced by the p values. Note that $G_p$ is defined as the vertices in the s-p with non nil parents between s and v plus the source s (which being the first in the path has no parent).
-
-To be precise, let G = (V,E) be a weighted, directed graph with weight function w:E->R, and assume that G contains no negative-weight cycles reachable from the source vertex s $\in$ V, so that shortest paths are well defined. A s-p tree rooted at s is a directed subgraph G'=(V',E'), where V' $\subseteq$ V and E' $\subseteq$ E, such that:
-* V' is the set of vertices reachable from s in G
-* G' forms a rooted tree with root s, and
-* for each v $\in$ V', the unique simple path from s to v in G' is a s-p from s to v in G.
-
-## Relaxation
-For each vertex v $\in$ V, we maintain an attribute v.d. which is an upper bound on the weight of a s-p from source s to v. We call v.d a s-p estimate. We initialize estimate and predecessors using a O(V) procedure:
-
+```RELAX(u,v,w) if v.d > u.d + w(u,v) => v.d = u.d + w(u,v), v.p=u```
 ```
 INIT_SINGLE_SOURCE(G,s)
     for v in G.V
@@ -61,27 +47,21 @@ INIT_SINGLE_SOURCE(G,s)
     s.d = 0
 ```
 
-The process of **relaxing** an edge (u,v) consists of testing whether we can improve the s-p to v found so far by going through u and, if so, updating v.d and v.p.
-
-```
-RELAX(u, v, w)
-    if v.d > u.d + w(u,v)
-        v.d = u.d + w(u,v)
-        v.p = u
-```
-
-Dijkstra and the s-p algorithm for directed acyclic graphs relax each edge exactly once. Bellman-Ford relaxes each edge |V|-1 times.
+* **Dijkstra's algorithm** relaxes each edge once.
+* **Bellman-Ford algorithm** relaxes each edge |V|-1 times and can handle negative weights.
 
 ## Properties of shortest paths and relaxation
-* **Triangle Inequality:** For each edge $\in$ E we have $\delta(s,u)\leq\delta(s,u)+w(u,v)$
-* **Upper Bound Property:** $v.d\geq \delta(s,v)$ for each v $\in$ V and once v.d achieves $\delta(s,v)$ it never changes.
-* **No path property**: If there is no path from s to v, then v.d = $\delta(s,v)$ = max
-* **Convergence Property:** If the path from s to u plus the simple path from u to v is a s-p in G, and u.d = $\delta(s,u)$ at any time prior to relaxing edge (u,v) then v.d = $\delta(s,v)$ at all times afterwards.
-* **Path Relaxation Property**: if p is a shortest pat from $v_0=s$ to $v_k$, after the relaxation $v_k.d=\delta(s,v_k)$ regardless of any other relaxation that happens during the algorithm.
-* **Predecessor-subgraph property:** Once v.d=$\delta(s,v)$ for all v $\in$ V, the predecessor subgraph is a s-p tree rooted at s.
- 
-Dijkstra has a lower running time than Bellman Ford but requires non-negative edge weights. The following algorithms assume that the graph G is stored in the adjacency-list representation. Additionally, stored with each edge is its weight, so that as we traverse each adjacency list, we can determine the edge weights in O(1) time per edge.
+* **Triangle Inequality**: $\delta(s,u)\leq\delta(s,u)+w(u,v)$
+* **Upper Bound Property**: $v.d\geq \delta(s,v)$, and once $v.d = \delta(s,v)$ it remains unchanged.
+* **No path property**: If no path exists from s to v, then $v.d = \delta(s,v)$ = ∞
+* **Convergence Property:** Once $u.d = \delta(s,u)$, $v.d = \delta(s,v)$ after relaxing (u,v).
+* **Path Relaxation Property**: When $v.d = \delta(s,v)$, the predecessor subgraph forms a shortest-path tree.
+## Algorithm Comparison
+* Dijkstra: Faster for non-negative edge weights.
+* Bellman-Ford: Handles negative edge weights but runs slower.
 
+Both assume the graph is stored in an adjacency-list representation, and edge weight are accessible in O(1) time.
+ 
 * [Bellman Ford](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm)
 * [SSP In DAGS](https://github.com/rFronteddu/general_wiki/wiki/Single%E2%80%90source-Shortest-paths-in-directed-acyclic-graphs)
 * [Dijkstra's Algorithm](https://github.com/rFronteddu/general_wiki/wiki/SSP:-Dijkstra's-Algorithm)
