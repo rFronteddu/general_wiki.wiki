@@ -1,5 +1,5 @@
 **Problem Definition**
-Given a weighted, directed graph G = (V, E) with a weight function w: E→R that maps edges to real numbers, the goal is to find the shortest path from a source vertex s to all other vertices. The weight of a path p = {$v_0, v_1,\dots,v_k$}
+Given a weighted, directed graph G = (V, E) with a weight function w: E→R that maps edges to real numbers, the goal is to find the shortest path from a source vertex s to all other vertices. The weight of a path p = ${v_0, v_1,\ldots,v_k}$
 
 
 Given a road map of the US on which the distance between each pair of adjacent intersections is marked, we want to determine the shortest route from Phoenix to Indianapolis.
