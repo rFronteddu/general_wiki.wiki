@@ -8,7 +8,7 @@ $$
 The shortest path weight $\delta(u,v)$ from u to v is;
 
 $$
-\delta(u,v) = min(w(p) : u\text{-> in p }v\text{ or ∞ if no path exists})
+\delta(u,v) = min(w(p) : u\text{→ in p }v\text{ or ∞ if no path exists})
 $$
 
 In the previous example, we can model the road map as a graph: 
