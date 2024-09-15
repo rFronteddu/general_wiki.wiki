@@ -55,10 +55,11 @@ INIT_SINGLE_SOURCE(G,s)
 * **Upper Bound Property**: $v.d\geq \delta(s,v)$, and once $v.d = \delta(s,v)$ it remains unchanged.
 * **No path property**: If no path exists from s to v, then $v.d = \delta(s,v)$ = ∞
 * **Convergence Property:** Once $u.d = \delta(s,u)$, $v.d = \delta(s,v)$ after relaxing (u,v).
-* **Path Relaxation Property**: When $v.d = \delta(s,v)$, the predecessor subgraph forms a shortest-path tree.
+* **Path Relaxation Property**: After relaxing all edges in a shortest path from s to $v_k$, $v_k$.d = $\delta(s,v_k)$
+* **Predecessor-Subgraph Property**: When $v.d = \delta(s,v)$, the predecessor subgraph forms a shortest-path tree.
 ## Algorithm Comparison
-* Dijkstra: Faster for non-negative edge weights.
-* Bellman-Ford: Handles negative edge weights but runs slower.
+* **Dijkstra**: Faster for non-negative edge weights.
+* **Bellman-Ford**: Handles negative edge weights but runs slower.
 
 Both assume the graph is stored in an adjacency-list representation, and edge weight are accessible in O(1) time.
  
