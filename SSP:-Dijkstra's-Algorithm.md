@@ -1,7 +1,7 @@
 <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Dijkstra_Animation.gif" alt="Dijkstra" width="300"/>
 
 
-This algorithm solves the (single-source shortest-path problem) **s-ss-p** problem on a weighted, directed graph for the case in which **all edge weights** **are non negative**. A good implementation of this algorithm is faster than [BF](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm).
+This algorithm solves the [single-source shortest-path problem](https://github.com/rFronteddu/general_wiki/wiki/Single%E2%80%90Source-Shortest-Path) **s-ss-p** problem on a weighted, directed graph for the case in which **all edge weights** **are non negative**. A good implementation of this algorithm is faster than [BF](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm).
 
 This algorithm maintains a set S of vertices whose final s-p weights from the source s have already been determined. The algorithm repeatedly selects the vertex u $\in$ V-S with the minimum shortest-path estimate, adds u to S, and relaxes all edges leaving u.
 
