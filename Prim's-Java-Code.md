@@ -4,11 +4,16 @@ import java.util.*;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
-class Edge {
+class Edge implements Comparable<Edge> {
     // vertex
     int to;
     // weight
     int w;
+
+    @Override
+    public int compareTo(Edge other) {
+        return Integer.compare(this.w, other.w);
+    }
 }
 
 public class Prims 
@@ -17,13 +22,16 @@ public class Prims
     public primMST(int[][] g) {
         int n = g.length;
 
-        boolean[] inMST = new boolean[n]; // inMST[v] true if v is in MST
-        Edge[] k = new Edge[n]; // k[i] smallest edge from i to MST
+        // inMST[v] true if v is in MST
+        boolean[] inMST = new boolean[n]; 
+        // k[i] smallest edge from i to MST
+        Edge[] k = new Edge[n]; 
 
         // stores the parent vertex for each entry
-        int[] parent = new int[n]; // parent[v] is the vertex connected to v by the edge in the MST, can be followed to reach the root of the MST
+        // parent[v] is the vertex connected to v by the edge in the MST, can be followed to reach the root of the MST
+        int[] parent = new int[n]; 
 
-        PriorityQueue<Edge> pq = new PriorityQueue<>(Comparator.comparingInt(e->e.w));
+        PriorityQueue<Edge> pq = new PriorityQueue<>();
 
         for (int i = 0; i < n; i++) {
             // each i is not connected to MST yet
@@ -32,7 +40,7 @@ public class Prims
         }
 
         // we pick 0 as root.
-        key[0].w = 0;
+        k[0].w = 0;
         pq.add (k[0]);
 
         while (!pq.isEmpty()) {
@@ -46,9 +54,8 @@ public class Prims
                     // there is a edge connecting u,v
                     // v is not in the MST
                     // (u,v).w smaller than minW found connecting v to the MST
-                    pq.remove (k[v]);
                     k[v].w = g[u][v];
-                    pq.add (k[v]);
+                    pq.add (new Edge(v, k[v].w));
 
                     // mst now contains the edge (u,v)
                     parent[v] = u;
