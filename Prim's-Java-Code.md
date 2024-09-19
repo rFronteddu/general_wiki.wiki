@@ -4,7 +4,7 @@ import java.util.*;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
-class Edge implements {
+class Edge {
     // vertex
     int to;
     // weight
