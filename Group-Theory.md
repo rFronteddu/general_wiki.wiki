@@ -34,6 +34,8 @@ Noticed how the Cayley diagrams for the Rectangle Puzzle G = {e, v, h, r} and th
 Any group with the same Cayley diagram as the Rectangle Puzzle and the 2-Light Switch Group is called the Klein 4-group, denoted by $V_4$ for vierergruppe, "four-group" in German.
 
 ### The Triangle Puzzle
+![image](https://github.com/user-attachments/assets/3007b67b-8d5e-4e3d-b328-d26cbf2a9c65)
+
 The triangle puzzle group, often denoted $D_3$ has 6 actions:
 * The identity action: e
 * A (Clockwise) 120 rotation: r
@@ -41,3 +43,7 @@ The triangle puzzle group, often denoted $D_3$ has 6 actions:
 * A horizontal flip: f
 * Rotate + horizontal flip: rf
 * Rotate twice + horizontal flip: $r^2$ f
+
+One set of generators:  $D_3$ = <r, f>
+
+![image](https://github.com/user-attachments/assets/8a7758ea-63b3-4543-bab8-f120564da351)
