@@ -21,6 +21,28 @@ An arrow corresponding to the generator g from node x to node y means that node 
 
 If an action $h \in G$ is its own inverse (that is, $h^2 = e$), then we have a 2-way arrow. This happens with horizontal and vertical flips. For clarity, our convention is to drop the tips on all 2-way arrows.
 
+### The rectangle puzzle
+Consider a clear glass rectangle and label it as follows:
+![image](https://github.com/user-attachments/assets/4a92ee49-d236-4fab-ab50-44a822fb03b3)
+
+We will call the above configuration the solved state of the puzzle (note that you could use colors instead of numbers).
+
+* The idea of the game is to scramble the puzzle and then find a way to return the rectangle to its solved state.
+* We are allows two moves: horizontal flip, and vertical flip. We allow these moves because they preserve the footprint of the rectangle. We could also do nothing or rotate the rectangle.
+* The moves of the puzzle form a group, they satisfy the 4 rules mentioned earlier.
+* For our convenience, let's say that when we flip the rectangle, the numbers automatically become right-side-up
+* By using only sequences of horizontal and vertical flips, we can obtain only four configurations. We can draw this roadmap:
+
+![image](https://github.com/user-attachments/assets/e094d14f-07a0-40b0-b550-fd1fdc44b273)
+
+* There are two generators (red and blue arrows) and the order doesn't matter.
+* Let G denote the rectangle group, This is a set of four actions. The identity action e, a horizontal flip h, a vertical flip v, and a 180 rotation r. G = {e,h,v,r}
+* We need two actions to generate G. In our diagram, each generator is represented by a different type (color) of arrow. We write G = <h,v> " G is generated from h and v."
+* The map shows us how to get from any one configuration to any other. There is more than one way to follow the arrows.
+* Since the order of the actions is irrelevant, we call such a group abelian.
+* Every action in G is its own inverse. Note that the Rubik's cube group does not have this property nor the one before.
+* How we chose to layout the map is irrelevant, the important thing is that the connections between the various states are preserved.
+
 ### The 2-Light Switch Group
 Let's map a group we will call 2-Light Switch:
 * Consider two light switches side by side that both start in the off position (this is our "solved state").
@@ -51,3 +73,8 @@ One set of generators:  $D_3$ = <r, f>
 Note that multiple paths can lead us to the same node. These give us relations in our group.
 
 Note that this group is non-abelian: rf != fr
+
+## Properties of Cayley graphs
+* at every node of a Cayley graph, there is exactly one out-going edge of each color.
+
+* Suppose an action g has the property that gx = x for some other action x. Then g is the identify action, i.e., gh=h=hg for all other action h.
