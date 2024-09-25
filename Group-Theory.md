@@ -47,3 +47,7 @@ The triangle puzzle group, often denoted $D_3$ has 6 actions:
 One set of generators:  $D_3$ = <r, f>
 
 ![image](https://github.com/user-attachments/assets/8a7758ea-63b3-4543-bab8-f120564da351)
+
+Note that multiple paths can lead us to the same node. These give us relations in our group.
+
+Note that this group is non-abelian: rf != fr
