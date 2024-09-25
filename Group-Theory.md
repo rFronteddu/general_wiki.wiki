@@ -27,5 +27,17 @@ Let's map a group we will call 2-Light Switch:
 * We are allowed 2 actions: flip L switch and flip R switch
 
 ![image](https://github.com/user-attachments/assets/1fb11fcb-813d-45d2-bd8b-351c20e10863)
+ 
+Noticed how the Cayley diagrams for the Rectangle Puzzle G = {e, v, h, r} and the 2-Light Switch Group G'={e,L,R,B} are essentially the same. Although these groups are superficially different, the Cayley diagrams help us see that they have the same structure (the two groups are isomorphic).
 
+## The Klein 4-group
+Any group with the same Cayley diagram as the Rectangle Puzzle and the 2-Light Switch Group is called the Klein 4-group, denoted by $V_4$ for vierergruppe, "four-group" in German.
 
+### The Triangle Puzzle
+The triangle puzzle group, often denoted $D_3$ has 6 actions:
+* The identity action: e
+* A (Clockwise) 120 rotation: r
+* A (clockwise) 240 rotation $r^2$
+* A horizontal flip: f
+* Rotate + horizontal flip: rf
+* Rotate twice + horizontal flip: $r^2$ f
