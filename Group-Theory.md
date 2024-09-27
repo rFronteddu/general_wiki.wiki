@@ -80,3 +80,24 @@ Note that this group is non-abelian: rf != fr
 * at every node of a Cayley graph, there is exactly one out-going edge of each color.
 
 * Suppose an action g has the property that gx = x for some other action x. Then g is the identify action, i.e., gh=h=hg for all other action h.
+
+## Groups of symmetries
+Something is symmetrical when it looks the same from more than one point of view. Previous examples deal with arrangements of similar things. 
+
+```
+Calyley's Theorem: Every group can be viewed as a collection of ways to rearrange some set of things.
+```
+
+Groups relate to symmetry because an object's symmetries can be described using arrangements of the object's parts.
+
+Algorithm to construct a group that describes a physical object's symmetry.
+```
+1. Identify all the parts of the object that are similar and give each such part a different number.
+2. Consider the actions that may rearrange the numbered parts, but leave the object in the same physical space.
+3. (Optional) To visualize the group, explore and map it as shown in earlier puzzles.
+```
+
+* The physical space that an object occupies is its footprint.
+* 
+
+
