@@ -1,3 +1,5 @@
+[More groups examples](https://github.com/rFronteddu/general_wiki/wiki/More-groups-examples)
+
 * Loosely speaking, a **group **is a **set of actions** satisfying some mild properties:
   * **deterministic**
   * **reversibility**
