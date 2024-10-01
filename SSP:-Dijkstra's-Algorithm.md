@@ -9,6 +9,7 @@ This algorithm maintains a set S of vertices whose final s-p weights from the so
 
 DIJKSTRA (G,w,s)
     initializeSingleSource(G,s)
+    
     Q = G.V // priority queue keyed by d values
     while Q is not empty
         u = Q.getMin()
