@@ -4,6 +4,13 @@ You are given connections, where each connections[i] = [city1, city2, cost] repr
 
 Return the minimum cost so that for every pair of cities, there exists a path of connections (possibly of length 1) that connects those two cities together. The cost is the sum of the connection costs used. If the task is impossible, return -1.
 
+## Solution
+We can use Kruskal's Algorithm:
+1. Sort edges in non-decreasing order.
+2. Implement UnionFind structure to manage connected component (to determine whether adding an edge will form a cycle)
+3. Process edges, add an edge if it connects two previously unconnected components. If it can, add its cost to the total cost and union the two components.
+4. Check Connectivity, number of edges in the MST must be N-1 otherwise it is not fully connected.
+
 ```
 public static int minimumCost(int N, int[][] connections) {
     // we can use Kruskal to compute the MST
