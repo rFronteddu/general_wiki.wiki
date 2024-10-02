@@ -5,7 +5,7 @@ Core
 - Sliding Window
 
 * [Basic Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Basic-Data-Structures)
-* [Prefix Sum]()
+* [Prefix Sum](https://github.com/rFronteddu/general_wiki/wiki/Prefix-Sum)
 * [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
 * [Sort Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Sort-Algorithms)
 * [Recursion](https://github.com/rFronteddu/ds_wiki/wiki/Recursion)
