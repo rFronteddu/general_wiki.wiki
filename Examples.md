@@ -4,7 +4,7 @@
 * [20 Coding Patterns](https://github.com/rFronteddu/ds_wiki/wiki/20-Coding-Patterns)
 
 ## Graphs
-
+* [Min Cost to Add new roads](https://github.com/rFronteddu/general_wiki/wiki/Example:-Connecting-cities)
 ## Arrays
 * [2SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-2SUM)
 * [Buy-Sell-Stock](https://github.com/rFronteddu/general_wiki/wiki/Example:-Best-Time-to-Buy-and-Sell-Stock)
