@@ -3,6 +3,8 @@
 * [10 Common Heuristic](https://github.com/rFronteddu/general_wiki/wiki/10-Common-Heuristic)
 * [20 Coding Patterns](https://github.com/rFronteddu/ds_wiki/wiki/20-Coding-Patterns)
 
+## Graphs
+
 ## Arrays
 * [2SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-2SUM)
 * [Buy-Sell-Stock](https://github.com/rFronteddu/general_wiki/wiki/Example:-Best-Time-to-Buy-and-Sell-Stock)
