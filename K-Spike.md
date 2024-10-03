@@ -8,7 +8,7 @@ We can approach the problem by precomputing how many elements on the left side a
 
 Steps:
 1. **Left/Right-side Count:** For each element prices[i], compute how many elements to the left/right of i are smaller than prices[i].
-2. Result: For each i, check if both the left-side count and right-side count are at least k. If yes, then prices[i] is a k-Spike.
+2. **Result:** For each i, check if both the left-side count and right-side count are at least k. If yes, then prices[i] is a k-Spike.
 
 Algorithm:
 * Traverse the Array:
@@ -16,18 +16,16 @@ Algorithm:
 * Count Elements:
   * While traversing the array, maintain a sorted data structure (like a balanced binary search tree or a sorted array) to keep track of the elements seen so far, so you can efficiently count how many are smaller than prices[i] for both the left and right sides.
 
-TreeSet: We use TreeSet to maintain a sorted set of elements. The method headSet(x) efficiently returns a view of the elements that are strictly less than x, which allows us to count how many elements on the left or right are smaller than prices[i].
+TreeSet: We use TreeSet to maintain a sorted set of elements. 
+  * The method headSet(x) efficiently returns a view of the elements that are strictly less than x, which allows us to count how many elements on the left or right are smaller than prices[i].
 
-Two Passes:
-
-In the first pass, we compute leftCount[i], which stores how many elements on the left of index i are smaller than prices[i].
-In the second pass, we compute rightCount[i], which stores how many elements on the right of index i are smaller than prices[i].
-Final Check: After computing leftCount[] and rightCount[], we iterate over the array and check for each i if both leftCount[i] >= k and rightCount[i] >= k. If true, we increment the kSpikeCount.
 
 Time Complexity:
-The solution runs in O(n log n) because each insertion and query in the TreeSet takes logarithmic time. We perform this operation n times for both left-side and right-side counts.
+* The solution runs in O(n log n) because each insertion and query in the TreeSet takes logarithmic time. 
+* We perform this operation n times for both left-side and right-side counts.
+
 Space Complexity:
-The space complexity is O(n) due to the TreeSet used for counting and the arrays leftCount[] and rightCount[].
+* The space complexity is O(n) due to the TreeSet used for counting and the arrays leftCount[] and rightCount[].
 
 ```
 import java.util.TreeSet;
