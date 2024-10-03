@@ -9,6 +9,8 @@
 ## PrefixSum
 * [Subarray sum equals k](https://github.com/rFronteddu/general_wiki/wiki/Example:-Subarray-Sum-Equals-K)
 * [Range sum query](https://github.com/rFronteddu/general_wiki/wiki/Example:-Range-Sum-Query)
+* [Maximum Size Subarray Sum](https://github.com/rFronteddu/general_wiki/wiki/Maximum-Size-Subarray-Sum)
+
 ## Arrays
 * [2SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-2SUM)
 * [Buy-Sell-Stock](https://github.com/rFronteddu/general_wiki/wiki/Example:-Best-Time-to-Buy-and-Sell-Stock)
@@ -21,6 +23,7 @@
 * [3SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-3-SUM)
 * [Water Container](https://github.com/rFronteddu/general_wiki/wiki/Example:-Container-With-Most-Water)
 * [Scholarship Rank](https://github.com/rFronteddu/general_wiki/wiki/example:-scholarship-rank)
+
 ## Bitwise
 * [Sum without using + or -](https://github.com/rFronteddu/general_wiki/wiki/Example:-Find-the-sum-of-two-numbers-without-using---or-%E2%80%90)
 * [Number of 1 bits](https://github.com/rFronteddu/general_wiki/wiki/Example:-Number-of-1-Bits)
