@@ -24,6 +24,7 @@
 * [3SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-3-SUM)
 * [Water Container](https://github.com/rFronteddu/general_wiki/wiki/Example:-Container-With-Most-Water)
 * [Scholarship Rank](https://github.com/rFronteddu/general_wiki/wiki/example:-scholarship-rank)
+* [K Spike](https://github.com/rFronteddu/general_wiki/wiki/K-Spike)
 
 ## Bitwise
 * [Sum without using + or -](https://github.com/rFronteddu/general_wiki/wiki/Example:-Find-the-sum-of-two-numbers-without-using---or-%E2%80%90)
