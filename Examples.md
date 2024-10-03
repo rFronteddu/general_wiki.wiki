@@ -10,6 +10,7 @@
 * [Subarray sum equals k](https://github.com/rFronteddu/general_wiki/wiki/Example:-Subarray-Sum-Equals-K)
 * [Range sum query](https://github.com/rFronteddu/general_wiki/wiki/Example:-Range-Sum-Query)
 * [Maximum Size Subarray Sum](https://github.com/rFronteddu/general_wiki/wiki/Maximum-Size-Subarray-Sum)
+* [Contiguous Array](https://github.com/rFronteddu/general_wiki/wiki/Example:-Contiguous-Array)
 
 ## Arrays
 * [2SUM](https://github.com/rFronteddu/general_wiki/wiki/Example:-2SUM)
