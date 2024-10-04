@@ -15,6 +15,8 @@ Returns
 2. For each substring, check if it contains any prohibited word.
 3. Keep track of the longest substring that doesn't contain any prohibited word.
 
+
+## Brute force
 ```
 import java.util.List;
 
@@ -52,20 +54,11 @@ public class Solution {
     private boolean containsProhibitedWord(String subStr, List<String> prohibitedWords) {
         for (String word : prohibitedWords) {
             if (subStr.contains(word)) {
-                return true; // Contains a prohibited word
+                return true; 
             }
         }
-        return false; // Does not contain any prohibited word
-    }
-
-    public static void main(String[] args) {
-        Solution solution = new Solution();
-        
-        // Example test case
-        String review = "GoodProductButScrapAfterWash";
-        List<String> prohibitedWords = List.of("crap", "odpro");
-        int result = solution.findReviewScore(review, prohibitedWords);
-        System.out.println(result);  // Output: 15
+        // Does not contain any prohibited word
+        return false; 
     }
 }
 ```
