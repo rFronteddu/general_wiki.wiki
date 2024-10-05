@@ -37,6 +37,7 @@
 
 ## Binary Search
 * [Median Of Two Sorted Arrays](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Median-Of-Two-Sorted-Arrays)
+* [Get Operations](https://github.com/rFronteddu/general_wiki/wiki/Example:-Get-Operations)
 
 ## DP
 * [Matrix Mul](https://github.com/rFronteddu/general_wiki/wiki/Example:-Matrix-Mul)
