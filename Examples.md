@@ -26,6 +26,7 @@
 * [Scholarship Rank](https://github.com/rFronteddu/general_wiki/wiki/example:-scholarship-rank)
 * [K Spike](https://github.com/rFronteddu/general_wiki/wiki/K-Spike)
 * [Average Standing](https://github.com/rFronteddu/general_wiki/wiki/Get-Average-Standing)
+* [Minimum Total Distance](https://github.com/rFronteddu/general_wiki/wiki/Example:-Minimum-Total-Distance)
 
 ## Bitwise
 * [Sum without using + or -](https://github.com/rFronteddu/general_wiki/wiki/Example:-Find-the-sum-of-two-numbers-without-using---or-%E2%80%90)
