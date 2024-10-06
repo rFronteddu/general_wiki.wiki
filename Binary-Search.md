@@ -1,6 +1,6 @@
 ## Note
 In the while loop
-* we use $\less$ when the search space reduces without including the middle element after each iteration.
+* we use $\le$ when the search space reduces without including the middle element after each iteration.
   * left can never equal right within the loop.
   * Once left equals right, the loop stops, and we have narrowed it down to a single element.
   * We typically use right = mid (instead of mid - 1) because mid could still be part of the search space.
