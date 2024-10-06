@@ -2,13 +2,7 @@
 * The budget for hiring a pair of new members into our team is between min_cost and max_cost, both inclusive. 
 * Given the array cost and two integers min_cost and max_cost , find the number of pairs of people whose total expense is between min_cost and max_cost, both inclusive.
 
-
 ```
-There are n candidates with the expense to hire them listed in an array. The expense to hire the i'th candidate is cost[i].
-The budget for hiring a pair of new members into our team is between min_cost and max_cost, both inclusive. 
- Given the array cost and two integers min_cost and max_cost , find the number of pairs of people whose total expense is between min_cost and max_cost, both inclusive.
- 
-
 import java.util.Arrays;
 
 public class Solution {
