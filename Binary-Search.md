@@ -1,3 +1,17 @@
+## Note
+In the while loop
+* we use $\less$ when the search space reduces without including the middle element after each iteration.
+  * left can never equal right within the loop.
+  * Once left equals right, the loop stops, and we have narrowed it down to a single element.
+  * We typically use right = mid (instead of mid - 1) because mid could still be part of the search space.
+* We use $\leq$ when you want to include both left and right as valid indices in the search space. This means the search continues until left goes strictly beyond right.
+  * left can equal right within the loop.
+  * The loop will stop when left surpasses right (left > right).
+  * Here, right = mid - 1 because mid has been ruled out as the target when arr[mid] > target.
+  * When the entire range from left to right needs to be processed.
+  * This variant is often used when searching for an exact match (i.e., you're looking for a specific target value, and you want to include all possible indices).
+
+## Intro
 Because Binary Search operates by applying a condition to the value in the middle of our search space and thus cutting the search space in half, in the worse case, we will have to make O(log n) comparisons, where n is the number of elements in our collection.
 
 Why log n?
