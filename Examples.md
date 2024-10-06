@@ -162,6 +162,7 @@
 * [Remove el from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
 * [Best Palindrome Parittion](https://github.com/rFronteddu/general_wiki/wiki/Example:-Palindrome-Partition-Dynamic-Programming)
 * [Min boxes](https://github.com/rFronteddu/general_wiki/wiki/example:-Minimum-boxes)
+* [Candidates](https://github.com/rFronteddu/general_wiki/wiki/Example:-Candidates)
 
 
 ## Queue
