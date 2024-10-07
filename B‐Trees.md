@@ -43,4 +43,21 @@ B+ work better for DB because:
 2. All of the values can be stored at the same level, and traversed in-order via the bottom-level linked list.
 
 ## Primary key choices
+If we create a secondary index like this:
+```
+CREATE TABLE user (
+  user_id BIGINT UNSIGNED AUTO_INCREMENT NOT NULL,
+  username VARCHAR(256) NOT NULL,
+  email VARCHAR(256) NOT NULL,
+  PRIMARY KEY (user_id)
+);
+CREATE INDEX email_index ON user(email);
+```
+
+And execute a query like:
+```SELECT username FROM user WHERE email = 'x@planetscale.com';```
+
+This will first perform a lookup for x@planetscale.com on the email_index B+tree. After it has found the associated user_id value it will use that to perform another lookup into the primary key B+tree, and fetch the username from there.
+
+Overall, we'd like to always minimize the number of blocks / nodes that need to be visited to fulfill a query. The fewer nodes we have to visit, the faster our query can go. The primary key you choose for a table is pivotal in minimizing the number of nodes we need to visit.
 ### Insertion
