@@ -8,3 +8,4 @@
 * [Heaps](https://github.com/rFronteddu/ds_wiki/wiki/Heaps)
 * [Priority Queue](https://github.com/rFronteddu/ds_wiki/wiki/Priority-Queues)
 * [Trie](https://github.com/rFronteddu/ds_wiki/wiki/Trie)
+* [B-Tree](https://github.com/rFronteddu/general_wiki/wiki/B%E2%80%90Trees)
