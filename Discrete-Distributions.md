@@ -4,7 +4,7 @@ Discrete distributions can:
 Examples of distributions are:
 1. [Uniform Distribution](https://github.com/rFronteddu/general_wiki/wiki/Uniform-Distribution)
 2. [Bernoulli](https://github.com/rFronteddu/general_wiki/wiki/Bernoulli-Distribution): Only two outcomes, 1 iteration.
-3. **Binomial**: 2 outcomes per iteration, many iterations.
+3. [Binomial](https://github.com/rFronteddu/general_wiki/wiki/Binomial-Distribution): 2 outcomes per iteration, many iterations.
 4. **Poisson**: Used to test how unusual an event frequency is for a given interval.
 
 Characteristics:
