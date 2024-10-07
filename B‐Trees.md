@@ -41,3 +41,6 @@ In MySQL
 B+ work better for DB because:
 1. Since inner nodes do not have to store values, we can fit more keys per inner node. This can help keep the tree shallower.
 2. All of the values can be stored at the same level, and traversed in-order via the bottom-level linked list.
+
+## Primary key choices
+### Insertion
