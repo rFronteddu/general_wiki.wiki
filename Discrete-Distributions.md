@@ -8,3 +8,5 @@ Examples of distributions are:
 
 Characteristics:
 * **Finite many distinct outcomes**: To determine the probability of an interval we can add the probability of each outcome in the interval. P(Y <- y) = P(Y < (y + 1)).
+
+* [Uniform Distribution](https://github.com/rFronteddu/general_wiki/wiki/Uniform-Distribution)
