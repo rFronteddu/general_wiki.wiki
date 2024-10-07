@@ -11,6 +11,5 @@ The likelihood of getting an outcome a specific number of times where each trial
 
 Example: Combination in which 4 out of 6 can be successful == pick 4 elements out of a sample space of 6.
 
-$\[
-\binom{6}{4} = \frac{6!}{4!(6-4)!} = \frac{6!}{4!2!}
-\] $
+* Since Y is a Bern event, the expected number of repetitions of the favored outcome will be the probability of the favored outcome multiplied by the number of trials, E(X) = p * n
+* $σ^2 = E({(Y-μ)}^2=E(Y^2) - μ^2 = n * p ( 1 - p)$
