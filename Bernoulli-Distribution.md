@@ -5,4 +5,4 @@
 * When we use Bern, p is known or we have past data indicating some experimental probability.
 * Conventionally, p is the highest probability, and 1 - p is the other. Moreover, we assign values 1 to p and 0 to 1 - p. That way E(X) expresses the likelihood of the favored event.
   * E(X) = 1 * p + 0 * (1 - p) = p
-* $σ^2$
+* $σ^2={(x_0 - μ)}^2 * P(x_0) + {x_1 - μ}^2 * P(x_1) = p(1 - p)$
