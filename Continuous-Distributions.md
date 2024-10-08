@@ -1,6 +1,6 @@
 These distributions deal with continuous values, this results in approaches that deal with curves instead of disconnected points.
 
-1. Normal Distribution: often observed in nature
+1. [Normal Distribution](https://github.com/rFronteddu/general_wiki/wiki/Normal-Distribution): often observed in nature
 2. Studen's T: Approximate Normal distribution with limited data. It accommodates extreme values better by having fatter tails.
 3. Chi-Squared: Asymmetric, non-neg, used in hypothesis testing to determine goodness of fit.
 4. Exponential: Describes events that rapidly change early on.
