@@ -1,3 +1,5 @@
+[Standard Normal Distribution](https://github.com/rFronteddu/general_wiki/wiki/Standard-Normal-Distribution)
+
 ![normaldistrib](https://github.com/user-attachments/assets/a858a1be-3efd-4e4d-86ec-bf923f183fbe)
 
 X ~ N(μ, $σ^2$): "Variable X follows a normal distribution with mean mu and variance sigma squared."
