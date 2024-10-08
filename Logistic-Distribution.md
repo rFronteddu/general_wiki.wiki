@@ -9,4 +9,4 @@ X~Logistic(μ, S): "X follows a Logistic distribution with mean mu and scale S."
 * Once we reach near the mean, probability drastically goes up.
 * The smaller the scale, the later the graph picks up. 
 * E(Y) = μ
-* Var(X) = $\frac{{πσ}^2}{}3$
+* Var(X) = $\frac{{πσ}^2}{3}$
