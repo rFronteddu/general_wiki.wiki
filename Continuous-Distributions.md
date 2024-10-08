@@ -2,7 +2,7 @@ These distributions deal with continuous values, this results in approaches that
 
 1. [Normal Distribution](https://github.com/rFronteddu/general_wiki/wiki/Normal-Distribution): often observed in nature
 2. [Student's T](https://github.com/rFronteddu/general_wiki/wiki/Student's-T-Distribution): Approximate Normal distribution with limited data. It accommodates extreme values better by having fatter tails.
-3. Chi-Squared: Asymmetric, non-neg, used in hypothesis testing to determine goodness of fit.
+3. [Chi-Squared](https://github.com/rFronteddu/general_wiki/wiki/Chi%E2%80%90Squared): Asymmetric, non-neg, used in hypothesis testing to determine goodness of fit.
 4. Exponential: Describes events that rapidly change early on.
 5. Logistic: Used in forecasting analysis to determine a cut-off point for a successful outcome.
 
