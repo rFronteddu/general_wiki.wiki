@@ -4,4 +4,4 @@
 * [Bayesian Inference](https://github.com/rFronteddu/general_wiki/wiki/Baesyan-Inference)
 * [Fundamentals Of Probability Distribution](https://github.com/rFronteddu/general_wiki/wiki/Fundamentals-Of-Probability-Distribution)
 * [Discrete Distributions](https://github.com/rFronteddu/general_wiki/wiki/Discrete-Distributions)
-* Continuous Distributions
+* [Continuous Distributions](https://github.com/rFronteddu/general_wiki/wiki/Continuous-Distributions)
