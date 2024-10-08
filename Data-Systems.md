@@ -9,3 +9,4 @@ Summary and Observations from Designing Data Intensive Applications
 9. [Replication](https://github.com/rFronteddu/general_wiki/wiki/Replication)
 10. [Partitioning](https://github.com/rFronteddu/general_wiki/wiki/Partitioning)
 12. [Stream Processing Summary](https://github.com/rFronteddu/general_wiki/wiki/Stream-Processing-Summary)
+13. [CAP](https://github.com/rFronteddu/general_wiki/wiki/CAP)
