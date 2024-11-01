@@ -11,7 +11,8 @@ class Solution {
 
         HashMap<Integer, Integer> prefixSumCount = new HashMap<>();
         // Start by considering a prefix sum of 0 with frequency 1
-        // The idea is that the prefix sum up to the start of the array is considered 0. So, if at any point the running prefix sum becomes exactly k, the difference between the current prefix sum and 0 is k, 
+        // The idea is that the prefix sum up to the start of the array is considered 0. 
+        // So, if at any point the running prefix sum becomes exactly k, the difference between the current prefix sum and 0 is k, 
         // which indicates that the subarray from the start of the array has a sum equal to 𝑘/
         prefixSumCount.put(0, 1);
         int count = 0;
