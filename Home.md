@@ -15,3 +15,4 @@ Content:
 * [Books](https://github.com/rFronteddu/general_wiki/wiki/Books)
 * [Challenges](https://github.com/rFronteddu/general_wiki/wiki/Challenges)
 * [Networking](https://github.com/rFronteddu/general_wiki/wiki/Networking)
+* [RUST](https://github.com/rFronteddu/general_wiki/wiki/RUST)
