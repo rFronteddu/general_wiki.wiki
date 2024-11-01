@@ -6,7 +6,8 @@ A subarray is a contiguous non-empty sequence of elements within an array.
 class Solution {
     public int subarraySum(int[] nums, int k) {
         // 1. Traverse the array once and compute the running sum (prefix sum).
-        // 2. For each element, check if there is a previous prefix sum that, when subtracted from the current sum, equals k.
+        // 2. For each element, check if there is a previous prefix sum that, 
+        //    when subtracted from the current sum, equals k.
         // 3. Use a HashMap to store the prefix sums and their frequencies.
 
         HashMap<Integer, Integer> prefixSumCount = new HashMap<>();
