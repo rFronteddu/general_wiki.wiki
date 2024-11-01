@@ -9,7 +9,7 @@ A Minimum Spanning Tree (MST) is a subset of the edges of a connected, undirecte
 ## Algorithms
 Two primary algorithms are commonly used for solving the MST problem:
 1. [Kruskal](https://github.com/rFronteddu/general_wiki/wiki/Kruskal): Builds the MST by adding edges in increasing order of weight, avoiding cycles.
-2. **Prim's Algorithm**: Grows the MST one vertex at a time, always adding the lightest edge that connects a vertex in the tree to one outside it.
+2. [Prim's Algorithm](https://github.com/rFronteddu/general_wiki/wiki/Minimum-Spanning-Tree#prims-algorithm): Grows the MST one vertex at a time, always adding the lightest edge that connects a vertex in the tree to one outside it.
 
 ## Growing a MST
 A generic greedy approach can be used to grow an MST:
