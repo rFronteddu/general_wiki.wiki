@@ -16,7 +16,7 @@ class Edge implements Comparable<Edge> {
     }
 }
 
-public class Prims 
+public class Prim 
 {
     // g is the adjacency matrix
     public primMST(int[][] g) {
