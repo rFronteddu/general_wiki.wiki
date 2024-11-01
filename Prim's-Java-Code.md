@@ -19,7 +19,7 @@ class Edge implements Comparable<Edge> {
 public class Prim 
 {
     // g is the adjacency matrix
-    public primMST(int[][] g) {
+    public void primMST(int[][] g) {
         int n = g.length;
 
         // inMST[v] true if v is in MST
@@ -62,13 +62,13 @@ public class Prim
                 }
             }
         }
-        printMST (parent, g));
+        printMST (parent, g);
     }
 
     public void printMST(int[] parent, int[][] g) {
         System.out.println("Edge \tweight");
         for (int i = 1; i < g.length; i++) {
-            System.out.println (parent[i] + " - " + i + "\t" + g[i][parent[i]);
+            System.out.println (parent[i] + " - " + i + "\t" + g[i][parent[i]]);
         }
     }
 }
