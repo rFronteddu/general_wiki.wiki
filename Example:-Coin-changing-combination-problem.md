@@ -1,5 +1,28 @@
 You are given coins of different dominations and you have to find the number of possible combinations to get to total.
 
+## Simpler approach
+```
+    public int change(int total, int[] coins) {
+        // Sort the coins array to enable early break
+        Arrays.sort(coins);
+        
+        // Initialize dp array with zeros, and dp[0] as 1 (base case)
+        int[] dp = new int[total + 1];
+        dp[0] = 1; // There is one way to make 0 amount (using no coins)
+        
+        // Loop through each coin
+        for (int coin : coins) {
+            // Update dp array for each value from coin to total
+            for (int i = coin; i <= total; i++) {
+                dp[i] += dp[i - coin];
+            }
+        }
+    }
+```
+
+
+## Old 2D approach
+
 * X = 1,2,3
 * tot = 5
 
