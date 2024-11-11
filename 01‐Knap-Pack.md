@@ -23,7 +23,7 @@ knapSack01(V, W, wt) {
         for j = 1 to wt
             if W[i-1] <= j
                 // item's w is smaller than space, v is value of current item + what's left
-                d[i,j] = Max(V[i-1] + d[i-1, j-W[i]], d[i-1, j]
+                d[i,j] = Max(V[i-1] + d[i-1, j-W[i-1]], d[i-1, j]
             else d[i,j] = d[i-1, j]
     return d
 }
