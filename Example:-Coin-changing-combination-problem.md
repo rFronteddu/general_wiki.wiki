@@ -13,10 +13,7 @@ Key Points
 
 ## Recommended solution
 ```
-public int change(int total, int[] coins) {
-    // Sort the coins array to enable early break
-    Arrays.sort(coins);
-        
+public int change(int total, int[] coins) {    
     // Initialize dp array with zeros, and dp[0] as 1 (base case)
     int[] dp = new int[total + 1];
     dp[0] = 1; // There is one way to make 0 amount (using no coins)
