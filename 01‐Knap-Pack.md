@@ -8,8 +8,6 @@ Whenever a new items comes up, we must decide whether to pick it or not.
 * If we pick the item, the max value will be the item value + whatever item we can fit by subtracting the new item weight from the total capacity or the best without including this item.
 
 ```
-// V[1..n]
-// W[1..n]
 // wt int
 
 //          j
@@ -23,9 +21,9 @@ knapSack01(V, W, wt) {
     d[0..n, 1..wt]
     for i = 1 to V.len
         for j = 1 to wt
-            if W[i] <= j
+            if W[i-1] <= j
                 // item's w is smaller than space, v is value of current item + what's left
-                d[i,j] = Max(V[i] + d[i-1, j-W[i]], d[i-1, j]
+                d[i,j] = Max(V[i-1] + d[i-1, j-W[i]], d[i-1, j]
             else d[i,j] = d[i-1, j]
     return d
 }
