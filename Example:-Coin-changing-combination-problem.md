@@ -1,23 +1,35 @@
-You are given coins of different dominations and you have to find the number of possible combinations to get to total.
+This problem is known as the Coin Change II problem. The goal is to find the number of possible ways to make up a given total amount using an unlimited supply of coins of different denominations.
 
-## Simpler approach
+Problem Description
+You are given:
+* An array coins of distinct integers representing different denominations.
+* An integer total representing the target amount.
+
+You need to find the number of unique combinations of coins that sum up to total.
+
+Key Points
+* Each coin can be used an unlimited number of times.
+* The order of coins in combinations does not matter (i.e., 1, 2, 1, 2 is the same as 2, 1, 1, 2).
+
+## Recommended solution
 ```
-    public int change(int total, int[] coins) {
-        // Sort the coins array to enable early break
-        Arrays.sort(coins);
+public int change(int total, int[] coins) {
+    // Sort the coins array to enable early break
+    Arrays.sort(coins);
         
-        // Initialize dp array with zeros, and dp[0] as 1 (base case)
-        int[] dp = new int[total + 1];
-        dp[0] = 1; // There is one way to make 0 amount (using no coins)
+    // Initialize dp array with zeros, and dp[0] as 1 (base case)
+    int[] dp = new int[total + 1];
+    dp[0] = 1; // There is one way to make 0 amount (using no coins)
         
-        // Loop through each coin
-        for (int coin : coins) {
-            // Update dp array for each value from coin to total
-            for (int i = coin; i <= total; i++) {
-                dp[i] += dp[i - coin];
-            }
+    // Loop through each coin
+    for (int coin : coins) {
+        // Update dp array for each value from coin to total
+        for (int i = coin; i <= total; i++) {
+            dp[i] += dp[i - coin];
         }
     }
+    return dp[total];
+}
 ```
 
 
