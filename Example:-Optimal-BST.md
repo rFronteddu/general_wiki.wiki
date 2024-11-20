@@ -40,20 +40,20 @@ $$w(i,j)=\sum_{l=i}^{j} p_l + \sum_{l=i-1}^{j} q_l = w(i, r-1) + p_r + q_r + w(r
 // p[1..n]
 // q[0..n]
 OptimalBST(p, q, n)
-    let e[1..n, 0..n], root[1..n,1..n], and w[1..n+1, 0..n] be tables
-    for i=1 to n+1
-        w[i,i-1]=q[i-1]
-        e[i,i-1]=q[i-1]
+    let e[1..n, 0..n], root[1..n, 1..n], and w[1..n + 1, 0..n] be tables
+    for i = 1 to n + 1
+        w[i,i-1] = q[i-1]
+        e[i,i-1] = q[i-1]
     for l=1 to n
-        for i = 1 to n-l+1
-            j=i+l-1
-            w[i,j]=w[i, j-1] + q[j] + p[j]
-            e[i,j]=max
+        for i = 1 to n - l + 1
+            j = i + l - 1
+            w[i,j] = w[i,j-1] + q[j] + p[j]
+            e[i,j] = max
             for k = i to j
-                t = e[i, k-1] + w[i,j] + e[k+1, j]
-                if t < e[i, j]
+                t = e[i,k-1] + w[i, j] + e[k+1,j]
+                if t < e[i,j]
                     e[i,j] = t
-                    root[i,j]=k
+                    root[i,j] = k
 return e, root
 ```
 
