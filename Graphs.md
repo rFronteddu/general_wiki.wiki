@@ -10,3 +10,4 @@ Searching a graph means systematically following the edges of the graph so as to
 * [MST](https://github.com/rFronteddu/general_wiki/wiki/Minimum-Spanning-Tree)
 * [SSSP](https://github.com/rFronteddu/general_wiki/wiki/Single%E2%80%90Source-Shortest-Path)
 * [All-Pair Shortest Path](https://github.com/rFronteddu/general_wiki/wiki/All%E2%80%90Pair-Shortest-Path)
+* [Distributed Spanning Tree](https://github.com/rFronteddu/general_wiki/wiki/Distributed-Spanning-Tree)
