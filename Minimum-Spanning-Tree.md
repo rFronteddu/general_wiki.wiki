@@ -23,7 +23,7 @@ An edge is "safe" if it is the lightest edge crossing a cut (a partition of vert
 ## Kruskal's Algorithm
 * Start with a forest (disconnected trees), where each vertex is its own tree.
 * Add the lightest edge that connects two different trees.
-* Use the Union-Find data structure to efficiently manage tree merging and cycle detection
+* Use the [Union-Find](https://github.com/rFronteddu/general_wiki/wiki/Union-Find-Impl)  data structure to efficiently manage tree merging and cycle detection
 * Time complexity O(E log V)
 
 ```
