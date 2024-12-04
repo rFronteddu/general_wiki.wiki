@@ -21,7 +21,7 @@ class Solution {
         }
         
         // first reaches the end when its next is null
-        while (first.next != null) {
+        while (first!= null) {
             first = first.next;
             second = second.next;
         }
