@@ -1,4 +1,5 @@
 1. [Distance Vector](https://github.com/rFronteddu/general_wiki/wiki/Distance%E2%80%90Vector-(RIP))
+2. [OSPF](https://github.com/rFronteddu/general_wiki/wiki/OSPF)
 3. PAXOS
 4. RAFT
 5. CHANDY-LAMPORT
