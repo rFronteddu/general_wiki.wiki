@@ -29,7 +29,7 @@ A road map between cities like Phoenix and Indianapolis can be modeled as a grap
 Shortest path algorithms rely on the **optimal substructure** property, meaning that any sub-path of a shortest path is also a shortest path. This property is crucial for greedy algorithms like **Dijkstra's** and dynamic programming algorithms like **Bellman-Ford**.
 
 ## Negative-Weight Edges and Cycles:
-* **Negative Weights: As long as there are no negative-weight cycles, the shortest path is well defined, even if some edge weights are negative.
+* **Negative Weights**: As long as there are no negative-weight cycles, the shortest path is well defined, even if some edge weights are negative.
 * **Cycles**: Shortest paths can be assumed to be simple (i.e., no cycles), and can contain at most |V| - 1 edges.
 
 ## Representation of Shortest Paths:
