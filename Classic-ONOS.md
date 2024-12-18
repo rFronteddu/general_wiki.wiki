@@ -17,14 +17,21 @@ https://github.com/opennetworkinglab/onos
 sudo docker pull atomix/atomix:3.1.5
 ```
 
-### create 3 containers, they should crash at startup because they are missing configuration files
+### create 3 containers
+These containers will crash at startup because they miss a configuration file. 
 ```
 sudo docker run -t -d --name atomix-1 atomix/atomix:3.1.5
 sudo docker run -t -d --name atomix-2 atomix/atomix:3.1.5
 sudo docker run -t -d --name atomix-3 atomix/atomix:3.1.5
 ```
 
-### create three configuration files, 172.17.0.2 is the address of atomix-1, .3 of A-2, and .4 of A-3.
+### create three configuration files
+* 172.17.0.2 is the address of atomix-1, 
+* 172.17.0.2.3 of atomix-2, 
+* 172.17.0.2.4 of atomix-3.
+
+If you generate other containers before these the addresses may be different.
+
 ```
 ./tools/test/bin/atomix-gen-config 172.17.0.2 ./atomix-1.conf 172.17.0.2 172.17.0.3 172.17.0.4
 ./tools/test/bin/atomix-gen-config 172.17.0.3 ./atomix-2.conf 172.17.0.2 172.17.0.3 172.17.0.4
