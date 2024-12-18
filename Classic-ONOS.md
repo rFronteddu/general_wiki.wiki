@@ -36,7 +36,7 @@ sudo docker restart atomix-2
 sudo docker restart atomix-3
 ```
 
-# inspect the containers to verify that the addresses match
+### inspect the containers to verify that the addresses match
 ```
 docker inspect atomix-1 | grep -i ipaddress
 docker inspect atomix-2 | grep -i ipaddress
