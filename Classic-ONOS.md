@@ -249,10 +249,69 @@ sudo docker logs atomix-3
 15:52:05.812 [raft-server-raft-partition-3] INFO  i.a.protocols.raft.impl.RaftContext - RaftServer{raft-partition-3} - Found leader atomix-2
 ```
 
-## ONOS SETUP
 ### Export ATOMIX Clusters Addresses
 ```
 export OC1=172.17.0.2
 export OC2=172.17.0.3
 export OC3=172.17.0.4
 ```
+
+## ONOS SETUP
+### Start 3 ONOS Instances
+Note that we re-mapped port 8181 so that the webgui is reachable from outside the container network.
+```
+ docker run -t -d --name onos1 -p 8181:8181 onosproject/onos:2.2.2
+ docker run -t -d --name onos2 -p 8182:8181 onosproject/onos:2.2.2
+ docker run -t -d --name onos3 -p 8183:8181 onosproject/onos:2.2.2
+```
+
+### Get their IP addresses
+```
+docker inspect onos1 | grep -i ipaddress
+docker inspect onos2 | grep -i ipaddress
+docker inspect onos3 | grep -i ipaddress
+```
+
+```
+nomads@nomads:~/onos$ sudo docker inspect onos1 | grep -i ipaddress
+            "SecondaryIPAddresses": null,
+            "IPAddress": "172.17.0.5",
+                    "IPAddress": "172.17.0.5",
+nomads@nomads:~/onos$ sudo docker inspect onos2 | grep -i ipaddress
+            "SecondaryIPAddresses": null,
+            "IPAddress": "172.17.0.6",
+                    "IPAddress": "172.17.0.6",
+nomads@nomads:~/onos$ sudo docker inspect onos3 | grep -i ipaddress
+            "SecondaryIPAddresses": null,
+            "IPAddress": "172.17.0.7",
+                    "IPAddress": "172.17.0.7",
+```
+
+### Generate configuration files
+5, 6, and 7 are the IP obtained from inspecting the containers, the 2, 3, 4 are the ATOMIX addresses.
+```
+./tools/test/bin/onos-gen-config 172.17.0.5 ./cluster-1.json -n 172.17.0.2 172.17.0.3 172.17.0.4
+./tools/test/bin/onos-gen-config 172.17.0.6 ./cluster-2.json -n 172.17.0.2 172.17.0.3 172.17.0.4
+./tools/test/bin/onos-gen-config 172.17.0.7 ./cluster-3.json -n 172.17.0.2 172.17.0.3 172.17.0.4
+```
+
+### Copy configurations in ONOS containers
+```
+# make directories that are not create by default
+sudo docker exec onos1 mkdir /root/onos/config
+sudo docker exec onos2 mkdir /root/onos/config
+sudo docker exec onos3 mkdir /root/onos/config
+
+# copy the files
+sudo docker cp cluster-1.json onos1:/root/onos/config/cluster.json
+sudo docker cp cluster-2.json onos2:/root/onos/config/cluster.json
+sudo docker cp cluster-3.json onos3:/root/onos/config/cluster.json
+```
+
+### Restart containers
+```
+sudo docker restart onos1
+sudo docker restart onos2
+sudo docker restart onos3
+```
+
