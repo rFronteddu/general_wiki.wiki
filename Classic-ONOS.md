@@ -1,7 +1,16 @@
 # Classic ONOS
-## OBTAINING ONOS
+ONOS clients connect to Atomix servers so first we must start and configure Atomix. To autogenerate configuration files we will need tools located in the ONOS repository.
+
+Content:
+* Clone Onos
+* Atomix Setup
+* 
+
+
+## Clone ONOS
 Clone repository
 https://github.com/opennetworkinglab/onos
+
 ## ATOMIX
 ### pull atomix 3.1.5
 ```
