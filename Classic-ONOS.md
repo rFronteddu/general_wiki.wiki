@@ -3,7 +3,7 @@ ONOS clients connect to Atomix servers so first we must start and configure Atom
 
 Content:
 * [Clone ONOS](https://github.com/rFronteddu/general_wiki/wiki/Classic-ONOS#clone-onos)
-* [Atomix Setup])https://github.com/rFronteddu/general_wiki/wiki/Classic-ONOS#atomix-setup
+* [Atomix Setup](https://github.com/rFronteddu/general_wiki/wiki/Classic-ONOS#atomix-setup)
 
 
 ## Clone ONOS
