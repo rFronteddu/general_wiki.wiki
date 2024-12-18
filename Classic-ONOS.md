@@ -4,6 +4,7 @@ ONOS clients connect to Atomix servers so first we must start and configure Atom
 Content:
 * [Clone ONOS](https://github.com/rFronteddu/general_wiki/wiki/Classic-ONOS#clone-onos)
 * [Atomix Setup](https://github.com/rFronteddu/general_wiki/wiki/Classic-ONOS#atomix)
+* [ONOS SETUP](https://github.com/rFronteddu/general_wiki/wiki/Classic-ONOS#onos-setup)
 
 
 ## Clone ONOS
@@ -246,4 +247,12 @@ sudo docker logs atomix-3
 15:52:04.528 [raft-server-raft-partition-1] INFO  i.a.protocols.raft.impl.RaftContext - RaftServer{raft-partition-1} - Found leader atomix-2
 15:52:05.386 [raft-server-raft-partition-2] INFO  i.a.protocols.raft.impl.RaftContext - RaftServer{raft-partition-2} - Found leader atomix-2
 15:52:05.812 [raft-server-raft-partition-3] INFO  i.a.protocols.raft.impl.RaftContext - RaftServer{raft-partition-3} - Found leader atomix-2
+```
+
+## ONOS SETUP
+### Export ATOMIX Clusters Addresses
+```
+export OC1=172.17.0.2
+export OC2=172.17.0.3
+export OC3=172.17.0.4
 ```
