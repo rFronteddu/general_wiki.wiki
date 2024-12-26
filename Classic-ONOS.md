@@ -322,3 +322,11 @@ sudo docker restart onos2
 sudo docker restart onos3
 ```
 
+## Simple deployment 1
+* Create mininet topology:
+```
+sudo mn --topo single,3 \
+    --controller remote,ip=127.0.0.1,port=6653 \
+    --controller remote,ip=127.0.0.1,port=6654 \
+    --controller remote,ip=127.0.0.1,port=6655
+```
