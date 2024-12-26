@@ -265,11 +265,11 @@ export OC3=172.17.0.4
 
 ## ONOS SETUP
 ### Start 3 ONOS Instances
-Note that we re-mapped port 8181 so that the webgui is reachable from outside the container network.
+Note that we re-mapped port 8181 so that the webgui is reachable from outside the container network and 6653 so that the controller can reach the switches.
 ```
- docker run -t -d --name onos1 -p 8181:8181 onosproject/onos:2.2.2
- docker run -t -d --name onos2 -p 8182:8181 onosproject/onos:2.2.2
- docker run -t -d --name onos3 -p 8183:8181 onosproject/onos:2.2.2
+ docker run -t -d --name onos1 -p 8181:8181 -p 6653:6653 onosproject/onos:2.2.2
+ docker run -t -d --name onos2 -p 8182:8181 -p 6654:6653 onosproject/onos:2.2.2
+ docker run -t -d --name onos3 -p 8183:8181 -p 6655:6653 onosproject/onos:2.2.2
 ```
 
 ### Get their IP addresses
