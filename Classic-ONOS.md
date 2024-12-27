@@ -330,3 +330,27 @@ sudo mn --topo single,3 \
     --controller remote,ip=127.0.0.1,port=6654 \
     --controller remote,ip=127.0.0.1,port=6655
 ```
+* Verify configuration:
+
+sh ovs-vsctl show
+
+```
+mininet> sh ovs-vsctl show
+3629ea7f-db07-4e24-a548-4a5f664b759f
+    Bridge s1
+        Controller "tcp:127.0.0.1:6654"
+        Controller "tcp:127.0.0.1:6655"
+        Controller "tcp:127.0.0.1:6653"
+        Controller "ptcp:6654"
+        fail_mode: secure
+        Port s1-eth2
+            Interface s1-eth2
+        Port s1
+            Interface s1
+                type: internal
+        Port s1-eth3
+            Interface s1-eth3
+        Port s1-eth1
+            Interface s1-eth1
+    ovs_version: "3.3.0"
+```
