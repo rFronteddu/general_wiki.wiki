@@ -324,11 +324,13 @@ sudo docker restart onos3
 
 ## Simple deployment 1
 * Create mininet topology:
+Note how we need to specify the OpenFlow version otherwise ONOS will throw an error.
 ```
 sudo mn --topo single,3 \
     --controller remote,ip=127.0.0.1,port=6653 \
     --controller remote,ip=127.0.0.1,port=6654 \
-    --controller remote,ip=127.0.0.1,port=6655
+    --controller remote,ip=127.0.0.1,port=6655 \
+    --switch=ovsk,protocols=OpenFlow13
 ```
 * Verify configuration:
 
@@ -354,3 +356,14 @@ mininet> sh ovs-vsctl show
             Interface s1-eth1
     ovs_version: "3.3.0"
 ```
+Enable OpenFlow in each ONOS:
+```
+# force unsecure rsa just for the onos connection
+ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedKeyTypes=+ssh-rsa -p 8101 onos@172.17.0.5
+# from the ONOS-cli:
+app activate org.onosproject.openflow
+```
+
+Repeat for the 2 other hosts.
+
+Verify configuration by opening the guy, entering the topology screen and pressing the h button. You should see a switch surrounded by three hosts.
