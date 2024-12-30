@@ -10,6 +10,17 @@ Complete the function getAverageStanding which has the following parameters:
 * int d: the number of players
 * int records[n][3]: each record[i] contains [race id, player id, player time]
 
+## Strategy
+1. Group records by race id in a map **races**, where the key is the raceID and the value is a list of [playerID, result]
+2. Process **races** to determine player ranks storing ranking in a map **playersRanks**
+  * sort participant list in order of time and id (tie-breaker
+  * assign rank based on order, add this rank to list of player ranks in **playersRanks**
+3. Calculate resultsint[d][2], each row is a player, for each, check if there is a result, 
+  * if there is sum all ranks, do gcd (rankSum, racesCount), p = rankSum / gcd, q = racesCount / mcd
+  * else p = -1, q = -1
+
+To get the gcd, if b == return a, otherwise return gcd(b, a%b)
+
 ```
 import java.util.*;
 
@@ -23,19 +34,15 @@ public class RaceAnalysis {
     }
 
     public static int[][] getAverageStanding(int d, int[][] records) {
-        // Step 1: Group records by race id
+        // Step 1: Organize records by race id
         Map<Integer, List<int[]>> races = new HashMap<>();
-        
-        // Step 2: Organize records by race id
         for (int[] record : records) {
             races.computeIfAbsent(record[0], k -> new ArrayList<>())
                 .add(new int[]{record[1], record[2]});
         }
-        
-        // Step 3: Store the total rank and count of races for each player
+       
+        // Step 2: Process races to determine player ranks storing ranking in a map
         Map<Integer, List<Integer>> playerRanks = new HashMap<>();
-        
-        // Step 4: Process each race to determine player ranks
         for (List<int[]> participants : races.values()) {
             // Sort participants first by time, then by player id (to break ties)
             participants.sort((a, b) -> {
@@ -56,9 +63,8 @@ public class RaceAnalysis {
             }
         }
         
-        // Step 5: Calculate the average standing for each player
+        // Step 3: Calculate the average standing for each player
         int[][] result = new int[d][2];
-        
         for (int playerId = 0; playerId < d; playerId++) {
             if (playerRanks.containsKey(playerId)) {
                 List<Integer> ranks = playerRanks.get(playerId);
