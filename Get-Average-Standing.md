@@ -28,7 +28,8 @@ public class RaceAnalysis {
         
         // Step 2: Organize records by race id
         for (int[] record : records) {
-            races.computeIfAbsent(record[0], k -> new ArrayList<>()).add(new int[]{record[1], record[2]});
+            races.computeIfAbsent(record[0], k -> new ArrayList<>())
+                .add(new int[]{record[1], record[2]});
         }
         
         // Step 3: Store the total rank and count of races for each player
@@ -50,7 +51,8 @@ public class RaceAnalysis {
             // Assign ranks based on the sorted order
             for (int rank = 1; rank <= participants.size(); rank++) {
                 int playerId = participants.get(rank - 1)[0];
-                playerRanks.computeIfAbsent(playerId, k -> new ArrayList<>()).add(rank);
+                playerRanks.computeIfAbsent(playerId, 
+                    k -> new ArrayList<>()).add(rank);
             }
         }
         
