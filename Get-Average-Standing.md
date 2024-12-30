@@ -19,7 +19,7 @@ Complete the function getAverageStanding which has the following parameters:
     * if there is sum all ranks, do gcd (rankSum, racesCount), p = rankSum / gcd, q = racesCount / mcd
     * else p = -1, q = -1
 
-To get the gcd, if b == return a, otherwise return gcd(b, a%b)
+To get the gcd, if b == 0 return a, otherwise return gcd(b, a%b)
 
 ```
 import java.util.*;
