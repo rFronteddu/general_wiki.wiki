@@ -13,11 +13,11 @@ Complete the function getAverageStanding which has the following parameters:
 ## Strategy
 1. Group records by race id in a map **races**, where the key is the raceID and the value is a list of [playerID, result]
 2. Process **races** to determine player ranks storing ranking in a map **playersRanks**
-  * sort participant list in order of time and id (tie-breaker
-  * assign rank based on order, add this rank to list of player ranks in **playersRanks**
+    * sort participant list in order of time and id (tie-breaker
+    * assign rank based on order, add this rank to list of player ranks in **playersRanks**
 3. Calculate resultsint[d][2], each row is a player, for each, check if there is a result, 
-  * if there is sum all ranks, do gcd (rankSum, racesCount), p = rankSum / gcd, q = racesCount / mcd
-  * else p = -1, q = -1
+    * if there is sum all ranks, do gcd (rankSum, racesCount), p = rankSum / gcd, q = racesCount / mcd
+    * else p = -1, q = -1
 
 To get the gcd, if b == return a, otherwise return gcd(b, a%b)
 
