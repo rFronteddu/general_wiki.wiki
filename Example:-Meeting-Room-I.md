@@ -12,7 +12,7 @@ public class MeetingRooms {
         }
 
         // Sort the intervals by start time
-        Arrays.sort(intervals, (a, b) -> Integers.compare(a[1], b[1]);
+        Arrays.sort(intervals, (a, b) -> Integer.compare(a[1], b[1]);
 
         // Check for overlapping intervals
         for (int i = 1; i < intervals.length; i++) {
