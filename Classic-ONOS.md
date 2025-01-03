@@ -372,3 +372,17 @@ app activate org.onosproject.openflow
 Repeat for the 2 other hosts.
 
 Verify configuration by opening the guy, entering the topology screen and pressing the h button. You should see a switch surrounded by three hosts.
+
+You can now enable reactive forwarding in onos and test reachability with pingall from mininet.
+
+onos -> app activate org.onosproject.fwd
+
+mininet -> pingall
+
+```
+*** Ping: testing ping reachability
+h1 -> h2 h3
+h2 -> h1 h3
+h3 -> h1 h2
+*** Results: 0% dropped (6/6 received)
+```
