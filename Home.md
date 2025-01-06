@@ -15,7 +15,7 @@ Content:
 * [Books](https://github.com/rFronteddu/general_wiki/wiki/Books)
 * [Challenges](https://github.com/rFronteddu/general_wiki/wiki/Challenges)
 * [Networking](https://github.com/rFronteddu/general_wiki/wiki/Networking)
-* [RUST](https://github.com/rFronteddu/general_wiki/wiki/RUST)
+* [Languages](https://github.com/rFronteddu/general_wiki/wiki/Languages)
 * [ONOS](https://github.com/rFronteddu/general_wiki/wiki/Classic-ONOS)
 * [0T](https://github.com/rFronteddu/general_wiki/wiki/0T)
 * [Docker](https://github.com/rFronteddu/general_wiki/wiki/Docker)
