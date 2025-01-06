@@ -9,9 +9,9 @@ This algorithm maintains a set S of vertices whose final s-p weights from the so
 DIJKSTRA (G,w,s)
     initializeSingleSource(G,s)
     
-    Q = G.V // priority queue keyed by d values
+    Q = G.V // priority queue keyed by d values. Note that whenever d changes, the Q must sort itself accordingly.
     while Q is not empty
-        u = Q.getMin()
+        u = Q.getMin() 
         for v in G.Adj[u]
             relax (u,v,w)
 ```
