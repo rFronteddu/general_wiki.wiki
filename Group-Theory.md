@@ -1,4 +1,4 @@
-* Loosely speaking, a **group **is a **set of actions** satisfying some mild properties:
+* Loosely speaking, a **group** is a **set of actions** satisfying some mild properties:
   * **deterministic**
   * **reversibility**
   * **closure** (if you do a sequence of moves that is still a move)
