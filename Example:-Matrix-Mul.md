@@ -37,10 +37,6 @@ matrixMul(p)
     // number of matrices
     n = p.len 
     let m [0..n-1, 0..n-1] and s[0..n-1,0..n-1] be new tables
-    
-    for i= 1 to n-1
-        // trivial case
-        m[i,i] = 0
 
     // chain of increasing size
     for len = 2 to n 
