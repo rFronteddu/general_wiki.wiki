@@ -7,12 +7,17 @@ This algorithm maintains a set S of vertices whose final s-p weights from the so
 
 ```
 DIJKSTRA (G,w,s)
+    // set d to infinite and parent to null except for s which has d set to 0.
     initializeSingleSource(G,s)
-    
-    Q = G.V // priority queue keyed by d values. Note that whenever d changes, the Q must sort itself accordingly.
+
+    // priority queue keyed by d values.
+    // Note that whenever d changes (during relax), the Q must sort itself accordingly.
+    Q = G.V  
+  
     while Q is not empty
         u = Q.getMin() 
         for v in G.Adj[u]
+            // if d[v] > d[u] + w[u,v], update v and reorder Q
             relax (u,v,w)
 ```
 
