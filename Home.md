@@ -9,7 +9,6 @@ Content:
 * [Data Systems](https://github.com/rFronteddu/general_wiki/wiki/Data-Systems)
 * [System Design](https://github.com/rFronteddu/general_wiki/wiki/System-Design)
 * [Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Design-Patterns)
-* [SQL](https://github.com/rFronteddu/general_wiki/wiki/SQL)
 * [Distributed Algorithms](https://github.com/rFronteddu/general_wiki/wiki/Distributed-Algorithms)
 * [LLM](https://github.com/rFronteddu/general_wiki/wiki/LLM)
 * [Books](https://github.com/rFronteddu/general_wiki/wiki/Books)
