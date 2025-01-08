@@ -20,6 +20,34 @@ cargo new hello_cargo
 cd hello_cargo
 ```
 
+* Building with cargo
+```
+cargo build
+```
+
+This command creates an executable file in target/debug/hello_cargo (or target\debug\hello_cargo.exe on Windows) rather than in your current directory. Because the default build is a debug build, Cargo puts the binary in a directory named debug.
+
+Running cargo build for the first time also causes Cargo to create a new file at the top level: Cargo.lock. This file keeps track of the exact versions of dependencies in your project. This project doesn’t have dependencies, so the file is a bit sparse. You won’t ever need to change this file manually; Cargo manages its contents for you.
+
+Use --release to build with optimizations
+
+```
+cargo build --release
+```
+
+This command will create an executable in target/release instead of target/debug. The optimizations make your Rust code run faster, but turning them on lengthens the time it takes for your program to compile.
+
+
+* Compile and run in one command
+```
+cargo run
+```
+
+* Check code without building executable
+```
+cargo check
+```
+
 ## Managing Code
 Managing Code in Rust: Summary
 Rust's module system helps organize and manage code, determining scope, privacy, and naming conventions. The main elements include packages, crates, modules, and paths:
