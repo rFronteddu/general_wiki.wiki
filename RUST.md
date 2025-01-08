@@ -1,5 +1,21 @@
 # Rust
 
+Rustbrings contemporary developer tools to the systems programming world:
+
+Cargo is Rust’s build system and package manager. Most Rustaceans use this tool to manage their Rust projects because Cargo handles a lot of tasks for you, such as building your code, downloading the libraries your code depends on, and building those libraries. (We call the libraries that your code needs dependencies.)
+
+Cargo, the included dependency manager and build tool, makes adding, compiling, and managing dependencies painless and consistent across the Rust ecosystem.
+The Rustfmt formatting tool ensures a consistent coding style across developers.
+The rust-analyzer powers Integrated Development Environment (IDE) integration for code completion and inline error messages.
+
+Rust files always end with the .rs extension. If you’re using more than one word in your filename, the convention is to use an underscore to separate them. For example, use hello_world.rs rather than helloworld.rs.
+
+* Creating a new project with cargo:
+```
+cargo new hello_cargo
+cd hello_cargo
+```
+
 ## Managing Code
 Managing Code in Rust: Summary
 Rust's module system helps organize and manage code, determining scope, privacy, and naming conventions. The main elements include packages, crates, modules, and paths:
