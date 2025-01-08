@@ -50,6 +50,12 @@ cargo run
 cargo check
 ```
 
+* Mutable/Immutable variables
+```
+let apples = 5; // immutable
+let mut bananas = 5; // mutable
+```
+
 ## Managing Code
 Managing Code in Rust: Summary
 Rust's module system helps organize and manage code, determining scope, privacy, and naming conventions. The main elements include packages, crates, modules, and paths:
