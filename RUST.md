@@ -14,6 +14,8 @@ In Rust, packages of code are referred to as crates.
 
 Cargo expects your source files to live inside the src directory. The top-level project directory is just for README files, license information, configuration files, and anything else not related to your code. Using Cargo helps you organize your projects. There’s a place for everything, and everything is in its place.
 
+This command will create an executable in target/release instead of target/debug. The optimizations make your Rust code run faster, but turning them on lengthens the time it takes for your program to compile.
+
 * Creating a new project with cargo:
 ```
 cargo new hello_cargo
