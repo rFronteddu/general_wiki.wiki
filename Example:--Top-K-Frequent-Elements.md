@@ -15,7 +15,8 @@ class Solution {
         }
 
         // Step 2: Use a PriorityQueue (min-heap) to keep track of k most frequent elements
-        PriorityQueue<Map.Entry<Integer, Integer>> minHeap = new PriorityQueue<>((a,b)-> Integer.compare(a.getValue(), b.getValue());
+        PriorityQueue<Map.Entry<Integer, Integer>> minHeap = new PriorityQueue<>((a,b)-> 
+            Integer.compare(a.getValue(), b.getValue());
         // alternative:
         // minHeap = new PriorityQueue<>(Comparator.comparing(Map.Entry::getValue));
 
