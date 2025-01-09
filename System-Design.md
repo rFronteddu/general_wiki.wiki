@@ -24,4 +24,5 @@ https://en.wikipedia.org/wiki/Multitier_architecture
 * [Long-Polling vs WebSocket vs Server-Sent Events](https://github.com/rFronteddu/general_wiki/wiki/Long%E2%80%90Polling-vs-WebSocket-vs-Server%E2%80%90Sent-Events)
 * [Message Queues](https://github.com/rFronteddu/general_wiki/wiki/Message-Queues)
 * [Periodic Tasks](https://github.com/rFronteddu/general_wiki/wiki/Scheduling-Periodic-Tasks)
+* [DNS](https://github.com/rFronteddu/general_wiki/wiki/DNS)
 * [Case Studies](https://github.com/rFronteddu/general_wiki/wiki/Case-Studies)
