@@ -13,13 +13,17 @@ The rust-analyzer powers Integrated Development Environment (IDE) integration fo
 This command will create an executable in target/release instead of target/debug. The optimizations make your Rust code run faster, but turning them on lengthens the time it takes for your program to compile.
 
 ## General Concepts
+### Constants
+Like **immutable variables**, **constants** are values that are bound to a name and are not allowed to change, but there are a few differences between constants and variables. 
+* First, you aren’t allowed to use mut with constants. Constants aren’t just immutable by default—they’re always immutable. You declare constants using the const keyword instead of the let keyword, and the type of the value must be annotated. 
+* Constants can be used in the global scope, and let can only be used in a function. 
+* The last difference is that constants may be set only to a constant expression, not the result of a value that could only be computed at runtime. 
 
-Like immutable variables, constants are values that are bound to a name and are not allowed to change, but there are a few differences between constants and variables. First, you aren’t allowed to use mut with constants. Constants aren’t just immutable by default—they’re always immutable. You declare constants using the const keyword instead of the let keyword, and the type of the value must be annotated. Constants can be used in the global scope, and let can only be used in a function. The last difference is that constants may be set only to a constant expression, not the result of a value that could only be computed at runtime. Rust’s naming convention for constants is to use all uppercase with underscores between words.
+Rust’s naming convention for constants is to use all uppercase with underscores between words.
 
 ### Shadowing
-Shadowing is different from marking a variable as mut because we’ll get a compile-time error if we accidentally try to reassign to this variable without using the let keyword. By using let, we can perform a few transformations on a value but have the variable be immutable after those transformations have been completed.
-
-The other difference between mut and shadowing is that because we’re effectively creating a new variable when we use the let keyword again, we can change the type of the value but reuse the same name.
+* Shadowing is different from marking a variable as mut because we’ll get a compile-time error if we accidentally try to reassign to this variable without using the let keyword. By using let, we can perform a few transformations on a value but have the variable be immutable after those transformations have been completed.
+* The other difference between mut and shadowing is that because we’re effectively creating a new variable when we use the let keyword again, **we can change the type of the value but reuse the same name**.
 
 ### Data Types
 Keep in mind that Rust is a statically typed language, which means that it must know the types of all variables at compile time. The compiler can usually infer what type we want to use based on the value and how we use it. In cases when many types are possible we must add a type annotation, like this:
@@ -294,69 +298,39 @@ fn main() {
 
 Rust’s goal is to compile programs into efficient binaries that require as few runtime checks as possible. Therefore Rust does not check at runtime whether a variable is defined before being used. Instead, Rust checks at compile-time. A foundational goal of Rust is to ensure that your programs never have undefined behavior. A secondary goal of Rust is to prevent undefined behavior at compile-time instead of run-time. Rust provides a particular way to think about memory. Ownership is a discipline for safely using memory within that way of thinking.
 
-Variables live in frames. A frame is a mapping from variables to values within a single scope, such as a function. Frames are organized into a stack of currently-called-functions. After a function returns, Rust deallocates the function’s frame. (Deallocation is also called freeing or dropping, and we use those terms interchangeably.) This sequence of frames is called a stack because the most recent frame added is always the next frame freed.
+* **Variables live in frames**. A frame is a mapping from variables to values within a single scope, such as a function. 
+* **Frames are organized into a stack** of currently-called-functions. 
+* After a function returns, Rust deallocates the function’s frame. (Deallocation is also called freeing or dropping, and we use those terms interchangeably.) This sequence of frames is called a stack because the most recent frame added is always the next frame freed.
 
-To transfer access to data without copying it, Rust uses pointers. A pointer is a value that describes a location in memory. The value that a pointer points-to is called its pointee. One common way to make a pointer is to allocate memory in the heap. The heap is a separate region of memory where data can live indefinitely. Heap data is not tied to a specific stack frame. Rust provides a construct called Box for putting data on the heap.
+To transfer access to data without copying it, Rust uses pointers. 
+* **A pointer is a value that describes a location in memory**. The value that a pointer points-to is called its pointee. One common way to make a pointer is to allocate memory in the heap. The heap is a separate region of memory where data can live indefinitely. Heap data is not tied to a specific stack frame. Rust provides a construct called Box for putting data on the heap.
 
 Stack frames are automatically managed by Rust. When a function is called, Rust allocates a stack frame for the called function. When the call ends, Rust deallocates the stack frame.
 
-As we saw above, heap data is allocated when calling Box::new(..). But when is heap data deallocated? Imagine that Rust had a free() function that frees a heap allocation. Imagine that Rust let a programmer call free whenever they wanted. This kind of “manual” memory management easily leads to bugs. Rust does not allow programs to manually deallocate memory.
+Heap data is allocated when calling Box::new(..). Rust does not allow programs to manually deallocate memory. Instead, Rust automatically frees a box’s heap memory. 
 
-Instead, Rust automatically frees a box’s heap memory. When a is bound to Box::new([0; 1_000_000]), we say that a owns the box. The statement let b = a moves ownership of the box from a to b. Given these concepts, Rust’s policy for freeing boxes is more accurately described as:
+**When a is bound to Box::new([0; 1_000_000])**, we say that **a owns the box**. The statement let b = a moves ownership of the box from a to b. Given these concepts, Rust’s policy for freeing boxes is more accurately described as:
+* **Box deallocation principle:** If a variable owns a box, when Rust deallocates the variable’s frame, then Rust deallocates the box’s heap memory. 
 
-Box deallocation principle: If a variable owns a box, when Rust deallocates the variable’s frame, then Rust deallocates the box’s heap memory. Boxes are used by Rust data structures.
+Boxes are used by Rust data structures. If you move a variable, Rust will stop you from using that variable later. More generally, the compiler will enforce this principle:
+* **Moved heap data principle**: if a variable x moves ownership of heap data to another variable y, then x cannot be used after the move. One way to avoid moving data is to clone it using the .clone() method.
 
-If you move a variable, Rust will stop you from using that variable later. More generally, the compiler will enforce this principle:
-
-Moved heap data principle: if a variable x moves ownership of heap data to another variable y, then x cannot be used after the move. One way to avoid moving data is to clone it using the .clone() method.
-
-
-Ownership is primarily a discipline of heap management:[2](https://rust-book.cs.brown.edu/ch04-01-what-is-ownership.html#pointer-management)
-
-All heap data must be owned by exactly one variable.
-Rust deallocates heap data once its owner goes out of scope.
-Ownership can be transferred by moves, which happen on assignments and function calls.
-Heap data can only be accessed through its current owner, not a previous owner.
+Ownership is primarily a discipline of heap management:
+* All heap data must be owned by exactly one variable.
+* Rust deallocates heap data once its owner goes out of scope.
+* Ownership can be transferred by **moves**, which **happen on assignments and function calls**.
+* Heap data can only be accessed through its current owner, not a previous owner.
 
 ### References
-Ownership, boxes, and moves provide a foundation for safely programming with the heap. However, move-only APIs can be inconvenient to use.
+Ownership, boxes, and moves provide a foundation for safely programming with the heap. However, move-only APIs can be inconvenient to use. The expression &m1 uses the ampersand operator to create a reference to (or “borrow”) m1. The type of the greet parameter g1 is changed to &String, meaning “a reference to a String”.
 
-```
-fn main() {
-    let m1 = String::from("Hello");
-    let m2 = String::from("world");
-    greet(m1, m2);
-    let s = format!("{} {}", m1, m2); // Error: m1 and m2 are moved
-}
-
-fn greet(g1: String, g2: String) {
-    println!("{} {}!", g1, g2);
-}
-```
-
-A reference is a kind of non owning pointer.
-```
-fn main() {
-    let m1 = String::from("Hello");
-    let m2 = String::from("world");
-    greet(&m1, &m2); // note the ampersands
-    let s = format!("{} {}", m1, m2);
-}
-
-fn greet(g1: &String, g2: &String) { // note the ampersands
-    println!("{} {}!", g1, g2);
-}
-```
-The expression &m1 uses the ampersand operator to create a reference to (or “borrow”) m1. The type of the greet parameter g1 is changed to &String, meaning “a reference to a String”.
-
-References are non-owning pointers, because they do not own the data they point to.
-
-The underlying mechanism is the dereference operator, written with an asterisk (*). You probably won’t see the dereference operator very often when you read Rust code. Rust implicitly inserts dereferences and references in certain cases, such as calling a method with the dot operator.
+**References are non-owning pointers***, because they do not own the data they point to. The underlying mechanism is the dereference operator, written with an asterisk (*). You probably won’t see the dereference operator very often when you read Rust code. Rust implicitly inserts dereferences and references in certain cases, such as calling a method with the dot operator.
 
 For example, this program shows two equivalent ways of calling the i32::abs and str::len (string length) functions:
 
 ```
 let x: Box<i32> = Box::new(-1);
+
 let x_abs1 = i32::abs(*x); // explicit dereference
 let x_abs2 = x.abs();      // implicit dereference
 assert_eq!(x_abs1, x_abs2);
@@ -373,38 +347,49 @@ assert_eq!(s_len1, s_len2);
 ```
 
 Pointers are a powerful and dangerous feature because they enable aliasing. Aliasing is accessing the same data through different variables.
-But combined with mutation, we have a recipe for disaster. One variable can “pull the rug out” from another variable in many ways, for example:
+But combined with mutation, we have a recipe for **disaster**. One variable can “pull the rug out” from another variable in many ways, for example:
+* By deallocating the aliased data, leaving the other variable to point to deallocated memory.
+* By mutating the aliased data, invalidating runtime properties expected by the other variable.
+* By concurrently mutating the aliased data, causing a data race with nondeterministic behavior for the other variable.
 
-By deallocating the aliased data, leaving the other variable to point to deallocated memory.
-By mutating the aliased data, invalidating runtime properties expected by the other variable.
-By concurrently mutating the aliased data, causing a data race with nondeterministic behavior for the other variable.
+Rust follows a basic principle: 
+* **Pointer Safety Principle:** data should never be aliased and mutated at the same time. Data can be aliased. Data can be mutated. But data cannot be both aliased and mutated. 
 
-Rust follows a basic principle: Pointer Safety Principle: data should never be aliased and mutated at the same time. Data can be aliased. Data can be mutated. But data cannot be both aliased and mutated. For example, Rust enforces this principle for boxes (owned pointers) by disallowing aliasing. Assigning a box from one variable to another will move ownership, invalidating the previous variable. Owned data can only be accessed through the owner — no aliases.
+For example, Rust enforces this principle for boxes (owned pointers) by disallowing aliasing. Assigning a box from one variable to another will move ownership, invalidating the previous variable. Owned data can only be accessed through the owner — no aliases.
 
-However, because references are non-owning pointers, they need different rules than boxes to ensure the Pointer Safety Principle. By design, references are meant to temporarily create aliases. In the rest of this section, we will explain the basics of how Rust ensures the safety of references through the borrow checker.
+However, because references are non-owning pointers, they need different rules than boxes to ensure the Pointer Safety Principle. By design, references are meant to temporarily create aliases. Rust ensures the safety of references through the borrow checker.
 
-References Change Permissions on Places. The core idea behind the borrow checker is that variables have three kinds of permissions on their data:
-
-Read (R): data can be copied to another location.
-Write (W): data can be mutated.
-Own (O): data can be moved or dropped.
+The core idea behind the borrow checker is that variables have three kinds of permissions on their data:
+* Read (R): data can be copied to another location.
+* Write (W): data can be mutated.
+* Own (O): data can be moved or dropped.
 
 These permissions don’t exist at runtime, only within the compiler. They describe how the compiler “thinks” about your program before the program is executed.
 
-By default, a variable has read/own permissions (RO) on its data. If a variable is annotated with let mut, then it also has the write permission (W). The key idea is that references can temporarily remove these permissions.
+* By default, a variable has read/own permissions (RO) on its data. If a variable is annotated with let mut, then it also has the write permission (W). The key idea is that references can temporarily remove these permissions.
+* The goal of these permissions is to ensure that data cannot be mutated if it is aliased. Creating a reference to data (“borrowing” it) causes that data to be temporarily read-only until the reference is no longer in use.
+* Rust uses these permissions in its borrow checker. The borrow checker looks for potentially unsafe operations involving references. 
+* The references we have seen so far are read-only immutable references (also called shared references). Immutable references permit aliasing but disallow mutation. However, it is also useful to temporarily provide mutable access to data without moving it.
+* The mechanism for this is mutable references (also called unique references). A mutable reference is created with the &mut operator.
+```
+let mut v: Vec<i32> = vec![1, 2, 3];
+let num: &mut i32 = &mut v[2];
+*num += 1;
+println!("Third element is {}", *num);
+println!("Vector is now {:?}", v);
+```
 
-The goal of these permissions is to ensure that data cannot be mutated if it is aliased. Creating a reference to data (“borrowing” it) causes that data to be temporarily read-only until the reference is no longer in use.
+More generally, permissions are defined on places and not just variables. 
+A place is anything you can put on the left-hand side of an assignment. Places include:
+* Variables, like a.
+* Dereferences of places, like *a.
+* Array accesses of places, like a[0].
+* Fields of places, like a.0 for tuples or a.field for structs (discussed next chapter).
+* Any combination of the above, like *((*a)[0].1).
 
-Rust uses these permissions in its borrow checker. The borrow checker looks for potentially unsafe operations involving references. 
-
-The references we have seen so far are read-only immutable references (also called shared references). Immutable references permit aliasing but disallow mutation. However, it is also useful to temporarily provide mutable access to data without moving it.
-
-The mechanism for this is mutable references (also called unique references). A mutable reference is created with the &mut operator.
-
-he type of num is written as &mut i32. Compared to immutable references, you can see two important differences in the permissions:
-
-When num was an immutable reference, v still had the R permission. Now that num is a mutable reference, v has lost all permissions while num is in use.
-When num was an immutable reference, the place *num only had the R permission. Now that num is a mutable reference, *num has also gained the W permission.
+The type of num is written as &mut i32. Compared to immutable references, you can see two important differences in the permissions:
+* When num was an immutable reference, v still had the R permission. Now that num is a mutable reference, v has lost all permissions while num is in use.
+* When num was an immutable reference, the place *num only had the R permission. Now that num is a mutable reference, *num has also gained the W permission.
 
 The first observation is what makes mutable references safe. Mutable references allow mutation but prevent aliasing. The borrowed place v becomes temporarily unusable, so effectively not an alias.
 
