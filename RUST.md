@@ -366,26 +366,67 @@ The core idea behind the borrow checker is that variables have three kinds of pe
 
 These permissions don’t exist at runtime, only within the compiler. They describe how the compiler “thinks” about your program before the program is executed.
 
-* By default, a variable has read/own permissions (RO) on its data. If a variable is annotated with let mut, then it also has the write permission (W). The key idea is that references can temporarily remove these permissions.
+* **By default, a variable has read/own permissions (RO) on its data**. **If** a variable is **annotated with let mut**, then it **also** has the **write permission** (W). The key idea is that **references can temporarily remove these permissions**.
 * The goal of these permissions is to ensure that data cannot be mutated if it is aliased. Creating a reference to data (“borrowing” it) causes that data to be temporarily read-only until the reference is no longer in use.
 * Rust uses these permissions in its borrow checker. The borrow checker looks for potentially unsafe operations involving references. 
 * The references we have seen so far are read-only immutable references (also called shared references). Immutable references permit aliasing but disallow mutation. However, it is also useful to temporarily provide mutable access to data without moving it.
-* The mechanism for this is mutable references (also called unique references). A mutable reference is created with the &mut operator.
+
 ```
-let mut v: Vec<i32> = vec![1, 2, 3];
-let num: &mut i32 = &mut v[2];
-*num += 1;
-println!("Third element is {}", *num);
-println!("Vector is now {:?}", v);
+let mut v: Vec<i32> = vec![1, 2, 3];     //  v     +R +W +O
+let num: &i32 = &v[2];                   //  v      R -W -O
+                                         //  num   +R  - +O
+                                         // *num   +R  -  -
+
+println!("Third element is {}", *num);   //  v      R +W +O
+                                         //  num   -R  - -O
+                                         // *num   -R  -  -
+
+
+
+v.push(4);                               //  v     -R -W -O
 ```
 
-More generally, permissions are defined on places and not just variables. 
-A place is anything you can put on the left-hand side of an assignment. Places include:
+First, why do you see both num and *num? **Because accessing data through a reference is not the same as manipulating the reference itself**. For example, note that we can assign a different reference to x_ref but we cannot mutate the data it points.
+
+```
+let x = 0;            //  x       +R   - +O
+let mut x_ref = &x;   //  x        R   - -O
+                      //  x_ref   +R  +W +O
+                      // *x_ref   +R   -  -
+
+```
+
+More generally, **permissions are defined on places and not just variables**. 
+A place is anything you can put on the left-hand side of an assignment. 
+
+Places include:
 * Variables, like a.
 * Dereferences of places, like *a.
 * Array accesses of places, like a[0].
 * Fields of places, like a.0 for tuples or a.field for structs (discussed next chapter).
 * Any combination of the above, like *((*a)[0].1).
+
+Second, why do places lose permissions when they become unused? Because **some permissions are mutually exclusive**. If you write num = &v[2], then v cannot be mutated or dropped while num is in use. But that doesn’t mean it’s invalid to use num again.
+
+
+
+------------------------
+-----------------------
+------------------------
+
+
+
+* The mechanism for this is mutable references (also called unique references). A mutable reference is created with the &mut operator.
+
+```
+let mut v: Vec<i32> = vec![1, 2, 3]; // v +R +W +O
+let num: &mut i32 = &mut v[2];       // V R -W -O
+*num += 1;
+println!("Third element is {}", *num);
+println!("Vector is now {:?}", v);
+```
+
+
 
 The type of num is written as &mut i32. Compared to immutable references, you can see two important differences in the permissions:
 * When num was an immutable reference, v still had the R permission. Now that num is a mutable reference, v has lost all permissions while num is in use.
