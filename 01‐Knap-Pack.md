@@ -12,6 +12,7 @@ Whenever a new items comes up, we must decide whether to pick it or not.
 
 //          j
 // V/W    0 1 2 3 4 5 6 7
+//        0 0 0 0 0 0 0 0
 // 1/1 i  0 1 1 1 1 1 1 1
 // 4/3    0 1 1 4 5 5 5 5
 // 5/4    0 1 1 4 5 6 6 9
