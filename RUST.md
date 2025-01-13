@@ -1,5 +1,5 @@
 # Rust
-
+* [Ownership](https://github.com/rFronteddu/general_wiki/wiki/Rust-Ownership)
 
 Rust brings contemporary developer tools to the systems programming world:
 
