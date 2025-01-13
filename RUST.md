@@ -409,69 +409,105 @@ Places include:
 Second, why do places lose permissions when they become unused? Because **some permissions are mutually exclusive**. If you write num = &v[2], then v cannot be mutated or dropped while num is in use. But that doesn’t mean it’s invalid to use num again.
 
 
+Recall the Pointer Safety Principle: data should not be aliased and mutated. The goal of these permissions is to ensure that data cannot be mutated if it is aliased. Creating a reference to data (“borrowing” it) causes that data to be temporarily read-only until the reference is no longer in use.
 
-------------------------
------------------------
-------------------------
-
-
-
-* The mechanism for this is mutable references (also called unique references). A mutable reference is created with the &mut operator.
+Rust uses these permissions in its borrow checker. The borrow checker looks for potentially unsafe operations involving references.
 
 ```
-let mut v: Vec<i32> = vec![1, 2, 3]; // v +R +W +O
-let num: &mut i32 = &mut v[2];       // V R -W -O
-*num += 1;
+let mut v: Vec<i32> = vec![1, 2, 3]; //  v       +R +W +O
+let num: &i32 = &v[2];               //  v        R -W -O
+                                     //  num     +R  - +O
+                                     // *num     +R  -  -
+
+v.push(4); // the mutating operation v.push(4) requires that v is readable and writable. However v does not have
+           // write permission (it is borrowed by num). Trying to compile would result in cannot borrow v as mutable
+           // because it is also borrowed as immutable. The underlying issue is that num could be invalidated by push.
 println!("Third element is {}", *num);
-println!("Vector is now {:?}", v);
 ```
 
+Mutable References Provide Unique and Non-Owning Access to Data. The references we have seen so far are read-only immutable references (also called shared references). Immutable references permit aliasing but disallow mutation. The mechanism for temporarily provide mutable access to data without moving is called mutable references (also called unique references). 
 
+```
+let mut v: Vec<i32> = vec![1, 2, 3]; //  v   +R +W +O
+let num: &mut i32 = &mut v[2];       //  v   -R -W -O
+                                     //  num +R  - +O                   
+                                     // *num +R +W  -  
+*num += 1; // requires R and W
 
-The type of num is written as &mut i32. Compared to immutable references, you can see two important differences in the permissions:
+println!("Third element is {}", *num); //  v   +R +W +O
+                                       //  num -R  - -O                   
+                                       // *num -R -W  -  
+// after the previous statement only v permissions are still required.
+
+println!("Vector is now {:?}", v);  //  v   -R -W -O
+// after the previous statement v permissions are no longer required.
+```
+A mutable reference is created with the &mut operator. The type of num is written as &mut i32. Compared to immutable references, you can see two important differences in the permissions:
 * When num was an immutable reference, v still had the R permission. Now that num is a mutable reference, v has lost all permissions while num is in use.
 * When num was an immutable reference, the place *num only had the R permission. Now that num is a mutable reference, *num has also gained the W permission.
 
-The first observation is what makes mutable references safe. Mutable references allow mutation but prevent aliasing. The borrowed place v becomes temporarily unusable, so effectively not an alias.
+The first observation is what makes mutable references safe. **Mutable references allow mutation but prevent aliasing**. The borrowed place v becomes temporarily unusable, so effectively not an alias.
 
 The second observation is what makes mutable references useful. v[2] can be mutated through *num. For example, *num += 1 mutates v[2]. Note that *num has the W permission, but num does not. num refers to the mutable reference itself, e.g. num cannot be reassigned to a different mutable reference.
 
 Mutable references can also be temporarily “downgraded” to read-only references.
 
-We said above that a reference changes permissions while it is “in use”. The phrase “in use” is describing a reference’s lifetime, or the range of code spanning from its birth (where the reference is created) to its death (the last time(s) the reference is used). Permissions Are Returned At The End of a Reference’s Lifetime.
+```
+let mut v: Vec<i32> = vec![1, 2, 3]; //  v   +R +W +O
 
-As a part of the Pointer Safety Principle, the borrow checker enforces that data must outlive any references to it. Rust enforces this property in two ways. The first way deals with references that are created and dropped within the scope of a single function.
+let num: &mut i32 = &mut v[2];       //  v   -R -W  -O
+                                     // *num +R +W   -                   
+                                     //  num +R  -  +O
+  
+let num2: &i32 = &*num;              // *num   R -W   -
+                                     // *num2 +R  -   -                   
+                                     //  num   R  -  -O
+                                     //  num2 +R  -  +O
 
-When references are either input to a function, or output from a function Rust needs a different enforcement mechanism when it doesn’t know how long a reference lives.
+println!("{} {}", *num, *num2); 
+// after the previous statement no permission is necessary
+```
 
-the flow permission F. The F permission is expected whenever an expression uses an input reference or returns an output reference .
+In this program, the borrow &*num removes the W permission from *num but not the R permission, so println!(..) can read both *num and *num2.
 
-Unlike the RWO permissions, F does not change throughout the body of a function. A reference has the F permission if it’s allowed to be used (that is, to flow) in a particular expression. For example, let’s say we change first to a new function first_or that includes a default parameter:
+**Permission are returned at the end of a reference's lifetime**. We said above that a reference changes permissions while it is “in use”. The phrase “in use” is describing a reference’s lifetime, or the range of code spanning from its birth (where the reference is created) to its death (the last time(s) the reference is used). In the previous examples, a lifetime has been a contiguous region of code. However, once we introduce control flow, this is not necessarily the case.
+
+As a part of the Pointer Safety Principle, the borrow checker enforces that **data must outlive any references to it**. Rust enforces this property in two ways. The first way deals with references that are created and dropped within the scope of a single function. Since Rust knows how long references live, it can check from mismatches in permissions. When references are either input to a function, or output from a function Rust needs a different enforcement mechanism, **the flow permission F**. The F permission is expected whenever an expression uses an input reference or returns an output reference. Unlike the RWO permissions, F does not change throughout the body of a function. A reference has the F permission if it’s allowed to be used (that is, to flow) in a particular expression. For example, let’s say we change first to a new function first_or that includes a default parameter:
 
 ```
 fn first_or(strings: &Vec<String>, default: &String) -> &String {
-    if strings.len() > 0 {
-        &strings[0]
+    if strings.len() > 0 { // .len requires R F
+        &strings[0] // requires R F
     } else {
-        default
+        default // requires R F
     }
 }
 ```
 
-This function no longer compiles, because the expressions &strings[0] and default lack the necessary F permission to be returned. The message “missing lifetime specifier” is a bit mysterious, but the help message provides some useful context. If Rust just looks at the function signature, it doesn’t know whether the output &String is a reference to either strings or default.
+This function no longer compiles (expected named lifetime parameter error), because the expressions &strings[0] and default lack the necessary F permission to be returned. The message “missing lifetime specifier” is a bit mysterious, but the help message provides some useful context. If Rust just looks at the function signature, it doesn’t know whether the output &String is a reference to either strings or default.
 
-For now, it’s enough to know that: (1) input/output references are treated differently than references within a function body, and (2) Rust uses a different mechanism, the F permission, to check the safety of those references.
+If Rust didn't check this the following could cause undefined behavior:
+```
+fn main() {
+    let strings = vec![];
+    let default = String::from("default");
+    let s = first_or(&strings, &default);
+    drop(default);
+    println!("{}", s); // unsafe, first_or allows default to flow into s but default was dropped. Rust would only
+                       // allow this to compile if it was sure default could not flow into the return value.
+}
+```
 
-References provide the ability to read and write data without consuming ownership of it. References are created with borrows (& and &mut) and used with dereferences (*), often implicitly.
+To specify whether default can be returned, Rust provides a mechanism called **lifetime parameters**. For now, it’s enough to know that: (1) input/output references are treated differently than references within a function body, and (2) Rust uses a different mechanism, the F permission, to check the safety of those references. The flow permission also comes into place if you try to borrow a variable from the stack at the end of a function, that reference would be invalidated at the end of the function so Rust rejects that code with missing lifetime specifier error. 
+
+Summarizing:
+* References provide the ability to read and write data without consuming ownership of it. References are created with borrows (& and &mut) and used with dereferences (*), often implicitly.
 
 However, references can be easily misused. Rust’s borrow checker enforces a system of permissions that ensures references are used safely:
-
-All variables can read, own, and (optionally) write their data.
-Creating a reference will transfer permissions from the borrowed place to the reference.
-Permissions are returned once the reference’s lifetime has ended.
-Data must outlive all references that point to it.
-
-
+* All variables can read, own, and (optionally) write their data.
+* Creating a reference will transfer permissions from the borrowed place to the reference.
+* Permissions are returned once the reference’s lifetime has ended.
+* Data must outlive all references that point to it.
 
 ## Tidbits
 
