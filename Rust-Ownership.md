@@ -1,4 +1,4 @@
-### Ownership
+## Ownership
 
 Rust’s goal is to compile programs into efficient binaries that require as few runtime checks as possible. Therefore Rust does not check at runtime whether a variable is defined before being used. Instead, Rust checks at compile-time. A foundational goal of Rust is to ensure that your programs never have undefined behavior. A secondary goal of Rust is to prevent undefined behavior at compile-time instead of run-time. Rust provides a particular way to think about memory. Ownership is a discipline for safely using memory within that way of thinking.
 
@@ -212,3 +212,70 @@ However, references can be easily misused. Rust’s borrow checker enforces a sy
 * Creating a reference will transfer permissions from the borrowed place to the reference.
 * Permissions are returned once the reference’s lifetime has ended.
 * Data must outlive all references that point to it.
+
+## Fixing ownership errors
+### Returning a Reference to the Stack
+
+```
+fn return_a_string() -> &String {
+    let s = String::from("Hello world");
+    &s
+}
+```
+
+Why is this program unsafe? If you want to pass around a reference to a string, you have to make sure that the underlying string lives long enough.
+
+Possible solutions:
+* Move ownership of the string out of the function changing &String to String.
+* Return a string literal which lives forever (indicated by 'static), this applies if we never intend to change the string, and then a heap allocation is unnecessary (this requires changing signature from -> String to -> &'static str.
+* Defer borrow-checking to runtime by using garbage collection, for example using a reference-counted pointer (Rc:: clone only clones a pointer to s and not the data itself. At runtime, Rc checks when the last Rc pointing to data has been dropped, and then deallocates the data).
+```
+use std::rc:Rc;
+fn return_a_string() -> Rc<String> {
+    let s = Rc::new(String::from("Hello"));
+    Rc:clone(&s)
+}
+```
+* We can also have the caller providing a "slot" to put the string using a mutable reference:
+```
+fn return_a_string(output: &mut String) {
+    output.replace_range(.., "Hello");
+}
+```
+### Not Enough Permissions
+Another common issue is trying to mutate read-only data, or trying to drop data behind a reference. For example, let’s say we tried to write a function stringify_name_with_title. This function is supposed to create a person’s full name from a vector of name parts, including an extra title.
+
+```
+fn stringify_name_with_title(name: &Vec<String>) -> String {
+    name.push(String::from("Esq."));
+    let full = name.join(" ");
+    full
+}
+
+// ideally: ["Ferris", "Jr."] => "Ferris Jr. Esq."
+```
+This program is rejected since name.push requires W but name is immutable. This code is unsafe because push could invalidate other references to name outside of the function (remember push can cause reallocation).
+
+Possible solutions:
+* Change parameter type from &Vec<String> to &mut Vec<String>. But this is **not a good solution!** Functions should not mutate their inputs if the caller would not expect it.
+* Take ownership of the name, by changing &Vec<String> to Vec<String>. But this is **not a good solution!** Rust functions should avoid taking ownership of heap-owning data structures like Vec and String. This change would make input name unusable.
+* We use &Vec but change the body for example by cloning the input name so that we can mutate the local copy.
+```
+fn stringify_name_with_title(name: &Vec<String>) -> String {
+    let mut name_clone = name.clone();
+    name_clone.push(String::from("Esq."));
+    let full = name_clone.join(" ");
+    full
+}
+```
+
+A better solution would use Join to avoid copying every string in the input:
+```
+fn stringify_name_with_title(name: &Vec<String>) -> String {
+    let mut full = name.join(" "); // copies the data in name intot he string full
+    full.push_str(" Esq.");
+    full
+}
+```
+
+### Aliasing and Mutating a Data Structure
