@@ -11,7 +11,6 @@ You have to find the number of possible binary trees given that you have n keys.
 maxTrees(n)
     d[0..n]
     
-    d[0] = 1
     d[1] = 1
     
     for l = 3 to n
