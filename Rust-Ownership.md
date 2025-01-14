@@ -279,3 +279,128 @@ fn stringify_name_with_title(name: &Vec<String>) -> String {
 ```
 
 ### Aliasing and Mutating a Data Structure
+Another unsafe operation is using a reference to heap data that gets deallocated by another alias. For example, here’s a function that gets a reference to the largest string in a vector, and then uses it while mutating the vector:
+
+```
+fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
+    let largest: &String = 
+      dst.iter().max_by_key(|s| s.len()).unwrap();
+    for s in src {
+        if s.len() > largest.len() {
+            dst.push(s.clone());
+        }
+    }
+}
+```
+
+This program is rejected by the borrow checker because let largest = .. removes the W permissions on dst. However, dst.push(..) requires the W permission. dst.push(..) could deallocate the contents of dst, invalidating the reference largest.
+
+To fix the program, the key insight is that we need to shorten the lifetime of largest to not overlap with dst.push(..). One possibility is to clone largest:
+```
+fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
+    let largest: String = dst.iter().max_by_key(|s| s.len()).unwrap().clone(); 
+    for s in src {
+        if s.len() > largest.len() {
+            dst.push(s.clone()); // 
+        }
+    }
+}
+```
+
+However, this may cause a performance hit for allocating and copying the string data.
+
+Another possibility is to perform all the length comparisons first, and then mutate dst afterwards:
+```
+fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
+    let largest: &String = dst.iter().max_by_key(|s| s.len()).unwrap();
+    let to_add: Vec<String> = 
+        src.iter().filter(|s| s.len() > largest.len()).cloned().collect();
+    dst.extend(to_add);
+}
+```
+However, this also causes a performance hit for allocating the vector to_add.
+
+A final possibility is to copy out the length of largest, since we don’t actually need the contents of largest, just its length. This solution is arguably the most idiomatic and the most performant:
+
+```
+fn add_big_strings(dst: &mut Vec<String>, src: &[String]) {
+    let largest_len: usize = dst.iter().max_by_key(|s| s.len()).unwrap().len();
+    for s in src {
+        if s.len() > largest_len {
+            dst.push(s.clone());
+        }
+    }
+}
+```
+
+### Copying vs. Moving Out of a Collection
+A common confusion for Rust learners happens when copying data out of a collection, like a vector. For example, here’s a safe program that copies a number out of a vector:
+
+```
+let v: Vec<i32> = vec![0, 1, 2];
+let n_ref: &i32 = &v[0]; // requires read
+let n: i32 = *n_ref; // requires read
+```
+
+But what happens if we change the type of elements in the vector from i32 to String? Then it turns out we no longer have the necessary permissions:
+
+```
+let v: Vec<String> = 
+  vec![String::from("Hello world")];
+let s_ref: &String = &v[0];
+let s: String = *s_ref; // no O permission
+```
+
+The issue is that the vector v owns the string “Hello world”. When we dereference s_ref, that tries to take ownership of the string from the vector. But references are non-owning pointers — we can’t take ownership through a reference. Therefore Rust complains that we “cannot move out of […] a shared reference”.
+
+If this was allowed a double free could happen. After executing let s = *s_ref, both v and s think they own “Hello world”. After s is dropped, “Hello world” is deallocated. Then v is dropped, and undefined behavior happens when the string is freed a second time.
+
+However, this undefined behavior does not happen when the vector contains i32 elements. The difference is that copying a String copies a pointer to heap data. Copying an i32 does not. In technical terms, Rust says that the type i32 implements the Copy trait, while String does not implement Copy.
+
+In sum, if a value does not own heap data, then it can be copied without a move. For example:
+
+* An i32 does not own heap data, so it can be copied without a move.
+* A String does own heap data, so it can not be copied without a move.
+* An &String does not own heap data, so it can be copied without a move.
+
+How do we safely get access to an element of the vector? Here’s a few different ways to safely do so. First, you can avoid taking ownership of the string and just use an immutable reference:
+
+```
+let v: Vec<String> = vec![String::from("Hello world")];
+let s_ref: &String = &v[0];
+println!("{s_ref}!");
+```
+
+Second, you can clone the data if you want to get ownership of the string while leaving the vector alone:
+```
+let v: Vec<String> = vec![String::from("Hello world")];
+let mut s: String = v[0].clone();
+s.push('!');
+println!("{s}");
+```
+
+Finally, you can use a method like Vec::remove to move the string out of the vector:
+```
+let mut v: Vec<String> = vec![String::from("Hello world")];
+let mut s: String = v.remove(0);
+s.push('!');
+println!("{s}");
+assert!(v.len() == 0);
+```
+
+### Mutating Different Tuple Fields
+Rust may also reject safe programs. One common issue is that Rust tries to track permissions at a fine-grained level. However, Rust may conflate two different places as the same place. Rust only looks at the type signature, which just says “some String in the input gets borrowed”. To solve these types of issues we may need to inline or use cells.
+
+### Mutating Different Array Elements
+A similar kind of problem arises when we borrow elements of an array. For example, observe what places are borrowed when we take a mutable reference to an array:
+
+```
+let mut a = [0, 1, 2, 3];
+let x = &mut a[1];
+*x += 1;
+println!("{a:?}");
+```
+
+Rust’s borrow checker does not contain different places for a[0], a[1], and so on. It uses a single place a[_] that represents all indexes of a. Rust does this because it cannot always determine the value of an index.
+
+For cases like these, Rust often provides a function in the standard library that can work around the borrow checker. These function are often implemented with unsafe blocks which allow the use of raw pointers which are not checked by the borrow checker.
