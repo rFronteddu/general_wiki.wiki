@@ -19,14 +19,21 @@ Whenever a new items comes up, we must decide whether to pick it or not.
 // 7/5    0 1 1 4 5 7 7 9
 
 knapSack01(V, W, wt) {
-    d[0..n, 1..wt]
+    // Initialize the DP table: d[0..V.len, 0..wt]
+    d[0..V.len, 0..wt] = 0
+
+    // Loop through each item
     for i = 1 to V.len
-        for j = 1 to wt
+        for j = 0 to wt
             if W[i-1] <= j
-                // item's w is smaller than space, v is value of current item + what's left
-                d[i,j] = Max(V[i-1] + d[i-1, j-W[i-1]], d[i-1, j]
-            else d[i,j] = d[i-1, j]
-    return d
+                // Item can fit in the knapsack
+                d[i, j] = Max(V[i-1] + d[i-1, j-W[i-1]], d[i-1, j])
+            else
+                // Item cannot fit, so exclude it
+                d[i, j] = d[i-1, j]
+
+    // Return the maximum value for the full capacity
+    return d[V.len, wt]
 }
 
 printKP(d, V, W, wt)
@@ -41,5 +48,5 @@ printKP(d, V, W, wt)
         i--   
     }
     for el : l
-    print("el: " + el)
+        print("el: " + el)
 ```
