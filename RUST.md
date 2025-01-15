@@ -1,5 +1,6 @@
 # Rust
 * [Ownership](https://github.com/rFronteddu/general_wiki/wiki/Rust-Ownership)
+* [Slices](https://github.com/rFronteddu/general_wiki/wiki/Rust-Slice-Type)
 
 Rust brings contemporary developer tools to the systems programming world:
 
