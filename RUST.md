@@ -2,46 +2,40 @@
 * [Ownership](https://github.com/rFronteddu/general_wiki/wiki/Rust-Ownership)
 * [Slices](https://github.com/rFronteddu/general_wiki/wiki/Rust-Slice-Type)
 
-Rust brings contemporary developer tools to the systems programming world:
-
-* **Cargo** is Rust’s build system and package manager. Cargo handles a lot of tasks for you, such as building your code, downloading the libraries your code depends on, and building those libraries. (We call the libraries that your code needs dependencies.) Cargo, the included dependency manager and build tool, makes adding, compiling, and managing dependencies painless and consistent across the Rust ecosystem.
+* **Cargo** is Rust’s build system and package manager. Cargo handles tasks such as building code, downloading and building dependencies.
 * The **Rustfmt formatting tool** ensures a consistent coding style across developers.
-The rust-analyzer powers Integrated Development Environment (IDE) integration for code completion and inline error messages.
-* Rust files always end with the .rs extension. If you’re using more than one word in your filename, the convention is to use an underscore to separate them. For example, use hello_world.rs rather than helloworld.rs.
+* The **rust-analyzer** powers IDE integration for code completion and inline error messages.
+* If you’re using more than one word in your filename, use an underscore to separate them.
 * In Rust, packages of code are referred to as **crates.**. 
-* Cargo expects your source files to live inside the src directory. The top-level project directory is just for README files, license information, configuration files, and anything else not related to your code. Using Cargo helps you organize your projects. There’s a place for everything, and everything is in its place.
-
-This command will create an executable in target/release instead of target/debug. The optimizations make your Rust code run faster, but turning them on lengthens the time it takes for your program to compile.
+* Cargo expects source files to live inside the src directory. The top-level project directory is just for README files, license information, configuration files, and anything else not related to your code.
 
 ## General Concepts
 ### Constants
-Like **immutable variables**, **constants** are values that are bound to a name and are not allowed to change, but there are a few differences between constants and variables. 
-* First, you aren’t allowed to use mut with constants. Constants aren’t just immutable by default—they’re always immutable. You declare constants using the const keyword instead of the let keyword, and the type of the value must be annotated. 
-* Constants can be used in the global scope, and let can only be used in a function. 
-* The last difference is that constants may be set only to a constant expression, not the result of a value that could only be computed at runtime. 
-
-Rust’s naming convention for constants is to use all uppercase with underscores between words.
+* Like **immutable variables**, **constants** are values that are bound to a name and are not allowed to change, but there are a few differences between constants and variables. 
+* You aren’t allowed to use mut with constants. Constants aren’t just immutable by default—they’re always immutable. You declare constants using the const keyword instead of the let keyword, and the type of the value must be annotated. 
+* Constants can be used in the global scope while let can only be used in a function. 
+* Constants may be set only to a constant expression, not the result of a value that could only be computed at runtime. 
+* Rust’s naming convention for constants is to use all uppercase with underscores between words.
 
 ### Shadowing
-* Shadowing is different from marking a variable as mut because we’ll get a compile-time error if we accidentally try to reassign to this variable without using the let keyword. By using let, we can perform a few transformations on a value but have the variable be immutable after those transformations have been completed.
-* The other difference between mut and shadowing is that because we’re effectively creating a new variable when we use the let keyword again, **we can change the type of the value but reuse the same name**.
+* Shadowing is commonly used to **change the type of the value but reuse the same name** (for example from mutable to immutable).
 
 ### Data Types
-Keep in mind that Rust is a statically typed language, which means that it must know the types of all variables at compile time. The compiler can usually infer what type we want to use based on the value and how we use it. In cases when many types are possible we must add a type annotation, like this:
+Rust is a statically typed language, which means that it must know the types of all variables at compile time. The compiler can usually infer what type we want to use based on the value and how we use it. In cases when many types are possible we must add a type annotation, like this:
 
 ```
 let guess: u32 = "42".parse().expect("Not a number!");
 ```
 
-A scalar type represents a single value. Rust has four primary scalar types: integers, floating-point numbers, Booleans, and characters. Signed numbers are stored using two’s complement.
+**A scalar type** represents a single value. Rust has four primary scalar types: integers, floating-point numbers, Booleans, and characters. Signed numbers are stored using two’s complement.
 
 ![image](https://github.com/user-attachments/assets/832398a6-1dac-46ca-bc1a-c9e22ca4c7e6)
 
 The primary situation in which you’d use isize or usize is when indexing some sort of collection. isize and usize types depend on the architecture of the computer your program is running on, which is denoted in the table as “arch”: 64 bits if you’re on a 64-bit architecture and 32 bits if you’re on a 32-bit architecture.
 
-when you’re compiling in release mode with the --release flag, Rust does not include checks for integer overflow that cause panics. Instead, if overflow occurs, Rust performs two’s complement wrapping. In short, values greater than the maximum value the type can hold “wrap around” to the minimum of the values the type can hold. In the case of a u8, the value 256 becomes 0, the value 257 becomes 1, and so on. The program won’t panic, but the variable will have a value that probably isn’t what you were expecting it to have. Relying on integer overflow’s wrapping behavior is considered an error.
+In release mode with the --release flag, Rust does not include checks for integer overflow that cause panics. Instead, if overflow occurs, Rust performs two’s complement wrapping (values greater than the maximum value the type can hold “wrap around” to the minimum of the values the type can hold). In the case of a u8, the value 256 becomes 0, the value 257 becomes 1, and so on. The program won’t panic, but relying on integer overflow’s wrapping behavior is considered an error.
 
-To explicitly handle the possibility of overflow, you can use these families of methods provided by the standard library for primitive numeric types:
+To explicitly handle the possibility of overflow, you can use methods provided by the standard library for primitive numeric types:
 * Wrap in all modes with the wrapping_* methods, such as wrapping_add.
 * Return the None value if there is overflow with the checked_* methods.
 * Return the value and a boolean indicating whether there was overflow with the overflowing_* methods.
