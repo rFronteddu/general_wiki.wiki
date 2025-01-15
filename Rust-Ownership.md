@@ -1,5 +1,26 @@
 ## Ownership
 
+### Summary
+Ownership at Run-time
+* Rust allocates local variables in stack frames, which are allocated when a function is called and deallocated when the call ends.
+* Local variables can hold either data (like numbers, booleans, tuples, etc.) or pointers.
+* Pointers can be created either through boxes (pointers owning data on the heap) or references (non-owning pointers).
+* Slices are a special kind of reference that refer to a contiguous sequence of data in memory. 
+
+Ownership at Compile-time
+ *Rust tracks R (read), W (write), and O (own) permissions on each variable. Rust requires that a variable has appropriate permissions to perform a given operation.
+* A variable’s permissions can be changed if it is moved or borrowed. A move of a variable with a non-copyable type (like Box<T> or String) requires the RO permissions, and the move eliminates all permissions on the variable. That rule prevents the use of moved variables
+* Borrowing a variable (creating a reference to it) temporarily removes some of the variable’s permissions. An immutable borrow creates an immutable reference, and also disables the borrowed data from being mutated or moved.
+* mutating an immutable reference is not ok
+* mutating the immutably borrowed data is not ok
+* moving data out of the reference is not ok
+* A mutable borrow creates a mutable reference, which disables the borrowed data from being read, written, or moved.
+* accessing the mutably borrowed data is not ok
+* Rust’s permissions are designed to prevent undefined behavior. For example, one kind of undefined behavior is a use-after-free where freed memory is read or written. Immutable borrows remove the W permission to avoid use-after-free
+* Dereferences of references to non-copyable data do not have the O permission to avoid double-frees
+
+### Intro
+
 Rust’s goal is to compile programs into efficient binaries that require as few runtime checks as possible. Therefore Rust does not check at runtime whether a variable is defined before being used. Instead, Rust checks at compile-time. A foundational goal of Rust is to ensure that your programs never have undefined behavior. A secondary goal of Rust is to prevent undefined behavior at compile-time instead of run-time. Rust provides a particular way to think about memory. Ownership is a discipline for safely using memory within that way of thinking.
 
 * **Variables live in frames**. A frame is a mapping from variables to values within a single scope, such as a function. 
