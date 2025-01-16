@@ -1,6 +1,7 @@
 # Rust
 * [Ownership](https://github.com/rFronteddu/general_wiki/wiki/Rust-Ownership)
 * [Slices](https://github.com/rFronteddu/general_wiki/wiki/Rust-Slice-Type)
+* [Data Types](https://github.com/rFronteddu/general_wiki/wiki/Rust-Data-Types)
 
 * **Cargo** is Rust’s build system and package manager.
 * The **Rustfmt formatting tool** ensures a consistent coding style across developers.
