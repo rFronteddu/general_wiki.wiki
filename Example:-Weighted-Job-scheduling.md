@@ -11,11 +11,10 @@ You are given several jobs each with a start and end time and a profit. Given th
 
 
 ```
-// jobs[0..n]
 jobSchedule(jobs)
     n = jobs.len
     let d[0..n], p[0..n] be two array as long as the input array
-    
+    p[0] = -1
     sortByEndTime(jobs)
     
     for i = 0 to n
@@ -24,26 +23,53 @@ jobSchedule(jobs)
 
     // the search can be optimized to use binary search to find the last non overlapping job before the current job under examination
     for i = 1 to n
-        for j = 0 to i - 1
-            if (jobs[j].end > jobs[i].start)
-                // jobs overlap
-                continue
-            else    
-                // jobs do not overlap
-                q = jobs[i].profit + d[j]
-                if q > d[i]
-                    p[i] = j
-                    d[i] = q
+        // option 1: skip current job
+        d[i] = d[i-1]
 
-    i = findMaxProfitIndex(d)
-    print("Max Profit: " + d[i])
-    schedule = []
-    while (i != -1) {
-        schedule.push(i)
-        i = p[i]
+        // option 2: include current job
+        j = findLastNonOverlapping(jobs, i)
+        q = jobs[i].profit
+        if j != -1
+            q += d[j]
+        
+        // chose better option
+        if q > d[i]
+            d[i] = q
+            p[i] = j
+        else 
+            p[i] = -1
+    maxProfit = d[n]
+    print("Max Profit: " + maxProfit )
+    
+
+    schedule = Stack()   
+    i = n
+    while (i > 0) {
+        if p[i] != -1
+            schedule.push(i)
+            i = p[i]
+        else
+            i -= 1
     }
     print("schedule:")
     for (job : schedule) {
         print(job)
     }
+```
+
+```
+// Helper function to find the last non-overlapping job
+    function findLastNonOverlapping(jobs, i):
+        low = 0
+        high = i - 1
+        while low <= high:
+            mid = (low + high) / 2
+            if jobs[mid].end <= jobs[i].start:
+                if jobs[mid + 1].end <= jobs[i].start:
+                    low = mid + 1
+                else:
+                    return mid
+            else:
+                high = mid - 1
+        return -1
 ```
