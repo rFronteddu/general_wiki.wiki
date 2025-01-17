@@ -30,7 +30,7 @@ jobSchedule(jobs)
                 continue
             else    
                 // jobs do not overlap
-                q = v[i] + d[j]
+                q = jobs[i].profit + d[j]
                 if q > d[i]
                     p[i] = j
                     d[i] = q
