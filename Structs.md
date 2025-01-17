@@ -124,3 +124,5 @@ println!("{}, {}", p.x, p.y);
 
 More generally, if you encounter an ownership error that involves a struct, you should consider which fields of your structure are supposed to be borrowed with which permissions. But be aware of the borrow checker’s limitations, since Rust may sometimes assume more fields are borrowed than they actually are.
 
+Note that accessing fields of a borrowed struct instance does not move the field values
+
