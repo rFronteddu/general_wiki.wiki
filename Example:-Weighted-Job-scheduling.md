@@ -15,17 +15,18 @@ jobSchedule(jobs)
     n = jobs.len
     let d[0..n], p[0..n] be two array as long as the input array
     p[0] = -1
+
     sortByEndTime(jobs)
     
-    for i = 0 to n
+    for i = 0 to n-1
         d[i] = jobs[i].profit
         p[i] = -1 
 
     // the search can be optimized to use binary search to find the last non overlapping job before the current job under examination
-    for i = 1 to n
+    for i = 1 to n-1
         // option 1: skip current job
         d[i] = d[i-1]
-
+        p[i] = p[i-1]
         // option 2: include current job
         j = findLastNonOverlapping(jobs, i)
         q = jobs[i].profit
@@ -36,15 +37,14 @@ jobSchedule(jobs)
         if q > d[i]
             d[i] = q
             p[i] = j
-        else 
-            p[i] = -1
-    maxProfit = d[n]
-    print("Max Profit: " + maxProfit )
+
+    maxProfit = d[n-1]
+    print("Max Profit: " + maxProfit)
     
 
     schedule = Stack()   
-    i = n
-    while (i > 0) {
+    i = n-1
+    while (i >= 0) {
         if p[i] != -1
             schedule.push(i)
             i = p[i]
@@ -52,8 +52,8 @@ jobSchedule(jobs)
             i -= 1
     }
     print("schedule:")
-    for (job : schedule) {
-        print(job)
+    while schedule not empty {
+        print(schedule.pop())
     }
 ```
 
@@ -65,10 +65,9 @@ jobSchedule(jobs)
         while low <= high:
             mid = (low + high) / 2
             if jobs[mid].end <= jobs[i].start:
-                if jobs[mid + 1].end <= jobs[i].start:
-                    low = mid + 1
-                else:
+                if mid == high || jobs[mid+1].end > jobs[i].start:
                     return mid
+                low = mid + 1
             else:
                 high = mid - 1
         return -1
