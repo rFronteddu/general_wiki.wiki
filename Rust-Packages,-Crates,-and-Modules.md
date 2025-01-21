@@ -1,46 +1,78 @@
-## Managing Code
-Managing Code in Rust: Summary
-Rust's module system helps organize and manage code, determining scope, privacy, and naming conventions. The main elements include packages, crates, modules, and paths:
+Rust has a number of features that allow you to manage your code’s organization, including which details are exposed, which details are private, and what names are in each scope in your programs. These features, sometimes collectively referred to as the module system, include (package > crate > module):
+* **Packages**: A Cargo feature that lets you build, test, and share creates.
+* **Crates**: A tree of modules that produces a library or executable
+* **Modules** and **use**: Let you control the organization, scope, and privacy of paths.
+* **Paths**: A way of naming an item, such as a struct, function, or module.
 
-* package > crate > module
+## Packages and Crates
+A **crate** is the smallest amount of code that the Rust compiler considers at a time. A crate can come in one of two forms: a **binary crate** or a **library crate**. Binary crates are programs you can compile to an executable that you can run. Each must have a function called main that defines what happens when the executable runs. Library crates don’t have a main function, and they don’t compile to an executable. Instead, they define functionality intended to be shared with multiple projects. The **crate root** is a source file that the Rust compiler starts from and makes up the root module of your crate.
 
-### Packages
-* Bundles one or more crates with functionality.
-* Contains a Cargo.toml file to manage builds.
-* Created using cargo new <project-name>.
+A **package** is a bundle of one or more crates that provides a set of functionality. A package contains a Cargo.toml file that describes how to build those crates. Cargo is actually a package that contains the binary crate for the command-line tool you’ve been using to build your code. The Cargo package also contains a library crate that the binary crate depends on. Other projects can depend on the Cargo library crate to use the same logic the Cargo command-line tool uses. A package can contain as many binary crates as you like, but at most only one library crate. A package must contain at least one crate, whether that’s a library or binary crate. Cargo follows a convention that src/main.rs is the crate root of a binary crate with the same name as the package. Likewise, Cargo knows that if the package directory contains src/lib.rs, the package contains a library crate with the same name as the package, and src/lib.rs is its crate root.
 
-### Crates
-* Smallest unit compiled by Rust, producing a library or executable.
-* Binary crates:
-  * Have a main function and compile to executables (e.g., command-line tools).
-* Library crates:
-  * Define reusable functionality and don’t include a main function.
-* Crates can include modules and submodules.
+## Modules and paths
+Before we get to the details of modules and paths, here we provide a quick reference on how modules, paths, the use keyword, and the pub keyword work in the compiler, and how most developers organize their code.
 
-### Modules
-* Organize code hierarchically within crates.
-* Defined with the mod keyword, e.g., mod garden.
-* Can contain items like structs, enums, traits, functions, and constants.
-* Control privacy:
-  * Default is private (internal use only).
-  * Use pub to make modules or items public.
-* Declared inline, in files (e.g., src/garden.rs), or nested under directories.
+* **Start from the crate root**: When compiling a crate, the compiler first looks in the crate root file (usually src/lib.rs for a library crate or src/main.rs for a binary crate) for code to compile.
+* **Declaring modules**: In the crate root file, you can declare new modules; say you declare a “garden” module with mod garden;. The compiler will look for the module’s code in these places:
+  * Inline, within curly brackets that replace the semicolon following mod garden
+  * In the file src/garden.rs
+  * In the file src/garden/mod.rs
+* **Declaring submodules**: In any file other than the crate root, you can declare submodules. For example, you might declare mod vegetables; in src/garden.rs. The compiler will look for the submodule’s code within the directory named for the parent module in these places:
+  * Inline, directly following mod vegetables, within curly brackets instead of the semicolon
+  * In the file src/garden/vegetables.rs
+  * In the file src/garden/vegetables/mod.rs
+* **Paths to code in modules**: Once a module is part of your crate, you can refer to code in that module from anywhere else in that same crate, as long as the privacy rules allow, using the path to the code. For example, an Asparagus type in the garden vegetables module would be found at crate::garden::vegetables::Asparagus.
+* **Private vs. public**: Code within a module is private from its parent modules by default. To make a module public, declare it with pub mod instead of mod. To make items within a public module public as well, use pub before their declarations.
+* **The use keyword**: Within a scope, the use keyword creates shortcuts to items to reduce repetition of long paths. In any scope that can refer to crate::garden::vegetables::Asparagus, you can create a shortcut with use crate::garden::vegetables::Asparagus; and from then on you only need to write Asparagus to make use of that type in the scope.
 
-### Paths
-* Used to access module contents:
-  * Absolute paths start from the crate root, e.g., crate::module::item.
-  * Relative paths start from the current module, using self, super, or an identifier.
-* Privacy restricts item access based on location in the module tree.
+## Modules
+Modules let us organize code within a crate for readability and easy reuse. Modules also allow us to control the privacy of items because code within a module is private by default. We define a module with the mod keyword followed by the name of the module. The body of the module then goes inside curly brackets. Inside modules, we can place other modules. Modules can also hold definitions for other items, such as structs, enums, constants, traits, and functions. By using modules, we can group related definitions together and name why they’re related. 
 
-### Key Module Features
-* Declaring Submodules: Modules can have submodules declared inline or in separate files.
-* use Keyword: Creates shortcuts to reduce repetition for long paths. Supports aliases with as.
-* Re-exporting: Combine pub with use to make imported items accessible to external code.
-* Glob Imports: Use * to bring all public items into scope.
+```
+mod front_of_house {
+    mod hosting {
+        fn add_to_waitlist() {}
 
-### Packages with Both Binary and Library Crates
-* Use src/main.rs for the binary crate and src/lib.rs for the library crate.
-* Best practice: keep minimal code in the binary crate, delegating functionality to the library crate to enable reuse.
+        fn seat_at_table() {}
+    }
+
+    mod serving {
+        fn take_order() {}
+
+        fn serve_order() {}
+
+        fn take_payment() {}
+    }
+}
+```
+
+Earlier, we mentioned that src/main.rs and src/lib.rs are called crate roots. The reason for their name is that the contents of either of these two files form a module named crate at the root of the crate’s module structure, known as the module tree.
+
+
+## Paths
+To show Rust where to find an item in a module tree, we use a path in the same way we use a path when navigating a filesystem. To call a function, we need to know its path.
+
+A path can take two forms:
+* An absolute path is the full path starting from a crate root; for code from an external crate, the absolute path begins with the crate name, and for code from the current crate, it starts with the literal **crate**.
+* A relative path starts from the current module and uses self, super, or an identifier in the current module.
+Both absolute and relative paths are followed by one or more identifiers separated by double colons (::).
+
+In Rust, all items (functions, methods, structs, enums, modules, and constants) are private to parent modules by default. If you want to make an item like a function or struct private, you put it in a module. Items in a parent module can’t use the private items inside child modules, but items in child modules can use the items in their ancestor modules. This is because child modules wrap and hide their implementation details, but the child modules can see the context in which they’re defined. Rust chose to have the module system function this way so that hiding inner implementation details is the default. However, Rust does give you the option to expose inner parts of child modules’ code to outer ancestor modules by using the pub keyword to make an item public.
+
+The pub keyword on a module only lets code in its ancestor modules refer to it, not access its inner code. Because modules are containers we need to go further and choose to make one or more of the items within the module public as well.
+
+### Best practices for packages with a binary and a library
+We mentioned that a package can contain both a src/main.rs binary crate root as well as a src/lib.rs library crate root, and both crates will have the package name by default. Typically, packages with this pattern of containing both a library and a binary crate will have just enough code in the binary crate to start an executable that calls code within the library crate. This lets other projects benefit from most of the functionality that the package provides because the library crate’s code can be shared.
+
+The module tree should be defined in src/lib.rs. Then, any public items can be used in the binary crate by starting paths with the name of the package. The binary crate becomes a user of the library crate just like a completely external crate would use the library crate: it can only use the public API. This helps you design a good API; not only are you the author, you’re also a client!
+
+### Relative Paths and super
+We can construct relative paths that begin in the parent module, rather than the current module or the crate root, by using **super** at the start of the path. This is like starting a filesystem path with the .. syntax. Using super allows us to reference an item that we know is in the parent module, which can make rearranging the module tree easier when the module is closely related to the parent but the parent might be moved elsewhere in the module tree someday.
+
+### Making Structs and Enums Public
+We can also use pub to designate structs and enums as public, but there are a few extra details to the usage of pub with structs and enums. If we use pub before a struct definition, we make the struct public, but the struct’s fields will still be private. We can make each field public or not on a case-by-case basis. Enums aren’t very useful unless their variants are public; it would be annoying to have to annotate all enum variants with pub in every case, so the default for enum variants is to be public. Structs are often useful without their fields being public, so struct fields follow the general rule of everything being private by default unless annotated with pub.
+
+## Bringing Paths into Scope with the use Keyword
 
 ### File Organization
 * Modules don’t compile individually; only crates are compiled.
