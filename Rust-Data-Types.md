@@ -119,3 +119,6 @@ This is an example of Rust’s memory safety principles in action. In many low-l
 * Constants can be used in the global scope while let can only be used in a function. 
 * Constants may be set only to a constant expression, not the result of a value that could only be computed at runtime. 
 * Rust’s naming convention for constants is to use all uppercase with underscores between words.
+
+## Shadowing
+* Shadowing is commonly used to **change the type of the value but reuse the same name** (for example from mutable to immutable).
