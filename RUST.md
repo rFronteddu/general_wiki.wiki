@@ -87,6 +87,8 @@ When you do want to update a crate, Cargo provides the command update, which wil
 Managing Code in Rust: Summary
 Rust's module system helps organize and manage code, determining scope, privacy, and naming conventions. The main elements include packages, crates, modules, and paths:
 
+* package > crate > module
+
 ### Packages
 * Bundles one or more crates with functionality.
 * Contains a Cargo.toml file to manage builds.
