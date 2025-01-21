@@ -73,3 +73,5 @@ We can also iterate over mutable references to each element in a mutable vector 
         *n_ref += 50;
     }
 ```
+
+To change the value that the mutable reference refers to, we again use the * dereference operator to get to the value in n_ref before we can use the += operator.
