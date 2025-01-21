@@ -112,3 +112,10 @@ The array named a will contain 5 elements that will all be set to the value 3 in
 When you attempt to access an element using indexing, Rust will check that the index you’ve specified is less than the array length. If the index is greater than or equal to the length, Rust will panic. This check has to happen at runtime, especially in this case, because the compiler can’t possibly know what value a user will enter when they run the code later.
 
 This is an example of Rust’s memory safety principles in action. In many low-level languages, this kind of check is not done, and when you provide an incorrect index, invalid memory can be accessed. Rust protects you against this kind of error by immediately exiting instead of allowing the memory access and continuing.
+
+## Constants
+* Like **immutable variables**, **constants** are values that are bound to a name and are not allowed to change, but there are a few differences between constants and variables. 
+* You aren’t allowed to use mut with constants. Constants aren’t just immutable by default—they’re always immutable. You declare constants using the const keyword instead of the let keyword, and the type of the value must be annotated. 
+* Constants can be used in the global scope while let can only be used in a function. 
+* Constants may be set only to a constant expression, not the result of a value that could only be computed at runtime. 
+* Rust’s naming convention for constants is to use all uppercase with underscores between words.
