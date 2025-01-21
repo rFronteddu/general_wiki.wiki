@@ -8,7 +8,7 @@
 * [Structs](https://github.com/rFronteddu/general_wiki/wiki/Structs)
 * [Enum](https://github.com/rFronteddu/general_wiki/wiki/Rust-Enum)
 * [Packages, Crates, and Modules](https://github.com/rFronteddu/general_wiki/wiki/Rust-Packages,-Crates,-and-Modules)
-
+* [Common Collections](https://github.com/rFronteddu/general_wiki/wiki/Rust-Common-Collections)
 ## FAQ
 * Creating a new project with cargo:
 ```
