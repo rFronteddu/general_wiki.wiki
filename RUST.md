@@ -16,14 +16,7 @@
 * Cargo expects source files to live inside the src directory. 
 * The top-level project directory is just for README files, license information, configuration files, and anything else not related to your code.
 
-## General Concepts
-
-### Shadowing
-* Shadowing is commonly used to **change the type of the value but reuse the same name** (for example from mutable to immutable).
-
-
-## Tidbits
-
+## FAQ
 * Creating a new project with cargo:
 ```
 cargo new hello_cargo
