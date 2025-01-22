@@ -2,4 +2,4 @@ Rust’s standard library includes a number of very useful data structures calle
 
 * A [**vector**](https://github.com/rFronteddu/general_wiki/wiki/Rust-Vector) allows you to store a variable number of values next to each other.
 * A [**string**](https://github.com/rFronteddu/general_wiki/wiki/Rust-Strings) is a collection of characters. 
-* A **hash map** allows you to associate a value with a specific key.
+* A [**hash map**](https://github.com/rFronteddu/general_wiki/wiki/Rust-HashMap) allows you to associate a value with a specific key.
