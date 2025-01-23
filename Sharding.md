@@ -22,7 +22,7 @@ Negatives:
 Horizontal partitioning is different from vertical partitioning, which divides data based on columns, and hybrid partitioning, which combines both horizontal and vertical partitioning.
 
 ### Vertical Partitioning (col partitioning)
-* Each partition contains a different set of columns, which can improve data storage and retrieval efficiency. 
+Each partition contains a different set of columns, which can improve data storage and retrieval efficiency. 
 
 ![image](https://github.com/user-attachments/assets/01fc9ef5-16f3-4a28-b76d-4017477dbf29)
 
