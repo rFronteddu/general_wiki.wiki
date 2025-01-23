@@ -81,3 +81,7 @@ fn main() {
         part: first_sentence,
     };
 }
+```
+This struct has the single field part that holds a string slice, which is a reference. As with generic data types, we declare the name of the generic lifetime parameter inside angle brackets after the name of the struct so we can use the lifetime parameter in the body of the struct definition. This annotation means an instance of ImportantExcerpt can’t outlive the reference it holds in its part field.
+
+## Lifetime Elision
