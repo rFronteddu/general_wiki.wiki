@@ -3,3 +3,4 @@ Generics are abstract stand-ins for concrete types or other properties. Function
 Generics allow us to replace specific types with a placeholder that represents multiple types to remove code duplication.
 
 * [Generics](https://github.com/rFronteddu/general_wiki/wiki/Rust-Generics)
+* [Traits](https://github.com/rFronteddu/general_wiki/wiki/Rust-Traits)
