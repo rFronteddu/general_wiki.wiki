@@ -4,15 +4,16 @@
 
 ## Partitioning Methods
 ### Horizontal Partitioning (row partitioning)
-* Splits a DB table into multiple smaller tables, or partitions, based on a partition key. 
-* Each partition contains a subset of the original table's rows, but all columns are preserved. 
-* For example, a sales table could be partitioned by month, with each partition containing sales records for a specific month. 
+Splits a table into multiple smaller tables (partitions) based on a partition key. Each partition contains a subset of the original table's rows, but all columns are preserved.
 
+![image](https://github.com/user-attachments/assets/26ac8140-3f8b-4294-b217-b278208cebb8)
+
+Advantages:
 * Useful to handle large volumes of data with many rows
 * Faster queries: Reduced data size means queries can be faster
 * Higher availability and scalability: Data distribution can improve availability and scalability 
 
-However:
+Negatives:
 * Increased complexity
 * Higher overhead and maintenance costs
 * Uneven distribution: Some partitions may contain more data than others
@@ -22,18 +23,22 @@ Horizontal partitioning is different from vertical partitioning, which divides d
 
 ### Vertical Partitioning (col partitioning)
 * Each partition contains a different set of columns, which can improve data storage and retrieval efficiency. 
-  * Reduce the amount of data that needs to be read from disk, 
-  * Improve query performance
-  * Reduce contention for table locks. 
+
+![image](https://github.com/user-attachments/assets/01fc9ef5-16f3-4a28-b76d-4017477dbf29)
+
+Advantages:
+* Reduce the amount of data that needs to be read from disk, 
+* Improve query performance
+* Reduce contention for table locks. 
 * It can be used even when a table has already been normalized, which also involves splitting columns across tables. 
 
-However:
+Negatives:
 * Hard to scale if one of the features scales more than another.
 
 ### Directory Based Partitioning (metadata-based sharding)
-* Splits dataset into shards across multiple computers. 
-* Uses a lookup service to maintain a mapping of data to shards. 
-* The lookup service keeps track of the current partitioning scheme and which database shard each entity is stored on. 
+Splits dataset into shards across multiple computers. Uses a lookup service to maintain a mapping of data to shards. The lookup service keeps track of the current partitioning scheme and which database shard each entity is stored on. 
+
+![image](https://github.com/user-attachments/assets/ea55275a-a7ee-4f1b-8615-763030032ad4)
 
 Advantages:
 * Flexibility: It allows for data distribution based on a variety of criteria, such as business logic and data attributes.
