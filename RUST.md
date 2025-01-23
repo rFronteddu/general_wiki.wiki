@@ -11,6 +11,7 @@
 * [Common Collections](https://github.com/rFronteddu/general_wiki/wiki/Rust-Common-Collections)
 * [Errors](https://github.com/rFronteddu/general_wiki/wiki/Rust-Error-Handling)
 * [Generics, Traits, and Lifetimes](https://github.com/rFronteddu/general_wiki/wiki/Rust-Generic-Types,-Traits,-and-Lifetimes)
+* [Testing](https://github.com/rFronteddu/general_wiki/wiki/Rust-Test)
 
 ## FAQ
 * Creating a new project with cargo:
