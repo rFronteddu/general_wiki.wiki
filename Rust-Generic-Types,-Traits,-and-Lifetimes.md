@@ -4,3 +4,4 @@ Generics allow us to replace specific types with a placeholder that represents m
 
 * [Generics](https://github.com/rFronteddu/general_wiki/wiki/Rust-Generics)
 * [Traits](https://github.com/rFronteddu/general_wiki/wiki/Rust-Traits)
+* [Lifetimes](https://github.com/rFronteddu/general_wiki/wiki/Rust-Lifetimes)
