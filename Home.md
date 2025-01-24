@@ -8,6 +8,6 @@ Content:
 * [Books](https://github.com/rFronteddu/general_wiki/wiki/Books)
 * [Challenges](https://github.com/rFronteddu/general_wiki/wiki/Challenges)
 * [Networking](https://github.com/rFronteddu/general_wiki/wiki/Networking)
-* [Languages](https://github.com/rFronteddu/general_wiki/wiki/Languages)
+* [Programming Languages](https://github.com/rFronteddu/general_wiki/wiki/Languages)
 * [Application Design](https://github.com/rFronteddu/general_wiki/wiki/Applications-Design-Notes)
 * [Virtualization](https://github.com/rFronteddu/general_wiki/wiki/Virtualization)
