@@ -4,7 +4,6 @@ Content:
 * [Group Theory](https://github.com/rFronteddu/general_wiki/wiki/Group-Theory)
 * [ML](https://github.com/rFronteddu/general_wiki/wiki/Machine-Learning)
 * [Algorithms And Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Algorithms-And-Data-Structures)
-* [Puzzles](https://github.com/rFronteddu/general_wiki/wiki/Puzzles)
 * [Data Systems](https://github.com/rFronteddu/general_wiki/wiki/Data-Systems)
 * [System Design](https://github.com/rFronteddu/general_wiki/wiki/System-Design)
 * [Distributed Algorithms](https://github.com/rFronteddu/general_wiki/wiki/Distributed-Algorithms)
