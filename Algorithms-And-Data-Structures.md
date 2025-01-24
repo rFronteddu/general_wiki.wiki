@@ -16,3 +16,4 @@ Core
 * [Bit Manipulation](https://github.com/rFronteddu/general_wiki/wiki/Bit-Manipulation)
 * [Examples](https://github.com/rFronteddu/ds_wiki/wiki/Examples)
 * [Puzzles](https://github.com/rFronteddu/general_wiki/wiki/Puzzles)
+* [Group Theory](https://github.com/rFronteddu/general_wiki/wiki/Group-Theory)
