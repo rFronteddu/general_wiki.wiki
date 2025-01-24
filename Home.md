@@ -11,6 +11,5 @@ Content:
 * [Challenges](https://github.com/rFronteddu/general_wiki/wiki/Challenges)
 * [Networking](https://github.com/rFronteddu/general_wiki/wiki/Networking)
 * [Languages](https://github.com/rFronteddu/general_wiki/wiki/Languages)
-* [0T](https://github.com/rFronteddu/general_wiki/wiki/0T)
 * [Application Design](https://github.com/rFronteddu/general_wiki/wiki/Applications-Design-Notes)
 * [Virtualization](https://github.com/rFronteddu/general_wiki/wiki/Virtualization)
