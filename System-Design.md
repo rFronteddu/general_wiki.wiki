@@ -26,3 +26,4 @@ https://en.wikipedia.org/wiki/Multitier_architecture
 * [Periodic Tasks](https://github.com/rFronteddu/general_wiki/wiki/Scheduling-Periodic-Tasks)
 * [DNS](https://github.com/rFronteddu/general_wiki/wiki/DNS)
 * [Case Studies](https://github.com/rFronteddu/general_wiki/wiki/Case-Studies)
+* [Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Design-Patterns)
