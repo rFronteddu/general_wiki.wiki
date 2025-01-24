@@ -14,7 +14,6 @@ You are given several jobs each with a start and end time and a profit. Given th
 jobSchedule(jobs)
     n = jobs.len
     let d[0..n], p[0..n] be two array as long as the input array
-    p[0] = -1
 
     sortByEndTime(jobs)
     
@@ -27,6 +26,7 @@ jobSchedule(jobs)
         // option 1: skip current job
         d[i] = d[i-1]
         p[i] = p[i-1]
+
         // option 2: include current job
         j = findLastNonOverlapping(jobs, i)
         q = jobs[i].profit
@@ -45,7 +45,7 @@ jobSchedule(jobs)
     schedule = Stack()   
     i = n-1
     while (i >= 0) {
-        if p[i] != -1
+        if i == 0 || d[i] != d[i-1] // job contributes to max
             schedule.push(i)
             i = p[i]
         else
