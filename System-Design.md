@@ -27,3 +27,4 @@ https://en.wikipedia.org/wiki/Multitier_architecture
 * [DNS](https://github.com/rFronteddu/general_wiki/wiki/DNS)
 * [Case Studies](https://github.com/rFronteddu/general_wiki/wiki/Case-Studies)
 * [Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Design-Patterns)
+* [0T](https://github.com/rFronteddu/general_wiki/wiki/0T)
