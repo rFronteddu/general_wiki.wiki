@@ -17,3 +17,4 @@ Core
 * [Examples](https://github.com/rFronteddu/ds_wiki/wiki/Examples)
 * [Puzzles](https://github.com/rFronteddu/general_wiki/wiki/Puzzles)
 * [Group Theory](https://github.com/rFronteddu/general_wiki/wiki/Group-Theory)
+* [Distributed Algorithms](https://github.com/rFronteddu/general_wiki/wiki/Distributed-Algorithms)
