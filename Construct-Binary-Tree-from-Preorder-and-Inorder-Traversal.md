@@ -27,6 +27,7 @@ class Solution {
         if (start == end) {
             return root;
         }
+
         int index = findValue(root.val, start, end, inorder);
         // order matters because we go left to right
         root.left = buildTreeHelper(preorder, inorder, start, index - 1);
