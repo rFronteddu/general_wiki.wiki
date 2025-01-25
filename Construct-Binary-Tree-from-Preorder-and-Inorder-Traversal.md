@@ -23,8 +23,7 @@ class Solution {
             return null;
         }
     
-        var root = new TreeNode(preorder[preIndex]);
-        preIndex++;
+        var root = new TreeNode(preorder[preIndex++]);
         if (start == end) {
             return root;
         }
