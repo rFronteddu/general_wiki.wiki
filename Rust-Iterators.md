@@ -125,3 +125,6 @@ In the body of shoes_in_size, we call into_iter to create an iterator that takes
 The closure captures the shoe_size parameter from the environment and compares the value with each shoe’s size, keeping only shoes of the size specified. Finally, calling collect gathers the values returned by the adapted iterator into a vector that’s returned by the function.
 
 The test shows that when we call shoes_in_size, we get back only shoes that have the same size as the value we specified.
+
+## Loop Vs. Iterators
+Iterators, although a high-level abstraction, get compiled down to roughly the same code as if you’d written the lower-level code yourself. Iterators are one of Rust’s zero-cost abstractions, by which we mean using the abstraction imposes no additional runtime overhead.
