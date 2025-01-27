@@ -1,5 +1,5 @@
-Get Minimum Total Distance
-FULLTIME
+Get Minimum Total Distance.
+
 There are n distribution centers, all built along a straight line. They plan to build two warehouses to serve the distribution centers. A distribution center has its demands met by the warehouse that is closest to it. Position the warehouses optimally, such that the sum of distances from the distribution centers to their closest warehouse is minimized.
 
 Given an array dist_centers, that represent the positions of the distribution centers, return the minimum sum of distances to their closest warehouses if the warehouses are positioned optimally.
