@@ -16,7 +16,55 @@ Returns
 3. Keep track of the longest substring that doesn't contain any prohibited word.
 
 
-## Sliding window
+
+## Brute force
+```
+import java.util.List;
+
+public class Solution {
+
+    public int findReviewScore(String review, List<String> prohibitedWords) {
+        // Convert review to lower case for case insensitivity
+        String lowerReview = review.toLowerCase();
+        
+        // Convert prohibited words to lower case
+        for (int i = 0; i < prohibitedWords.size(); i++) {
+            prohibitedWords.set (i, prohibitedWords.get(i).toLowerCase());
+        }
+        
+        int n = review.length();
+        int maxScore = 0;
+
+        // Try all possible substrings of the review
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j < n; j++) {
+                String subStr = lowerReview.substring (i, j + 1);
+                
+                // Check if the substring contains any prohibited word
+                if (!containsProhibitedWord (subStr, prohibitedWords)) {
+                    // Update maxScore if this substring is longer
+                    maxScore = Math.max (maxScore, subStr.length());
+                }
+            }
+        }
+        
+        return maxScore;
+    }
+
+    // Function to check if a substring contains any prohibited word
+    private boolean containsProhibitedWord(String subStr, List<String> prohibitedWords) {
+        for (String word : prohibitedWords) {
+            if (subStr.contains (word)) {
+                return true; 
+            }
+        }
+        // Does not contain any prohibited word
+        return false; 
+    }
+}
+```
+
+## Improved version
 We can improve it significantly by using a sliding window technique combined with a set of prohibited words. This approach reduces the complexity to approximately O(n²) or better, depending on the implementation of substring matching.
 
 ```
@@ -26,11 +74,11 @@ import java.util.Set;
 
 public class Solution {
 
-    public int findReviewScore(String review, List<String> prohibitedWords) {
+    public int findReviewScore (String review, List<String> prohibitedWords) {
         // Convert prohibited words to a set for fast lookup
         Set<String> prohibitedSet = new HashSet<>();
         for (String word : prohibitedWords) {
-            prohibitedSet.add(word.toLowerCase());
+            prohibitedSet.add (word.toLowerCase());
         }
         
         // Convert review to lower case for case insensitivity
@@ -40,13 +88,14 @@ public class Solution {
 
         // Use sliding window technique to find the longest valid substring
         for (int i = 0; i < n; i++) {
+            // use string builder instead of building a new string each time
             StringBuilder currentSubstring = new StringBuilder();
             for (int j = i; j < n; j++) {
-                currentSubstring.append(lowerReview.charAt(j));
-                if (containsProhibitedWord(currentSubstring.toString(), prohibitedSet)) {
+                currentSubstring.append (lowerReview.charAt(j));
+                if (containsProhibitedWord (currentSubstring.toString(), prohibitedSet)) {
                     break; // Stop expanding this window as it contains a prohibited word
                 }
-                maxScore = Math.max(maxScore, currentSubstring.length());
+                maxScore = Math.max (maxScore, currentSubstring.length());
             }
         }
 
@@ -64,51 +113,4 @@ public class Solution {
     }
 }
 
-```
-
-## Brute force
-```
-import java.util.List;
-
-public class Solution {
-
-    public int findReviewScore(String review, List<String> prohibitedWords) {
-        // Convert review to lower case for case insensitivity
-        String lowerReview = review.toLowerCase();
-        
-        // Convert prohibited words to lower case
-        for (int i = 0; i < prohibitedWords.size(); i++) {
-            prohibitedWords.set(i, prohibitedWords.get(i).toLowerCase());
-        }
-        
-        int n = review.length();
-        int maxScore = 0;
-
-        // Try all possible substrings of the review
-        for (int i = 0; i < n; i++) {
-            for (int j = i; j < n; j++) {
-                String subStr = lowerReview.substring(i, j + 1);
-                
-                // Check if the substring contains any prohibited word
-                if (!containsProhibitedWord(subStr, prohibitedWords)) {
-                    // Update maxScore if this substring is longer
-                    maxScore = Math.max(maxScore, subStr.length());
-                }
-            }
-        }
-        
-        return maxScore;
-    }
-
-    // Function to check if a substring contains any prohibited word
-    private boolean containsProhibitedWord(String subStr, List<String> prohibitedWords) {
-        for (String word : prohibitedWords) {
-            if (subStr.contains(word)) {
-                return true; 
-            }
-        }
-        // Does not contain any prohibited word
-        return false; 
-    }
-}
 ```
