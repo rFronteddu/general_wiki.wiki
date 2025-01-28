@@ -1,9 +1,9 @@
-There are n items, each associated with two positive values a[i]and b[i]. There are infinitely many items of each type numbered from 1 to infinity and the item numbered j of type i costs a[i] + (j - 1) * b[i] units.
+* There are n items, each associated with two positive values a[i] and b[i].
+* There are infinitely many items of each type numbered from 1 to infinity and the item numbered j of type i costs a[i] + (j - 1) * b[i] units.
 
 Determine the minimum possible cost to purchase exactly m items.
 
-Function Description
-* getMinimumCost has the following parameters:
+public long getMinimumCost (int[] a, int[] b, int m)
   * int a[n]: an array of integers
   * int b[n]: an array of integers
   * m: the number of items to purchase
@@ -13,8 +13,7 @@ Returns
 
 ## Approach
 To minimize the cost:
-1. Observation: The cost of items of a given type increases as more items are purchased from that type. Therefore, it's more beneficial to start purchasing cheaper items first and increase gradually.
-
+1. The cost of items of a given type increases as more items are purchased from that type. Therefore, it's more beneficial to start purchasing cheaper items first and increase gradually.
 2. Greedy Strategy:
   * We should always try to pick the cheapest available item at any given moment.
   * To achieve this, for each type of item, the cost for each subsequent item of that type increases due to the linear formula involving b[i].
@@ -33,7 +32,7 @@ class Item {
     int type;  // The index of the type
     int count; // Which item of this type (1st, 2nd, 3rd, etc.)
 
-    public Item(long cost, int type, int count) {
+    public Item (long cost, int type, int count) {
         this.cost = cost;
         this.type = type;
         this.count = count;
@@ -41,15 +40,14 @@ class Item {
 }
 
 public class Solution {
-    public long getMinimumCost(int[] a, int[] b, int m) {
+    public long getMinimumCost (int[] a, int[] b, int m) {
         int n = a.length;
-        // Min-heap to store the next available item cost
-        PriorityQueue<Item> pq = new PriorityQueue<>((x, y) -> Long.compare(x.cost, y.cost));
 
+        PriorityQueue<Item> pq = new PriorityQueue<>((x, y) -> Long.compare (x.cost, y.cost));
         // Initialize the heap with the first item of each type
         for (int i = 0; i < n; i++) {
             // 1st item of type i
-            pq.offer (new Item(a[i], i, 1));  
+            pq.offer (new Item (a[i], i, 1));  
         }
 
         long totalCost = 0;
@@ -64,7 +62,7 @@ public class Solution {
             int type = cheapest.type;
             int nextCount = cheapest.count + 1;
             long nextCost = a[type] + (nextCount - 1L) * b[type];
-            pq.offer(new Item(nextCost, type, nextCount));
+            pq.offer (new Item (nextCost, type, nextCount));
         }
 
         return totalCost;
