@@ -6,7 +6,8 @@
 * Cargo expects source files to live inside the src directory. 
 * The top-level project directory is just for README files, license information, configuration files, and anything else not related to your code.
 
-## Documentation Comments
+## Documentation
+### Documentation Comments
 Rust supports documentation comment, that will generate HTML documentation for public API items intended for programmers interested in knowing how to use your crate as opposed to how your crate is implemented. Documentation comments use three slashes, ///, instead of two and support Markdown notation for formatting the text. Place documentation comments just before the item they’re documenting. 
 
 ```
@@ -37,7 +38,7 @@ Most documentation comments don’t need all of these sections, but this is a go
 
 Adding example code blocks in your documentation comments can help demonstrate how to use your library, and doing so has an additional bonus: running cargo test will run the code examples in your documentation as tests! Nothing is better than documentation with examples. But nothing is worse than examples that don’t work because the code has changed since the documentation was written.
 
-## Commenting Contained Items
+### Commenting Contained Items
 The style of doc comment //! adds documentation to the item that contains the comments rather than to the items following the comments. We typically use these doc comments inside the crate root file (src/lib.rs by convention) or inside a module to document the crate or the module as a whole.
 
 For example, to add documentation that describes the purpose of the my_crate crate that contains the add_one function, we add documentation comments that start with //! to the beginning of the src/lib.rs file, as shown below:
@@ -56,7 +57,7 @@ Notice there isn’t any code after the last line that begins with //!. Because 
 
 Documentation comments within items are useful for describing crates and modules especially. Use them to explain the overall purpose of the container to help your users understand the crate’s organization.
 
-## Exporting a Convenient Public API with pub use
+### Exporting a Convenient Public API with pub use
 The structure of your public API is a major consideration when publishing a crate. People who use your crate are less familiar with the structure than you are and might have difficulty finding the pieces they want to use if your crate has a large module hierarchy.
 
 You might want to organize your structs in a hierarchy containing multiple levels, but then people who want to use a type you’ve defined deep in the hierarchy might have trouble finding out that type exists. They might also be annoyed at having to enter use my_crate::some_module::another_module::UsefulType; rather than use my_crate::UsefulType;.
