@@ -5,6 +5,7 @@ The most common smart pointers in the standard library:
 * Ref<T> and RefMut<T>, accessed through RefCell<T>, a type that enforces the borrowing rules at runtime instead of compile time
 
 In addition, it's worth knowing:
+* [Deref Trait](https://github.com/rFronteddu/general_wiki/wiki/Rust-Deref-Trait)
 * The interior mutability pattern where an immutable type exposes an API for mutating an interior value. 
 * Reference cycles: how they can leak memory and how to prevent them.
 
