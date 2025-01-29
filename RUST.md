@@ -13,6 +13,7 @@
 * [Generics, Traits, and Lifetimes](https://github.com/rFronteddu/general_wiki/wiki/Rust-Generic-Types,-Traits,-and-Lifetimes)
 * [Testing](https://github.com/rFronteddu/general_wiki/wiki/Rust-Test)
 * [Rust Functional Features](https://github.com/rFronteddu/general_wiki/wiki/Rust-Functional-Features)
+* [Smart Pointers](https://github.com/rFronteddu/general_wiki/wiki/Rust-Smart-Pointers)
 
 ## FAQ
 * Creating a new project with cargo:
