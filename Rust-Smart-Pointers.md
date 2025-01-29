@@ -2,7 +2,7 @@ The most common smart pointers in the standard library:
 
 * [Box\<T\>](https://github.com/rFronteddu/general_wiki/wiki/Rust-Box) for allocating values on the heap
 * [Rc\<T\>](https://github.com/rFronteddu/general_wiki/wiki/Rust-Reference-Counted-Smart-Pointer), a reference counting type that enables multiple ownership
-* Ref<T> and RefMut<T>, accessed through RefCell<T>, a type that enforces the borrowing rules at runtime instead of compile time
+* Ref<T> and RefMut<T>, accessed through [RefCell](https://github.com/rFronteddu/general_wiki/wiki/Rust-RefCell-and-The-Interior-Mutability-Pattern)\<T\>, a type that enforces the borrowing rules at runtime instead of compile time
 
 In addition, it's worth knowing:
 * [Deref](https://github.com/rFronteddu/general_wiki/wiki/Rust-Deref-Trait) and [Drop](https://github.com/rFronteddu/general_wiki/wiki/Rust-Drop-Trait) traits.
