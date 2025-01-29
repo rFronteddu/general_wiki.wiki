@@ -7,7 +7,7 @@ You have to calculate the maximum sum of non adjacent numbers.
 x= 4, 1, 1, 4, 2, 1
 
 include = [4, 4, 5, 8, 8, 9]
-exclude = [0, 4, 4, 6, 8, 8]
+exclude = [0, 4, 4, 5, 8, 8]
 
 ```
 nonAdj(x)
