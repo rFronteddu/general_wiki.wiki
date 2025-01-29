@@ -1,6 +1,6 @@
 The most common smart pointers in the standard library:
 
-* [Box<T>](https://github.com/rFronteddu/general_wiki/wiki/Rust-Box) for allocating values on the heap
+* [Box/<T/>](https://github.com/rFronteddu/general_wiki/wiki/Rust-Box) for allocating values on the heap
 * Rc<T>, a reference counting type that enables multiple ownership
 * Ref<T> and RefMut<T>, accessed through RefCell<T>, a type that enforces the borrowing rules at runtime instead of compile time
 
