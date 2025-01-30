@@ -7,7 +7,7 @@ The most common smart pointers in the standard library:
 In addition, it's worth knowing:
 * [Deref](https://github.com/rFronteddu/general_wiki/wiki/Rust-Deref-Trait) and [Drop](https://github.com/rFronteddu/general_wiki/wiki/Rust-Drop-Trait) traits.
 * The interior mutability pattern where an immutable type exposes an API for mutating an interior value. 
-* Reference cycles: how they can leak memory and how to prevent them.
+* [Reference cycles](https://github.com/rFronteddu/general_wiki/wiki/Rust-Reference-Cycles-and-Leaks): how they can leak memory and how to prevent them.
 
 ## Pointers and Smart Pointers
 A pointer is a general concept for a variable that contains an address in memory. This address refers to, or “points at,” some other data. The most common kind of pointer in Rust is a reference. References are indicated by the & symbol and borrow the value they point to. They don’t have any special capabilities other than referring to data, and have no overhead.
