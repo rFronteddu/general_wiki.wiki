@@ -49,7 +49,7 @@ To make the child node aware of its parent, we need to add a parent field to our
 
 Thinking about the relationships another way, a parent node should own its children: if a parent node is dropped, its child nodes should be dropped as well. However, a child should not own its parent: if we drop a child node, the parent should still exist. This is a case for weak references!
 
-So instead of Rc\<T\>, we’ll make the type of parent use Weak<T>, specifically a RefCell\<Weak\<Node\>\>. Now our Node struct definition looks like this:
+So instead of Rc\<T\>, we’ll make the type of parent use Weak\<T\>, specifically a RefCell\<Weak\<Node\>\>. Now our Node struct definition looks like this:
 
 ```
 use std::cell::RefCell;
@@ -86,9 +86,9 @@ fn main() {
 }
 ```
 
-Creating the leaf node looks similar to before with the exception of the parent field: leaf starts out without a parent, so we create a new, empty Weak<Node> reference instance.
+Creating the leaf node looks similar to before with the exception of the parent field: leaf starts out without a parent, so we create a new, empty Weak\<Node\> reference instance.
 
 At this point, when we try to get a reference to the parent of leaf by using the upgrade method, we get a None value.
 
-When we create the branch node, it will also have a new Weak<Node> reference in the parent field, because branch doesn’t have a parent node. We still have leaf as one of the children of branch. Once we have the Node instance in branch, we can modify leaf to give it a Weak\<Node\> reference to its parent. We use the borrow_mut method on the RefCell\<Weak\<Node\>\> in the parent field of leaf, and then we use the Rc::downgrade function to create a Weak<Node> reference to branch from the Rc\<Node\> in branch.
+When we create the branch node, it will also have a new Weak\<Node\> reference in the parent field, because branch doesn’t have a parent node. We still have leaf as one of the children of branch. Once we have the Node instance in branch, we can modify leaf to give it a Weak\<Node\> reference to its parent. We use the borrow_mut method on the RefCell\<Weak\<Node\>\> in the parent field of leaf, and then we use the Rc::downgrade function to create a Weak\<Node>\ reference to branch from the Rc\<Node\> in branch.
 
