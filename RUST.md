@@ -14,6 +14,7 @@
 * [Testing](https://github.com/rFronteddu/general_wiki/wiki/Rust-Test)
 * [Rust Functional Features](https://github.com/rFronteddu/general_wiki/wiki/Rust-Functional-Features)
 * [Smart Pointers](https://github.com/rFronteddu/general_wiki/wiki/Rust-Smart-Pointers)
+* [Concurrency](https://github.com/rFronteddu/general_wiki/wiki/Rust-Concurrency)
 
 ## FAQ
 * Creating a new project with cargo:
