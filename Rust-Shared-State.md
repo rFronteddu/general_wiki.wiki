@@ -35,9 +35,34 @@ What we need is a type exactly like Rc<T> but one that makes changes to the refe
 
 Arc\<T\> is a type like Rc\<T\> that is safe to use in concurrent situations. The a stands for atomic, meaning it’s an atomically reference counted type. Atomics are an additional kind of concurrency primitive that we won’t cover in detail here: see the standard library documentation for std::sync::atomic for more details. At this point, you just need to know that atomics work like primitive types but are safe to share across threads.
 
+```
+use std::sync::{Arc, Mutex};
+use std::thread;
 
+fn main() {
+    let counter = Arc::new(Mutex::new(0));
+    let mut handles = vec![];
 
+    for _ in 0..10 {
+        let counter = Arc::clone(&counter);
+        let handle = thread::spawn(move || {
+            let mut num = counter.lock().unwrap();
 
+            *num += 1;
+        });
+        handles.push(handle);
+    }
 
+    for handle in handles {
+        handle.join().unwrap();
+    }
 
+    println!("Result: {}", *counter.lock().unwrap());
+}
+```
+Note that if you are doing simple numerical operations, there are types simpler than Mutex\<T\> types provided by the std::sync::atomic module of the standard library. These types provide safe, concurrent, atomic access to primitive types. We chose to use Mutex<T> with a primitive type for this example so we could concentrate on how Mutex\<T\> works.
 
+## Similarities between RefCell and Mutex/Arc
+You might have noticed that counter is immutable but we could get a mutable reference to the value inside it; this means Mutex\<T\> provides interior mutability, as the Cell family does. In the same way we used RefCell\<T\>
+
+Mutex\<T\> comes with the risk of creating deadlocks. These occur when an operation needs to lock two resources and two threads have each acquired one of the locks, causing them to wait for each other forever.
