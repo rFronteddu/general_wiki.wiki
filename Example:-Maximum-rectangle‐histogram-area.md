@@ -8,6 +8,8 @@ Rationale:
 * After popping, the stack top is our left index and the index of the current item is our right index.
 * It follows that the the current area A = x(curr) * (i - stack.top() - 1)
 
+![image](https://github.com/user-attachments/assets/a48161a4-2122-4c42-92bd-e6fd8c8651bd)
+
 ```
 maxRectArea(x)
     // x[0..n]
