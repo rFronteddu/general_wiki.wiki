@@ -1,4 +1,4 @@
-![Selection Sort](https://github.com/rFronteddu/general_wiki/wiki/Selection-Sort)
+[Selection Sort](https://github.com/rFronteddu/general_wiki/wiki/Selection-Sort)
 ```
 public class SelectionSort {
     // Function to perform selection sort
