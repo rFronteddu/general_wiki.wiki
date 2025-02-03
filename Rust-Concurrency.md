@@ -19,6 +19,6 @@ println!("{data}");
 
 That is exactly what Rust’s async abstraction gives us. When an individual works on several different tasks before any of them is complete, this is concurrency. When you agree to split up a group of tasks between the people on the team, with each person taking one task and working on it alone, this is parallelism. Each person on the team can make progress at the exact same time. With both of these situations, you might have to coordinate between different tasks.
 
-* [Rust’s async and .await syntax](https://github.com/rFronteddu/general_wiki/wiki/Rust-Async-Syntax)
+* [Rust’s async and .await syntax](https://github.com/rFronteddu/general_wiki/wiki/Rust-Async-Syntax) with some [examples](https://github.com/rFronteddu/general_wiki/wiki/Rust-Concurrency-With-Async-Examples)
 * async model
 * multithreading and async provide complementary solutions, which you can even use together in many cases
