@@ -1,12 +1,12 @@
 Given a binary array nums, return the maximum length of a contiguous subarray with an equal number of 0 and 1.
 
 ## Approach
-* Transform the array: Convert all 0s to -1s, so that we can track the sum of the subarray as we iterate through the array.
-* Use a HashMap to store the first occurrence of each prefix sum:
-  * Keep track of the running sum (prefix sum) as you iterate through the array.
-  * If the same prefix sum has been seen before, it means the elements between the two occurrences of the prefix sum must have a sum of 0 (because the prefix sum at the end and the prefix sum at the start are the same).
-  * The difference in indices gives the length of the subarray.
-  * Track the maximum length: Update the maximum length whenever you find a valid subarray.
+* Transform the problem by treating 0 as -1 and 1 as 1, which allows us to convert the problem into finding the longest subarray with a sum of 0.
+* Use a HashMap to track the first occurrence of each prefix sum, this helps us quickly determine if we have seen a particular sum before.
+* We start by inserting (0,-1) into the map, meaning we assume an initial prefix sum of 0 before the array begins. This helps in calculating subarrays that start from the beginning.
+* We traverse the array maintaining a running sum, either adding or removing 1 based on each array value.
+* If we have seen the current sum before, it means that the elements between the previous occurrence and the current sum to 0, the len of this subarray is calculated as i - previousIndex, and we update maxLen accordingly. 
+* If the sum has not been seen before, we store it in the map for future use.
 
 ```
 class Solution {
