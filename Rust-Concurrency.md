@@ -22,4 +22,4 @@ That is exactly what Rust’s async abstraction gives us. When an individual wor
 * [Rust’s async and .await syntax](https://github.com/rFronteddu/general_wiki/wiki/Rust-Async-Syntax) with some [examples](https://github.com/rFronteddu/general_wiki/wiki/Rust-Concurrency-With-Async-Examples)
 * [Working With Any number of futures](https://github.com/rFronteddu/general_wiki/wiki/Rust:-Working-With-Any-Number-of-Futures)
 * [streams](https://github.com/rFronteddu/general_wiki/wiki/Rust-Streams)
-* multithreading and async provide complementary solutions, which you can even use together in many cases
+* [Async Traits Details](https://github.com/rFronteddu/general_wiki/wiki/Rust:-Async-Traits-Details)
