@@ -15,6 +15,7 @@
 * [Rust Functional Features](https://github.com/rFronteddu/general_wiki/wiki/Rust-Functional-Features)
 * [Smart Pointers](https://github.com/rFronteddu/general_wiki/wiki/Rust-Smart-Pointers)
 * [Concurrency](https://github.com/rFronteddu/general_wiki/wiki/Rust-Concurrency)
+* [Object Oriented Features](https://github.com/rFronteddu/general_wiki/wiki/Rust-Object-Oriented-Features)
 
 ## FAQ
 * Creating a new project with cargo:
