@@ -37,10 +37,7 @@ LCS(X,Y)
     n = Y.len
     c[0..m, 0..n]
     b[1..m, 1..n] // we don't really need this
-    for i = 1 to m
-        c[i,0]=0
-    for j = 1 to n
-        c[0,j]=0
+
     for i = 1 to m
         for j = 1 to n
             if X[i] == Y[j]
