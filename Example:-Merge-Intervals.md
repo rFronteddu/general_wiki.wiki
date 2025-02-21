@@ -15,20 +15,16 @@ class Solution {
         l.add(candidate);
  
         for(int[] interval : intervals) {
-            int currentEnd = candidate[1];
-            int nextStart = interval[0];
-            int nextEnd = interval[1];
-
-            if(currentEnd >= nextStart) {
+            if(currentEnd >= interval[0]) {
                 // overlap
-                candidate[1] = Math.max(currentEnd, nextEnd);
+                candidate[1] = Math.max(candidate[1], interval[1]);
             } else {
                 // no overlap
                 candidate = interval;
                 l.add(candidate);
             }
         }
-        return l.toArray(new int[l.size()][]);
+        return l.toArray (new int[l.size()][]);
     }
 }
 ```
