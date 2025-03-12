@@ -11,3 +11,4 @@ Content:
 * [Programming Languages](https://github.com/rFronteddu/general_wiki/wiki/Languages)
 * [System Design](https://github.com/rFronteddu/general_wiki/wiki/System-Design)
 * [Virtualization](https://github.com/rFronteddu/general_wiki/wiki/Virtualization)
+* [Swarm Intelligence](https://github.com/rFronteddu/general_wiki/wiki/Swarm-Intelligence)
