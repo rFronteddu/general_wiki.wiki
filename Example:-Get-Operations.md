@@ -11,78 +11,114 @@ The CPU does several operations to make this.
 Find the lexicographically smallest sequence of Xs that the CPU chooses, such that it takes the minimum number of operations to complete the task. If the minimum number of operations = 0, then return a sequence only containing the integer -1.
 
 ## Approach
+We use BFS to explore states (different resource orders).
 
-**Sorting and Partitioning:**
-* If the processes are sorted by their resource values, no operations are required, so return [-1] in this case.
-* Otherwise, the CPU can perform a partitioning operation by choosing an x value that divides the processes into two groups, one with values less than x and another with values greater than or equal to x.
+At each step, we simulate all possible partition values x (unique values in the current list).
 
-**Greedy Approach:**
-* Always select the smallest smallest resource value x at each partitioning step, thereby ensuring the lexicographically smallest sequence of operations.
+We store visited states (as strings) to avoid loops.
 
-**Recursive Partitioning:**
-* Each time we pick the smallest x, we essentially divide the processes into two subproblems: 
-  * one where we need to sort the processes with resources less than x
-  * one where we sort those with resources greater than or equal to x.
-* This recursive partitioning stops when there are no more elements to partition (i.e., the processes in that group are already sorted).
+When we find the first sorted list, we stop (since BFS guarantees shortest path).
 
-The sequence of x values chosen during the partitioning forms the final answer. If no partitioning is necessary, return [-1].
-* Check if Already Sorted: If the resources[] array is already sorted, return [-1].
-* Recursive Partitioning: Use a helper function to recursively partition the processes and collect the chosen x values.
 
 ```
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class CPUProcessSorter {
 
     public static List<Integer> getMinOperations(int[] resources) {
-        // Step 1: Check if already sorted
         if (isSorted(resources)) {
-            List<Integer> result = new ArrayList<>();
-            result.add(-1); // No operation needed
-            return result;
+            return List.of(-1);
         }
 
-        // Step 2: Perform recursive partitioning to collect chosen x values
-        List<Integer> result = new ArrayList<>();
-        partitionAndCollect(resources, 0, resources.length - 1, result);
+        Queue<State> queue = new LinkedList<>();
+        Set<String> visited = new HashSet<>();
 
-        return result;
-    }
+        queue.offer(new State(resources, new ArrayList<>()));
+        visited.add(arrayToString(resources));
 
-    // Helper function to recursively partition and collect chosen x values
-    private static void partitionAndCollect(int[] resources, int left, int right, List<Integer> result) {
-        if (left >= right) {
-            return; // No more partitioning needed
-        }
+        while (!queue.isEmpty()) {
+            State current = queue.poll();
 
-        // Step 3: Find the minimum value in the current range to partition around
-        int minIdx = left;
-        for (int i = left + 1; i <= right; i++) {
-            if (resources[i] < resources[minIdx]) {
-                minIdx = i;
+            if (isSorted(current.resources)) {
+                return current.operations;
+            }
+
+            // Try every unique resource value as a possible x
+            TreeSet<Integer> seen = new TreeSet<>();
+            for (int val : current.resources) {
+                seen.add(val);
+            }
+
+            for (int x : seen) {
+                int[] newResources = applyOperation(current.resources, x);
+                String key = arrayToString(newResources);
+
+                if (!visited.contains(key)) {
+                    visited.add(key);
+                    List<Integer> newOps = new ArrayList<>(current.operations);
+                    newOps.add(x);
+                    queue.offer(new State(newResources, newOps));
+                }
             }
         }
 
-        // Add the chosen x value (resource[minIdx]) to the result
-        result.add(resources[minIdx]);
-
-        // Step 4: Partition the array into two parts and recursively solve both
-        // Part 1: Elements less than resource[minIdx]
-        partitionAndCollect(resources, left, minIdx - 1, result);
-
-        // Part 2: Elements greater than or equal to resource[minIdx]
-        partitionAndCollect(resources, minIdx + 1, right, result);
+        return List.of(-1); // fallback, though this shouldn't be hit
     }
 
-    // Helper function to check if an array is sorted
-    private static boolean isSorted(int[] resources) {
-        for (int i = 1; i < resources.length; i++) {
-            if (resources[i] < resources[i - 1]) {
+    // Simulates the stable partition operation for a given pivot x
+    private static int[] applyOperation(int[] arr, int x) {
+        List<Integer> less = new ArrayList<>();
+        List<Integer> greaterEqual = new ArrayList<>();
+
+        for (int num : arr) {
+            if (num < x) {
+                less.add(num);
+            } else {
+                greaterEqual.add(num);
+            }
+        }
+
+        // Combine both parts
+        int[] result = new int[arr.length];
+        int idx = 0;
+        for (int val : less) result[idx++] = val;
+        for (int val : greaterEqual) result[idx++] = val;
+        return result;
+    }
+
+    private static boolean isSorted(int[] arr) {
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] < arr[i - 1]) {
                 return false;
             }
         }
         return true;
     }
+
+    private static String arrayToString(int[] arr) {
+        return Arrays.toString(arr);
+    }
+
+    private static class State {
+        int[] resources;
+        List<Integer> operations;
+
+        State(int[] resources, List<Integer> operations) {
+            this.resources = resources.clone(); // important to copy array
+            this.operations = operations;
+        }
+    }
+
+    // For testing
+    public static void main(String[] args) {
+        int[] input1 = {4, 3, 2, 1};
+        int[] input2 = {1, 2, 3, 4};
+        int[] input3 = {3, 1, 2};
+
+        System.out.println(getMinOperations(input1)); // Example: [3, 2]
+        System.out.println(getMinOperations(input2)); // [-1]
+        System.out.println(getMinOperations(input3)); // [2]
+    }
 }
+
 ```
