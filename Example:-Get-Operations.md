@@ -1,21 +1,25 @@
-There are n processes. The i-th process has resource[i] number of resources. All the resource[i] are distinct. The CPU wants the processes to be arranged in increasing order of their resource[i] . The CPU does several operations to make this.
+* There are n processes. 
+* The i-th process has resource[i] number of resources. 
+* All the resource[i] are distinct. 
+* The CPU wants processes to be arranged in increasing order of their resource[i]. 
 
-In each operation, the CPU selects an integer x and a process with number of resources x . It then places all processes with resource values less than x before the processes with resource values greater than or equal to x , maintaining their original order i.e. the relative order between processes having resource value less than x should be maintained and the same applies for processes having resource value greater than or equal to x .
+The CPU does several operations to make this.
+* In each operation:
+  * the CPU selects an integer x and a process with number of resources x . 
+  * It then places all processes with resource values less than x before the processes with resource values greater than or equal to x, maintaining their original relative order.
 
-Find the lexicographically smallest sequence of Xs that the CPU chooses, such that it takes the minimum number of operations to complete the task.
-
-Note: If the minimum number of operations = 0, then return a sequence only containing the integer -1.
+Find the lexicographically smallest sequence of Xs that the CPU chooses, such that it takes the minimum number of operations to complete the task. If the minimum number of operations = 0, then return a sequence only containing the integer -1.
 
 ## Approach
 
-Sorting and Partitioning:
+**Sorting and Partitioning:**
 * If the processes are sorted by their resource values, no operations are required, so return [-1] in this case.
 * Otherwise, the CPU can perform a partitioning operation by choosing an x value that divides the processes into two groups, one with values less than x and another with values greater than or equal to x.
 
-Greedy Approach:
-* A greedy strategy is to always select the smallest x (smallest resource value) at each partitioning step, thereby ensuring the lexicographically smallest sequence of operations.
+**Greedy Approach:**
+* Always select the smallest smallest resource value x at each partitioning step, thereby ensuring the lexicographically smallest sequence of operations.
 
-Recursive Partitioning:
+**Recursive Partitioning:**
 * Each time we pick the smallest x, we essentially divide the processes into two subproblems: 
   * one where we need to sort the processes with resources less than x
   * one where we sort those with resources greater than or equal to x.
