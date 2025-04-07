@@ -34,7 +34,7 @@ public class CPUProcessSorter {
         Set<String> visited = new HashSet<>();
 
         queue.offer(new State(resources, new ArrayList<>()));
-        visited.add(arrayToString(resources));
+        visited.add(Arrays.toString(resources));
 
         while (!queue.isEmpty()) {
             State current = queue.poll();
@@ -51,7 +51,7 @@ public class CPUProcessSorter {
 
             for (int x : seen) {
                 int[] newResources = applyOperation(current.resources, x);
-                String key = arrayToString(newResources);
+                String key = Arrays.toString(newResources);
 
                 if (!visited.contains(key)) {
                     visited.add(key);
@@ -95,9 +95,6 @@ public class CPUProcessSorter {
         return true;
     }
 
-    private static String arrayToString(int[] arr) {
-        return Arrays.toString(arr);
-    }
 
     private static class State {
         int[] resources;
