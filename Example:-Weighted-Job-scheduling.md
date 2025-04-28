@@ -1,6 +1,6 @@
 You are given several jobs each with a start and end time and a profit. Given than the jobs may overlap, you are tasked to determine the maximum profit.
 
-* First, you sort the jobs by end time
+* First, you sort the jobs by **end time**
 * job = [start, end, profit]
 * After initializing each d cell to the profit of a job. You increment i each time checking which non overlapping combination gives the maximum profit.
 * You can use that in the future, once you see that a cell fits you already know the maximum job from that cell
