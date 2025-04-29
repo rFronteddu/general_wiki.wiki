@@ -20,20 +20,20 @@ public class Solution {
             sum += nums[i];
             // i is the current longest index
             if (sum == k) {
-                maxLength = i + 1;
+                maxLen = i + 1;
             }
 
             // If (sum - k) exists in the map, it means there's a subarray that sums to k
             if (sumMap.containsKey(sum - k)) {
-                maxLength = Math.max(maxLength, i - sumMap.get(sum - k));
+                maxLen = Math.max (maxLength, i - sumMap.get (sum - k));
             }  
 
             // Only store the first occurrence of a cumulative sum to get the longest subarray
-            if (!sumMap.containsKey(sum)) {
+            if (!sumMap.containsKey (sum)) {
                 sumMap.put(sum, i);
             }
         }        
-        return maxLength;
+        return maxLen;
     }
 
 
