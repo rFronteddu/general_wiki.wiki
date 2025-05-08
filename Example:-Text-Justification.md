@@ -86,40 +86,28 @@ justify(x, w)
     n = x.len
     let cost[0..n-1, 0..n-1] be a table
     let r[0..-1n] and s[0..n-1] be an array
-   
-    for i = 0 to n-1
-      for j = i to n-1
-              l = len(x[i..j]) // concatenation of words from i to j with 1 space in-between
-              cost[i,j] = w >= l ? (w-l) ** 2 : max
-
     
-    j = n-1
-    i = n-1
-    while i >=0
-        r[i] = max
-        // segment doesn't fit
-        if cost[i,j] == max
-            // need to check all possible splits [i, j) to find the one with smallest cost
-            while j > i
-                c = cost[i, j - 1] + r[j]
+    // compute penalties
+    for i = 0 to n-1
+        for j = i to n-1
+            l = len(x[i..j]) + (j-i) // concatenation of words from i to j with 1 space in-between
+            cost[i,j] = w >= l ? (w-l) ** 2 : max
+    
+    for i = n-1 to 0:
+        r[i] = MAX
+        for j = i + 1 to n:
+            if cost[i,j-1] == MAX:
+                continue
+            c = cost[i][j-1] + r[j]
+            if c < r[i]:
+                r[i] = c
+                s[i] = j
 
-                // cost[i,j] penalizes extra space on a line: the more space left unused (w - l), the higher the squared penalty. So we want the smallest cost.
-                if c < r[i]
-                    r[i] = c
-                    s[i] = j
-                j--     
-             i--
-             continue
-        // segment fit
-        r[i] = cost[i,j]
-        s[i] = n
-        i--
-        j = n-1
 
-    print("Minimum cost: " + r[0])
-    print("Splits:\n")
-    i=0
-    while i <= n
-        print ("[" + i + ", " +  s[i]")")
-        i = s[i]        
+    print("Minimum cost:", r[0])
+    i = 0
+    while i < n:
+        print("[", i, "," s[i], ")")
+        i = s[i]   
+    
  ```
