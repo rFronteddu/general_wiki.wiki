@@ -98,7 +98,7 @@ justify(x, w)
         for j = i + 1 to n:
             if cost[i,j-1] == MAX:
                 continue
-            c = cost[i][j-1] + r[j]
+            c = cost[i][j-1] + j < n ? r[j] : 0
             if c < r[i]:
                 r[i] = c
                 s[i] = j
