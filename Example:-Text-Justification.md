@@ -85,7 +85,7 @@ We interpret the table as following:
 justify(x, w)
     n = x.len
     let cost[0..n-1, 0..n-1] be a table
-    let r[0..-1n] and s[0..n-1] be an array
+    let r[0..n-1] and s[0..n-1] be an array
     
     // compute penalties
     for i = 0 to n-1
