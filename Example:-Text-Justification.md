@@ -102,6 +102,8 @@ justify(x, w)
             // need to check all possible splits [i, j) to find the one with smallest cost
             while j > i
                 c = cost[i, j - 1] + r[j]
+
+                // cost[i,j] penalizes extra space on a line: the more space left unused (w - l), the higher the squared penalty. So we want the smallest cost.
                 if c < r[i]
                     r[i] = c
                     s[i] = j
