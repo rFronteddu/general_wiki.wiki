@@ -1,1 +1,1 @@
-1
+* [Cloud Practitioner](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner)
