@@ -15,5 +15,5 @@ maxCoins(coins, total)
    if d[total] == max
         print("Not possible to reach total with coins")
         return
-    print("Total: " + d[total]);
+   print("Total: " + d[total]);
 ```
