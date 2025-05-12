@@ -4,6 +4,12 @@ Objectives:
 * Describe differences between on-demand delivery and cloud deployments.
 * Summarize the pay-as-you-go pricing model.
 
+What is AWS Cloud: AWS provides on-demand delivery of technology services through the Internet with pay-as-you-go pricing. This is known as cloud computing.
+
+What is cloud computing: On-demand delivery of IT resources and applications through the internet with pay-as-you-go pricing.
+
+
+
 Several services:
 * Compute
 * Storage 
@@ -79,3 +85,10 @@ This flexibility provides you with more time to experiment and innovate. When co
 
 ### Go global in minutes
 The global footprint of the AWS Cloud enables you to deploy applications to customers around the world quickly, while providing them with low latency. This means that even if you are located in a different part of the world than your customers, customers are able to access your applications with minimal delays. 
+
+## Cloud Computing Models
+**IaaS**contains the basic building blocks for cloud IT and typically provides access to networking features, computers (virtual or on dedicated hardware), and data storage space. IaaS vendors can help you with the highest level of flexibility and management control over your IT resources and is the type most similar to existing IT resources that many IT departments and developers are familiar with.
+
+**PaaS** vendors remove the need for organizations to manage the underlying infrastructure (usually hardware and operating systems), and this integration allows you to focus on the deployment and management of your applications. This helps you be more efficient, as you don’t need to worry about resource procurement, capacity planning, software maintenance, patching, or any of the other undifferentiated heavy lifting involved in running your application.
+
+**SaaS** vendors provide you with software applications that are run and managed by the vendor. In most cases, people referring to SaaS are referring to third-party end-user applications. With a SaaS offering you do not have to worry about how the service is maintained or how the underlying infrastructure is managed; you only need think about how you will use that particular piece of software. A common example of a SaaS application is web-based email where you can send and receive email without having to manage feature additions or maintain the servers and operating systems that the email program is running on.
