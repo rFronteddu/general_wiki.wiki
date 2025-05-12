@@ -58,6 +58,13 @@ In a hybrid deployment, cloud-based resources are connected to on-premises infra
 For example, suppose that a company wants to use cloud services that can automate batch data processing and analytics. However, the company has several legacy applications that are more suitable on premises and will not be migrated to the cloud. With a hybrid deployment, the company would be able to keep the legacy applications on premises while benefiting from the data and analytics services that run in the cloud.
 
 ## Benefits of cloud computing:
+* Trade upfront expense for variable expense
+* Stop spending money to run and maintain data centers
+* Stop guessing capacity
+* Benefit from massive economies of scale
+* Increase speed and agility
+* Go global in minutes
+
 ### Trade upfront expense for variable expense
 Upfront expense refers to data centers, physical servers, and other resources that you would need to invest in before using them. Variable expense means you only pay for computing resources you consume instead of investing heavily in data centers and servers before you know how you’re going to use them.
 
