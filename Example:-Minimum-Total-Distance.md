@@ -7,7 +7,7 @@ Key Insights:
 * **Median**: The median is the 'middle number' of a sorted array.
   * In 1D space, the median of a set of points minimizes the sum of absolute distances to those points. We can try to group the distribution centers into two clusters and place one warehouse in each cluster's median location.
 * **Minimizing Distance:** We can look for the best split that minimizes the total distance.
-
+* Note: The median minimizes the sum of absolute differences, even if you use just one of the two central elements.
 Approach:
 * **Sort the Distribution Centers**: Sorting the distribution centers will help in partitioning them into two groups. 
 * **Optimal Placement**: For each possible split of the distribution centers into two groups, we place the first warehouse at the median of the first group and the second warehouse at the median of the second group.
