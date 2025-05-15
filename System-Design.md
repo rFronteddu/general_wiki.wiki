@@ -29,4 +29,4 @@ https://en.wikipedia.org/wiki/Multitier_architecture
 * [Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Design-Patterns)
 * [0T](https://github.com/rFronteddu/general_wiki/wiki/0T)
 * [SOAP](https://github.com/rFronteddu/general_wiki/wiki/SOAP)
-* [Software Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Software-Design-Patterns)
+* [Distributed Systems Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Distributed-Systems-Design-Patterns)
