@@ -95,7 +95,7 @@ justify(x, w)
     
     for i = n-1 to 0:
         r[i] = MAX
-        for j = i + 1 to n:
+        for j = i + 1 to n-1:
             if cost[i,j-1] == MAX:
                 continue
             c = cost[i][j-1] + j < n ? r[j] : 0
