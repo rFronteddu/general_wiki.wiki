@@ -28,5 +28,5 @@ https://en.wikipedia.org/wiki/Multitier_architecture
 * [Case Studies](https://github.com/rFronteddu/general_wiki/wiki/Case-Studies)
 * [Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Design-Patterns)
 * [0T](https://github.com/rFronteddu/general_wiki/wiki/0T)
-* [SOAP](https://github.com/rFronteddu/general_wiki/wiki/SOAP)
+* [Message Protocols](https://github.com/rFronteddu/general_wiki/wiki/Message-Protocols)
 * [Distributed Systems Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Distributed-Systems-Design-Patterns)
