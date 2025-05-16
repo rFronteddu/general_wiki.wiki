@@ -1,5 +1,5 @@
 * [Pricing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#pricing-options)
-* [Scaling]()
+* [Scaling](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#scaling)
 * [Directing Traffic with Elastic Load Balancing]()
 
 ## Objectives:
