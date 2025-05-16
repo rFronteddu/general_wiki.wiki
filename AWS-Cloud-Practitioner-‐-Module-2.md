@@ -1,5 +1,6 @@
 * [Pricing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#pricing-options)
 * [Scaling]()
+* [Directing Traffic with Elastic Load Balancing]()
 
 ## Objectives:
 * Describe the benefits of Amazon EC2 at a basic level.
