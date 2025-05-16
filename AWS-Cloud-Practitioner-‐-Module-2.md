@@ -1,7 +1,7 @@
 * [Pricing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#pricing-options)
 * [Scaling](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#scaling)
 * [Directing Traffic with Elastic Load Balancing]()
-* [Messaging and Queuing]()
+* [Messaging and Queuing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#messaging-and-queuing)
 
 ## Objectives:
 * Describe the benefits of Amazon EC2 at a basic level.
