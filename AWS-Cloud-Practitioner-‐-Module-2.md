@@ -1,4 +1,4 @@
-* [Pricing]()
+* [Pricing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#pricing-options)
 * [Scaling]()
 
 ## Objectives:
