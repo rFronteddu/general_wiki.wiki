@@ -1,3 +1,6 @@
+* [Pricing]()
+* [Scaling]()
+
 ## Objectives:
 * Describe the benefits of Amazon EC2 at a basic level.
 * Identify the different Amazon EC2 instance types.
