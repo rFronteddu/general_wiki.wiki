@@ -41,6 +41,15 @@ class Graph {
             this.weight = weight;
         }
     }
+    static class NodeDistance {
+        String node;
+        int dist;
+
+        NodeDistance(String node, int dist) {
+            this.node = node;
+            this.dist = dist;
+        }
+    }
 
     public void addEdge(String source, String target, int weight) {
         adjList.computeIfAbsent(source, k -> new ArrayList<>()).add(new Edge(target, weight));
@@ -49,35 +58,33 @@ class Graph {
 
     public Map<String, Integer> dijkstra(String start) {
         // Priority queue to pick the node with the smallest distance
-        PriorityQueue<Edge> pq = new PriorityQueue<>(Comparator.comparingInt(e -> e.weight));
+        PriorityQueue<NodeDistance> pq = new PriorityQueue<>(Comparator.comparingInt(n -> n.dist));
         Map<String, Integer> distances = new HashMap<>();
-        Map<String, Boolean> visited = new HashMap<>();
 
-        // Initialize distances
-        adjList.keySet().forEach(node -> distances.put(node, Integer.MAX_VALUE));
+        for(String node : adjList.keySet()) {
+            distance.put(node, Integer.MAX_VALUE);
+        }
         distances.put(start, 0);
 
         // Start with the starting node
-        pq.add(new Edge(start, 0));
+        pq.add(new NodeDistance(start, 0));
 
         while (!pq.isEmpty()) {
-            Edge currentEdge = pq.poll();
-            String currentNode = currentEdge.target;
+            NodeDistance curr = pq.poll();
+            String currNode = curr.node;
+            int currDist = curr.dist;
 
             // Skip if the node is already visited
-            if (visited.getOrDefault(currentNode, false)) continue;
-            visited.put(currentNode, true);
+            if (currDist > distances.get(currNode)) continue;
 
             // Process neighbors
-            for (Edge neighbor : adjList.getOrDefault(currentNode, new ArrayList<>())) {
-                if (!visited.getOrDefault(neighbor.target, false)) {
-                    int newDist = distances.get(currentNode) + neighbor.weight;
+            for (Edge neighbor : adjList.getOrDefault(currentNode, Collections.emptyList())) {
+                int newDist = currDist + neighbor.weight;
 
-                    // If a shorter path is found
-                    if (newDist < distances.get(neighbor.target)) {
-                        distances.put(neighbor.target, newDist);
-                        pq.add(new Edge(neighbor.target, newDist));
-                    }
+                // If a shorter path is found
+                if (newDist < distances.get(neighbor.target)) {
+                    distances.put(neighbor.target, newDist);
+                    pq.add(new NodeDistance(neighbor.target, newDist));
                 }
             }
         }
