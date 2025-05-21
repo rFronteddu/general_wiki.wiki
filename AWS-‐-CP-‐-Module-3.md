@@ -6,6 +6,7 @@
 
 1. [Regions](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-%E2%80%90-Module-3#regions)
 2. [Availability Zones](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-%E2%80%90-Module-3#availability-zones)
+3. [Edge Locations](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-%E2%80%90-Module-3#edge-locations)
 
 ## Regions
 **Regions**: Regions are isolated deployments of AWS infrastructure. Where all the parts of your applications live. 
