@@ -4,6 +4,8 @@
 * Describe benefits of Amazon CloudFront and edge locations.
 * Compare different methods for provisioning AWS services.
 
+1. [Regions](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-%E2%80%90-Module-3#regions)
+
 ## Regions
 **Regions**: Regions are isolated deployments of AWS infrastructure. Where all the parts of your applications live. 
 
