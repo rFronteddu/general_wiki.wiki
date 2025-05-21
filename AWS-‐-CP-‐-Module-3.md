@@ -10,7 +10,10 @@
 4. [Provisioning AWS Resources](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-%E2%80%90-Module-3#provisioning-aws-resources)
 
 ## Regions
-**Regions**: Regions are isolated deployments of AWS infrastructure. Where all the parts of your applications live. 
+* **Regions**: Regions are isolated deployments of AWS infrastructure. A Region is a separate geographical location with multiple locations that are isolated from each other.
+* **Availability Zone**: An Availability Zone is a fully isolated portion of the AWS global infrastructure.
+
+* **Origin**: An origin is the server from which CloudFront gets your files. Examples of CloudFront origins include Amazon Simple Storage Service (Amazon S3) buckets and web servers.
 
 When determining the right Region for your services, data, and applications, consider the following four business factors. 
 
