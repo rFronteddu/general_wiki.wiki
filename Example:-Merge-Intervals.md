@@ -1,5 +1,7 @@
 Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.
 
+If you sort by end, it might misorder intervals that start earlier but end later, causing missed merges if the second interval doesn't overlap with the first but the third does we will not merge the first and the third.
+
 ```
 class Solution {
     public int[][] merge(int[][] intervals) {
