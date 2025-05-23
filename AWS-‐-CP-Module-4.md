@@ -10,6 +10,10 @@ In this module, you will learn how to:
 * Describe the layers of security used in an IT strategy.
 * Describe the services customers use to interact with the AWS global network.
 
+1. [Connectivity AWS](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-Module-4#connectivity-to-aws)
+2. [Subnets and ACL](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-Module-4#subnets-and-network-access-control-lists)
+3. [Global Networking](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-Module-4#global-networking)
+
 ## Connectivity To AWS
 **Amazon Virtual Private Cloud (Amazon VPC)** is A networking service that you can use to establish boundaries around your AWS resources. It allows to launch AWS resources in a private virtual network internally defined. Service can be in public or private subnets.\
 * Amazon VPC enables you to provision an isolated section of the AWS Cloud. In this isolated section, you can launch resources in a virtual network that you define. **Within a virtual private cloud (VPC)**, you can organize your resources into subnets. **A subnet is a section of a VPC** that can contain resources such as Amazon EC2 instances.
@@ -30,15 +34,37 @@ AWS has several tools that cover many layers of network security:
 * Data integrity
 * encryption and more
 
-### ACL
+A subnet is a section of a VPC in which you can group resources based on security or operational needs. Subnets can be public or private. 
+* Public subnets contain resources that need to be accessible by the public, such as an online store’s website.
+* Private subnets contain resources that should be accessible only through your private network, such as a database that contains customers’ personal information and order histories. 
+
+In a VPC, subnets can communicate with each other. For example, you might have an application that involves Amazon EC2 instances in a public subnet communicating with databases that are located in a private subnet.
+
+
 Every packet that crosses a subnet boundary is checked against something called  **Network Access Control List(ACL)** to see if the packet has permission to enter or leave the subnet based on who sent the packet and how is it trying to communicate.
 
-### Security Group
+A network ACL is a virtual firewall that controls inbound and outbound traffic at the subnet level.
+
+Each AWS account includes a default network ACL. When configuring your VPC, you can use your account’s default network ACL or create custom network ACLs. 
+
+Network ACLs perform stateless packet filtering. They remember nothing and check packets that cross the subnet border each way: inbound and outbound. 
+
+By default, your account’s default network ACL allows all inbound and outbound traffic, but you can modify it by adding your own rules. For custom network ACLs, all inbound and outbound traffic is denied until you add rules to specify which traffic to allow. Additionally, all network ACLs have an explicit deny rule. This rule ensures that if a packet doesn’t match any of the other rules on the list, the packet is denied. Security groups perform stateful packet filtering. They remember previous decisions made for incoming packets.
+
 Once packets pass the ACL, you also have Instance security through **Security Groups**, by default ec2 security groups do not allow any traffic into the instance.
+
+The VPC component that checks packet permissions for an Amazon EC2 instance is called Security Group. A security group is a virtual firewall that controls inbound and outbound traffic for an Amazon EC2 instance. By default, a security group denies all inbound traffic and allows all outbound traffic. You can add custom rules to configure which traffic should be allowed; any other traffic would then be denied
 
 The key difference between Security Groups and Network ACL is that a Security Group is **stateful**, it has some kind of memory regarding who to allow. ACL is stateless check any packet regardless of circumstances (checks if the sender is on the access list). 
 
 By default all traffic is allowed going out of a security group. At the ACL boundary the packet has to make it through the ACL similarly when it enters the second networks it has to make it through the other ACL and then through the security group of the other ec2 instance. On the way back the ACL being stateless will check the response packet for compliance, the source Security Group instead is stateful and will remember than the local EC2 generated the first packet towards the destination
+
+To practice recalling VPC components, select each of the following flashcards by choosing them.
+* Private Subnet: isolate databases containing customers' personal information.
+* Virtual Private gateway: Create a VPN connection between the VPC and the internal corporate network.
+* Public Subnet: Support the customer-facing website
+* AWS Direct Connect: Establish a dedicated connection between on-premises data centers and the VPC.
+
 
 ## Global Networking
 
