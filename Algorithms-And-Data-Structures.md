@@ -19,3 +19,4 @@ Core
 * [Group Theory](https://github.com/rFronteddu/general_wiki/wiki/Group-Theory)
 * [Distributed Algorithms](https://github.com/rFronteddu/general_wiki/wiki/Distributed-Algorithms)
 * [Permutations](https://github.com/rFronteddu/general_wiki/wiki/Permutations)
+* [Boyer Moore Voting Algorithm](https://github.com/rFronteddu/general_wiki/wiki/Boyer%E2%80%90Moore%E2%80%99s-Voting-Algorithm)
