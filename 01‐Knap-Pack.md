@@ -25,12 +25,11 @@ knapSack01(V, W, wt) {
     // Loop through each item
     for i = 1 to V.len
         for j = 0 to wt
+            // no pick
+            d[i, j] = d[i-1, j]
             if W[i-1] <= j
-                // Item can fit in the knapsack
+                // max between pick and no pick
                 d[i, j] = Max(V[i-1] + d[i-1, j-W[i-1]], d[i-1, j])
-            else
-                // Item cannot fit, so exclude it
-                d[i, j] = d[i-1, j]
 
     // Return the maximum value for the full capacity
     return d[V.len, wt]
