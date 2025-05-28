@@ -10,13 +10,10 @@ Given a binary array nums, return the maximum length of a contiguous subarray wi
 
 ```
 class Solution {
-    public int findMaxLength(int[] nums) {
+    public int findMaxLength (int[] nums) {
         // Map to store the first occurrence of each prefix sum
-        Map<Integer, Integer> prefixSumMap = new HashMap<>();
-
-        // Start by considering a prefix sum of 0 at index -1
-        prefixSumMap.put(0, -1);
-        
+        Map<Integer, Integer> map= new HashMap<>();
+       
         int maxLength = 0;
         int sum = 0;
         
@@ -24,15 +21,17 @@ class Solution {
         for (int i = 0; i < nums.length; i++) {
             // Treat 0 as -1 and 1 as 1
             sum += (nums[i] == 1) ? 1 : -1;
-            
+            if (sum == 0) {
+                max = i + 1;
+                continue;
+            }
             // If this prefix sum has been seen before, a subarray with sum 0 is found
-            if (prefixSumMap.containsKey (sum)) {
+            if (map.containsKey (sum)) {
                 // Calculate the length of the subarray
-                int previousIndex = prefixSumMap.get (sum);
-                maxLength = Math.max (maxLength, i - previousIndex);
+                maxLength = Math.max (maxLength, i - map.get (sum));
             } else {
                 // If this is the first time seeing this prefix sum, record the index
-                prefixSumMap.put (sum, i);
+                map.put (sum, i);
             }
         }
         
