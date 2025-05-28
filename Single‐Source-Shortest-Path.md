@@ -2,9 +2,9 @@
 
 | Algorithm     | Graph Type          | Negative Weights | Time Complexity    | Core Idea                          |
 |--------------|---------------------|------------------|--------------------|------------------------------------|
-| Bellman-Ford | Any                 | Yes              | O(V · E)           | Relax all edges V−1 times          |
-| Dijkstra     | No negative weights | No               | O((V + E) log V)   | Greedy with priority queue         |
-| SSSP in DAG  | DAG only            | Yes              | O(V + E)           | Topological sort + relax in order  |
+| [Bellman-Ford](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm) | Any                 | Yes              | O(V · E)           | Relax all edges V−1 times          |
+| [Dijkstra](https://github.com/rFronteddu/general_wiki/wiki/SSP:-Dijkstra's-Algorithm)     | No negative weights | No               | O((V + E) log V)   | Greedy with priority queue         |
+| [SSSP in DAG](https://github.com/rFronteddu/general_wiki/wiki/Single%E2%80%90source-Shortest-paths-in-directed-acyclic-graphs)  | DAG only            | Yes              | O(V + E)           | Topological sort + relax in order  |
 
 
 
@@ -72,8 +72,5 @@ INIT_SINGLE_SOURCE(G,s)
 * **Bellman-Ford**: Handles negative edge weights but runs slower.
 
 Both assume the graph is stored in an adjacency-list representation, and edge weight are accessible in O(1) time.
- 
-* [Bellman Ford](https://github.com/rFronteddu/general_wiki/wiki/Bellman%E2%80%90Ford-Algorithm)
-* [SSP In DAGS](https://github.com/rFronteddu/general_wiki/wiki/Single%E2%80%90source-Shortest-paths-in-directed-acyclic-graphs)
-* [Dijkstra's Algorithm](https://github.com/rFronteddu/general_wiki/wiki/SSP:-Dijkstra's-Algorithm)
+
 * [Difference-Constraints-And-Shortest-Path](https://github.com/rFronteddu/general_wiki/wiki/Difference-Constraints-And-Shortest%E2%80%90Path)
