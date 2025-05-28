@@ -1,3 +1,22 @@
+## Algorithm Comparison Summary
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Feature | Bellman-Ford | Dijkstra | SSSP in DAGs
+-- | -- | -- | --
+Graph Type | Any (can include negative edges) | Any with non-negative edge weights | Directed Acyclic Graphs (DAGs) only
+Time Complexity | O(V · E) | O((V + E) log V) with min-heap | O(V + E)
+Negative Weights Allowed | ✅ Yes | ❌ No | ✅ Yes (as long as DAG is acyclic)
+Negative Cycle Detection | ✅ Yes | ❌ No | ❌ Not needed (DAGs can't have cycles)
+Core Idea | Relax all edges V−1 times | Use priority queue to always pick the nearest unvisited node | Topologically sort nodes, then relax edges in order
+Data Structures Used | Array for distances | Min-heap (priority queue), visited set | Topological order list
+Optimal For | Arbitrary graphs with possible negative weights | Sparse graphs with non-negative weights | Fastest SSSP in DAGs
+Path Update Strategy | Repeat relaxation of all edges V−1 times | Greedily relax closest node and update neighbors | Relax edges based on topological order
+
+</body></html><!--EndFragment-->
+</body>
+</html>
 ## Problem Definition
 Given a weighted, directed graph G = (V, E) with a weight function w: E→R that maps edges to real numbers, the goal is to find the shortest path from a source vertex s to all other vertices. The weight of a path p = ${v_0, v_1,\ldots,v_k}$ is defined as the sum of the weights of its edges:
 
