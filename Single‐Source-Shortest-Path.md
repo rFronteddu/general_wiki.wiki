@@ -71,6 +71,4 @@ INIT_SINGLE_SOURCE(G,s)
 * **Dijkstra**: Faster for non-negative edge weights.
 * **Bellman-Ford**: Handles negative edge weights but runs slower.
 
-Both assume the graph is stored in an adjacency-list representation, and edge weight are accessible in O(1) time.
-
 * [Difference-Constraints-And-Shortest-Path](https://github.com/rFronteddu/general_wiki/wiki/Difference-Constraints-And-Shortest%E2%80%90Path)
