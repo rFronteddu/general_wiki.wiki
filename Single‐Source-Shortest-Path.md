@@ -67,8 +67,5 @@ INIT_SINGLE_SOURCE(G,s)
 * **Convergence Property:** Once $u.d = \delta(s,u)$, $v.d = \delta(s,v)$ after relaxing (u,v).
 * **Path Relaxation Property**: After relaxing all edges in a shortest path from s to $v_k$, $v_k$.d = $\delta(s,v_k)$
 * **Predecessor-Subgraph Property**: When $v.d = \delta(s,v)$, the predecessor subgraph forms a shortest-path tree.
-## Algorithm Comparison
-* **Dijkstra**: Faster for non-negative edge weights.
-* **Bellman-Ford**: Handles negative edge weights but runs slower.
 
-* [Difference-Constraints-And-Shortest-Path](https://github.com/rFronteddu/general_wiki/wiki/Difference-Constraints-And-Shortest%E2%80%90Path)
+[Difference-Constraints-And-Shortest-Path](https://github.com/rFronteddu/general_wiki/wiki/Difference-Constraints-And-Shortest%E2%80%90Path)
