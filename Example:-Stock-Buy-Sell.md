@@ -37,7 +37,7 @@ For each j, we can keep track of the maxDiff and update it with the new value of
 // p: [0..n]
 stock(p, tr)
     let d[0..tr, 0..p.len-1]
-    for i = 0 to tr
+    for i = 1 to tr
         maxDiff = -inf
         for j = 0 to p.len-1
             // m can only get to j-1, so the latest m to test is j-1
