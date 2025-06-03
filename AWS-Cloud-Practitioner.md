@@ -3,3 +3,4 @@
 * [Module 1 and 2 Summary](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-Module-1-and-2-Knowledge-Check)
 * [Module 3](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-%E2%80%90-Module-3)
 * [Module 4](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-Module-4)
+* [Module 5](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-Module-5)
