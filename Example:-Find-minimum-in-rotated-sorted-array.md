@@ -25,8 +25,8 @@ class Solution {
                 // The minimum element is on the right side
                 left = mid + 1;
             } else {
-                // The minimum element is on the left side (or mid itself)
-                right = mid;
+                // The minimum element is on the left side
+                right = mid - 1; // we already checked for mid
             }
         }
 
