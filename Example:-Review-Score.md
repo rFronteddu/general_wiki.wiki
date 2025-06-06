@@ -17,52 +17,7 @@ Returns
 
 
 
-## Brute force
-```
-import java.util.List;
 
-public class Solution {
-
-    public int findReviewScore(String review, List<String> prohibitedWords) {
-        // Convert review to lower case for case insensitivity
-        String lowerReview = review.toLowerCase();
-        
-        // Convert prohibited words to lower case
-        for (int i = 0; i < prohibitedWords.size(); i++) {
-            prohibitedWords.set (i, prohibitedWords.get(i).toLowerCase());
-        }
-        
-        int n = review.length();
-        int maxScore = 0;
-
-        // Try all possible substrings of the review
-        for (int i = 0; i < n; i++) {
-            for (int j = i; j < n; j++) {
-                String subStr = lowerReview.substring (i, j + 1);
-                
-                // Check if the substring contains any prohibited word
-                if (!containsProhibitedWord (subStr, prohibitedWords)) {
-                    // Update maxScore if this substring is longer
-                    maxScore = Math.max (maxScore, subStr.length());
-                }
-            }
-        }
-        
-        return maxScore;
-    }
-
-    // Function to check if a substring contains any prohibited word
-    private boolean containsProhibitedWord(String subStr, List<String> prohibitedWords) {
-        for (String word : prohibitedWords) {
-            if (subStr.contains (word)) {
-                return true; 
-            }
-        }
-        // Does not contain any prohibited word
-        return false; 
-    }
-}
-```
 
 ## Improved version
 We can improve it significantly by using a sliding window technique combined with a set of prohibited words. This approach reduces the complexity to approximately O(n²) or better, depending on the implementation of substring matching.
@@ -113,4 +68,51 @@ public class Solution {
     }
 }
 
+```
+
+## Brute force
+```
+import java.util.List;
+
+public class Solution {
+
+    public int findReviewScore(String review, List<String> prohibitedWords) {
+        // Convert review to lower case for case insensitivity
+        String lowerReview = review.toLowerCase();
+        
+        // Convert prohibited words to lower case
+        for (int i = 0; i < prohibitedWords.size(); i++) {
+            prohibitedWords.set (i, prohibitedWords.get(i).toLowerCase());
+        }
+        
+        int n = review.length();
+        int maxScore = 0;
+
+        // Try all possible substrings of the review
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j < n; j++) {
+                String subStr = lowerReview.substring (i, j + 1);
+                
+                // Check if the substring contains any prohibited word
+                if (!containsProhibitedWord (subStr, prohibitedWords)) {
+                    // Update maxScore if this substring is longer
+                    maxScore = Math.max (maxScore, subStr.length());
+                }
+            }
+        }
+        
+        return maxScore;
+    }
+
+    // Function to check if a substring contains any prohibited word
+    private boolean containsProhibitedWord(String subStr, List<String> prohibitedWords) {
+        for (String word : prohibitedWords) {
+            if (subStr.contains (word)) {
+                return true; 
+            }
+        }
+        // Does not contain any prohibited word
+        return false; 
+    }
+}
 ```
