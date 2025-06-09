@@ -1,37 +1,28 @@
 # Module 1
-Objectives:
+## Objectives:
 * Summarize the benefits of AWS.
-* Describe differences between on-demand delivery and cloud deployments.
-* Summarize the pay-as-you-go pricing model.
+* Describe differences between **on-demand delivery** and **cloud deployments**.
+* Summarize the **pay-as-you-go** pricing model.
 
-What is AWS Cloud: AWS provides on-demand delivery of technology services through the Internet with pay-as-you-go pricing. This is known as cloud computing.
-
-What is cloud computing: On-demand delivery of IT resources and applications through the internet with pay-as-you-go pricing.
-
-
+## AWS Cloud
+* **AWS**: AWS provides on-demand delivery of technology services through the Internet with pay-as-you-go pricing.
+* **Cloud computing**: On-demand delivery of IT resources and applications through the internet with pay-as-you-go pricing.
 
 Several services:
 * Compute
 * Storage 
 * Network Security
 
-Fundamental cloud computing mode:
-EC2: Amazon Elastic Compute Cloud: an instance of EC2 is a virtual server
-Based on client-server model: You just learned more about AWS and how almost all of modern computing uses a basic client-server model. Let’s recap what a client-server model is.
-In computing, a client can be a web browser or desktop application that a person interacts with to make requests to computer servers. A server can be services, such as Amazon Elastic Compute Cloud (Amazon EC2) – a type of virtual server.
+## Fundamental cloud computing mode:
+* **EC2 - Amazon Elastic Compute Cloud**: an instance of EC2 is a virtual server.
+* **Client-server model**: In computing, a client can be a web browser or desktop application that a person interacts with to make requests to computer servers. A server can be services, such as Amazon Elastic Compute Cloud (Amazon EC2) – a type of virtual server.
+* **Pay for what you use model**: you only pay for the instances you request that are running. You don't need to tell AWS before, when you find you need it you can request it.
+* **Undifferentiated heavy lifting of IT**: task/components that are common, often repetitive and time consuming (e.g. spin a DB) that do not differentiate between business and AWS wants to provide.
 
-Pay for what you use model: you only pay for the instances you request that are running. You don't need to tell AWS before, when you find you need it you can request it.
+## Deployment models for cloud computing
+When selecting a cloud strategy, companies must consider factors such as required cloud application components, preferred resource management tools, and any legacy IT infrastructure requirements.
 
-
-Cloud Computing: on-demand delivery of IT resources over the internet with pay as-you-go pricing
-
-Undifferentiated heavy lifting of IT: task/components that are common often repetitive and time consuming (spin a DB) that do not differentiate between business and AWS wants to provide.
-
-Deployment models for cloud computing
-
-When selecting a cloud strategy, a company must consider factors such as required cloud application components, preferred resource management tools, and any legacy IT infrastructure requirements.
-
-The three cloud computing deployment models are cloud-based, on-premises, and hybrid. 
+The three cloud computing deployment models are **cloud-based**, **on-premises**, and **hybrid**. 
 
 ### CLOUD-BASED
 * Run all parts of the application in the cloud.
@@ -45,7 +36,7 @@ For example, a company might create an application consisting of virtual servers
 ### ON-PREMISE
 * Deploy resources by using virtualization and resource management tools.
 * Increase resource utilization by using application management and virtualization technologies.
-* On-premises deployment is also known as a private cloud deployment. In this model, resources are deployed on premises by using virtualization and resource management tools.
+* **On-premises deployment is also known as a private cloud deployment**. In this model, resources are deployed on premises by using virtualization and resource management tools.
 
 For example, you might have applications that run on technology that is fully kept in your on-premises data center. Though this model is much like legacy IT infrastructure, its incorporation of application management and virtualization technologies helps to increase resource utilization.
 
@@ -53,17 +44,15 @@ For example, you might have applications that run on technology that is fully ke
 * Connect cloud-based resources to on-premises infrastructure.
 * Integrate cloud-based resources with legacy IT applications.
 
-In a hybrid deployment, cloud-based resources are connected to on-premises infrastructure. You might want to use this approach in a number of situations. For example, you have legacy applications that are better maintained on premises, or government regulations require your business to keep certain records on premises.
-
-For example, suppose that a company wants to use cloud services that can automate batch data processing and analytics. However, the company has several legacy applications that are more suitable on premises and will not be migrated to the cloud. With a hybrid deployment, the company would be able to keep the legacy applications on premises while benefiting from the data and analytics services that run in the cloud.
+**In a hybrid deployment, cloud-based resources are connected to on-premises infrastructure**. You might want to use this approach in a number of situations. For example, you have legacy applications that are better maintained on premises, or government regulations require your business to keep certain records on premises.
 
 ## Benefits of cloud computing:
-* Trade upfront expense for variable expense
-* Stop spending money to run and maintain data centers
-* Stop guessing capacity
-* Benefit from massive economies of scale
-* Increase speed and agility
-* Go global in minutes
+* **Trade upfront expense for variable expenses**: With cloud computing, you can pay only for resources you use.
+* **Stop spending money to run and maintain data centers**: ..., you rent the hardware and can focus on the software.
+* **Stop guessing capacity**: cloud computing can adapt in scale base on use.
+* **Benefits from massive economies of scale**: By centralizing server maintenance, lower costs for everyone.
+* **Increase speed and agility**: Quick access to new resources compared from ordering and deploying them on premises.
+* **Go global in minutes**: AWS is deployed all over, easy to go global.
 
 ### Trade upfront expense for variable expense
 Upfront expense refers to data centers, physical servers, and other resources that you would need to invest in before using them. Variable expense means you only pay for computing resources you consume instead of investing heavily in data centers and servers before you know how you’re going to use them.
@@ -94,8 +83,8 @@ This flexibility provides you with more time to experiment and innovate. When co
 The global footprint of the AWS Cloud enables you to deploy applications to customers around the world quickly, while providing them with low latency. This means that even if you are located in a different part of the world than your customers, customers are able to access your applications with minimal delays. 
 
 ## Cloud Computing Models
-**IaaS**contains the basic building blocks for cloud IT and typically provides access to networking features, computers (virtual or on dedicated hardware), and data storage space. IaaS vendors can help you with the highest level of flexibility and management control over your IT resources and is the type most similar to existing IT resources that many IT departments and developers are familiar with.
+* **IaaS** contains the basic building blocks for cloud IT and typically provides access to networking features, computers (virtual or on dedicated hardware), and data storage space. IaaS vendors can help you with the highest level of flexibility and management control over your IT resources and is the type most similar to existing IT resources that many IT departments and developers are familiar with.
 
-**PaaS** vendors remove the need for organizations to manage the underlying infrastructure (usually hardware and operating systems), and this integration allows you to focus on the deployment and management of your applications. This helps you be more efficient, as you don’t need to worry about resource procurement, capacity planning, software maintenance, patching, or any of the other undifferentiated heavy lifting involved in running your application.
+* **PaaS** vendors remove the need for organizations to manage the underlying infrastructure (usually hardware and operating systems), and this integration allows you to focus on the deployment and management of your applications. This helps you be more efficient, as you don’t need to worry about resource procurement, capacity planning, software maintenance, patching, or any of the other undifferentiated heavy lifting involved in running your application.
 
-**SaaS** vendors provide you with software applications that are run and managed by the vendor. In most cases, people referring to SaaS are referring to third-party end-user applications. With a SaaS offering you do not have to worry about how the service is maintained or how the underlying infrastructure is managed; you only need think about how you will use that particular piece of software. A common example of a SaaS application is web-based email where you can send and receive email without having to manage feature additions or maintain the servers and operating systems that the email program is running on.
+* **SaaS** vendors provide you with software applications that are run and managed by the vendor. In most cases, people referring to SaaS are referring to third-party end-user applications. With a SaaS offering you do not have to worry about how the service is maintained or how the underlying infrastructure is managed; you only need think about how you will use that particular piece of software. A common example of a SaaS application is web-based email where you can send and receive email without having to manage feature additions or maintain the servers and operating systems that the email program is running on.
