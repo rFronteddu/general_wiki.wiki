@@ -64,6 +64,7 @@ MST-Prim(G, w, r) {
         u = ExtractMin(Q)
         for v in G.Adj[u]
             if v in Q and w(u,v) < v.w
+                // if it's in Q it's not in the MST yet
                 v.p = u
                 v.w = w(u,v)
 }
