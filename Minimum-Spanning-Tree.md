@@ -44,6 +44,8 @@ MST-KRUSKAL(G,w)
 ```
 
 ## Prim's Algorithm
+Prim’s: "I want to connect all cities with the least amount of road."
+
 ![Prim Algorithm Demo](https://upload.wikimedia.org/wikipedia/commons/9/9b/PrimAlgDemo.gif)
 * Start from an arbitrary vertex and grow a single tree by repeatedly adding the lightest edge that connects the tree to a new vertex.
 * Use a priority queue (min-heap) to efficiently find the next lightest edge.
