@@ -1,4 +1,5 @@
-1. [Data Science](https://github.com/rFronteddu/general_wiki/wiki/Data-Science) 
+1. [Counting](https://github.com/rFronteddu/general_wiki/wiki/Combinatorics)
+2. [Data Science](https://github.com/rFronteddu/general_wiki/wiki/Data-Science) 
 2. [Group Theory](https://github.com/rFronteddu/general_wiki/wiki/Group-Theory)
 3. [ML](https://github.com/rFronteddu/general_wiki/wiki/Machine-Learning)
 4. [Algorithms And Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Algorithms-And-Data-Structures)
