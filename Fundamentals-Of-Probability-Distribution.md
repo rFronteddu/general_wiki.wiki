@@ -6,7 +6,7 @@ A distribution describes the possible values that a variable can take and how fr
 * We call y one of the possible outcomes.
 * We describe distributions in terms of two characteristics:
   * μ (mu/mean): average value
-  * $`\sigma^2`$ (sigma squared/variance): how spread out the data is.
+  * σ² (sigma squared/variance): how spread out the data is.
   * σ (standard deviation), note that σ is defined in the same unit as the mean and we can interpret it better.
 
 **Note:** One drawback of the variance is that it is measured in square units and usually, there is no direct interpretation of that value. σ is often more informative since it is defined in the same unit as the mean and we can interpret it better.
