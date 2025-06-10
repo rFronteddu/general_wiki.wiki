@@ -1,4 +1,15 @@
 # Combinatorics
+## Rules of sum and product
+We can sometimes express a set of items that we wish to count as a union of disjoint sets or as a **Cartesian product** of sets (which is the set of all ordered pairs such that the first element of the pair is an element of A and the second is an element of B). 
+
+The **rule of sum** says that the number of ways to choose one element from one of two disjoint sets is the sum of the cardinalities of the sets. That is, if A and B are two finite sets with no members in common, then | A U B | = |A| + |B|.
+
+For example, each position on a car's license plate is a letter or a digit. The number of possibilities for each position is therefore 26 + 10 = 36, since there are 26 choices if it is a letter and 10 choices if it is a digit.
+
+The **rule of product** says that the number of ways to choose an ordered pair is the number of ways to choose the first element times the number of ways to choose the second element. That is, if A and B are two finite sets, then | A x B | = |A| * |B|.
+
+For example, if an ice cream parlor offers 28 flavors of ice cream and 4 toppings, the number of possible sundaes with one scoop of ice cream and one of topping is 28 * 4 = 112.
+
 ## Factorial Properties
 * Factorials are multiplications of positive numbers.
 * O! := 1
