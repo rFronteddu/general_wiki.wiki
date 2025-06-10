@@ -14,7 +14,10 @@ Probability describes the likelihood of an event occurring. Where:
   * If A is to roll 4 or 3, we get P(A or B) = 2/6, and so on. 
   * If we want to roll 3 and then 6, since the two events are independent, we have that P(A) * P(B) = 1/36
 
-**Note**: Thinking in terms of preferred vs number of outcomes is why combinatorics is very important.
+**Notes** 
+* Thinking in terms of preferred vs number of outcomes is why combinatorics is very important.
+* The sample space S is called the **certain event**
+* (∅) is called the **null event**.
 
 ## More concepts:
 * [Expected Value](https://github.com/rFronteddu/general_wiki/wiki/Expected-Value): E(A) is the outcome we expect when we run the experiment many times.
