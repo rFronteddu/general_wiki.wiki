@@ -1,4 +1,6 @@
 # Combinatorics
+* (Rules of sum and product)[]
+
 ## Rules of sum and product
 We can sometimes express a set of items that we wish to count as a union of disjoint sets or as a **Cartesian product** of sets (which is the set of all ordered pairs such that the first element of the pair is an element of A and the second is an element of B). 
 
