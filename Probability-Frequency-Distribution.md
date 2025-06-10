@@ -1,4 +1,10 @@
 # Probability Frequency Distribution
+A probability distribution Pr{} on a sample space S is a mapping from events of S to real numbers satisfyingly the following **probability axioms**:
+* Pr{A} >= 0 for any event A
+* Pr{S} = 1
+* Pr{A U B} = Pr{A} + Pr{B} for any two mutually exclusive events A and B. This can be applied more generally as the sum of mutually exclusive events. 
+
+
 The PFD is the collection of the probabilities for each possible outcome.
 
 * **For example:** The probability of rolling 2 dices and that their result is 7 is 1/6 since there are 6 favorable outcomes out of 36 possible ones.
