@@ -1,21 +1,20 @@
 # Basics Of Probability
 Probability describes the likelihood of an event occurring. Where:
-* **Event:**: Outcome of something
-* **A:**: The event under evaluation, is also defined as preferred outcomes.
-* **P(A):** Probability of event A, also defined as $`P(A)=\frac{\text{preferred outcomes}}{outcomes}`$
-* If A and B are independent: P(A and B) = P(A) * P(B)
-* If A and B are mutually exclusive: P(A or B) = P(A) + P(B)
+* **Event**: Outcome of something
+* **A**: The event under evaluation, is also defined as preferred outcomes.
+* **P(A)**: Probability of event A, also defined as $`P(A)=\frac{\text{preferred outcomes}}{outcomes}`$
+* If A and B are **independent**: P(A and B) = P(A) * P(B)
+* If A and B are **mutually exclusive**: P(A or B) = P(A) + P(B)
 
-**Examples**: 
-* Coin Flip
-  * A could be to obtain head. 
-  * P(A) = 1/2 since we want one of the two possible outcomes. 
-* Dice roll
+## Examples
+* **Coin Flip**: For the experiment of flipping two distinguishable coins, with each individual flip resulting in head (H) or a tail (T), we can view the sample space as consisting of the set of all possible 2-string over {H, T}: S = {HH, HT, TH, TT}
+
+* **Dice roll**
   * A could be rolling a 4: P(A) = 1/6. 
   * If A is to roll 4 or 3, we get P(A or B) = 2/6, and so on. 
   * If we want to roll 3 and then 6, since the two events are independent, we have that P(A) * P(B) = 1/36
 
-**Note:** Thinking in terms of preferred vs number of outcomes is why combinatorics is very important.
+**Note**: Thinking in terms of preferred vs number of outcomes is why combinatorics is very important.
 
 ## More concepts:
 * [Expected Value](https://github.com/rFronteddu/general_wiki/wiki/Expected-Value): E(A) is the outcome we expect when we run the experiment many times.
