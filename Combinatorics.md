@@ -1,5 +1,5 @@
 # Combinatorics
-* (Rules of sum and product)[]
+* [Rules of sum and product](https://github.com/rFronteddu/general_wiki/wiki/Combinatorics#rules-of-sum-and-product)
 
 ## Rules of sum and product
 We can sometimes express a set of items that we wish to count as a union of disjoint sets or as a **Cartesian product** of sets (which is the set of all ordered pairs such that the first element of the pair is an element of A and the second is an element of B). 
@@ -22,13 +22,17 @@ For example, if an ice cream parlor offers 28 flavors of ice cream and 4 topping
 * (n-k)! = $`\frac{n!}{(n-k+1)(n-k+2) \cdots (n-k+k)}`$
 * If n > k: => $`\frac{n!}{k!}`$ the only numbers remaining after the division are the ones between (k, n]
 
-## Without Repetitions
-### Permutations
-* Pn is the number of different possible ways we can arrange a set of repetitions (arrange the entire sets of elements in the sample space).
-* Pn = n * (n-1) * (n-2) * … * 1 = n!
-* Each time we pick an element out of n, to pick the next we must choose between n - 1 and so on until there is only one element left.
 
-### Variations without repetitions
+## Permutations
+A permutation of a finite set S is an ordered sequence of all elements of S, with each element appearing exactly once.
+
+For example, if S = {a, b, c}, then S has 6 permutations: abc, acb, bac, bca, cab, cba.
+
+There are n! permutations of a set of n elements, since we can choose the first element of the sequence in n ways, the second in n-1 ways, the third in n-2 ways, and so on: 
+* Pn = n * (n-1) * (n-2) * … * 1 = n!
+
+## Without Repetitions
+## Variations without repetitions
 * $`V(n, k) = \frac{n!}{(n - k)!}`$
 
 ### Combinations Without Repetitions
