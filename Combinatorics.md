@@ -55,12 +55,12 @@ We can construct a k-combination of an n-set by choosing k distinct elements fro
 
 * **Definition of Combinations:** In combinatorics, a combination is defined as the selection of a subset of items from a larger set, where the order of selection doesn't matter.
 
-$`C(n, k)= \frac{{n!}}{{k! \cdot (n - k)!}}.`$
+$`\binom{n}{k} = \frac{{n!}}{{k! \cdot (n - k)!}}`$
 
-* **Note** that Combinations are symmetrical, we can pick p many elements in as many ways as we can omit n-p many elements.
-
+**Notes**: 
+* From the formula, the number of ways to choose 0 elements from an n-set is 1 (0!=1)
+* Combinations are symmetrical, we can pick p many elements in as many ways as we can omit n-p many elements.
 * The symmetry property arises because, for any valid combination, you can create a corresponding complementary combination. For example, if you have chosen a subset of “k” items, you can also consider the complement of that subset, which consists of the remaining “n - k” items that were not chosen. These two subsets, the chosen subset, and its complement, together form the entire set of “n” items.
-
 * ⇒ If p > n/2 > n - p you can use symmetry to avoid calculating large factorials.
 
 ### Combinations With Separate Sample Spaces
