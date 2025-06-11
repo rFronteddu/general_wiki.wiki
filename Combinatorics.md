@@ -45,16 +45,17 @@ There are n! permutations of a set of n elements, since we can choose the first 
 A k-permutation of S is a n ordered sequence of k-elements of S, with no element appearing more than once in the sequence. The number of k-permutations (also called variations) of an n-set is:
 * $`V(n, k) = \frac{n!}{(n - k)!}`$
 
-## Without Repetitions
-## Variations without repetitions
-* $`V(n, k) = \frac{n!}{(n - k)!}`$
+since we have n ways to choose the first element, n-1 ways to choose the second element, and so on, until we have selected k elements, the last being a selection from the remaining n-k+1 elements.
 
-### Combinations Without Repetitions
+## Combinations
+A k-combination of an n-set S is simply a k-subset of S. For example, the 4-set {a,b,c,d} has six 2-combinations: ab, ac, ad, bc, bd, cd.
+
+We can construct a k-combination of an n-set by choosing k distinct elements from the n-set. The order in which we select the elements does not matter. We can express the number of k-combination of a n-set in terms of the number of k-permutations of an n-set. Every k-combination has exactly k! permutations of its elements, each of which is a distinct k-permutation of the n-set. Thus, the number of k-combinations of an n-set is the number of k-permutations divided by k!:
+
+
 * **Definition of Combinations:** In combinatorics, a combination is defined as the selection of a subset of items from a larger set, where the order of selection doesn't matter.
 
-A combination is the number of different ways we can pick certain elements from a set divided by the number of possible permutations of those elements, and it is represented by the formula 
-
-* $`C(n, k)= \frac{{n!}}{{k! \cdot (n - k)!}}.`$
+$`C(n, k)= \frac{{n!}}{{k! \cdot (n - k)!}}.`$
 
 * **Note** that Combinations are symmetrical, we can pick p many elements in as many ways as we can omit n-p many elements.
 
