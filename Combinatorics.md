@@ -59,9 +59,16 @@ $`\binom{n}{k} = \frac{{n!}}{{k! \cdot (n - k)!}}`$
 
 **Notes**: 
 * From the formula, the number of ways to choose 0 elements from an n-set is 1 (0!=1)
+* $`\binom{n}{k}`$ reads n chooses k denotes the nubmer of k-combinations of an-set.
+* $`\binom{n}{k}=\binom{n}{n-k}`$
 * Combinations are symmetrical, we can pick p many elements in as many ways as we can omit n-p many elements.
 * The symmetry property arises because, for any valid combination, you can create a corresponding complementary combination. For example, if you have chosen a subset of “k” items, you can also consider the complement of that subset, which consists of the remaining “n - k” items that were not chosen. These two subsets, the chosen subset, and its complement, together form the entire set of “n” items.
 * ⇒ If p > n/2 > n - p you can use symmetry to avoid calculating large factorials.
+
+## Binomial coefficients
+$`\binom{n}{k}`$ are also known as binomial coefficients, due to their appearance in the binomial expansion:
+
+$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k$$
 
 ### Combinations With Separate Sample Spaces
 * You multiply the result of each space.
