@@ -70,6 +70,18 @@ $`\binom{n}{k}`$ are also known as binomial coefficients, due to their appearanc
 
 $$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k$$
 
+A special case of the expansion occurs when a = b = 1:
+$$
+\sum_{k=0}^{n} \binom{n}{k} = 2^n
+$$
+
+This formula corresponds to counting the $2^n$ binary n-strings by the number of 1s they contain. $\binom{n}{k}$ binary n-strings contains exactly k 1s, since we have $\binom{n}{k}$ ways to choose k out of the n positions in which to place the 1s.
+
+### Binomial bound
+For 1 <= k <= n we have the lower bound:
+$\binom{n}{k}$ >= $\binom{n}{k}^k$
+
+
 ### Combinations With Separate Sample Spaces
 * You multiply the result of each space.
 * **example** 3 options for entry dish, 2 for the main course, and 5 for beverages, resulting in 3 * 2 * 5 possible meals.
