@@ -21,7 +21,7 @@ A **string** over a finite set S is a sequence of elements of S. For example, th
 A string of length k is called a **k-string**.
 
 ### substring and k-substring
-A **substring** s' of a string s is an ordered sequence of consecutive elements of s. A **k-substring** of a string is a substring of length k. We can view a k-string over a set S as an element of the Cartesian product $S^k$
+A **substring** s' of a string s is an ordered sequence of consecutive elements of s. A **k-substring** of a string is a substring of length k. We can view a k-string over a set S as an element of the Cartesian product $S^k$ of k-tuples; thus, there are $|S|^k$ strings of length k. For example the number of binary k-strings is $2^k$. Intuitively, to construct a k-string over an n-set, we have n ways to pick the first element; for each of these choices, we have n ways to pick the second element; and so forth k times. This construction leads to the k-fold product n * n * ... * n = $n^k$ as the number of k-strings.
 
 ## Factorial Properties
 * Factorials are multiplications of positive numbers.
@@ -41,6 +41,9 @@ For example, if S = {a, b, c}, then S has 6 permutations: abc, acb, bac, bca, ca
 
 There are n! permutations of a set of n elements, since we can choose the first element of the sequence in n ways, the second in n-1 ways, the third in n-2 ways, and so on: 
 * Pn = n * (n-1) * (n-2) * … * 1 = n!
+
+A k-permutation of S is a n ordered sequence of k-elements of S, with no element appearing more than once in the sequence. The number of k-permutations (also called variations) of an n-set is:
+* $`V(n, k) = \frac{n!}{(n - k)!}`$
 
 ## Without Repetitions
 ## Variations without repetitions
