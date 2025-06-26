@@ -4,61 +4,40 @@
 * [Messaging and Queuing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#messaging-and-queuing)
 
 ## Objectives:
-* Describe the benefits of Amazon EC2 at a basic level.
-* Identify the different Amazon EC2 instance types.
-* Differentiate between the various billing options for Amazon EC2.
+* **Describe the benefits of Amazon EC2 at a basic level**: **EC2 (Amazon Elastic Cloud)** provides secure, resizable compute capacity in the cloud as Amazon EC2 instances. It is Highly flexible, Cost effective, and quick.
+* **Identify the different Amazon EC2 instance types**: **General Purpose**, **Compute optimized**, **Memory optimized**, **Accelerated computing**, **Storage optimized**.
+* **Differentiate between the various billing options for Amazon EC2**: On-Demand, Saving plans, Reserved, Spot instances, Dedicated host.
 * Summarize the benefits of Amazon EC2 Auto Scaling.
 * Summarize the benefits of Elastic Load Balancing.
 * Give an example of the uses for Elastic Load Balancing.
 * Summarize the differences between Amazon Simple Notification Service (Amazon SNS) and Amazon Simple Queue Service (Amazon SQS).
 * Summarize additional AWS compute options.
 
-**EC2 (Amazon Elastic Cloud)**: provides secure, resizable compute capacity in the cloud as Amazon EC2 instances. 
-* Highly flexible
-* Cost effective
-* Quick
-
-**Multitenancy**: Sharing underlying hardware between virtual machines. The hypervisor managed by AWS is responsible for coordinating (and isolating) this multitenancy.
-
-EC2 instances are **configurable** (what runs on them) and **resizable** (stats of the virtual machine, can be extended/virtually scaled)
-
+## EC2 Characteristics
+* **Multitenancy**: Sharing underlying hardware between virtual machines. The hypervisor managed by AWS is responsible for coordinating (and isolating) this multitenancy.
+* EC2 instances are **configurable** (what runs on them) and **resizable** (stats of the virtual machine, can be extended/virtually scaled)
 * **Virtual Scaling** - On demand making EC2 instances bigger or smaller. You also control network access to EC2 instances(what requests make it through, if they are pub or private)
 
 ## How EC2 works
-* **Launch**: Begin by selecting a template with basic configurations for your instance. These configurations include the operating system, application server, or applications. You also select the instance type, which is the specific hardware configuration of your instance. As you are preparing to launch an instance, you specify security settings to control the network traffic that can flow into and out of your instance.
-* **Connect**: Next, connect to the instance. You can connect to the instance in several ways. Your programs and applications have multiple different methods to connect directly to the instance and exchange data. Users can also connect to the instance by logging in and accessing the computer desktop.
-* **Use**: After you have connected to the instance, you can begin using it. You can run commands to install software, add storage, copy and organize files, and more.
+* **Launch**: Select template with basic configurations for your instance (operating system, application server, or applications). You also select the instance type, which is the specific hardware configuration of your instance. Specify security settings to control the network traffic that can flow into and out of your instance.
+* **Connect**: Next, connect to the instance. You can connect to the instance in several ways.
+* **Use**: Once connected to the instance, you can run commands to install software, add storage, copy and organize files, and more.
 
 ## EC2 Instance types
 EC2 instances are optimized for different tasks. When selecting an instance type, consider the specific needs of your workloads and applications. This might include requirements for compute, memory, or storage capabilities.
 
 * **General Purpose**: General purpose instances provide a balance of compute, memory, and networking resources (application servers | gaming servers | backends | small/medium DBs). 
-* **Compute optimized**: Ideal for compute-bound applications that benefit from high-performance processors (high-performance backends | compute-intensive applications | dedicated gaming servers | optimized large batch processing)
+* **Compute optimized**: Ideal for compute-bound applications that benefit from high-performance processors (high-performance backends | compute-intensive applications | dedicated gaming servers | optimized large batch processing | many transactions in a single group)
 * **Memory optimized**: Designed to deliver fast performance for workloads that process large datasets in memory (High performance DB
 * **Accelerated computing**: Use hardware accelerators, or coprocessors, to perform some functions more efficiently (floating-point number calculations | graphics processing | data pattern matching).
-* **Storage optimized**: 
-
-Notes:
-* Suppose that you have an application in which the resource needs for compute, memory, and networking are roughly equivalent. You might consider running it on a **general purpose instance** because the application does not require optimization in any single resource area.
-* **Compute optimized** are ideal for high-performance application or batch processing workloads that require processing many transactions in a single group.
-* **Memory optimized** are ideal for high-performance database or workloads that involve performing real-time processing of a large amount of unstructured data that requires large amounts of data to be preloaded before running an application.
-* **Accelerated computing** instances are ideal for workloads such as graphics applications, game streaming, and application streaming.
-
-### Storage optimized instances 
-Storage optimized instances are designed for workloads that require high, sequential read and write access to large datasets on local storage. Examples of workloads suitable for storage optimized instances include distributed file systems, data warehousing applications, and high-frequency online transaction processing (OLTP) systems.
-
-
-In computing, the term input/output operations per second (IOPS) is a metric that measures the performance of a storage device. It indicates how many different input or output operations a device can perform in one second. Storage optimized instances are designed to deliver tens of thousands of low-latency, random IOPS to applications. 
-
-
-You can think of input operations as data put into a system, such as records entered into a database. An output operation is data generated by a server. An example of output might be the analytics performed on the records in a database. If you have an application that has a high IOPS requirement, a storage optimized instance can provide better performance over other instance types not optimized for this kind of use case.
+* **Storage optimized**: Designed for workloads that require high, sequential read/write access to large datasets on local storage (data-warehouse | distributed file systems | high-frequency online transaction processing (OLTP)). Storage optimized instances are designed to deliver tens of thousands of low-latency, random input/output operations per second (IOPS)to applications. 
 
 ## Pricing options
-* On-Demand (per hour, second, ..)
-* Saving plans (low price in exchange for committed use over time)
-* Reserved instances for predictable use
-* Spot instances (discounted but AWS can reclaim the instances if they need them)
-* Dedicated host(for compliance)
+* **On-Demand** (per hour, second, ..)
+* **Saving plans** (low price in exchange for committed use over time)
+* **Reserved instances** for predictable use
+* **Spot instances** (discounted but AWS can reclaim the instances if they need them)
+* **Dedicated host**(for compliance)
 
 ### On Demand
 On-Demand Instances are ideal for short-term, irregular workloads that cannot be interrupted. No upfront costs or minimum contracts apply. The instances run continuously until you stop them, and you pay for only the compute time you use.
