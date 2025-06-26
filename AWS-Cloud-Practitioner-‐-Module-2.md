@@ -4,8 +4,8 @@
 * [Messaging and Queuing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#messaging-and-queuing)
 
 ## Objectives:
-* **Describe the benefits of Amazon EC2 at a basic level**: **EC2 (Amazon Elastic Cloud)** provides secure, resizable compute capacity in the cloud as Amazon EC2 instances. It is Highly flexible, Cost effective, and quick.
-* **Identify the different Amazon EC2 instance types**: **General Purpose**, **Compute optimized**, **Memory optimized**, **Accelerated computing**, **Storage optimized**.
+* **Describe the benefits of Amazon EC2 at a basic level**: EC2 (Amazon Elastic Cloud) provides secure, resizable compute capacity in the cloud as Amazon EC2 instances. It is Highly flexible, Cost effective, and quick.
+* **Identify the different Amazon EC2 instance types**: General Purpose, Compute optimized, Memory optimized, Accelerated computing, Storage optimized.
 * **Differentiate between the various billing options for Amazon EC2**: On-Demand, Saving plans, Reserved, Spot instances, Dedicated host.
 * Summarize the benefits of Amazon EC2 Auto Scaling.
 * Summarize the benefits of Elastic Load Balancing.
