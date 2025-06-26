@@ -1,7 +1,7 @@
 # Module 1
 ## Objectives:
-* Summarize the benefits of AWS.
-* Describe differences between **on-demand delivery** and **cloud deployments**.
+* **Summarize the benefits of AWS**: Trade upfront expense for variable expenses, no money spent to run and maintain data centers, no capacity guessing, benefit from economies of scale, increase speed and agility, go global in minutes.
+* Describe differences between **on-demand delivery** and **cloud deployments**: **IaaS**, **PaaS**, and  **SaaS**.
 * Summarize the **pay-as-you-go** pricing model.
 
 ## AWS Cloud
@@ -17,27 +17,18 @@
 ## Deployment models for cloud computing
 The three cloud computing deployment models are **cloud-based**, **on-premises**, and **hybrid**. 
 
-* Cloud Based: In a cloud-based deployment model, you can migrate existing applications to the cloud, or you can design and build new applications in the cloud. You can build those applications on low-level infrastructure that requires your IT staff to manage them. Alternatively, you can build them using higher-level services that reduce the management, architecting, and scaling requirements of the core infrastructure.
+* **Cloud-Based**: In a cloud-based deployment model, you can migrate existing applications to the cloud, or you can design and build new applications in the cloud. You can build those applications on low-level infrastructure that requires your IT staff to manage them. Alternatively, you can build them using higher-level services that reduce the management, architecting, and scaling requirements of the core infrastructure. For example, a company might create an application consisting of virtual servers, databases, and networking components that are fully based in the cloud.
   * Run all parts of the application in the cloud.
   * Migrate existing applications to the cloud.
   * Design and build new applications in the cloud.
 
-
-
-For example, a company might create an application consisting of virtual servers, databases, and networking components that are fully based in the cloud.
-
-### ON-PREMISE
-* Deploy resources by using virtualization and resource management tools.
-* Increase resource utilization by using application management and virtualization technologies.
-* **On-premises deployment is also known as a private cloud deployment**. In this model, resources are deployed on premises by using virtualization and resource management tools.
-
-For example, you might have applications that run on technology that is fully kept in your on-premises data center. Though this model is much like legacy IT infrastructure, its incorporation of application management and virtualization technologies helps to increase resource utilization.
-
-### Hybrid
-* Connect cloud-based resources to on-premises infrastructure.
-* Integrate cloud-based resources with legacy IT applications.
-
-**In a hybrid deployment, cloud-based resources are connected to on-premises infrastructure**. You might want to use this approach in a number of situations. For example, you have legacy applications that are better maintained on premises, or government regulations require your business to keep certain records on premises.
+* **On-Premise**: For example, you might have applications that run on technology that is fully kept in your on-premises data center. Though this model is much like legacy IT infrastructure, its incorporation of application management and virtualization technologies helps to increase resource utilization.
+  * Deploy resources by using virtualization and resource management tools.
+  * Increase resource utilization by using application management and virtualization technologies.
+  * **On-premises deployment is also known as a private cloud deployment**. In this model, resources are deployed on premises by using virtualization and resource management tools.
+* **Hybrid**: **In a hybrid deployment, cloud-based resources are connected to on-premises infrastructure**. You might want to use this approach in a number of situations. For example, you have legacy applications that are better maintained on premises, or government regulations require your business to keep certain records on premises.
+  * Connect cloud-based resources to on-premises infrastructure.
+  * Integrate cloud-based resources with legacy IT applications.
 
 ## Benefits of cloud computing:
 * **Trade upfront expense for variable expenses**: With cloud computing, you can pay only for resources you use.
@@ -58,19 +49,13 @@ Computing in data centers often requires you to spend more money and time managi
 A benefit of cloud computing is the ability to focus less on these tasks and more on your applications and customers.
 
 ### Stop guessing capacity
-With cloud computing, you don’t have to predict how much infrastructure capacity you will need before deploying an application. 
-
-For example, you can launch Amazon EC2 instances when needed, and pay only for the compute time you use. Instead of paying for unused resources or having to deal with limited capacity, you can access only the capacity that you need. You can also scale in or scale out in response to demand.
+With cloud computing, you don’t have to predict how much infrastructure capacity you will need before deploying an application. For example, you can launch Amazon EC2 instances when needed, and pay only for the compute time you use. Instead of paying for unused resources or having to deal with limited capacity, you can access only the capacity that you need. You can also scale in or scale out in response to demand.
 
 ### Benefit from massive economies of scale
-By using cloud computing, you can achieve a lower variable cost than you can get on your own.
-
-Because usage from hundreds of thousands of customers can aggregate in the cloud, providers, such as AWS, can achieve higher economies of scale. The economy of scale translates into lower pay-as-you-go prices. 
+By using cloud computing, you can achieve a lower variable cost than you can get on your own. Because usage from hundreds of thousands of customers can aggregate in the cloud, providers, such as AWS, can achieve higher economies of scale. The economy of scale translates into lower pay-as-you-go prices. 
 
 ### Increase speed and agility
-The flexibility of cloud computing makes it easier for you to develop and deploy applications.
-
-This flexibility provides you with more time to experiment and innovate. When computing in data centers, it may take weeks to obtain new resources that you need. By comparison, cloud computing enables you to access new resources within minutes.
+The flexibility of cloud computing makes it easier for you to develop and deploy applications. This flexibility provides you with more time to experiment and innovate. When computing in data centers, it may take weeks to obtain new resources that you need. By comparison, cloud computing enables you to access new resources within minutes.
 
 ### Go global in minutes
 The global footprint of the AWS Cloud enables you to deploy applications to customers around the world quickly, while providing them with low latency. This means that even if you are located in a different part of the world than your customers, customers are able to access your applications with minimal delays. 
