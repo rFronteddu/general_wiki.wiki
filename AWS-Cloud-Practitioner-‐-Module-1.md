@@ -8,28 +8,21 @@
 * **AWS**: AWS provides on-demand delivery of technology services through the Internet with pay-as-you-go pricing.
 * **Cloud computing**: On-demand delivery of IT resources and applications through the internet with pay-as-you-go pricing.
 
-Several services:
-* Compute
-* Storage 
-* Network Security
-
-## Fundamental cloud computing mode:
+## Fundamental cloud computing model:
 * **EC2 - Amazon Elastic Compute Cloud**: an instance of EC2 is a virtual server.
 * **Client-server model**: In computing, a client can be a web browser or desktop application that a person interacts with to make requests to computer servers. A server can be services, such as Amazon Elastic Compute Cloud (Amazon EC2) – a type of virtual server.
 * **Pay for what you use model**: you only pay for the instances you request that are running. You don't need to tell AWS before, when you find you need it you can request it.
-* **Undifferentiated heavy lifting of IT**: task/components that are common, often repetitive and time consuming (e.g. spin a DB) that do not differentiate between business and AWS wants to provide.
+* **Undifferentiated heavy lifting of IT**: AWS wants to provide task/components that are common, often repetitive and time consuming (e.g. spin a DB) that do not differentiate between businesses.
 
 ## Deployment models for cloud computing
-When selecting a cloud strategy, companies must consider factors such as required cloud application components, preferred resource management tools, and any legacy IT infrastructure requirements.
-
 The three cloud computing deployment models are **cloud-based**, **on-premises**, and **hybrid**. 
 
-### CLOUD-BASED
-* Run all parts of the application in the cloud.
-* Migrate existing applications to the cloud.
-* Design and build new applications in the cloud.
+* Cloud Based: In a cloud-based deployment model, you can migrate existing applications to the cloud, or you can design and build new applications in the cloud. You can build those applications on low-level infrastructure that requires your IT staff to manage them. Alternatively, you can build them using higher-level services that reduce the management, architecting, and scaling requirements of the core infrastructure.
+  * Run all parts of the application in the cloud.
+  * Migrate existing applications to the cloud.
+  * Design and build new applications in the cloud.
 
-In a cloud-based deployment model, you can migrate existing applications to the cloud, or you can design and build new applications in the cloud. You can build those applications on low-level infrastructure that requires your IT staff to manage them. Alternatively, you can build them using higher-level services that reduce the management, architecting, and scaling requirements of the core infrastructure.
+
 
 For example, a company might create an application consisting of virtual servers, databases, and networking components that are fully based in the cloud.
 
