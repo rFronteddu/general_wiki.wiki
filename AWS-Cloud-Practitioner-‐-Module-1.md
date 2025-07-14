@@ -4,6 +4,9 @@
 * Describe differences between **on-demand delivery** and **cloud deployments**: **IaaS**, **PaaS**, and  **SaaS**.
 * Summarize the **pay-as-you-go** pricing model.
 
+## Client Server model
+
+
 ## AWS Cloud
 * **AWS**: AWS provides on-demand delivery of technology services through the Internet with pay-as-you-go pricing.
 * **Cloud computing**: On-demand delivery of IT resources and applications through the internet with pay-as-you-go pricing.
