@@ -4,9 +4,6 @@
 * Describe differences between **on-demand delivery** and **cloud deployments**: **IaaS**, **PaaS**, and  **SaaS**.
 * Summarize the **pay-as-you-go** pricing model.
 
-## Client Server model
-
-
 ## AWS Cloud
 * **AWS**: AWS provides on-demand delivery of technology services through the Internet with pay-as-you-go pricing.
 * **Cloud computing**: On-demand delivery of IT resources and applications through the internet with pay-as-you-go pricing.
@@ -34,34 +31,14 @@ The three cloud computing deployment models are **cloud-based**, **on-premises**
   * Integrate cloud-based resources with legacy IT applications.
 
 ## Benefits of cloud computing:
-* **Trade upfront expense for variable expenses**: With cloud computing, you can pay only for resources you use.
+* **Trade upfront expense for variable expenses**: Pay only for resources (data centers, physical servers,..) you use.
+
 * **Stop spending money to run and maintain data centers**: ..., you rent the hardware and can focus on the software.
 * **Stop guessing capacity**: cloud computing can adapt in scale base on use.
 * **Benefits from massive economies of scale**: By centralizing server maintenance, lower costs for everyone.
 * **Increase speed and agility**: Quick access to new resources compared from ordering and deploying them on premises.
 * **Go global in minutes**: AWS is deployed all over, easy to go global.
 
-### Trade upfront expense for variable expense
-Upfront expense refers to data centers, physical servers, and other resources that you would need to invest in before using them. Variable expense means you only pay for computing resources you consume instead of investing heavily in data centers and servers before you know how you’re going to use them.
-
-By taking a cloud computing approach that offers the benefit of variable expense, companies can implement innovative solutions while saving on costs.
-
-### Stop spending money to run and maintain data centers
-Computing in data centers often requires you to spend more money and time managing infrastructure and servers. 
-
-A benefit of cloud computing is the ability to focus less on these tasks and more on your applications and customers.
-
-### Stop guessing capacity
-With cloud computing, you don’t have to predict how much infrastructure capacity you will need before deploying an application. For example, you can launch Amazon EC2 instances when needed, and pay only for the compute time you use. Instead of paying for unused resources or having to deal with limited capacity, you can access only the capacity that you need. You can also scale in or scale out in response to demand.
-
-### Benefit from massive economies of scale
-By using cloud computing, you can achieve a lower variable cost than you can get on your own. Because usage from hundreds of thousands of customers can aggregate in the cloud, providers, such as AWS, can achieve higher economies of scale. The economy of scale translates into lower pay-as-you-go prices. 
-
-### Increase speed and agility
-The flexibility of cloud computing makes it easier for you to develop and deploy applications. This flexibility provides you with more time to experiment and innovate. When computing in data centers, it may take weeks to obtain new resources that you need. By comparison, cloud computing enables you to access new resources within minutes.
-
-### Go global in minutes
-The global footprint of the AWS Cloud enables you to deploy applications to customers around the world quickly, while providing them with low latency. This means that even if you are located in a different part of the world than your customers, customers are able to access your applications with minimal delays. 
 
 ## Cloud Computing Models
 * **IaaS** contains the basic building blocks for cloud IT and typically provides access to networking features, computers (virtual or on dedicated hardware), and data storage space. IaaS vendors can help you with the highest level of flexibility and management control over your IT resources and is the type most similar to existing IT resources that many IT departments and developers are familiar with.
@@ -69,3 +46,20 @@ The global footprint of the AWS Cloud enables you to deploy applications to cust
 * **PaaS** vendors remove the need for organizations to manage the underlying infrastructure (usually hardware and operating systems), and this integration allows you to focus on the deployment and management of your applications. This helps you be more efficient, as you don’t need to worry about resource procurement, capacity planning, software maintenance, patching, or any of the other undifferentiated heavy lifting involved in running your application.
 
 * **SaaS** vendors provide you with software applications that are run and managed by the vendor. In most cases, people referring to SaaS are referring to third-party end-user applications. With a SaaS offering you do not have to worry about how the service is maintained or how the underlying infrastructure is managed; you only need think about how you will use that particular piece of software. A common example of a SaaS application is web-based email where you can send and receive email without having to manage feature additions or maintain the servers and operating systems that the email program is running on.
+
+## Regions and Availability Zones
+* **Define AWS Regions and Availability Zones**: AWS **Regions** are physical locations around the world that contain groups of data centers. These groups of data centers are called **Availability Zones**. Each AWS Region consists of a **minimum of three** physically separate Availability Zones within a geographic area. An Availability Zone consists of one or more data centers with redundant power, networking, and connectivity. Regions and Availability Zones are designed to provide low-latency, fault-tolerant access to services for users within a given area.
+* **Explain the benefits of high availability and fault tolerance**: High availability is making sure applications stay accessible with minimum downtime. Even if one components fail another is ready to pick the slack. Fault tolerance takes it a step forward by having a system work even if multiple components fail. 
+
+## AWS Shared Responsibility Model:
+The AWS Shared Responsibility Model is a concept designed to help AWS and customers work together to create a secure, functional cloud environment.
+
+* Describe and differentiate between customer responsibilities, AWS responsibilities, and shared responsibilities in the AWS Cloud: 
+  * **Customers are responsible** for managing security requirements for their data, including which data they store on AWS and who has access to that data. Customers also control how access to the data is granted, managed, and revoked. Additionally, customers are responsible for client-side encryption.
+  * **(Shared)** Depending on the service used, responsibilities might shift between the customer and AWS. Components such as server-side encryption, network traffic protection, platform and application management, and OS, network, and firewall configuration vary by service in terms of who is responsible for these items.
+  * **AWS is responsible** for protecting the infrastructure that runs all of the services offered in the AWS Cloud. This infrastructure is composed of the hardware, software, networking, and facilities that run AWS Cloud services.
+
+## Cloud Concepts to Real Life Use Cases
+* Explain how fundamental cloud concepts, such as the AWS Global Infrastructure and AWS Shared Responsibility Model, work together to form real-world business solutions.
+
+
