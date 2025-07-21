@@ -48,13 +48,21 @@ Summary:
 * **Use**: Once connected to the instance, you can run commands to install software, add storage, copy and organize files, and more.
 
 ## EC2 Instance types
-EC2 instances are optimized for different tasks. When selecting an instance type, consider the specific needs of your workloads and applications. This might include requirements for compute, memory, or storage capabilities.
+EC2 instances are optimized for different tasks.
 
-* **General Purpose**: General purpose instances provide a balance of compute, memory, and networking resources (application servers | gaming servers | backends | small/medium DBs). 
+* **General Purpose**: Balanced resources for diverse workloads (application servers | gaming servers | backends | small/medium DBs). 
 * **Compute optimized**: Ideal for compute-bound applications that benefit from high-performance processors (high-performance backends | compute-intensive applications | dedicated gaming servers | optimized large batch processing | many transactions in a single group)
-* **Memory optimized**: Designed to deliver fast performance for workloads that process large datasets in memory (High performance DB
+* **Memory optimized**: Fast performance for workloads that process large datasets in memory (High performance DB
 * **Accelerated computing**: Use hardware accelerators, or coprocessors, to perform some functions more efficiently (floating-point number calculations | graphics processing | data pattern matching).
-* **Storage optimized**: Designed for workloads that require high, sequential read/write access to large datasets on local storage (data-warehouse | distributed file systems | high-frequency online transaction processing (OLTP)). Storage optimized instances are designed to deliver tens of thousands of low-latency, random input/output operations per second (IOPS)to applications. 
+* **Storage optimized**: Designed for workloads that require high, sequential read/write access to large datasets on local storage (data-warehouse | distributed file systems | high-frequency online transaction processing (OLTP)). Designed to deliver tens of thousands of low-latency, random input/output operations per second (IOPS)to applications. 
+
+## How to provision AWS Resources
+* Explain how to use the AWS Management Console (good to setup test env, view bills, monitoring, and non technical resources), the AWS CLI (good for automation through scripting) , and the AWS SDK to interact with AWS services: In AWS everything is an API call. There are three main ways: using the AWS Management Console, the AWS CLI, or the AWS SDK
+* Describe the customer and AWS responsibilities regarding virtual machines.
+* Explain the differences between managed and unmanaged services.
+
+
+
 
 ## Pricing options
 * **On-Demand** (per hour, second, ..): ideal for short-term, irregular workloads that cannot be interrupted. No upfront costs or minimum contracts apply. They run continuously until you stopped, and you pay for only the compute time you use. Used for developing and testing applications and running applications that have unpredictable usage patterns, not recommended for workloads that last a year or longer because these workloads can experience greater cost savings using Reserved Instances.
