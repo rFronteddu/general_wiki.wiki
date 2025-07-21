@@ -17,10 +17,10 @@ Amazon EC2 is more flexible, cost-effective, and faster than managing on-premise
 - EC2 instances can scale vertically (Add/remove memory/cpu)
 
 Traditional:
-<img width="1680" height="985" alt="image" src="https://github.com/user-attachments/assets/1b7b1aeb-1b26-46e2-b441-716fc86cbe5f" />
+<img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/1b7b1aeb-1b26-46e2-b441-716fc86cbe5f" />
 
 Cloud:
-<img width="1680" height="1072" alt="image" src="https://github.com/user-attachments/assets/bc5ece06-0e69-4074-8157-ecbcef1396f2" />
+<img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/bc5ece06-0e69-4074-8157-ecbcef1396f2" />
 
 To start an EC2 instance:
 * Launch: When you launch an EC2 instance you start by selecting an Amazon Machine Image (AMI), which defines OS and other SW. You also chose an instance type determining HW resources such as CPU, memory, network performance.
