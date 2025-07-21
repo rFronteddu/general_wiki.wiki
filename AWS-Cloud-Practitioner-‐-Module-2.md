@@ -1,10 +1,34 @@
+Compute in the cloud means creating virtual machines with a cloud provider to run applications and tasks over the internet
 * [Pricing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#pricing-options)
 * [Scaling](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#scaling)
 * [Directing Traffic with Elastic Load Balancing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#directing-traffic-with-elastic-load-balancing)
 * [Messaging and Queuing](https://github.com/rFronteddu/general_wiki/wiki/AWS-Cloud-Practitioner-%E2%80%90-Module-2#messaging-and-queuing)
 
 ## Objectives:
-* **Describe the benefits of Amazon EC2 at a basic level**: EC2 (Amazon Elastic Cloud) provides secure, resizable compute capacity in the cloud as Amazon EC2 instances. It is Highly flexible, Cost effective, and quick.
+* Describe how compute resources are provisioned and managed in the cloud.
+* Compare the benefits and challenges of using virtual servers to managing physical servers on premises.
+* Identify the concept of multi-tenancy in Amazon EC2.
+
+Amazon EC2 is more flexible, cost-effective, and faster than managing on-premises servers. It offers on-demand compute capacity that can be quickly launched, scaled, and terminated, with costs based only on active usage. The flexibility of Amazon EC2 allows for faster development and deployment of applications. You can launch as many or as few virtual servers as needed and configure security, networking, and storage. You can also scale resources up or down based on usage, such as handling high traffic or compute-heavy tasks. 
+- You only pay for running instances.
+- **EC2 **Instances are virtual machines (VMs), VMs share an underlying physical host machine with other instances (multitenancy)
+- **Multitenancy**: sharing underlying hardware between virtual machine
+- **AWS Manager (Hypervisor)**: Makes sure instances are isolated and manages resource sharing
+- EC2 instances can scale vertically (Add/remove memory/cpu)
+
+Traditional:
+<img width="1680" height="985" alt="image" src="https://github.com/user-attachments/assets/1b7b1aeb-1b26-46e2-b441-716fc86cbe5f" />
+
+Cloud:
+<img width="1680" height="1072" alt="image" src="https://github.com/user-attachments/assets/bc5ece06-0e69-4074-8157-ecbcef1396f2" />
+
+To start an EC2 instance:
+* Launch: When you launch an EC2 instance you start by selecting an Amazon Machine Image (AMI), which defines OS and other SW. You also chose an instance type determining HW resources such as CPU, memory, network performance.
+* Connect: You can connect an EC2 instance in various ways, you can use SSH (linux) or RDP (windows) or you can use AWS system Mgr.
+* Use: Once connected, you can run commands, install SW, add storage, and perform other tasks
+
+Summary:
+* **Benefits of EC2**: provides secure, resizable compute capacity in the cloud as Amazon EC2 instances. It is Highly flexible, Cost effective, and quick.
 * **Identify the different Amazon EC2 instance types**: General Purpose, Compute optimized, Memory optimized, Accelerated computing, Storage optimized.
 * **Differentiate between the various billing options for Amazon EC2**: On-Demand, Saving plans, Reserved, Spot instances, Dedicated host.
 * Summarize the benefits of Amazon EC2 Auto Scaling.
