@@ -57,9 +57,15 @@ EC2 instances are optimized for different tasks.
 * **Storage optimized**: Designed for workloads that require high, sequential read/write access to large datasets on local storage (data-warehouse | distributed file systems | high-frequency online transaction processing (OLTP)). Designed to deliver tens of thousands of low-latency, random input/output operations per second (IOPS)to applications. 
 
 ## How to provision AWS Resources
-* Explain how to use the AWS Management Console (good to setup test env, view bills, monitoring, and non technical resources), the AWS CLI (good for automation through scripting) , and the AWS SDK to interact with AWS services: In AWS everything is an API call. There are three main ways: using the AWS Management Console, the AWS CLI, or the AWS SDK
+* Explain how to use the AWS Management Console ( web interface for managing AWS services, offering quick access to services, search functionality, and simplified workflows. With the mobile app, you monitor resources, view alarms, and check billing, supporting multiple logged-in identities at once, good to setup test env, view bills, monitoring, and non technical resources), the AWS CLI command line across Windows, macOS, and Linux. You can automate tasks through scripts, such as launching EC2 instances. (Advanced users and developers who need to automate tasks, script actions, and manage AWS resources efficiently from the command line) , and the AWS SDK (providing APIs for various programming languages, good for integrating AWS services into applications using language-specific APIs) to interact with AWS services: In AWS everything is an API call. There are three main ways: using the AWS Management Console, the AWS CLI, or the AWS SDK
 * Describe the customer and AWS responsibilities regarding virtual machines.
-* Explain the differences between managed and unmanaged services.
+<img width="1652" height="1475" alt="image" src="https://github.com/user-attachments/assets/3331eeb9-1e1e-4cfb-ac2f-48db34302556" />
+
+The AWS Shared Responsibility Model outlines the division of duties between the customer and AWS. AWS handles the security of the cloud (hardware and infrastructure), whereas the customer is responsible for security in the cloud (applications, data, and access control).
+
+
+* Explain the differences between managed and unmanaged services: 
+An unmanaged service like Amazon EC2 requires you to perform all of the necessary security configuration and management tasks. When you deploy an EC2 instance, you are responsible for configuring security, managing the guest operating system (OS), applying updates, and setting up firewalls (security groups). You will learn more about managed and unmanaged services later.
 
 
 
