@@ -56,6 +56,27 @@ EC2 instances are optimized for different tasks.
 * **Accelerated computing**: Use hardware accelerators, or coprocessors, to perform some functions more efficiently (floating-point number calculations | graphics processing | data pattern matching).
 * **Storage optimized**: Designed for workloads that require high, sequential read/write access to large datasets on local storage (data-warehouse | distributed file systems | high-frequency online transaction processing (OLTP)). Designed to deliver tens of thousands of low-latency, random input/output operations per second (IOPS)to applications. 
 
+
+## AMI - Amazon Machine Images
+AMIs are pre-built VM images that have the basic components for what is needed to start an instance.
+
+AMI include an OS, storage setup, architecture type, permissions for launching, and any extra SW already installed. You can use AMI to launch several EC2 instances that all have the same setup.
+
+AMIs can be used in three ways. 
+* you can create your own by building a custom AMI with specific configurations and software tailored to your needs. 
+* you can use pre-configured AWS AMIs, which are set up for common operating systems and software. 
+* you can purchase AMIs from the AWS Marketplace, where third-party vendors offer specialized software designed for specific use cases.
+
+AMIs provide repeatability through a consistent environment for every new instance. Because configurations are identical and deployments automated, development and testing environments are consistent. This helps when scaling, reduces errors, and streamlines managing large-scale environments.
+
+**What are the required configurations when launching an Amazon EC2 instance for a web server?**
+* AMI
+* Instance type
+* Storage
+
+**What is an AMI?**
+An AMI is a pre-configured virtual machine image that contains the operating system, application server, and applications. This helps to launch EC2 instances quickly with the desired software and settings.
+
 ## How to provision AWS Resources
 * Explain how to use the AWS Management Console ( web interface for managing AWS services, offering quick access to services, search functionality, and simplified workflows. With the mobile app, you monitor resources, view alarms, and check billing, supporting multiple logged-in identities at once, good to setup test env, view bills, monitoring, and non technical resources), the AWS CLI command line across Windows, macOS, and Linux. You can automate tasks through scripts, such as launching EC2 instances. (Advanced users and developers who need to automate tasks, script actions, and manage AWS resources efficiently from the command line) , and the AWS SDK (providing APIs for various programming languages, good for integrating AWS services into applications using language-specific APIs) to interact with AWS services: In AWS everything is an API call. There are three main ways: using the AWS Management Console, the AWS CLI, or the AWS SDK
 * Describe the customer and AWS responsibilities regarding virtual machines.
@@ -63,19 +84,33 @@ EC2 instances are optimized for different tasks.
 
 The AWS Shared Responsibility Model outlines the division of duties between the customer and AWS. AWS handles the security of the cloud (hardware and infrastructure), whereas the customer is responsible for security in the cloud (applications, data, and access control).
 
-
 * Explain the differences between managed and unmanaged services: 
 An unmanaged service like Amazon EC2 requires you to perform all of the necessary security configuration and management tasks. When you deploy an EC2 instance, you are responsible for configuring security, managing the guest operating system (OS), applying updates, and setting up firewalls (security groups). You will learn more about managed and unmanaged services later.
 
 
 
 
-## Pricing options
-* **On-Demand** (per hour, second, ..): ideal for short-term, irregular workloads that cannot be interrupted. No upfront costs or minimum contracts apply. They run continuously until you stopped, and you pay for only the compute time you use. Used for developing and testing applications and running applications that have unpredictable usage patterns, not recommended for workloads that last a year or longer because these workloads can experience greater cost savings using Reserved Instances.
-* **Reserved instances** for predictable use: Reserved Instances are a billing discount applied to the use of On-Demand Instances in your account. There are two types: **Standard Reserved Instances** and **Convertible Reserved Instances** purchasable for 1-year or 3-year term (more savings). **Standard Reserved Instances** are a good fit if you know the EC2 instance type and size you need for your steady-state applications and in which AWS Region you plan to run them. You must state instance type and size, platform description (OS/arch), tenancy (default/dedicated), (optionally) availability zone which ensures capacity reservation. **Convertible Reserved Instances** are to run EC2 instances in different Availability Zones or different instance types. You trade in a deeper discount when you require flexibility to run your EC2 instances. At the end of a Reserved Instance term, you can continue using the Amazon EC2 instance without interruption. However, you are charged On-Demand rates until you terminate the instance or purchase/renew a new Reserved Instance that matches the instance attributes.
-* **Saving plans** (low price in exchange for committed use over time): Savings Plans reduce your EC2 instance costs when you make an hourly spend commitment to an instance family and Region for a 1-year or 3-year term. This term commitment results in savings of up to 72 percent compared to On-Demand rates. Any usage up to the commitment is charged at the discounted Savings Plans rate (for example, $10 per hour). Any usage beyond the commitment is charged at regular On-Demand rates. The savings with EC2 Instance Savings Plans are similar to the savings provided by Standard Reserved Instances. They are a good option if you need flexibility in your Amazon EC2 usage over the duration of the commitment term in a chosen Region regardless of Availability Zone, instance size, OS, or tenancy. Unlike Reserved Instances, you don't need to specify up front type and size, OS, and tenancy to get a discount. Further, you don't need to commit to a certain number of EC2 instances over a 1-year or 3-year term. Additionally, the EC2 Instance Savings Plans don't include an EC2 capacity reservation option. 
-* **Spot instances** (discounted but AWS can reclaim the instances if they need them): Spot Instances are ideal for workloads with flexible start and end times, or that can withstand interruptions. Spot Instances use unused Amazon EC2 computing capacity and offer you cost savings at up to 90% off of On-Demand prices. If you make a Spot request and Amazon EC2 capacity is available, your Spot Instance launches. However, if you make a Spot request and Amazon EC2 capacity is unavailable, the request is not successful until capacity becomes available. The unavailable capacity might delay the launch of your background processing job. After you have launched a Spot Instance, if capacity is no longer available or demand for Spot Instances increases, your instance may be interrupted.
-* **Dedicated host**(for compliance): Dedicated Hosts are physical servers with Amazon EC2 instance capacity that is fully dedicated to your use. You can use your existing per-socket, per-core, or per-VM software licenses to help maintain license compliance. You can purchase On-Demand Dedicated Hosts and Dedicated Hosts Reservations. Of all the Amazon EC2 options that were covered, Dedicated Hosts are the most expensive. 
+## EC2 Pricing
+* Explain the available Amazon EC2 pricing options.
+* Describe when to use each pricing option based on specific use cases.
+* Describe Amazon EC2 Capacity Reservations and Reserved Instance (RI) flexibility.
+
+* **On-Demand** (Pay for duration the instance runs-hours, seconds, ..): ideal for short-term, irregular workloads that cannot be interrupted. No upfront costs or minimum contracts apply. Run until you stopped, and you pay for only the compute time you use. Used for developing and testing applications and running applications that have unpredictable usage patterns, not recommended for workloads that last a year or longer because these workloads can experience greater cost savings using Reserved Instances.
+* **Saving plans** (low price in exchange for committed use over time, 1year, 3 years): Reduce EC2 costs with term commitment to instance family and Region. Savings of up to 72% compared to On-Demand rates. Any usage up to the commitment is charged at the discounted Savings rate. Beyond commitment usage is charged at regular On-Demand rates. Similar savings to  Standard Reserved Instances. Good option if you need flexibility in EC2 usage over the duration of the commitment term in a chosen Region regardless of Availability Zone, instance size, OS, or tenancy. 
+  * Unlike Reserved Instances, no need to specify type, size, OS, and tenancy nor to commit to a certain number of EC2 instances over the term.       
+  * EC2 Instance Savings Plans don't include an EC2 capacity reservation option. 
+  - Saving plans: good for predictable workload 
+  - Capacity reservation: good for workloads with strict capacity requirements in a specific AZ. Reservation are charged at On-Demand rate whether used or not.
+* **Reserved instances** (for predictable use over 1 or 3yr terms, up to 75% discount compared to On-Demand. Can pay in full, half or no upfront). Must specify instance family and region.  When you purchase a Reserved Instance (RI), AWS automatically applies the discount to other instance sizes within the same family based on the instance size footprint. It also applies the discount across multiple Availability Zones for enhanced resource distribution and fault tolerance.
+
+**Convertible Reserved Instances** are to run EC2 instances in different Availability Zones or different instance types. You trade in a deeper discount when you require flexibility to run your EC2 instances. At the end of a Reserved Instance term, you can continue using the Amazon EC2 instance without interruption. However, you are charged On-Demand rates until you terminate the instance or purchase/renew a new Reserved Instance that matches the instance attributes.
+
+* **Spot instances** (discounted but AWS can reclaim the instances if they need them up to 90% off compared to On-Demand): Ideal for workloads with flexible start and end times, or that can withstand interruptions. Launch only when spare AWS capacity is available. Instances may be interrupted with a 2 minutes warning when capacity is no longer available.
+
+* **Dedicated host or instance**(for compliance/security/licensing): Dedicated physical servers with Amazon EC2 instance capacity not shared with others. You can use your existing per-socket, per-core, or per-VM software licenses to help maintain license compliance. You can purchase On-Demand Dedicated Hosts and Dedicated Hosts Reservations. Of all the Amazon EC2 options that were covered, Dedicated Hosts are the most expensive. 
+  * The key difference is that Dedicated Instances provide isolation without you choosing which physical server they run on. Dedicated Hosts give you an entire physical server for exclusive use, providing complete control over instance placement and resource allocation.
+<img width="1680" height="1103" alt="image" src="https://github.com/user-attachments/assets/5b6dca78-079e-4ce0-b35c-e481ca7098c8" />
+
 
 ## Scaling
 **Amazon EC2 Auto Scaling** provides scalability (beginning with only the resources you need and designing your architecture to automatically respond to changing demand by scaling out or in) in AWS. Amazon EC2 Auto Scaling enables you to automatically add or remove Amazon EC2 instances in response to changing application demand. By automatically scaling your instances in and out as needed, you can maintain a greater sense of application availability.
