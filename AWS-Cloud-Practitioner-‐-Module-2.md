@@ -113,7 +113,24 @@ An unmanaged service like Amazon EC2 requires you to perform all of the necessar
 
 
 ## Scaling
-**Amazon EC2 Auto Scaling** provides scalability (beginning with only the resources you need and designing your architecture to automatically respond to changing demand by scaling out or in) in AWS. Amazon EC2 Auto Scaling enables you to automatically add or remove Amazon EC2 instances in response to changing application demand. By automatically scaling your instances in and out as needed, you can maintain a greater sense of application availability.
+Objectives:
+- Recognize the concepts of scalability and elasticity as they apply to AWS.
+- Describe how AWS can help businesses adjust compute capacity based on varying demands.
+
+**Scalability** refers to the ability of a system to handle an increased load by adding resources. You can scale up by adding more power to existing machines, or you can scale out by adding more machines. Scalability focuses on long-term capacity planning to make sure that the system can grow and accommodate more users or workloads as needed.
+
+**Elasticity** is the ability to automatically scale resources up or down in response to real-time demand. A system can then rapidly adjust its resources, scaling out during periods of high demand and scaling in when the demand decreases. Elasticity provides cost efficiency and optimal resource usage at any given moment.
+
+**Amazon EC2 Auto Scaling** adjusts the number of EC2 instances based on changes in application demand, providing better availability. It offers two approaches. Dynamic scaling adjusts in real time to fluctuations in demand. Predictive scaling preemptively schedules the right number of instances based on anticipated demand.
+
+You can create Auto Scaling groups, which are collections of EC2 instances that can scale in or out to meet your application’s needs. An Auto Scaling group is configured with the following three key settings.
+- **minimum capacity** defines the least number of EC2 instances required to keep the application running It's the number of EC2 instances that launch immediately after you have created the Auto Scaling group. 
+- **desired capacity** is the ideal number of instances needed to handle the current workload, which Auto Scaling aims to maintain. If you do not specify the desired number of EC2 instances in an Auto Scaling group, the desired capacity defaults to your minimum capacity.
+- **maximum capacity** sets an upper limit on the number of instances that can be launched, preventing over-scaling and controlling costs.
+
+Because Amazon EC2 Auto Scaling uses EC2 instances, you pay for only the instances you use, when you use them. 
+
+**AmazonCloudWatch** can be used to obtain metrics about usage.
 
 Two approaches: dynamic scaling and predictive scaling.
 * **Dynamic scaling** responds to changing demand. 
@@ -121,7 +138,12 @@ Two approaches: dynamic scaling and predictive scaling.
 
 To scale faster, you can use dynamic scaling and predictive scaling together. By adding Amazon EC2 Auto Scaling to an application, you can add new instances to the application when necessary and terminate them when no longer needed. When you create an Auto Scaling group, you can set the **minimum** number of Amazon EC2 instances. The minimum capacity is the number of Amazon EC2 instances that launch immediately after you have created the Auto Scaling group. Next, you can set the **desired capacity** at two Amazon EC2 instances even though your application needs a minimum of a single Amazon EC2 instance to run. If you do not specify the desired number of Amazon EC2 instances in an Auto Scaling group, the desired capacity defaults to your minimum capacity. The third configuration that you can set in an Auto Scaling group is the **maximum capacity**. For example, you might configure the Auto Scaling group to scale out in response to increased demand, but only to a maximum of four Amazon EC2 instances.
 
-## Directing Traffic with Elastic Load Balancing
+## Directing Traffic with **Elastic Load Balancing**
+Objectives:
+- Describe the challenge of traffic distribution and scalability in AWS environments.
+- Recognize the benefits of Elastic Load Balancing (ELB) in AWS.
+- Explain the relationship between Amazon EC2 Auto Scaling and ELB in managing AWS resources.
+
 **Elastic Load Balancing** is the AWS service that automatically distributes incoming application traffic across multiple resources, such as Amazon EC2 instances. 
 
 A load balancer acts as a single point of contact for all incoming web traffic to your Auto Scaling group. This means that as you add or remove Amazon EC2 instances in response to the amount of incoming traffic, these requests route to the load balancer first. Then, the requests spread across multiple resources that will handle them. For example, if you have multiple Amazon EC2 instances, Elastic Load Balancing distributes the workload across the multiple instances so that no single instance has to carry the bulk of it. 
