@@ -14,3 +14,4 @@ Content:
 * [Virtualization](https://github.com/rFronteddu/general_wiki/wiki/Virtualization)
 * [Swarm Intelligence](https://github.com/rFronteddu/general_wiki/wiki/Swarm-Intelligence)
 * [Program Management](https://github.com/rFronteddu/general_wiki/wiki/Program-Management)
+* [Ops](https://github.com/rFronteddu/general_wiki/wiki/Mental-Ops)
