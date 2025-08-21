@@ -144,12 +144,10 @@ Objectives:
 - Recognize the benefits of Elastic Load Balancing (ELB) in AWS.
 - Explain the relationship between Amazon EC2 Auto Scaling and ELB in managing AWS resources.
 
-**ELB: Elastic Load Balancing** is AWS service that automatically distributes incoming application traffic across multiple resources, such as EC2 instances. 
+**ELB: Elastic Load Balancing**: AWS service that automatically distributes incoming application traffic across multiple resources, such as EC2 instances.
 * Elastic because it scales up/down based on traffic.
 
-A load balancer acts as a single point of contact for incoming traffic to your Auto Scaling group, as you add/remove EC2 instances, requests route to the load balancer first and then spread across EC2 instances. 
-
-The idea is to distribute the workload across multiple instances so that no single instance has to carry the bulk of it. 
+A load balancer acts as a single point of contact for incoming traffic to your Auto Scaling group, as you add/remove EC2 instances, requests route to the load balancer first and then spread across EC2 instances. The idea is to distribute the workload across multiple instances so that no single instance has to carry the bulk of it. 
 
 Although **ELB** and **Amazon EC2 Auto Scaling** are separate services, they work together to help ensure that applications running in Amazon EC2 can provide high performance and availability. 
 
