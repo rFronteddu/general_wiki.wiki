@@ -162,31 +162,25 @@ Although **ELB** and **Amazon EC2 Auto Scaling** are separate services, they wor
 - Identify difference between tightly and loosely coupled architectures.
 - Explain benefits of message queues.
 
-To help maintain application availability when a single component fails, you can design your application through a microservices approach. In a microservices approach, application components are loosely coupled. In this case, if a single component fails, the other components continue to work because they are communicating with each other. The loose coupling prevents the entire application from failing. When designing applications on AWS, you can take a microservices approach with services and components that fulfill different functions. Two services facilitate application integration: **Amazon Simple Notification Service (Amazon SNS)** and **Amazon Simple Queue Service (Amazon SQS)**.
-* **Amazon SNS**: is a publish/subscribe service. Using Amazon SNS topics, a publisher publishes messages to subscribers.
-* **Amazon SQS**: is a message queuing service. Using SQS, you can send, store, and receive messages between software components, without losing messages or requiring other services to be available. In Amazon SQS, an application sends messages into a queue. A user or service retrieves a message from the queue, processes it, and then deletes it from the queue. For decoupled applications and microservices, Amazon SQS enables you to send, store, and retrieve messages between components. 
+A microservices architecture has components loosely coupled, meaning that if one fails, the others continue to function preventing the whole application from failing.
 
-## Additional Compute Services
-If you have applications that you want to run in Amazon EC2, you must 1) Provision instances (virtual servers), 2) Upload your code, and 3) continue to manage the instances while your application is running.
+### Supporting scalable and reliable cloud communication
+Amazon EventBridge, SQS, and SNS can support building event-driven and message-based systems.
+* **EventBridge**: Serverless service to connect different parts of an application using events. With EventBridge you route events from sources to other applications. EventBridge simplifies the process of receiving, filtering, transforming, and delivering events.
 
-The term “serverless” means that your code runs on servers, but you do not need to provision or manage these servers. With serverless computing, you can focus more on innovating new products and features instead of maintaining servers. Furthermore serverless computing scales automatically. Serverless computing can adjust the applications' capacity by modifying the units of consumptions, such as throughput and memory. 
+**Amazon SQS** Simple Queue Service: SQS is a message queueing service that can send, store, and receive messages at any scale, ensuring messages are not lost and that other services don't need to be available for processing. In SQS, an app places messages into a queue, and a user or service retrieves the message, processes it, ant then removes it from the queue.
 
-### AWS Lambda
-**AWS Lambda** is a service that lets you run code without needing to provision or manage servers. While using AWS Lambda, you pay only for the compute time that you consume. Charges apply only when your code is running. You can also run code for virtually any type of application or backend service, all with zero administration. For example, a simple Lambda function might involve automatically resizing uploaded images to the AWS Cloud. In this case, the function triggers when uploading a new image. 
+**Amazon SNS** Simple Notification Service: SNS is a pub/sub service that publishers use to send messages to subscribers through SNS topics.
 
-How AWS Lambda works
-![image](https://github.com/user-attachments/assets/a8256524-a80c-444d-bc40-8d340a26cf1a)
-
-1 You upload your code to Lambda. 
-2 You set your code to trigger from an event source, such as AWS services, mobile applications, or HTTP endpoints.
-3 Lambda runs your code only when triggered.
-4 You pay only for the compute time that you use. In the previous example of resizing images, you would pay only for the compute time that you use when uploading new images. Uploading the images triggers Lambda to run code for the image resizing function.
-
-### Containers
-In AWS, you can also build and run containerized applications.
-
-Two services provide container orchestration in AWS: **Amazon Elastic Container Service** (ECS) and **Amazon Elastic Kubernetes Service** (EKS).
-
-* **Amazon ECS**: is a highly scalable, high-performance container management system that enables you to run and scale containerized applications on AWS.  Amazon ECS supports Docker containers. Docker is a software platform that enables you to build, test, and deploy applications quickly. AWS supports the use of open-source Docker Community Edition and subscription-based Docker Enterprise Edition. With Amazon ECS, you can use API calls to launch and stop Docker-enabled applications.
-* **Amazon EKS**: is a fully managed service that you can use to run Kubernetes on AWS. Kubernetes is open-source software that enables you to deploy and manage containerized applications at scale.
-* **AWS Fargate**: is a serverless compute engine for containers. It works with both Amazon ECS and Amazon EKS. When using AWS Fargate, you do not need to provision or manage servers. AWS Fargate manages your server infrastructure for you. You can focus more on innovating and developing your applications, and you pay only for the resources that are required to run your containers.
+Resources
+* [Compute on AWS](https://aws.amazon.com/products/compute)
+* [AWS Compute Blog](https://aws.amazon.com/blogs/compute/)
+* [AWS Compute Services](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html)
+* [Compute Tutorial](https://aws.amazon.com/getting-started/hands-on/?awsf.getting-started-category=category%23compute&awsf.getting-started-content-type=content-type%23hands-on)
+* [EC2](https://aws.amazon.com/ec2/)
+* [EC2 Instance Types](https://aws.amazon.com/ec2/instance-types/)
+* [EC2 Pricing](https://aws.amazon.com/ec2/pricing/)
+* [EC2 Auto Scaling](https://aws.amazon.com/ec2/autoscaling/)
+* [ELB](https://aws.amazon.com/elasticloadbalancing/)
+* [SNS](https://aws.amazon.com/sns/)
+* [SQS](https://aws.amazon.com/sqs/)
