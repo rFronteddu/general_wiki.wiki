@@ -1,4 +1,42 @@
 ## Objectives
+- Describe the differences between unmanaged, managed, and serverless compute services in AWS.
+- Describe the customer and AWS responsibilities regarding serverless computing.
+
+
+
+## Additional Compute Services
+If you have applications that you want to run in Amazon EC2, you must 1) Provision instances (virtual servers), 2) Upload your code, and 3) continue to manage the instances while your application is running.
+
+The term “serverless” means that your code runs on servers, but you do not need to provision or manage these servers. With serverless computing, you can focus more on innovating new products and features instead of maintaining servers. Furthermore serverless computing scales automatically. Serverless computing can adjust the applications' capacity by modifying the units of consumptions, such as throughput and memory. 
+
+### AWS Lambda
+**AWS Lambda** is a service that lets you run code without needing to provision or manage servers. While using AWS Lambda, you pay only for the compute time that you consume. Charges apply only when your code is running. You can also run code for virtually any type of application or backend service, all with zero administration. For example, a simple Lambda function might involve automatically resizing uploaded images to the AWS Cloud. In this case, the function triggers when uploading a new image. 
+
+How AWS Lambda works
+![image](https://github.com/user-attachments/assets/a8256524-a80c-444d-bc40-8d340a26cf1a)
+
+1 You upload your code to Lambda. 
+2 You set your code to trigger from an event source, such as AWS services, mobile applications, or HTTP endpoints.
+3 Lambda runs your code only when triggered.
+4 You pay only for the compute time that you use. In the previous example of resizing images, you would pay only for the compute time that you use when uploading new images. Uploading the images triggers Lambda to run code for the image resizing function.
+
+### Containers
+In AWS, you can also build and run containerized applications.
+
+Two services provide container orchestration in AWS: **Amazon Elastic Container Service** (ECS) and **Amazon Elastic Kubernetes Service** (EKS).
+
+* **Amazon ECS**: is a highly scalable, high-performance container management system that enables you to run and scale containerized applications on AWS.  Amazon ECS supports Docker containers. Docker is a software platform that enables you to build, test, and deploy applications quickly. AWS supports the use of open-source Docker Community Edition and subscription-based Docker Enterprise Edition. With Amazon ECS, you can use API calls to launch and stop Docker-enabled applications.
+* **Amazon EKS**: is a fully managed service that you can use to run Kubernetes on AWS. Kubernetes is open-source software that enables you to deploy and manage containerized applications at scale.
+* **AWS Fargate**: is a serverless compute engine for containers. It works with both Amazon ECS and Amazon EKS. When using AWS Fargate, you do not need to provision or manage servers. AWS Fargate manages your server infrastructure for you. You can focus more on innovating and developing your applications, and you pay only for the resources that are required to run your containers.
+
+
+
+
+
+**************************************
+************************************** Next will become module 4
+
+## Objectives
 * Summarize benefits of AWS Global Infrastructure
 * Describe basic concept of Availability Zones
 * Describe benefits of Amazon CloudFront and edge locations.
