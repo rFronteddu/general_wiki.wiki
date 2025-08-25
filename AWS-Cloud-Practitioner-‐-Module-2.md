@@ -141,17 +141,26 @@ To scale faster, you can use dynamic scaling and predictive scaling together. By
 ## Directing Traffic with **Elastic Load Balancing**
 Objectives:
 - Describe the challenge of traffic distribution and scalability in AWS environments.
-- Recognize the benefits of Elastic Load Balancing (ELB) in AWS.
-- Explain the relationship between Amazon EC2 Auto Scaling and ELB in managing AWS resources.
+- Recognize the benefits of Elastic Load Balancing (ELB) in AWS: Efficient traffic distribution, automatic scaling (of ELB), simplified management.
+- Explain the relationship between EC2-AS and ELB in managing AWS resources. ELB and Auto Scaling work together. ELB distributes incoming traffic evenly across multiple EC2 instances. It also serves as a single-entry point for traffic into an Auto Scaling group. Auto Scaling automatically adjusts the number of EC2 instances based on demand.
 
-**ELB: Elastic Load Balancing**: AWS service that automatically distributes incoming application traffic across multiple resources, such as EC2 instances.
-* Elastic because it scales up/down based on traffic.
+**ELB: Elastic Load Balancing**: AWS service that automatically distributes incoming application traffic across multiple resources, such as EC2 instances. Elastic because it scales up/down based on traffic.
 
 A load balancer acts as a single point of contact for incoming traffic to your Auto Scaling group, as you add/remove EC2 instances, requests route to the load balancer first and then spread across EC2 instances. The idea is to distribute the workload across multiple instances so that no single instance has to carry the bulk of it. 
 
+### Routing methods
+ELB uses several routing methods: Round Robin, Least Connections, IP Hash (for consistent routing), and Least Response time.
+
 Although **ELB** and **Amazon EC2 Auto Scaling** are separate services, they work together to help ensure that applications running in Amazon EC2 can provide high performance and availability. 
 
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/c79236c0-3aa8-4423-88f1-203b77744037" />
+
 ## Messaging and Queuing
+### Objectives
+- Describe how Amazon SQS (Simple Queue Service) facilitates message queueing.
+- Explain how Amazon SNS (Simple Notification Service) uses a pub-sub model to distribute messages.
+- Identify difference between tightly and loosely coupled architectures.
+- Explain benefits of message queues.
 
 To help maintain application availability when a single component fails, you can design your application through a microservices approach. In a microservices approach, application components are loosely coupled. In this case, if a single component fails, the other components continue to work because they are communicating with each other. The loose coupling prevents the entire application from failing. When designing applications on AWS, you can take a microservices approach with services and components that fulfill different functions. Two services facilitate application integration: **Amazon Simple Notification Service (Amazon SNS)** and **Amazon Simple Queue Service (Amazon SQS)**.
 * **Amazon SNS**: is a publish/subscribe service. Using Amazon SNS topics, a publisher publishes messages to subscribers.
