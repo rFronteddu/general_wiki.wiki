@@ -11,6 +11,7 @@ Content:
 * [Networking](https://github.com/rFronteddu/general_wiki/wiki/Networking)
 * [Programming Languages](https://github.com/rFronteddu/general_wiki/wiki/Languages)
 * [System Design](https://github.com/rFronteddu/general_wiki/wiki/System-Design)
+* [Arch](https://github.com/rFronteddu/general_wiki/wiki/Arch)
 * [Virtualization](https://github.com/rFronteddu/general_wiki/wiki/Virtualization)
 * [Swarm Intelligence](https://github.com/rFronteddu/general_wiki/wiki/Swarm-Intelligence)
 * [Program Management](https://github.com/rFronteddu/general_wiki/wiki/Program-Management)
