@@ -80,7 +80,7 @@ An AMI is a pre-configured virtual machine image that contains the operating sys
 ## How to provision AWS Resources
 * Explain how to use the AWS Management Console ( web interface for managing AWS services, offering quick access to services, search functionality, and simplified workflows. With the mobile app, you monitor resources, view alarms, and check billing, supporting multiple logged-in identities at once, good to setup test env, view bills, monitoring, and non technical resources), the AWS CLI command line across Windows, macOS, and Linux. You can automate tasks through scripts, such as launching EC2 instances. (Advanced users and developers who need to automate tasks, script actions, and manage AWS resources efficiently from the command line) , and the AWS SDK (providing APIs for various programming languages, good for integrating AWS services into applications using language-specific APIs) to interact with AWS services: In AWS everything is an API call. There are three main ways: using the AWS Management Console, the AWS CLI, or the AWS SDK
 * Describe the customer and AWS responsibilities regarding virtual machines.
-<img width="1652" height="1475" alt="image" src="https://github.com/user-attachments/assets/3331eeb9-1e1e-4cfb-ac2f-48db34302556" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/3331eeb9-1e1e-4cfb-ac2f-48db34302556" />
 
 The AWS Shared Responsibility Model outlines the division of duties between the customer and AWS. AWS handles the security of the cloud (hardware and infrastructure), whereas the customer is responsible for security in the cloud (applications, data, and access control).
 
@@ -109,7 +109,7 @@ An unmanaged service like Amazon EC2 requires you to perform all of the necessar
 
 * **Dedicated host or instance**(for compliance/security/licensing): Dedicated physical servers with Amazon EC2 instance capacity not shared with others. You can use your existing per-socket, per-core, or per-VM software licenses to help maintain license compliance. You can purchase On-Demand Dedicated Hosts and Dedicated Hosts Reservations. Of all the Amazon EC2 options that were covered, Dedicated Hosts are the most expensive. 
   * The key difference is that Dedicated Instances provide isolation without you choosing which physical server they run on. Dedicated Hosts give you an entire physical server for exclusive use, providing complete control over instance placement and resource allocation.
-<img width="1680" height="1103" alt="image" src="https://github.com/user-attachments/assets/5b6dca78-079e-4ce0-b35c-e481ca7098c8" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/5b6dca78-079e-4ce0-b35c-e481ca7098c8" />
 
 
 ## Scaling
@@ -153,7 +153,7 @@ ELB uses several routing methods: Round Robin, Least Connections, IP Hash (for c
 
 Although **ELB** and **Amazon EC2 Auto Scaling** are separate services, they work together to help ensure that applications running in Amazon EC2 can provide high performance and availability. 
 
-<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/c79236c0-3aa8-4423-88f1-203b77744037" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/c79236c0-3aa8-4423-88f1-203b77744037" />
 
 ## Messaging and Queuing
 ### Objectives
