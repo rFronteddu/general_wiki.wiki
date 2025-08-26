@@ -1,24 +1,35 @@
 ## Objectives
 - Describe the differences between unmanaged, managed, and serverless compute services in AWS.
 - Describe the customer and AWS responsibilities regarding serverless computing.
+EC2 are virtual machines that you can provision on AWS. EC2 offers a great control and requires you to manage those instances over time. As stated before, AWS is responsible for the security of the cloud while the Customer is responsible for the security in the cloud. Also remember that some responsibilities are shared such as network and firewall configurations, identity and access and more.
 
+**Unmanaged**services (like EC2): AWS takes care of physical infrastructure, you're responsible for setting up, securing, and maintaining the OS, network configurations, and applications on your instances. AWS only takes care of the physical hardware.
 
+**Managed**: AWS handles much of the operational overhead, you might still need to perform some provisioning or configuration depending on the service.
 
-## Additional Compute Services
-If you have applications that you want to run in Amazon EC2, you must 1) Provision instances (virtual servers), 2) Upload your code, and 3) continue to manage the instances while your application is running.
+<img width="700" height="500" alt="image" src="https://github.com/user-attachments/assets/94cdb5df-411a-4125-aaf7-3daa6be4862d" />
 
-The term “serverless” means that your code runs on servers, but you do not need to provision or manage these servers. With serverless computing, you can focus more on innovating new products and features instead of maintaining servers. Furthermore serverless computing scales automatically. Serverless computing can adjust the applications' capacity by modifying the units of consumptions, such as throughput and memory. 
+**Fully-managed** services/serverless (such as lambda) eliminate the need to provision/manage servers. The underlying infrastructure is fully managed by AWS.
+
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/ec1a990f-413d-4085-955a-21ec4554603d" />
+
+The term **serverless** means that your code runs on servers, but you do not need to provision or manage these servers. Serverless computing scales automatically and can adjust the applications' capacity by modifying the units of consumptions, such as throughput and memory.
 
 ### AWS Lambda
-**AWS Lambda** is a service that lets you run code without needing to provision or manage servers. While using AWS Lambda, you pay only for the compute time that you consume. Charges apply only when your code is running. You can also run code for virtually any type of application or backend service, all with zero administration. For example, a simple Lambda function might involve automatically resizing uploaded images to the AWS Cloud. In this case, the function triggers when uploading a new image. 
+- Recall what Lambda is and its core functionality as a serverless compute service.
+- Identify the key components of Lambda, such as triggers, functions, and scaling.
+
+**AWS Lambda** is serverless (also known as function as a service) compute service that runs code in response to events without the need to provision or manage servers. It automatically manages the underlying infrastructure, scaling resources based on the volume of requests. Charges apply only when your code is running. You can also run code for virtually any type of application or backend service, all with zero administration. **The maximum duration of a Lambda is 15 minutes.**
 
 How AWS Lambda works
-![image](https://github.com/user-attachments/assets/a8256524-a80c-444d-bc40-8d340a26cf1a)
-
 1 You upload your code to Lambda. 
 2 You set your code to trigger from an event source, such as AWS services, mobile applications, or HTTP endpoints.
 3 Lambda runs your code only when triggered.
-4 You pay only for the compute time that you use. In the previous example of resizing images, you would pay only for the compute time that you use when uploading new images. Uploading the images triggers Lambda to run code for the image resizing function.
+4 You pay only for the compute time that you use.
+
+Lambda is ideal for building responsive, event-driven applications.
+
+The key components of AWS Lambda are the function, triggers, and runtimes.
 
 ### Containers
 In AWS, you can also build and run containerized applications.
