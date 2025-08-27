@@ -67,10 +67,8 @@ Putting it together:
 **Outpost**: Fully managed hybrid cloud that extends AWS infra and service to on-premises data centers.
 
 
-<html>
-<body>
-<!--StartFragment-->
-Containers on AWS(opens in a new tab) | The AWS Containers Services page provides an overview of the AWS container offerings, including services for container image storage, orchestration, and compute. These offerings are designed to streamline the deployment and management of containerized applications.
+| | |
+| Containers on AWS | The AWS Containers Services page provides an overview of the AWS container offerings, including services for container image storage, orchestration, and compute. These offerings are designed to streamline the deployment and management of containerized applications. |
 -- | --
 Amazon Elastic Container Registry(opens in a new tab) | The Amazon ECR is a fully managed service for storing, managing, and deploying container images securely at scale.
 Amazon Elastic Container Service(opens in a new tab) | Amazon ECS is a fully managed service that streamlines the deployment, management, and scaling of containerized applications on AWS.
@@ -82,9 +80,8 @@ What is Amazon Lightsail?(opens in a new tab) | Lightsail is a simplified cloud 
 What is AWS Outposts?(opens in a new tab) | AWS Outposts extends AWS infrastructure and services to on-premises locations for low-latency, local data processing.
 Choosing a modern application strategy(opens in a new tab) | The AWS Decision Guide for Modern Application Strategy helps organizations determine the most suitable development approach—serverless or Kubernetes—based on their operational model, team structure, and workload requirements.
 
-<!--EndFragment-->
-</body>
-</html>[Containers on AWS(opens in a new tab)](https://aws.amazon.com/containers/services/)
+
+[Containers on AWS(opens in a new tab)](https://aws.amazon.com/containers/services/)
 
 The AWS Containers Services page provides an overview of the AWS container offerings, including services for container image storage, orchestration, and compute. These offerings are designed to streamline the deployment and management of containerized applications.
 
