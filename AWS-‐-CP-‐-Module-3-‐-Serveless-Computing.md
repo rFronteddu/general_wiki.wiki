@@ -67,11 +67,9 @@ Putting it together:
 **Outpost**: Fully managed hybrid cloud that extends AWS infra and service to on-premises data centers.
 
 
-| | |
-| Containers on AWS | The AWS Containers Services page provides an overview of the AWS container offerings, including services for container image storage, orchestration, and compute. These offerings are designed to streamline the deployment and management of containerized applications. |
--- | --
-Amazon Elastic Container Registry(opens in a new tab) | The Amazon ECR is a fully managed service for storing, managing, and deploying container images securely at scale.
-Amazon Elastic Container Service(opens in a new tab) | Amazon ECS is a fully managed service that streamlines the deployment, management, and scaling of containerized applications on AWS.
+| [Containers on AWS](https://aws.amazon.com/containers/services/) | The AWS Containers Services page provides an overview of the AWS container offerings, including services for container image storage, orchestration, and compute. These offerings are designed to streamline the deployment and management of containerized applications. |
+| [Amazon Elastic Container Registry](https://aws.amazon.com/ecr/) | The Amazon ECR is a fully managed service for storing, managing, and deploying container images securely at scale. |
+| [Amazon Elastic Container Service](https://aws.amazon.com/ecs/) | Amazon ECS is a fully managed service that streamlines the deployment, management, and scaling of containerized applications on AWS. |
 Amazon Elastic Kubernetes Service(opens in a new tab) | Amazon EKS is a fully managed Kubernetes service that streamlines running Kubernetes clusters on AWS and on premises. It automates infrastructure management and integrates with AWS networking, security, and storage services.
 AWS Fargate(opens in a new tab) | Fargate is a serverless compute engine for running containers without managing servers. It is integrated with Amazon ECS and Amazon EKS.
 AWS Elastic Beanstalk(opens in a new tab) | Elastic Beanstalk is a fully managed service for deploying and scaling web applications without managing infrastructure.
