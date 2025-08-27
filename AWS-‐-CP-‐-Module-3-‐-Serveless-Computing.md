@@ -32,14 +32,39 @@ Lambda is ideal for building responsive, event-driven applications.
 The key components of AWS Lambda are the function, triggers, and runtimes.
 
 ### Containers
-In AWS, you can also build and run containerized applications.
+In AWS, you can also build and run containerized applications. Containers provide a reliable way to package your application’s code and dependencies into a single, portable unit, making them ideal for workflows that require high security, reliability, and scalability.
 
-Two services provide container orchestration in AWS: **Amazon Elastic Container Service** (ECS) and **Amazon Elastic Kubernetes Service** (EKS).
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/08d755a4-16dd-4677-bbe7-755030755b4c" />
 
-* **Amazon ECS**: is a highly scalable, high-performance container management system that enables you to run and scale containerized applications on AWS.  Amazon ECS supports Docker containers. Docker is a software platform that enables you to build, test, and deploy applications quickly. AWS supports the use of open-source Docker Community Edition and subscription-based Docker Enterprise Edition. With Amazon ECS, you can use API calls to launch and stop Docker-enabled applications.
-* **Amazon EKS**: is a fully managed service that you can use to run Kubernetes on AWS. Kubernetes is open-source software that enables you to deploy and manage containerized applications at scale.
-* **AWS Fargate**: is a serverless compute engine for containers. It works with both Amazon ECS and Amazon EKS. When using AWS Fargate, you do not need to provision or manage servers. AWS Fargate manages your server infrastructure for you. You can focus more on innovating and developing your applications, and you pay only for the resources that are required to run your containers.
+* **Amazon ECS - Elastic Container Service**: is a streamlined and integrated orchestrator. It supports Docker containers. 
+  * With EC2: Ideal if you need control over infrastructure.
+  * With Fargate: Serverless option-- no server management.
+* **Amazon EKS**: is a (more complex) fully managed Kubernetes orchestrator.
+  * With EC2: Best for full control. Ideal for large, complex workloads.
+  * With Fargate: Serverless option.
 
+* **Amazon ECR -- Elastic Container Registry**: Is a fully managed container image registry to store container images.
+* Containers can run in EC2 or Fargate. In EC2, you manage the VM that run the containers.
+* **Fargate**: is a serverless compute engine for containers (you do not need to provision or manage servers). Works both with both ECS and EKS. Fargate manages your server infrastructure for you. You pay only for the resources that are required to run your containers.
+
+Putting it together:
+* Upload container image to ECR
+ Choose an orchestration service (ECS or EKS)
+* Select compute platform to run your container (EC2 or Fargate)
+
+## Additional Compute Services
+- Describe how **Elastic Beanstalk** streamlines environment provisioning and management.
+- Explain how **AWS Batch** manages large-scale computing tasks and automatically adjusts resources based on demand.
+- Identify how **Amazon Lightsail** streamlines web application setup and management without the need for complex infrastructure.
+- Describe how **AWS Outposts** extends AWS services to on-premises environments, supporting hybrid cloud architectures.
+
+**Elastic Beanstalk**: Fully managed service that streamlines deployment/management/scaling of web applications.
+
+**Batch**: Fully manage service to run batch computing workloads.
+
+**Lightsail**: Provides virtual private servers, storage, db, and networking at predictable monthly price. AWS experience without complexity of full Management Console.
+
+**Outpost**: Fully managed hybrid cloud that extends AWS infra and service to on-premises data centers.
 
 
 
