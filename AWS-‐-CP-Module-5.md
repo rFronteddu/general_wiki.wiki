@@ -1,25 +1,17 @@
 # Module 5
 ## Introduction to networking
-- Describe what a **virtual private cloud (VPC)** is and what it does: VPC lets you provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network that you define.
-- Describe what a **subnet** is and what it does: Subnets are used to organize your resources and can be made publicly or privately accessible.
-- Describe the difference between a public and private subnet.
+- **virtual private cloud (VPC)** lets you provision a logically isolated section of the AWS Cloud where you can launch resources in a virtual network that you define.
+- A **subnet** is used to organize your resources and can be made publicly (internet) or privately accessible.
 
-The AWS Cloud is the outermost box in most diagrams.
-
-Region is the next box. AWS Regions are separate geographic areas. You choose your Region based on your users' geographic location for lower latency, compliance and data residency requirements, available services, and cost.
-
-Amazon VPC is a solid box, and it represents your isolated, logically segmented network within AWS. A VPC helps you to control your network resources and security.
-
-Availability Zones are shown as separate boxes across a region. AZs consist of one or more discrete data centers, each with redundant power, networking, and connectivity, and housed in separate facilities. Using multiple AZs can protect your applications from the failure of a single location in the Region.
-
-Subnets are essentially segments of your VPC, allowing you to divide your VPC into smaller, manageable sections. A subnet is a range of IP addresses in your VPC.
-
-Private subnets are designed to isolate resources that shouldn't be directly exposed to the public internet. In diagrams, they are illustrated with solid boxes.
-
-Public subnets are designed to provide direct internet access to resources placed inside them. To allow access, they are connected with an internet gateway. You will learn more about internet gateways in a later lesson. In diagrams, public subnets are drawn with dashed boxes.
+* The AWS Cloud is the outermost box in most diagrams.
+* Region is the next box. Regions are separate geographic areas chosen based on your users' geographic location for lower latency, compliance and data residency requirements, available services, and cost.
+* A VPC (solid boxes) represents your isolated, logically segmented network within AWS. A VPC helps you to control your network resources and security.
+* AZ (separate boxes across a region), they consist of one or more discrete data centers, each with redundant power, networking, and connectivity housed in separate facilities. Using multiple AZs can protect your applications from the failure of a single location in the Region.
+* Subnets are VPC segments, allowing you to divide your VPC into smaller, manageable sections. A subnet is a range of IP addresses in your VPC.
+* Private subnets (solid boxes) are designed to isolate resources that shouldn't be directly exposed to the public internet.
+* Public subnets (dashed boxes) are designed to provide direct internet access to resources placed inside them. To allow access, they are connected with an internet gateway. You will learn more about internet gateways in a later lesson.
 
 <img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/b9a4719e-5e45-4ca6-ba25-18ccab9db1b1" />
-
 
 ## Organizing AWS Cloud Resources
 - Define what a virtual private gateway is and what it does.
@@ -67,7 +59,19 @@ There are several different types of gateways you can use to connect your AWS re
 * [NAT GW](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html): A NAT gateway is a NAT service. You can use a NAT gateway so that instances in a private subnet can connect to services outside your VPC but external services can't initiate a connection with those instances.
 * [Amazon API GW](https://aws.amazon.com/api-gateway/): The Amazon API Gateway is an AWS service for creating, publishing, maintaining, monitoring, and securing APIs at any scale.
 
+AWS Direct Connect
+AWS Direct Connect is a private, dedicated AWS connection to your data center or office.
 
+AWS Client VPN
+AWS Client VPN connects your remote workforce to AWS or on-premises with a VPN.
+
+AWS Site-to-Site VPN
+AWS Site-to-Site VPN is an encrypted network connection to your Amazon VPCs.
+
+
+AWS PrivateLink
+
+AWS PrivateLink connects your VPC privately to services and resources as though they were in your VPC.
 
 ## Subnets and Network Access Control Lists
 AWS has several tools that cover many layers of network security:
