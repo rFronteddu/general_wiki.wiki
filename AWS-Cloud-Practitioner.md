@@ -4,3 +4,4 @@
 * [Module 3](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-%E2%80%90-Module-3-%E2%80%90-Serveless-Computing)
 * [Module 4](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-Module-4)
 * [Module 5](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-Module-5)
+* [Module 6](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-%E2%80%90-Module-6)
