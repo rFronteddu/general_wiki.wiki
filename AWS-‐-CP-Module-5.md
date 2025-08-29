@@ -14,105 +14,88 @@
 <img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/b9a4719e-5e45-4ca6-ba25-18ccab9db1b1" />
 
 ## Organizing AWS Cloud Resources
-- Define what a virtual private gateway is and what it does.
-- Identify the core components of a VPC.
-- Define an internet gateway and what it does.
+- **Virtual private GW**: With a VPGW, you can establish a VPN connection between your VPC and a private network, such as an on-premises data center or internal corporate network.
+- **VPC core components**:
+- **Internet GW**: To allow public traffic from the internet to access your VPC, you attach an **internet gateway** to the VPC. An internet gateway is a connection between a VPC and the internet.
 
 When organizing your resources in the AWS Cloud, you need to be able to group certain functions together and isolate them from the public, or make them available to the public. With Amazon VPC, you can provision an isolated section of the AWS Cloud. In this isolated section, you can launch resources in a virtual network that you define. It provides three main benefits. 
 - It helps increase security because you can secure and monitor connections, 
 - screen traffic, and 
 - restrict instance access. 
+
 Amazon VPC gives you full control over your resource placement, connectivity, and security.
 
-Within an Amazon VPC, you can organize your resources into subsections or subnets. A subnet is a section of an Amazon VPC that can contain resources, such as Amazon EC2 instances. You will learn more about subnets in the next lesson.
-
-To allow public traffic from the internet to access your VPC, you attach an **internet gateway** to the VPC. An internet gateway is a connection between a VPC and the internet.
+Within an Amazon VPC, you can organize your resources into subsections or subnets. A subnet is a section of an Amazon VPC that can contain resources, such as Amazon EC2 instances. To allow public traffic from the internet to access your VPC, you attach an **internet gateway** to the VPC. An internet gateway is a connection between a VPC and the internet.
 
 <img width="800" height="250" alt="image" src="https://github.com/user-attachments/assets/dc2a18da-4840-44bd-a552-c754fdd85a03" />
 
-VPN creates a connection that is more like a secure tunnel through the internet. Using encryption, it hides and protects everything you send and receive from outside eyes. A virtual private gateway is the component in the AWS Cloud that makes it possible for you to connect this protected traffic to enter the VPC. With a VPN connection, your data travels privately and safely, hidden from others using the same route. With a virtual private gateway, you can establish a VPN connection between your VPC and a private network, such as an on-premises data center or internal corporate network. A virtual private gateway allows traffic into the VPC only if it is coming from an approved network.
+With a VPGW, you can establish a VPN connection between your VPC and a private network, such as an on-premises data center or internal corporate network. A VPGW allows traffic into the VPC only if it is coming from an approved network.
 
 <img width="800" height="250" alt="image" src="https://github.com/user-attachments/assets/caf371b3-ce92-40d6-97c6-ae02102b4c17" />
 
-Amazon Virtual Private Cloud
-Amazon VPC is used to establish boundaries around your AWS resources.
-
-Virtual private gateway
-A virtual private gateway allows protected internet traffic to enter into the VPC.
-
-Virtual private network
-A VPN encrypts your internet traffic, helping protect it from anyone who might try to intercept or monitor it.
-
-
+* **Amazon Virtual Private Cloud (VPC)**: Amazon VPC is used to establish boundaries around your AWS resources.
+* **Virtual private gateway (VPGW)**: A virtual private gateway allows protected internet traffic to enter into the VPC.
+* **Virtual private network (VPN)**: A VPN encrypts your internet traffic, helping protect it from anyone who might try to intercept or monitor it.
 
 ## More ways to connect to AWS Cloud
-- Describe **AWS Client VPN** and when to use it: Securely connect a remote workforce to AWS Cloud resources. AWS Client VPN is a networking service you can use to connect your remote workers and on-premises networks to the cloud. It is a fully managed, elastic VPN service that automatically scales up or down based on user demand. Because it is a cloud VPN solution, you don’t need to install and manage hardware or try to estimate how many remote users to support at one time. It can be used to quickly scale remote-worker access.
-- Describe **AWS Site-to-Site VPN** and when to use it: Securely connect sites to other sites. Site-to-Site VPN creates a secure connection between your data center or branch offices and your AWS Cloud resources. It can be used for application migration and secure communication between remote locations.
-- Describe **AWS PrivateLink** and when to use it: Securely connect resources, even in other VPCs. AWS PrivateLink is a highly available, scalable technology that you can use to privately connect your VPC to services and resources as if they were in your VPC. You do not need to use an internet gateway, NAT device, public IP address, Direct Connect connection, or AWS Site-to-Site VPN connection to allow communication with AWS services or resources from your private subnets. Instead, you control the specific API endpoints, sites, services, and resources that are reachable from your VPC. It is used for connecting your clients in your VPC to resources, other VPCs, and endpoints.
+- **AWS Client VPN**: Fully managed, elastic VPN service to securely connect a remote workforce and on-premises networks to AWS Cloud resources.
+- **AWS Site-to-Site VPN**: Site-to-Site VPN creates secure connections between data center or branch offices and AWS Cloud resources. Good for migration and secure communication between remote locations.
+- **AWS PrivateLink**: Securely connect resources, even in other VPCs as if they were in your VPC. You do not need to use an internet gateway, NAT device, public IP address, Direct Connect connection, or AWS Site-to-Site VPN connection to allow communication with AWS services or resources from your private subnets. Instead, you control the specific API endpoints, sites, services, and resources that are reachable from your VPC. It is used for connecting your clients in your VPC to resources, other VPCs, and endpoints.
 
-Even though the preceding connections are highly available and scalable, traffic jams are possible because you’re using the same connection as other clients. That's why for some use cases, you might need a dedicated private connection with a lot of bandwidth.
+Even though the preceding connections are highly available and scalable, traffic jams are possible because you’re using the same connection as other clients. For some use cases, you might need a dedicated private connection with a lot of bandwidth => AWS Direct Connect
 
-- Describe **AWS Direct Connect** and when to use it: Dedicated private connections for increased bandwidth. Direct Connect is a service that makes it possible for you to establish a dedicated private connection between your network and VPC in the AWS Cloud. For latency-sensitive applications. Large scale data migration or transfer. For hybrid cloud architectures.
+- **AWS Direct Connect**:  AWS Direct Connect is a private, dedicated AWS connection to your data center or office. For latency-sensitive applications. Large scale data migration or transfer. For hybrid cloud architectures.
 
 There are several different types of gateways you can use to connect your AWS resources.
-* [AWS Transit GW](https://aws.amazon.com/transit-gateway/): AWS Transit Gateway is used to connect your Amazon VPCs and on-premises networks through a central hub. As your cloud infrastructure expands globally, inter-Region peering connects transit gateways together using the AWS Global Infrastructure.
+* [AWS Transit GW](https://aws.amazon.com/transit-gateway/): Used to connect VPCs and on-premises networks through a central hub. As your cloud infrastructure expands globally, inter-Region peering connects transit gateways together using the AWS Global Infrastructure.
 * [NAT GW](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html): A NAT gateway is a NAT service. You can use a NAT gateway so that instances in a private subnet can connect to services outside your VPC but external services can't initiate a connection with those instances.
-* [Amazon API GW](https://aws.amazon.com/api-gateway/): The Amazon API Gateway is an AWS service for creating, publishing, maintaining, monitoring, and securing APIs at any scale.
-
-AWS Direct Connect
-AWS Direct Connect is a private, dedicated AWS connection to your data center or office.
-
-AWS Client VPN
-AWS Client VPN connects your remote workforce to AWS or on-premises with a VPN.
-
-AWS Site-to-Site VPN
-AWS Site-to-Site VPN is an encrypted network connection to your Amazon VPCs.
+* [Amazon API GW](https://aws.amazon.com/api-gateway/): AWS service for creating, publishing, maintaining, monitoring, and securing APIs at any scale.
 
 
-AWS PrivateLink
+## Subnets, security groups, and network access control lists
+<img width="700" height="700" alt="image" src="https://github.com/user-attachments/assets/28f5fa3f-87f4-404f-b677-06680e03c6a4" />
 
-AWS PrivateLink connects your VPC privately to services and resources as though they were in your VPC.
+- Describe how network traffic works in a VPC.
+- Describe how security groups work (stateful).
+- Describe how network access control lists (network ACLs) work (stateless).
+- Describe who is responsible for securing subnets with security groups and network ACLs according to the AWS Shared Responsibility Model.
 
-## Subnets and Network Access Control Lists
-AWS has several tools that cover many layers of network security:
-* Network Hardening
-* Application Security
-* User Identity
-* Authentication and Authorization
-* Distributed denial of service protection
-* Data integrity
-* encryption and more
+A **subnet** is a section of a VPC in which you can group resources based on security or operational needs. Subnets can be public or private. 
+* **Public subnets** contain resources that need to be accessible by the public, such as an online store’s website.
+* **Private subnets** contain resources that should be accessible only through your private network, such as a database that contains customers’ personal information and order histories. 
 
-A subnet is a section of a VPC in which you can group resources based on security or operational needs. Subnets can be public or private. 
-* Public subnets contain resources that need to be accessible by the public, such as an online store’s website.
-* Private subnets contain resources that should be accessible only through your private network, such as a database that contains customers’ personal information and order histories. 
+In a VPC, you can define rules to allow resources in different subnets to communicate with each other.
 
-In a VPC, subnets can communicate with each other. For example, you might have an application that involves Amazon EC2 instances in a public subnet communicating with databases that are located in a private subnet.
+### Network Traffic in a VPC
+<img width="800" height="190" alt="image" src="https://github.com/user-attachments/assets/ef72027a-3c51-4715-8764-427f3cbde564" />
 
+When a customer requests data from an application hosted in the AWS Cloud, this request is sent as a packet.
 
-Every packet that crosses a subnet boundary is checked against something called  **Network Access Control List(ACL)** to see if the packet has permission to enter or leave the subnet based on who sent the packet and how is it trying to communicate.
+It enters into a VPC through an **internet gateway**. Before a packet can enter into a subnet or exit from a subnet, it will run into several checks for permissions, one being a **network ACL** associated with the subnet the packet is being routed to. The permissions defined by the network ACLs indicate what is allowed or denied. It is based on who sent the packet and how the packet is trying to communicate with the resources in a subnet. **The VPC component that checks packet permissions for subnets is a network ACL.**
 
-A network ACL is a virtual firewall that controls inbound and outbound traffic at the subnet level.
+* A **network Access Contro List** is a virtual firewall that controls inbound and outbound traffic at the subnet level. By default, ACL allows all inbound and outbound traffic, but you can modify it by adding your own rules. For custom network ACLs, all inbound and outbound traffic is denied until you add rules to specify which traffic to allow. Additionally, all network ACLs have an explicit deny rule. This rule makes sure that if a packet doesn’t match any of the other rules on the list, the packet is denied.
 
-Each AWS account includes a default network ACL. When configuring your VPC, you can use your account’s default network ACL or create custom network ACLs. 
+**Network ACLs perform stateless packet filtering**. They remember nothing and check packets that cross the subnet border each way: inbound and outbound.
 
-Network ACLs perform stateless packet filtering. They remember nothing and check packets that cross the subnet border each way: inbound and outbound. 
+After a packet has entered a subnet, it must have its permissions evaluated for resources within the subnet, such as Amazon EC2 instances. A **security group** is the VPC component that checks packet permissions for an Amazon EC2 instance. It is a virtual firewall that controls inbound and outbound traffic for specific AWS resources. By default, a security group **denies all** inbound traffic and allows all outbound traffic. You can add custom rules to configure which traffic should be allowed; any other traffic would then be denied
 
-By default, your account’s default network ACL allows all inbound and outbound traffic, but you can modify it by adding your own rules. For custom network ACLs, all inbound and outbound traffic is denied until you add rules to specify which traffic to allow. Additionally, all network ACLs have an explicit deny rule. This rule ensures that if a packet doesn’t match any of the other rules on the list, the packet is denied. Security groups perform stateful packet filtering. They remember previous decisions made for incoming packets.
-
-Once packets pass the ACL, you also have Instance security through **Security Groups**, by default ec2 security groups do not allow any traffic into the instance.
-
-The VPC component that checks packet permissions for an Amazon EC2 instance is called Security Group. A security group is a virtual firewall that controls inbound and outbound traffic for an Amazon EC2 instance. By default, a security group denies all inbound traffic and allows all outbound traffic. You can add custom rules to configure which traffic should be allowed; any other traffic would then be denied
-
-The key difference between Security Groups and Network ACL is that a Security Group is **stateful**, it has some kind of memory regarding who to allow. ACL is stateless check any packet regardless of circumstances (checks if the sender is on the access list). 
+**Security Groups are stateful**, they have some memory regarding who to allow. **ACL are stateless**, they check any packet regardless of circumstances (checks if the sender is on the access list). 
 
 By default all traffic is allowed going out of a security group. At the ACL boundary the packet has to make it through the ACL similarly when it enters the second networks it has to make it through the other ACL and then through the security group of the other ec2 instance. On the way back the ACL being stateless will check the response packet for compliance, the source Security Group instead is stateful and will remember than the local EC2 generated the first packet towards the destination
 
-To practice recalling VPC components, select each of the following flashcards by choosing them.
-* Private Subnet: isolate databases containing customers' personal information.
-* Virtual Private gateway: Create a VPN connection between the VPC and the internal corporate network.
-* Public Subnet: Support the customer-facing website
-* AWS Direct Connect: Establish a dedicated connection between on-premises data centers and the VPC.
+Note: If you have multiple Amazon EC2 instances within the same VPC, you can associate them with the same security group or use different security groups for each instance.
+
+| Feature | Security Groups | Network ACLs |
+| -- | -- | -- |
+| **Scope** | Instance level (attached to EC2 instances) | Subnet level (associated with subnets) |
+| **State** | Stateful (remembers state) | Stateless (doesn't remember state) |
+| **Rule types** | Only allow type rules | Both allow and deny type rules |
+| **Return traffic** | Return traffic is automatically allowed if inbound traffic is allowed | Return traffic must be implicitly allowed in both directions |
+| **Uses** | Fine-grained control of traffic for individual EC2 instances | Broad control of traffic in and out of subnets |
+
+When it comes to securing the subnets and resources in your VPC with network ACLs and security groups, that is your responsibility. These components make up networking traffic protection and are critical defenses in protecting your applications IN the cloud.
+
+<img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/73262714-5b68-423b-8fbf-025e6e52f767" />
 
 
 ## Global Networking
