@@ -1,35 +1,25 @@
 
-## Global Networking
+## Introduction To Storage
+- Describe and differentiate between block, object, and file storage.
+- Identify the primary AWS services for block, object, and file storage.
+- Identify how the AWS shared responsibility model applies to AWS storage services.
 
-Suppose that AnyCompany has a website hosted in the AWS Cloud. Customers enter the web address into their browser, and they are able to access the website. This happens because of Domain Name System (DNS) resolution. DNS resolution involves a customer DNS resolver communicating with a company DNS server.
+* **Block Storage**: Provides persistent, low-latency block-level storage volumes that attach to EC2 instances like physical HD. Can be encrypted, backed up via snapshots, and modified while in use without disrupting the instance. **Two Primary services**:
+  * **EC2 Instance Store**: unmanaged non-persistent, high-performance block for temporary data.
+  * **Elastic Block Store (EBS)**: Managed for persistent block storage volumes.
 
-You can think of DNS as being the phone book of the internet. DNS resolution is the process of translating a domain name to an IP address. 
+* **Object storage**: Data storage architecture that manages data as objects in a flat address space. Scales well, supports metadata for search and analytics. **Primary service**:
+  * **Simple Storage Service(S3)**: Fully managed.
+  
+* **File Storage**: Provides file systems accessible over networks so multiple users can access same data simultaneously.
+  * **Elastic File System (EFS)**: Fully managed, NSF file system for on-premise and cloud.
+  * **FSx**: Fully managed for popular file systems.
 
-For example, suppose that you want to visit AnyCompany’s website. 
+* Additional Storage services:
+  * **Storage GW**: Fully managed, hybrid-cloud to provide cloud storage with on-premises access.
+  * **Elastic Disaster Recovery**: Fully managed, to recover resources into AWS.
 
-1. When you enter the domain name into your browser, this request is sent to a customer DNS resolver. 
-2. The customer DNS resolver asks the company DNS server for the IP address that corresponds to AnyCompany’s website.
-3. The company DNS server responds by providing the IP address for AnyCompany’s website, 192.0.2.0.
-
-**Amazon Route 53** is Amazon DNS web service. It gives developers and businesses a reliable way to route end users to internet applications hosted in AWS. Amazon Route 53 connects user requests to infrastructure running in AWS (such as Amazon EC2 instances and load balancers). It can route users to infrastructure outside of AWS.
-
-Another feature of Route 53 is the ability to manage the DNS records for domain names. You can register new domain names directly in Route 53. You can also transfer DNS records for existing domain names managed by other domain registrars. This enables you to manage all of your domain names within a single location.
-
-It supports:
-* Latency-based routing:
-* Geolocation DNS:
-* GeoProximity routing:
-* Weighted Round Robin:
-
-You can also use this service to buy domain names.
-
-**Amazon CloudFront**: Edge locations serve content to clients as close to them as possible, one part of that is the Content Delivery Network (CDN) (a network that delivers edge content to users based on their geographic location). Amazon CloudFront is a Content Delivery Service. It uses a network of edge locations to cache content and deliver content to customers all over the world.
-
-![image](https://github.com/user-attachments/assets/3210811d-9db8-4da2-be2a-5ea0b4bbc54b)
-
-Suppose that AnyCompany’s application is running on several Amazon EC2 instances. These instances are in an Auto Scaling group that attaches to an Application Load Balancer. 
-
-1. A customer requests data from the application by going to AnyCompany’s website. 
-2. Amazon Route 53 uses DNS resolution to identify AnyCompany.com’s corresponding IP address, 192.0.2.0. This information is sent back to the customer. 
-3. The customer’s request is sent to the nearest edge location through Amazon CloudFront. 
-4. Amazon CloudFront connects to the Application Load Balancer, which sends the incoming packet to an Amazon EC2 instance.
+The AWS shared responsibility model groups services into three categories based on the ownership of administrative tasks. These categories are fully managed, managed, and unmanaged.
+* **Fully Managed**:  AWS is responsible for everything from the hardware and infrastructure up through the entire storage stack. This includes data durability, availability, encryption at rest, and replication. Customers are only responsible for data management, access controls, and proper service configuration.
+* **Managed**: AWS manages the underlying storage infrastructure, hardware redundancy, and volume replication. Customers are responsible for data backup strategies, encryption configuration, volume performance optimization, and capacity planning.
+* **Unmanaged**: customers takes full responsibility for data management, backup/recovery, encryption, performance optimization, and durability. AWS only maintains the underlying physical hardware and network infrastructure.
