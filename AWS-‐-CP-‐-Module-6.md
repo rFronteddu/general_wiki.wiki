@@ -82,3 +82,46 @@ S3 offers various storage classes to suit a variety of workloads with specific p
 To avoid manually managing your object storage tier configurations, you can use S3 Lifecycle configurations to automate the process. When you define a lifecycle configuration for an object or group of objects, you can choose to automate between two types of actions, as follows:
 * **Transition actions**: define when objects should transition to another storage class.
 * **Expiration actions**: define when objects expire and should be permanently deleted
+
+## Amazon EFS
+- Describe Amazon EFS, including its benefits and use cases.
+- Describe Amazon EFS storage classes and how they can impact pricing.
+- Describe the EFS lifecycle policies and how they interact with storage classes.
+
+Amazon EFS is a fully managed, scalable file storage service for use with AWS cloud services and on-premises resources. It operates using the Linux Network File System (NFS) protocol, and automatically scales to petabytes as you add or remove files without disrupting applications. EFS is designed to support a wide variety of workloads and can be accessed by multiple EC2 instances simultaneously.
+
+* Amazon EFS automatically replicates data across multiple Availability Zones in a region.
+* Amazon EFS supports thousands of concurrent NFS connections
+* Amazon EFS automatically grows and shrinks as you add and remove files
+
+**Storage classes**:
+* **Standard**: The EFS Standard and EFS Standard-Infrequent Access (Standard-IA) storage classes offer Multi-AZ resilience and the highest levels of durability and availability. They have a higher cost associated with them due to higher availability and durability.
+* **One Zone**: The EFS One Zone and EFS One Zone-Infrequent Access (EFS One Zone-IA) provide additional savings by saving your data in a single Availability Zone. By using just one Availability Zone, you can reduce your storage costs when compared to the Standard EFS storage classes.
+* **Archive Storage**: The EFS Archive storage class is cost-optimized for data that is accessed only a few times a year or less and that does not need the sub-millisecond latencies of EFS Standard. EFS Archive offers a storage price up to 50% lower compared to EFS Infrequent Access, providing a more cost-optimized experience for cold, rarely-accessed data.
+
+**Lifecycle**" You can create lifecycle policies that determine when and how files transition between different storage tiers. These automated policies help ensure your data resides in the most cost-effective storage class without manual intervention.
+  * **Transition to IA**: This policy instructs lifecycle management when to move files into the Infrequent Access storage, which is cost-optimized for data that is accessed only a few times each quarter. By default, files that are not accessed in Standard storage for 30 days are transitioned into IA.
+  * **Transition to Archive**: This policy instructs lifecycle management when to move files into the Archive storage class, which is cost-optimized for data that is accessed only a few times each year or less. By default, files that are not accessed in Standard storage for 90 days are transitioned into Archive.
+  * **Transition to Standard**: This policy instructs lifecycle management whether to transition files out of IA or Archive and back into Standard storage when the files are accessed in the IA or Archive storage. By default, files are not moved back to Standard storage, and they remain in the IA or Archive storage class when they are accessed.
+
+## Amazon FSx
+- Describe Amazon FSx, including its benefits and use cases.
+- Describe the available file system options for Amazon FSx.
+
+Fully managed File System that supports multiple filesystem protocols, including Windows File Server, Lustre, OpenZFS, and NetAPP ONTAP. It handles hardware provisioning, patching, and backups.
+
+
+## AWS Storage GW
+- Describe AWS Storage Gateway, including its benefits and use cases.
+- Describe the three available gateway types in Storage Gateway.
+
+Storage Gateway is a hybrid cloud storage service that makes it possible to seamlessly integrate on-premises environments with AWS Cloud storage. You can use it to extend your local storage to the cloud while maintaining low-latency access to frequently used data.
+
+ou can use Storage Gateway to streamline storage management and reduce costs for practical hybrid cloud storage use cases. These include moving backups to the cloud, using on-premises file shares backed by cloud storage, and providing low-latency access to data in AWS for on-premises applications.
+
+* Smooth connectivity between on-premises applications and AWS Cloud storage, preserving existing workflows and minimizing disruption.
+* centralized management of hybrid storage environments, enhancing accessibility, security, and compliance.
+* locally keeps frequently accessed data for quick access while managing less-used data in the cloud.
+* Reduces on-premises storage costs by using cloud storage for data archiving, backup, and disaster recovery purposes.
+
+**GW Types**:
