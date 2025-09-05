@@ -1,32 +1,25 @@
 
 ## Introduction To Storage
-- Describe and differentiate between block, object, and file storage.
-- Identify the primary AWS services for block, object, and file storage.
-- Identify how the AWS shared responsibility model applies to AWS storage services.
+- **Block** (block-level storage volumes that attach to EC2 instances like physical HD, can be modified while in use without disrupting the instance), **object** (manages data as objects in a flat address space. Scales well, supports metadata for search and analytics), and **file** (file systems accessible over networks, simultaneous users) storage and AWS services.
+- AWS shared responsibility model with AWS storage services.
 
-* **Block Storage**: Provides persistent, low-latency block-level storage volumes that attach to EC2 instances like physical HD. Can be encrypted, backed up via snapshots, and modified while in use without disrupting the instance. **Two Primary services**:
-  * **EC2 Instance Store**: unmanaged non-persistent, high-performance block for temporary data.
-  * **Elastic Block Store (EBS)**: Managed for persistent block storage volumes.
+* **AWS Storage Services**
+  * **Block Storage - EC2 Instance Store**: unmanaged non-persistent, high-performance.
+  * **Block Storage - Elastic Block Store (EBS)**: Managed, persistent.
+  * **Object Storage - S3**: Fully managed.
+  * **File Storage - Elastic File System (EFS)**: Fully managed, NSF file system for on-premise and cloud.
+  * **File Storage - FSx**: Fully managed for popular file systems.
+  * **Other - Storage GW**: Fully managed, hybrid-cloud to provide cloud storage with on-premises access.
+  * **Other - EDR**: Fully managed, to recover resources into AWS.
 
-* **Object storage**: Data storage architecture that manages data as objects in a flat address space. Scales well, supports metadata for search and analytics. **Primary service**:
-  * **Simple Storage Service(S3)**: Fully managed.
-  
-* **File Storage**: Provides file systems accessible over networks so multiple users can access same data simultaneously.
-  * **Elastic File System (EFS)**: Fully managed, NSF file system for on-premise and cloud.
-  * **FSx**: Fully managed for popular file systems.
-
-* Additional Storage services:
-  * **Storage GW**: Fully managed, hybrid-cloud to provide cloud storage with on-premises access.
-  * **Elastic Disaster Recovery**: Fully managed, to recover resources into AWS.
-
-The AWS shared responsibility model groups services into three categories based on the ownership of administrative tasks. These categories are fully managed, managed, and unmanaged.
-* **Fully Managed**:  AWS is responsible for everything from the hardware and infrastructure up through the entire storage stack. This includes data durability, availability, encryption at rest, and replication. Customers are only responsible for data management, access controls, and proper service configuration.
-* **Managed**: AWS manages the underlying storage infrastructure, hardware redundancy, and volume replication. Customers are responsible for data backup strategies, encryption configuration, volume performance optimization, and capacity planning.
-* **Unmanaged**: customers takes full responsibility for data management, backup/recovery, encryption, performance optimization, and durability. AWS only maintains the underlying physical hardware and network infrastructure.
+Responsibility Model For Storage:
+* **Fully Managed**:  AWS is responsible for hardware, infrastructure to storage stack (data durability, availability, encryption at rest, and replication). Customers responsible for data management, access controls, and proper service configuration.
+* **Managed**: AWS manages storage infrastructure, hardware redundancy, and volume replication. Customers data backup strategies, encryption configuration, volume performance optimization, and capacity planning.
+* **Unmanaged**: Customers takes full responsibility for data management, backup/recovery, encryption, performance optimization, and durability. AWS only maintains physical hardware and network infrastructure.
 
 ## Block Storage - Instance Store (Temp) And EBS (Permanent)
-- Describe Amazon EC2 instance store, including its benefits and use cases: Amazon EC2 instance store isn't a stand-alone AWS block storage service. Rather, it refers to the block-level storage that is physically attached to the EC2 instance host computer. Depending on the type of instance, EC2 instance store might come attached as the default storage. Since its data is lost when an instance is stopped or terminated, EC2 instance store is best for temporary memory-based storage needs like buffers, caches, and scratch data. Key takeaway: **no data persistence**, performant, cost effective.
-- Describe Amazon EBS, including its benefits and use cases:Amazon EBS provides persistent block-level storage volumes for use with Amazon EC2 instances. EBS volumes act like external hard drives, offering consistent and low-latency performance for workloads like databases and file systems. EBS volumes can be conveniently backed up, resized, and attached to different EC2 instances. To create an EBS volume, you define the configuration for things like volume size and type. After the volume has been created, it can be attached to an Amazon EC2 instance. Because EBS volumes are for data that needs to persist, it’s important to back up the data. It's recommended that you take incremental backups of EBS volumes by creating Amazon EBS snapshots. **Key takeaway: data persistence**. EBS volumes support data portability through their ability to detach and reattach to instances as needed. Amazon EBS ensures data protection through automatic replication within the same Availability Zone. EBS volumes have a lifecycle that is independent from EC2 instances. 
+- **EC2 instance store** - Key takeaway: **no data persistence**, performant, cost effective: EC2 is a block-level storage physically attached to the EC2 instance host computer. EC2 instance store might come attached as the default storage. Data is lost when an instance is stopped or terminated, best for tmp memory-based storage needs like buffers, caches, and scratch data.
+- **EBS** - Key takeaway: data persistence, portability, automatic replication within an AZ: EBS volumes act like persistent external hard drives, offering consistent and low-latency performance for workloads like databases and file systems. EBS volumes can be backed up, resized, and attached to different EC2 instances. To create an EBS volume, you define the configuration for things like volume size and type. After the volume has been created, it can be attached to an EC2 instance. Incremental backups through EBS snapshots are recommended.
 
 ## EBS Data Lifecycle
 - Describe Amazon EBS snapshots and their use cases for data management.
