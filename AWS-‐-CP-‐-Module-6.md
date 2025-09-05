@@ -26,27 +26,21 @@ Responsibility Model For Storage:
 - Describe the Amazon EBS data lifecycle and how it integrates with AWS services.
 - Identify the customer responsibility in relation to EBS snapshots and Amazon Data Lifecycle Manager
 
-EBS snapshots are point-in-time backups of EBS volume. They can be used for disaster recovery, data migration, volume resizing, and for creating consistent backups of production workloads. EBS snapshots are incremental, so they only save the blocks on the volume that have changed after your most recent snapshot.
+**EBS snapshots** are point-in-time backups of EBS volume. They can be used for disaster recovery, data migration, volume resizing, and for creating consistent backups of production workloads. EBS snapshots are incremental, so they only save the blocks on the volume that have changed after your most recent snapshot.
 
-EBS snapshots can be used to create multiple new volumes, and new volumes created from a snapshot are an exact copy of the original volume at the time the snapshot was taken. Snapshots of EBS volumes are stored redundantly in multiple Availability Zones using Amazon S3.  
+EBS snapshots can be used to create multiple new volumes which are exact copies of the original volume at the time the snapshot was taken. Snapshots of EBS volumes are stored redundantly in multiple AZ using S3.  
 
-As the customer, you are responsible for scheduling and managing regular EBS snapshots as part of your backup strategy. This includes monitoring snapshot costs and deleting unnecessary snapshots to avoid excessive charges. You also need to make sure sensitive data within snapshots is encrypted, verify snapshot integrity, and test restoration procedures regularly.
+As the customer, you are responsible for scheduling and managing regular EBS snapshots as part of your backup strategy. This includes monitoring costs, deleting unnecessary snapshots, encryption, verify snapshot integrity, and test restoration procedures regularly.
 
-You can automate the creation, retention, and deletion of EBS snapshots using Amazon Data Lifecycle Manager.  Amazon Data Lifecycle Manager can schedule snapshots during off-peak hours to minimize performance impact and automatically delete outdated backups to control storage costs.
+You can automate the creation, retention, and deletion of EBS snapshots using **Amazon Data Lifecycle Manager** which can schedule snapshots during off-peak hours to minimize performance impact and automatically delete outdated backups to control storage costs.
 
 ## S3
 - Describe Amazon S3, including its benefits and use cases.
 - Identify the security management features of Amazon S3.
 
-Object storage is particularly well-suited for handling large amounts of unstructured data, such as documents, images, and videos. Amazon S3 stores files as objects in containers known as buckets, and each object can range in size from a few bytes to several terabytes.
+Object storage is well-suited for handling large amounts of unstructured data (documents, images, and videos). S3 stores files as objects in containers known as buckets, and each object can range in size from a few bytes to several terabytes. An object is the fundamental unit of data storage. When you upload a file to S3, it becomes an object and is stored durably across multiple facilities within your chosen Region. Each object typically includes the data itself, metadata, and a unique identifier, or key. Each object is UID within a bucket by its key, which is essentially its file name.
 
-An object in Amazon S3 is the fundamental unit of data storage. When you upload a file to Amazon S3, it becomes an object and is stored durably across multiple facilities within your chosen Region. Each object typically includes the data itself, metadata, and a unique identifier, or key. Objects can be of any file type, such as images, videos, documents, or application data, and can range in size from a few bytes to several terabytes. Each Amazon S3 object is uniquely identified within a bucket by its key, which is essentially its file name. Objects also have properties like version ID, access control information, and user-defined metadata.
-
-An S3 bucket is a container for storing objects in Amazon S3. Buckets have a globally unique name across all of AWS, which helps to identify and organize your stored data.
-
-Buckets serve as the basic unit for access control and can hold a virtually unlimited number of objects. They play a crucial role in data management by making it possible to group related objects and apply policies at the bucket level.
-
-When creating a bucket, you specify its name and the Region where it will reside. Buckets can be configured with various settings, including versioning, logging, and access permissions.
+An S3 bucket is a container for storing objects in Amazon S3. Buckets have a globally unique name across all of AWS, which helps to identify and organize your stored data. Buckets serve as the basic unit for access control and can hold a virtually unlimited number of objects. They play a crucial role in data management by making it possible to group related objects and apply policies at the bucket level. When creating a bucket, you specify its name and the Region where it will reside. Buckets can be configured with various settings, including versioning, logging, and access permissions.
 
 Benefits:
 * Unlimited storage
