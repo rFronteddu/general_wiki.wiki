@@ -1,6 +1,6 @@
 # Module 5
 ## Introduction to networking
-- **virtual private cloud (VPC)** lets you provision a logically isolated section of the AWS Cloud where you can launch resources in a virtual network that you define.
+- **Virtual private cloud (VPC)** lets you provision a logically isolated section of the Cloud where you can launch resources in a VNET that you define.
 - A **subnet** is used to organize your resources and can be made publicly (internet) or privately accessible.
 
 * The AWS Cloud is the outermost box in most diagrams.
@@ -18,14 +18,14 @@
 - **VPC core components**:
 - **Internet GW**: To allow public traffic from the internet to access your VPC, you attach an **internet gateway** to the VPC. An internet gateway is a connection between a VPC and the internet.
 
-When organizing your resources in the AWS Cloud, you need to be able to group certain functions together and isolate them from the public, or make them available to the public. With Amazon VPC, you can provision an isolated section of the AWS Cloud. In this isolated section, you can launch resources in a virtual network that you define. It provides three main benefits. 
+When organizing your resources in the AWS Cloud, you need to be able to group certain functions together and isolate them from the public, or make them available to the public. With Amazon VPC, you can provision an isolated section of the AWS Cloud. In this isolated section, you can launch resources in a VNET that you define. It provides three main benefits. 
 - It helps increase security because you can secure and monitor connections, 
 - screen traffic, and 
 - restrict instance access. 
 
 Amazon VPC gives you full control over your resource placement, connectivity, and security.
 
-Within an Amazon VPC, you can organize your resources into subsections or subnets. A subnet is a section of an Amazon VPC that can contain resources, such as Amazon EC2 instances. To allow public traffic from the internet to access your VPC, you attach an **internet gateway** to the VPC. An internet gateway is a connection between a VPC and the internet.
+Within an Amazon VPC, you can organize your resources into subsections or subnets. A subnet is a section of an Amazon VPC that can contain resources, such as EC2 instances. To allow public traffic from the internet to access your VPC, you attach an **internet gateway** to the VPC. An internet gateway is a connection between a VPC and the internet.
 
 <img width="800" height="250" alt="image" src="https://github.com/user-attachments/assets/dc2a18da-4840-44bd-a552-c754fdd85a03" />
 
@@ -99,8 +99,8 @@ When it comes to securing the subnets and resources in your VPC with network ACL
 
 ## Global Networking
 - Define what Domain Name System (DNS) is and what it does.
-- Describe benefits and use cases of Amazon Route 53.
-- Describe benefits and use cases of Amazon CloudFront.
+- Describe benefits and use cases of Amazon Route 53: Amazon DNS service.
+- Describe benefits and use cases of Amazon CloudFront: Amazon CDN.
 
 Edge networking is the process of bringing information storage and computing abilities closer to the devices that produce that information and the users who consume it. Edge computing is important because organizations often need lower latency access to their data and content. By performing tasks or caching data locally or closer to users, organizations can deliver faster, more responsive experiences while maintaining better control over their infrastructure.
 
@@ -126,7 +126,6 @@ You can also use this service to buy domain names.
 
 Instead of all requests traveling back to one central warehouse (your original server), CloudFront stores copies of your content at locations closer to your users
 
-
 <img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/9d973823-3322-4ee5-9de0-0f3ccfadf826" />
 
 ### Global Accelerator 
@@ -140,8 +139,7 @@ Instead of your users' requests taking the regular, sometimes congested internet
 - Describe how a multi-Region architecture works with CloudFront and Route53.
 
 
-* [Amazon Virtual Private Cloud](https://aws.amazon.com/vpc/)
-: Amazon VPC is a service to provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network that you define.
+* [Amazon Virtual Private Cloud](https://aws.amazon.com/vpc/): Amazon VPC is a service to provision a logically isolated section of the AWS Cloud where you can launch AWS resources in a virtual network that you define.
 
 * [Subnet](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html): A subnet is a section of a VPC that can contain resources and is used to organize your resources. They can contain be either public or private.
 
@@ -149,20 +147,27 @@ Instead of your users' requests taking the regular, sometimes congested internet
 
 * [Virtual private gateway](https://docs.aws.amazon.com/vpn/latest/s2svpn/how_it_works.html#VPNGateway): A virtual private gateway is the component that allows protected internet traffic to enter into the VPC. It allows a connection between your VPC and a private network only if it is coming from an approved network.
 
-* [AWS Client VPN](https://aws.amazon.com/vpn/client-vpn/)
-: Amazon Client VPC is a networking service you can use to connect your remote workers and on-premises networks to the cloud. It is a fully managed, elastic VPN service that automatically scales up or down based on user demand.
+* [AWS Client VPN](https://aws.amazon.com/vpn/client-vpn/): Amazon Client VPC is a networking service you can use to connect your remote workers and on-premises networks to the cloud. It is a fully managed, elastic VPN service that automatically scales up or down based on user demand.
 * [AWS Site-to-Site VPN](https://aws.amazon.com/vpn/site-to-site-vpn/): AWS Site-to-Site VPN creates a secure connection between your data center or branch offices and your AWS Cloud resources.
 
 * [AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html): AWS PrivateLink is a highly available, scalable technology that you can use to privately connect your VPC to services and resources as though they were in your VPC.
+
 * [AWS Direct Connect](https://aws.amazon.com/directconnect/): AWS Direct Connect is a service that provides a dedicated private connection between your data center and a VPC.
+
 * [Network Access Control List (network ACL)](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html): A network ACL allows or denies specific inbound or outbound traffic at the subnet level using stateless packet filtering.
+
 * [Security groups](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html): Security groups control the inbound and outbound traffic for a resource at the instance level using stateful packet filtering.
+
 * [Domain Name System (DNS)](https://aws.amazon.com/route53/what-is-dns/): DNS translates human readable domain names to machine readable IP addresses (for example, 192.0.2.0).
 
 * [Amazon Route 53](https://aws.amazon.com/route53/): Route 53 is a scalable and reliable DNS web service that helps developers and businesses route end users to internet applications, whether they’re hosted in AWS or elsewhere. It also supports domain registration, health checks, and advanced traffic routing policies.
+
 * [Amazon CloudFront](https://aws.amazon.com/cloudfront/): CloudFront is a web service that speeds up distribution of your web content to your users through a worldwide network of data centers called edge locations. It securely delivers content with low latency and high transfer speeds.
 
 * [AWS Global Accelerator](https://aws.amazon.com/global-accelerator/): Global Accelerator is a networking service that helps improve the availability and performance of applications for global users by routing traffic through the AWS global network. It helps improve application availability, performance, and security.
+
 * [Amazon Transit Gateway](https://aws.amazon.com/transit-gateway/): Amazon VPC Transit Gateways is a network transit hub used to interconnect VPCs and on-premises networks.
+
 * [NAT Gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html): Network Address Translation (NAT) gateway allows instances in a private subnet to connect with services outside your VPC. External services can't initiate a connection with those instances.
+
 * [API Gateway](https://aws.amazon.com/api-gateway/): The Amazon API Gateway is an AWS service for creating, publishing, maintaining, monitoring, and securing APIs at any scale. It handles all the tasks involved in accepting and processing up to hundreds of thousands of concurrent API calls.
