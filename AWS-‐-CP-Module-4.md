@@ -1,8 +1,8 @@
 - Basic components of AWS Global infrastructure
 - How to choose a Region or set of Regions
-  - Describe key benefits of using multiple Regions and Availability Zones.
-  - Define edge locations.
-  - Describe and differentiate between Regions, Availability Zones, and edge locations.
+  - key benefits of using multiple Regions and AZ.
+  - edge locations.
+  - differentiate between Regions, AZ, and edge locations.
 - CloudFormation
 
 ## Choosing AWS Regions
@@ -12,10 +12,9 @@
 - Pricing
 
 ## Regions, availability zones, and edge locations.
-
-* **Regions** are physical locations around the world that contain multiple data centers. Each Region contains at least **three Availability Zones**. Each **Availability Zone** contains one or more data centers. AZs are separate, distinct locations with one or more data centers that are engineered to be isolated from failures in other areas. **Edge locations** are devices in areas outside of Regions. These devices provide user access to frequently accessed data with low latency. Edge locations are not directly tied to Availability Zones.
-
-* **CloudFront** is a content delivery network (CDN) and caching system that you learn more about later in this training.
+* **Regions** are physical locations around the world that contain multiple data centers. Each Region contains at least **three AZ**. Each **AZ** contains one or more data centers. AZs are separate, distinct locations with one or more data centers that are engineered to be isolated from failures in other areas. 
+* **Edge locations** are devices in areas outside of Regions. These devices provide user access to frequently accessed data with low latency. Edge locations are not directly tied to Availability Zones.
+* **CloudFront** is a content delivery network (CDN) and caching system.
 
 ## CloudFormation
 - Describe the key features and benefits of CloudFormation.
@@ -29,7 +28,7 @@ To interact with AWS resources, you must invoke AWS APIs. To interact with these
 * Programmatic access: 
   * **AWS Software Development Kits (SDKs)**: AWS SDKs can help integrate AWS services into your applications by providing APIs for various programming languages. AWS provides documentation and sample code to help you get started with using SDKs.
   * **AWS Command Line Interface (CLI)**: With the AWS CLI, you manage multiple AWS services directly from the command line. You can automate tasks through scripts.
-* **AWS Management Console**: The AWS Management Console is a web interface that you use for managing AWS services, offering quick access to services, search functionality, and simplified workflows. The console is a great option for those new to the cloud or users with minimal or no development experience.
+* **AWS Management Console**: The AWS Management Console is a web interface to manage AWS services, offers quick access to services, search functionality, and simplified workflows. Good for those new to the cloud or users with minimal or no development experience.
 * Infrastructure as Code:
   * With IaC tools such as **CloudFormation**, you can automate resource management across your organization with AWS service integrations offering efficient and repeatable resource creation and management.
 
