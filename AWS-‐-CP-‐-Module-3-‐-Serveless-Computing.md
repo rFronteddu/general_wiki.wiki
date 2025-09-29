@@ -1,7 +1,8 @@
 ## Objectives
 - Describe the differences between unmanaged, managed, and serverless compute services in AWS.
 - Describe the customer and AWS responsibilities regarding serverless computing.
-EC2 are virtual machines that you can provision on AWS. EC2 offers a great control and requires you to manage those instances over time. As stated before, AWS is responsible for the security of the cloud while the Customer is responsible for the security in the cloud. Also remember that some responsibilities are shared such as network and firewall configurations, identity and access and more.
+
+EC2 are VMs that you can provision on AWS. EC2 offers a great control and requires you to manage those instances over time. AWS is responsible for the security of the cloud while the Customer is responsible for the security in the cloud. Some responsibilities are shared such as network and firewall configurations, identity, access and more.
 
 **Unmanaged**services (like EC2): AWS takes care of physical infrastructure, you're responsible for setting up, securing, and maintaining the OS, network configurations, and applications on your instances. AWS only takes care of the physical hardware.
 
@@ -29,14 +30,14 @@ How AWS Lambda works
 
 Lambda is ideal for building responsive, event-driven applications.
 
-The key components of AWS Lambda are the function, triggers, and runtimes.
+The **key components of AWS Lambda** are the **function**, **triggers**, and **runtimes**.
 
 ### Containers
 In AWS, you can also build and run containerized applications. Containers provide a reliable way to package your application’s code and dependencies into a single, portable unit, making them ideal for workflows that require high security, reliability, and scalability.
 
 <img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/08d755a4-16dd-4677-bbe7-755030755b4c" />
 
-* **Amazon ECS - Elastic Container Service**: is a streamlined and integrated orchestrator. It supports Docker containers. 
+* **ECS - Elastic Container Service**: streamlined and integrated orchestrator. It supports Docker containers. 
   * With EC2: Ideal if you need control over infrastructure.
   * With Fargate: Serverless option-- no server management.
 * **Amazon EKS**: is a (more complex) fully managed Kubernetes orchestrator.
@@ -58,14 +59,10 @@ Putting it together:
 - Identify how **Amazon Lightsail** streamlines web application setup and management without the need for complex infrastructure.
 - Describe how **AWS Outposts** extends AWS services to on-premises environments, supporting hybrid cloud architectures.
 
-**Elastic Beanstalk**: Fully managed service that streamlines deployment/management/scaling of web applications.
-
-**Batch**: Fully manage service to run batch computing workloads.
-
-**Lightsail**: Provides virtual private servers, storage, db, and networking at predictable monthly price. AWS experience without complexity of full Management Console.
-
-**Outpost**: Fully managed hybrid cloud that extends AWS infra and service to on-premises data centers.
-
+* **Elastic Beanstalk**: Fully managed service that streamlines deployment/management/scaling of web applications.
+* **Batch**: Fully manage service to run batch computing workloads.
+* **Lightsail**: Provides virtual private servers, storage, db, and networking at predictable monthly price. AWS experience without complexity of full Management Console.
+* **Outpost**: Fully managed hybrid cloud that extends AWS infra and service to on-premises data centers.
 
 * [Containers on AWS](https://aws.amazon.com/containers/services/): The AWS Containers Services page provides an overview of the AWS container offerings, including services for container image storage, orchestration, and compute. These offerings are designed to streamline the deployment and management of containerized applications. 
 * [Amazon Elastic Container Registry](https://aws.amazon.com/ecr/): The Amazon ECR is a fully managed service for storing, managing, and deploying container images securely at scale.
