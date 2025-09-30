@@ -150,8 +150,7 @@ Benefits:
 | [Amazon FSx for Windows File Server](https://aws.amazon.com/fsx/windows/) | An Amazon FSx option providing reliable, high-performance file storage compatible with Windows applications in the AWS Cloud. |
 | [Amazon FSx for NetApp ONTAP](https://aws.amazon.com/fsx/netapp-ontap/) | An Amazon FSx option providing file storage with advanced data management capabilities and compatibility with both Windows and Linux workloads on AWS. |
 | [Amazon FSx for OpenZFS](https://aws.amazon.com/fsx/openzfs/) | An Amazon FSx option that provides high-performance, scalable storage using the popular open-source ZFS file system. |
-
-| [mazon FSx for Lustre](https://aws.amazon.com/fsx/lustre/) | An Amazon FSx option designed to accelerate workloads by providing fast data access for compute-intensive applications in AWS. |
+| [Amazon FSx for Lustre](https://aws.amazon.com/fsx/lustre/) | An Amazon FSx option designed to accelerate workloads by providing fast data access for compute-intensive applications in AWS. |
 | [AWS Storage Gateway](https://aws.amazon.com/storagegateway) | A hybrid cloud storage service that provides seamless and secure integration between on-premises environment and AWS cloud storage services. |
 | [Amazon S3 File Gateway](https://aws.amazon.com/storagegateway/file/s3/) | A Storage Gateway configuration that provides local file access to S3 objects while caching frequently accessed data locally for faster retrieval. |
 | [Tape Gateway](https://aws.amazon.com/storagegateway/vtl/) | A Storage Gateway configuration used for backing up data to Amazon S3 while maintaining compatibility with existing tape-based backup applications. |
