@@ -130,3 +130,7 @@ Benefits:
 * Streamlined Disaster Recovery: Automate disaster recovery processes through an intuitive console, reducing complex manual configurations and minimizing the risk of human error.
 * Cost optimization: Eliminate expensive secondary data centers and pay only for what you use, with minimal upfront investment and no standby infrastructure costs.
 
+
+| Resource | Description |
+| -- | -- |
+| xx | xx |
