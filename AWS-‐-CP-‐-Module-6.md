@@ -133,8 +133,7 @@ Benefits:
 
 | Resource | Description |
 | -- | -- |
-| xx | xx |
-| EC2 Instance Store User Guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html) | Temporary storage option that is directly attached to the host computer of an EC2 instance, providing high-performance but non-persistent storage. |
+| [EC2 Instance Store User Guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html) | Temporary storage option that is directly attached to the host computer of an EC2 instance, providing high-performance but non-persistent storage. |
 | [Amazon Elastic Block Store (Amazon EBS)](https://aws.amazon.com/ebs/) | Scalable block storage service that provides persistent, high-performance volumes you can attach to your EC2 instances for data storage and applications. |
 | [Amazon Elastic Block Store (Amazon EBS) FAQ](https://aws.amazon.com/ebs/faqs/) | Frequently asked questions about Amazon EBS. |
 | [Amazon EBS Snapshots User Guide](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html) | EBS Snapshots are point-in-time backups of your cloud storage volumes, making it possible to protect data and restore it when needed. |
