@@ -4,3 +4,4 @@
 * [Module 4](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-Module-4)
 * [Module 5](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-Module-5)
 * [Module 6](https://github.com/rFronteddu/general_wiki/wiki/AWS-%E2%80%90-CP-%E2%80%90-Module-6)
+* [Module 7](https://github.com/rFronteddu/general_wiki/wiki/CP%E2%80%90Module%E2%80%907)
