@@ -85,7 +85,6 @@ Neptune is a **fully managed**, purpose-built graph database service that manage
 ## Resources
 | Link | Description |
 | ---- | ----------- |
-
 | [Amazon Relational Database Service (Amazon RDS)](https://aws.amazon.com/rds/) | A relational database service supporting multiple engines like MySQL, PostgreSQL, and Microsoft SQL Server with automated maintenance and backups |
 | [Amazon RDS Security](https://aws.amazon.com/rds/features/security/) | Detailed information about security configurations in Amazon RDS |
 | [Amazon Aurora](https://aws.amazon.com/rds/aurora/) | A cloud-native database offering superior performance and availability over traditional databases while maintaining MySQL and PostgreSQL compatibility |
