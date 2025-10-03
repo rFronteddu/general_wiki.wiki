@@ -97,4 +97,5 @@ Neptune is a **fully managed**, purpose-built graph database service that manage
 | [What Is a Relational Database?](https://aws.amazon.com/relational-database/) | A structured database using tables with predefined schemas, supporting complex queries and transactions through SQL for consistent data relationships |
 | [What Is a NoSQL Database?](https://aws.amazon.com/nosql/) | A nonrelational database offering flexible schemas and high scalability for varied data types, optimized for specific data models and patterns |
 | [What Is an In-Memory Caching Service?](https://aws.amazon.com/caching/aws-caching/) | A high-speed data storage layer using RAM instead of disk storage, delivering microsecond latency for frequently accessed data |
-| [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared- responsibility-model/) | AWS is responsible for security of the cloud (infrastructure, hardware, networking, facilities) while customers are responsible for security in the cloud (data, configuration, access management). | 
+| [AWS Shared Responsibility Model](https://aws.amazon.com/compliance/shared- responsibility-model/) | AWS is responsible for security of the cloud (infrastructure, hardware, networking, facilities) while customers are responsible for security in the cloud (data, configuration, access management). |
+ 
