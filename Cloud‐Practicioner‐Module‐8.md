@@ -118,4 +118,12 @@ Queries and visualization tools help you to develop important insights about you
 * $$OpenSearch$$: you can search for relevant content through precise keyword matching or natural language queries. Unified dashboards provide real-time data visualization as you analyze and monitor logs, traces, and metrics for various applications.
 
 ## Data Analytics and AI/ML
+1. Recommendations
+2. Store app Data
+3. Kinesis ingests the data from Dynamo and then Firehose aggregates it.
+4. Firehose uses a lambda function to convert json into csv
+5. Firehose then delivers the data to S3 data lake where it is available for multiple consumers
+6. Glue catalog serves as a metadata repository with tables that describe the schema and location of the S3 Data.
+7. Athena can be used to gather insight through queries
+8. Sagemaker AI can S3 data to train model.
 <img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/9d961626-a589-4b25-aca3-664a2112d816" />
