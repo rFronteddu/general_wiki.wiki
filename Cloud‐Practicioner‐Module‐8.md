@@ -127,3 +127,78 @@ Queries and visualization tools help you to develop important insights about you
 7. Athena can be used to gather insight through queries
 8. Sagemaker AI can S3 data to train model.
 <img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/9d961626-a589-4b25-aca3-664a2112d816" />
+
+
+## Resources
+
+| Link | Description |
+| ---- | ----------- |
+| [Amazon Comprehend](https://aws.amazon.com/comprehend/)
+ | Use natural language processing to extract key insights from documents.
+ |
+| [Amazon Polly](https://aws.amazon.com/polly/)
+ | Convert text into lifelike speech.
+ |
+| [Amazon Transcribe](https://aws.amazon.com/transcribe/)
+ | Convert speech into text.
+ |
+| [Amazon Translate](https://aws.amazon.com/translate/)
+ | Translate text into multiple languages.
+ |
+| [Amazon Kendra](https://aws.amazon.com/kendra/)
+ | Use natural language processing to intelligently query enterprise content.
+ |
+| [Amazon Rekognition](https://aws.amazon.com/rekognition/)
+ | Identify objects and activities in images and videos.
+ | [Amazon Textract](https://aws.amazon.com/textract/)
+ | Detect and extract typed and handwritten text in documents.
+ |
+| [Amazon Lex](https://aws.amazon.com/lex/)
+ | Add voice and text conversational interfaces to applications.
+ |
+| [Amazon Personalize](https://aws.amazon.com/personalize/)
+ | Add personalized customer recommendations to applications.
+ |
+| [Amazon SageMaker AI](https://aws.amazon.com/sagemaker-ai/)
+ | Build, train, and deploy your own ML models without worrying about infrastructure.
+ |
+| [Amazon SageMaker JumpStart](https://aws.amazon.com/sagemaker-ai/jumpstart/)
+ | Deploy pre-trained ML solutions, like computer vision, NLP, and tabular data, with just a few clicks.
+ |
+| [Amazon Bedrock](https://aws.amazon.com/bedrock/)
+ | Fine-tune and seamlessly integrate large FMs from Amazon and leading AI startups into your AWS applications with a single API.
+ |
+
+| [Amazon Q Business](https://aws.amazon.com/q/business/)
+ | Answer questions and solve problems using the data and expertise found in your company's information repositories.
+ |
+| [Amazon Q Developer](https://aws.amazon.com/q/developer/)
+ | Accelerate development with code recommendations.
+ |
+| [Amazon Kinesis Data Streams](https://aws.amazon.com/kinesis/data-streams/)
+ | Ingest terabytes of streaming data in real time.
+ |
+| [Amazon Data Firehose](https://aws.amazon.com/firehose/)
+ | Ingest and deliver data within seconds to multiple consumers, such as data lakes and warehouses.
+ | 
+| [Amazon S3](https://aws.amazon.com/s3/)
+ | Store virtually limitless amounts of all types of data using this popular data lake choice.
+ |
+| [Amazon Redshift](https://aws.amazon.com/redshift/)
+ | Store petabytes of structured or semistructured data in this data warehouse service. Analyze large datasets stored in the warehouse using complex SQL queries.
+ |
+| [AWS Glue Data Catalog](https://docs.aws.amazon.com/prescriptive-guidance/latest/serverless-etl-aws-glue/aws-glue-data-catalog.html)
+ | Provide metadata to various analytics services with this centralized repository. | 
+| [AWS Glue](https://aws.amazon.com/glue/)
+ | Process data by using the AWS Glue Data Catalog as a reference.
+ |
+| [Amazon EMR](https://aws.amazon.com/emr/) | Process big data workloads by using popular frameworks like Apache Spark.
+ |
+| [Amazon Athena](https://aws.amazon.com/athena/)
+ | Analyze various data sources hosted anywhere with a single SQL query.
+ | 
+| [Amazon QuickSight](https://aws.amazon.com/quicksight/)
+ | Visualize data by creating interactive dashboards with or without expertise.
+ |
+| [Amazon OpenSearch Service](https://aws.amazon.com/opensearch-service/)
+ | Visualize and monitor real-time data analytics with keyword or NLP searches. |
