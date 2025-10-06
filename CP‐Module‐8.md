@@ -49,8 +49,59 @@ IAM provides users, groups, and roles so you can configure access based on your 
 * **AWS Systems Manager**: Systems Manager provides a centralized view of nodes across your organization’s accounts and Regions and multi-cloud and hybrid environments. With this service, you can quickly access node information, such as ID and operating system details, and automate registry edits, user management, and security patching. **Nodes** are connection points in a network, system, or structure.
 
 ## Protecting Networks And Applications:
+* Explain how distributed denial of service (DDoS) attacks are used to attack networks and applications.
+* Describe how AWS infrastructure and services protect against DDoS attacks.
+
+**DoS attacks**: In a denial of service attack, an attacker floods a web application with excessive network traffic. Legitimate customer requests are denied if the web application becomes overloaded and can no longer respond. In a distributed denial of service (DDoS) attack, an attacker can use multiple infected computers (called zombie bots) to unknowingly send excessive traffic to a web application.
+
+## AWS protection through infrastructure
+AWS automatically protects against low-level, brute-force attacks, such as DDoS, through its built-in infrastructure and network architecture. AWS infrastructure reaches across the globe and includes multiple Regions, Availability Zones, and edge locations. It is designed to make it difficult for attackers to overwhelm the system.
+* **Security Groups**: Security groups only allow in proper request traffic. They operate at the AWS network level so they can shrug off massive attacks using the entire AWS Region's capacity.
+* **Elastic Load Balancing (ELB)**: ELB handles traffic first before handing it off, so your frontend server is not overwhelmed. Like security groups, it runs at the Region level.
+* **AWS Regions**: The enormous capacity of Regions makes them extremely difficult to overwhelm. It would be massively expensive to achieve.
+
+## AWS protection through services
+AWS also offers the following services to help protect your network and applications.
+* **AWS Shield**: AWS Shield Standard is designed to automatically protect AWS customers from the most common, frequently occurring types of DDoS attacks at no cost. It uses a variety of analysis techniques to detect and mitigate incoming malicious network traffic in real time.
+* **AWS Shield Advanced** is a paid service that provides detailed attack diagnostics and the ability to detect and mitigate sophisticated DDoS attacks. It also integrates with other services, such as Amazon CloudFront, Amazon Route 53, and ELB. Additionally, you can integrate AWS Shield with AWS WAF by writing custom rules to mitigate complex DDoS attacks.
+* **AWS WAF**: AWS WAF is a web application firewall that monitors network requests that come into your web applications. When a request comes into AWS WAF, it checks the IP address against a web access control list (web ACL). If the request comes from a blocked IP address on the web ACL, AWS WAF denies access. Legitimate requests are allowed access.
+
+## Protecting Data
+* Define data encryption at rest and in transit.
+* Describe how various AWS services protect data at rest and in transit.
 
 
+* **Data encryption**: Data encryption works like a lock and key mechanism. If you have the right key, you can access the encrypted data. Otherwise, you cannot access the data.
+* **Types of data encryption
+**Types of data encryption**:
+  * **Data encryption at rest**: The data is idle and not moving, like when it's stored in a database.
+  * **Data encryption in transit**: The data is moving between locations, like when it's being sent from a database to an application. SSL/TLS certificates are used to establish encrypted network connections from one system to another.
 
+## AWS Data Protection
+* **AWS built-in data protection**:
+  * **S3**: By default, all new S3 buckets have encryption configured, and all uploaded objects are encrypted at rest.
+  * **EBS**: Amazon EBS volumes and snapshots can be encrypted at rest, including both boot and data volumes of an Amazon EC2 instance.
+  * **Amazon DynamoDB**: Server-side encryption at rest is enabled on all DynamoDB table data using encryption keys stored in AWS Key Management Service (AWS KMS).
 
+## AWS Data Protection Services
+* **AWS Key Management Service (AWS KMS)**: You can use AWS KMS to create and manage cryptographic keys. These keys can then be used to encrypt and decrypt your data. You can also control the use of keys across a wide range of services and in your applications. For example, you can specify which IAM users and roles can manage keys. Your keys never leave AWS KMS, and you can temporarily disable them so they can no longer be used. **A cryptographic key** is a random string of digits used for locking (encrypting) and unlocking (decrypting) data.
+* **Amazon Macie**: With Amazon Macie, you can monitor your sensitive data at rest to make sure it's safe. Macie uses machine learning (ML) and automation to discover sensitive data stored in Amazon S3. You can use Macie to assess your security posture, which is especially helpful for meeting compliance requirements.
+* **AWS Certificate Manager (ACM)**: ACM centralizes the management of your SSL/TLS certificates that provide data encryption in transit. It can be used to protect various AWS services and your connected on-premises resources. **SSL/TLS certificates** are used to establish encrypted network connections from one system to another.
 
+## Detecting and Responding to security Incidents
+* Describe how various AWS services help customers detect and respond to security incidents.
+
+AWS offers a variety of services you can use to detect and respond to security incidents.
+* **Inspector**: Helps improve the security and compliance of applications by **running automated security assessments** for Amazon EC2 instances, containers, and Lambda functions. It checks applications for security vulnerabilities and deviations from security best practices, such as open access to EC2 instances and installations of vulnerable software versions. You can view completed assessments in the Amazon Inspector console. These assessments include a list of security findings prioritized by severity level. Each identified security issue includes a detailed description and a recommendation for how to fix it. You can also retrieve these findings through an API.
+* **GuardDuty**: provides intelligent threat detection across your infrastructure and resources. GuardDuty identifies threats by **continuously monitoring streams of your account metadata and network activity** in your environment. It uses known malicious IP addresses, anomaly detection, and machine learning to identify threats more accurately. You can review detailed findings about any GuardDuty detected threats in the AWS Management Console. Findings include recommended steps for remediation. You can also configure AWS Lambda functions to perform remediation steps automatically.
+* **Amazon Detective**: After a threat has been detected, you can use Amazon Detective to further **investigate the root cause**. Detective helps you analyze threats with interactive visualizations contained in a unified AWS Management Console view. These visualizations include resource and user interactions over a configurable timeline with recommended steps for remediation.
+* **AWS Security Hub**: **brings multiple security services together** into a single place and format. With this service, you can quickly see your security and compliance state in one comprehensive view. Security Hub automatically aggregates security findings from AWS and partner services and organizes them into actionable, meaningful groupings called insights. It can accelerate time to resolution (TTR) with automated remediation.
+
+## Additional Security Resources
+* For general information on AWS security, identity, and compliance services, refer to [Security, Identity, and Compliance on AWS(opens in a new tab)](https://aws.amazon.com/products/security/).
+* To find answers to questions, troubleshoot issues, and learn more about AWS security services, refer to the [Knowledge Center(opens in a new tab)](https://repost.aws/search/content?globalSearch=security).
+* To search through documentation by product category, refer to [AWS Security Documentation(opens in a new tab)](https://docs.aws.amazon.com/security/).
+
+* For expert insights, best practices, and updates on security-related features, refer to the [AWS Security Blog(opens in a new tab)](https://aws.amazon.com/blogs/security/).
+
+The AWS Marketplace provides a digital catalog where you can purchase third-party software and services that run on AWS including threat detection and prevention tools, identity and access management tools, data protection, compliance and governance tools
