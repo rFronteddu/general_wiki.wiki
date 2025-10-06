@@ -110,35 +110,17 @@ The AWS Marketplace provides a digital catalog where you can purchase third-part
 
 
 | LINK | Description |
-| <--> | <--------- >
-|[AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam/)
- | 
-Securely manage identities and access to AWS services and resources.
- |
-| [AWS IAM Identity Center](https://aws.amazon.com/iam/identity-center/)
- | Connect your existing workforce identity source and centrally manage access to AWS with single sign-on. |
-
-| [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/)
- | Centrally store and manage credentials, API keys, and other secrets. |
-
-| [AWS Systems Manager](https://aws.amazon.com/systems-manager/)
- | Manage nodes, or connection points, at scale on AWS and in multi-cloud and hybrid environments. |
-| [AWS Shield](https://aws.amazon.com/shield/)
- | Protect your network and applications from the most common, frequently occurring types of DDoS attacks. |
-| [AWS WAF](https://aws.amazon.com/waf/)
-| Protect your network and applications from blocked IP addresses defined by a web ACL. |
-
-| [AWS Key Management Service (AWS KMS)](https://aws.amazon.com/kms/)
- | Create and manage cryptographic keys to encrypt and decrypt your data. |
-| [Amazon Macie](https://aws.amazon.com/macie/)
- | Certify that sensitive data is discovered and protected in Amazon S3. |
-| [AWS Certificate Manager (ACM)](https://aws.amazon.com/certificate-manager/) 
-| Create and manage SSL/TLS certificates that provide data encryption in transit. |
-| [Amazon Inspector](https://aws.amazon.com/inspector/)
- | Check applications for security vulnerabilities and deviations from security best practices. |
-| [Amazon GuardDuty](https://aws.amazon.com/guardduty/)
- | Continuously monitor the AWS environment with intelligent threat detection. |
-| [Amazon Detective](https://aws.amazon.com/detective/)
- | Analyze threats with interactive visualizations contained in a unified view. | 
-| [AWS Security Hub](https://aws.amazon.com/security-hub/)
- | Aggregate security findings and organize them into actionable insights. |
+| <--> | <--------- > |
+|[AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam/) | Securely manage identities and access to AWS services and resources. |
+| [AWS IAM Identity Center](https://aws.amazon.com/iam/identity-center/) | Connect your existing workforce identity source and centrally manage access to AWS with single sign-on. |
+| [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) | Centrally store and manage credentials, API keys, and other secrets. |
+| [AWS Systems Manager](https://aws.amazon.com/systems-manager/) | Manage nodes, or connection points, at scale on AWS and in multi-cloud and hybrid environments. |
+| [AWS Shield](https://aws.amazon.com/shield/) | Protect your network and applications from the most common, frequently occurring types of DDoS attacks. |
+| [AWS WAF](https://aws.amazon.com/waf/) | Protect your network and applications from blocked IP addresses defined by a web ACL. |
+| [AWS Key Management Service (AWS KMS)](https://aws.amazon.com/kms/) | Create and manage cryptographic keys to encrypt and decrypt your data. |
+| [Amazon Macie](https://aws.amazon.com/macie/) | Certify that sensitive data is discovered and protected in Amazon S3. |
+| [AWS Certificate Manager (ACM)](https://aws.amazon.com/certificate-manager/) | Create and manage SSL/TLS certificates that provide data encryption in transit. |
+| [Amazon Inspector](https://aws.amazon.com/inspector/) | Check applications for security vulnerabilities and deviations from security best practices. |
+| [Amazon GuardDuty](https://aws.amazon.com/guardduty/) | Continuously monitor the AWS environment with intelligent threat detection. |
+| [Amazon Detective](https://aws.amazon.com/detective/) | Analyze threats with interactive visualizations contained in a unified view. | 
+| [AWS Security Hub](https://aws.amazon.com/security-hub/) | Aggregate security findings and organize them into actionable insights. |
