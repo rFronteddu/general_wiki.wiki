@@ -109,8 +109,8 @@ The AWS Marketplace provides a digital catalog where you can purchase third-part
 ## Resources
 
 
-| LINK | Description |
-| <--> | <--------- > |
+| LINK   | Description |
+| ------ | --------- - |
 |[AWS Identity and Access Management (IAM)](https://aws.amazon.com/iam/) | Securely manage identities and access to AWS services and resources. |
 | [AWS IAM Identity Center](https://aws.amazon.com/iam/identity-center/) | Connect your existing workforce identity source and centrally manage access to AWS with single sign-on. |
 | [AWS Secrets Manager](https://aws.amazon.com/secrets-manager/) | Centrally store and manage credentials, API keys, and other secrets. |
