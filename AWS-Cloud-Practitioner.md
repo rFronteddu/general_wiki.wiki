@@ -7,4 +7,4 @@
 * [Module 7](https://github.com/rFronteddu/general_wiki/wiki/CP%E2%80%90Module%E2%80%907)
 * [Module 8](https://github.com/rFronteddu/general_wiki/wiki/Cloud%E2%80%90Practicioner%E2%80%90Module%E2%80%908)
 * [Module 9](https://github.com/rFronteddu/general_wiki/wiki/CP%E2%80%90Module%E2%80%908)
-* [Module 10]()
+* [Module 10](https://github.com/rFronteddu/general_wiki/wiki/AWS%E2%80%90CP%E2%80%90Module%E2%80%9010)
