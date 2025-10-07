@@ -6,7 +6,7 @@
 * **AWS Storage Services**
   * **Block Storage - EC2 Instance Store**: unmanaged non-persistent, high-performance.
   * **Block Storage - Elastic Block Store (EBS)**: Managed, persistent.
-  * **Object Storage - S3**: Fully managed.
+  * **Object Storage - Simple Storage Service (S3)**: Fully managed.
   * **File Storage - Elastic File System (EFS)**: Fully managed, NSF file system for on-premise and cloud.
   * **File Storage - FSx**: Fully managed for popular file systems.
   * **Other - Storage GW**: Fully managed, hybrid-cloud to provide cloud storage with on-premises access.
