@@ -1,8 +1,8 @@
-* Replace element in a linked list
+## Replace element in a linked list
 ```
 Use .set(index, value)
 ```
-* Add element in StringBuilder
+## Add element in a StringBuilder at a specific index
 ```
 use sb.insert(index,value)
 ```
