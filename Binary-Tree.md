@@ -7,8 +7,36 @@ A binary tree is a tree in which each node has at most two children, which are r
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Threaded_tree.svg/660px-Threaded_tree.svg.png" alt="drawing" width="200"/>
 
 * **Pre-order**: root, left subtree, then right subtree: F, B, A, D, C, E, G, I, H
+```
+preOrder(t) {
+    if(t is not empty) {
+        process t's root element
+        preOrder( left subtree of t )
+        preOrder( right subtree of t )
+    } 
+} 
+```
 * **In-order**: left, root, right: A, B, C, D, E, F, G, H, I
+```
+inOrder(t) {
+    if(t is not empty) {
+        inOrder( left subtree of t )
+        process t's root element
+        inOrder( right subtree of t )
+    } 
+} 
+```
 * **Post-order**: left, right, root: A, C, E, D, B, H, I, G, F
+```
+postOrder(t) {
+    if(t is not empty) {
+        postOrder( left subtree of t )
+        postOrder( right subtree of t )
+        process t's root element
+    } 
+} 
+```
+
 
 # Breadth-First Search - level order traversal: 
 F, B, G, A, D, I, C, E, H
