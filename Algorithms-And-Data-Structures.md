@@ -4,6 +4,7 @@ Core
 - BFS
 - Sliding Window
 
+* [Efficient Prime Number Check](https://github.com/rFronteddu/general_wiki/wiki/Efficient-Prime-Number-Check)
 * [Consensus Algorithms](https://github.com/rFronteddu/general_wiki/wiki/Consensus-Algorithms)
 * [Basic Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Basic-Data-Structures)
 * [Prefix Sum](https://github.com/rFronteddu/general_wiki/wiki/Prefix-Sum)
