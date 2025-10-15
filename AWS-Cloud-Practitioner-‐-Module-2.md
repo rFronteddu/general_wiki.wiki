@@ -155,15 +155,22 @@ Amazon EventBridge, SQS, and SNS support building event-driven and message-based
 **SQS** Simple Queue Service is a message queueing service that can send, store, and receive messages at any scale, ensuring messages are not lost and that other services don't need to be available for processing. In SQS, an app places messages into a queue, and a user or service retrieves the message, processes it, ant then removes it from the queue.
 **SNS** Simple Notification Service is a pub/sub service that publishers use to send messages to subscribers through SNS topics.
 
-Resources
-* [Compute on AWS](https://aws.amazon.com/products/compute)
-* [AWS Compute Blog](https://aws.amazon.com/blogs/compute/)
-* [AWS Compute Services](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html)
-* [Compute Tutorial](https://aws.amazon.com/getting-started/hands-on/?awsf.getting-started-category=category%23compute&awsf.getting-started-content-type=content-type%23hands-on)
-* [EC2](https://aws.amazon.com/ec2/)
-* [EC2 Instance Types](https://aws.amazon.com/ec2/instance-types/)
-* [EC2 Pricing](https://aws.amazon.com/ec2/pricing/)
-* [EC2 Auto Scaling](https://aws.amazon.com/ec2/autoscaling/)
-* [ELB](https://aws.amazon.com/elasticloadbalancing/)
-* [SNS](https://aws.amazon.com/sns/)
-* [SQS](https://aws.amazon.com/sqs/)
+
+
+| Link | Description |
+| ---- | ----------- |
+| [Compute on AWS](https://aws.amazon.com/products/compute) | This resource provides an overview of the different cloud computing services offered by AWS. | 
+| [AWS Compute Blog](https://aws.amazon.com/blogs/compute/) | This blog provides updates, tutorials, and best practices for using AWS compute services, such as Amazon EC2, AWS Lambda, Amazon ECS, and more. |
+| [AWS Compute Services](https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html)
+ | This reference provides an in-depth introduction to the compute services available within the AWS Cloud. |
+
+| [Hands-On Tutorials: Compute](https://aws.amazon.com/getting-started/hands-on/?awsf.getting-started-category=category%23compute&awsf.getting-started-content-type=content-type%23hands-on) | This resource provides practical, step-by-step tutorials designed to help users gain hands-on experience with AWS compute services. It is ideal for beginners and those new to cloud computing. |
+| [Amazon EC2](https://aws.amazon.com/ec2/) | Amazon EC2 runs virtual servers in the cloud with flexible computing capacity. |
+| [Amazon EC2 Instance Types](https://aws.amazon.com/ec2/instance-types/) | This guide provides detailed information about the different types of EC2 instances, including their specifications, capabilities, and use cases. It helps you choose the right instance type based on your workload needs, such as compute, memory, and storage requirements. |
+| [Amazon EC2 Pricing](https://aws.amazon.com/ec2/pricing/) | This guide explains the different pricing models for EC2 instances, including On-Demand, Reserved Instances, and Spot Instances, so you can choose the best option based on your usage. |
+| [Amazon EC2 Auto Scaling](https://aws.amazon.com/ec2/autoscaling/) | Amazon EC2 Auto Scaling automatically adjusts instance count based on demand for high availability and cost-efficiency.
+| [Elastic Load Balancing](https://aws.amazon.com/elasticloadbalancing/) | Elastic Load Balancing automatically distributes incoming application traffic across multiple EC2 instances for high availability and fault tolerance.
+| [Amazon Simple Notification Service](https://aws.amazon.com/sns/) | Amazon SNS is a messaging service for sending notifications to users or other applications through SMS, email, or mobile push notifications.
+ |
+| [Amazon Simple Queue Service](https://aws.amazon.com/sqs/)
+ | Amazon SQS decouples application components through message queuing, storing and processing messages reliably. |
