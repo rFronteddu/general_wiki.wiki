@@ -16,7 +16,7 @@
 * [Swap n bits from position p1 and p2](https://github.com/rFronteddu/general_wiki/wiki/Example:-Swap-bits)
 * [How many bits to convert A to B](https://github.com/rFronteddu/general_wiki/wiki/Example:-Count-the-number-of-bits-to-convert-A-to-B)
 * [Number that appears only once](https://github.com/rFronteddu/general_wiki/wiki/Example:-Find-the-element-that-appears-once)
-
+* [Maximum bitwise less than K](https://github.com/rFronteddu/general_wiki/wiki/maximum-bitwise-AND-less-than-K)
 ## Important Tactics For Bits Manipulation
 * Set union A | B
 * Set intersection A & B
