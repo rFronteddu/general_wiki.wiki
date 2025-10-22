@@ -6,7 +6,8 @@
 
 ## 6 Presentation Layer
 * Ensures that data is in a usable format, encryption also happens here.
-* Prepares data for the application layer. Defines encoding between devices, encryption, and compression.  * Passes data between application and session layers.
+* Prepares data for the application layer. Defines encoding between devices, encryption, and compression.  
+* Passes data between application and session layers.
 
 ## 5 Session Layer
 * Maintains connections and is responsible for controlling ports and sessions
