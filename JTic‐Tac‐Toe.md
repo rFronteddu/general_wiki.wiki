@@ -102,8 +102,15 @@ public class TicTacToe {
      * The algorithm chooses the move that maximizes the AI’s score and minimizes the human’s.
      * A depth penalty is applied to favor faster wins and slower losses.
      * <p>
-     * It loops over all empty positions, simulates a move, recursively evaluates outcomes,
+     * It loops over all empty positions, simulates a move, and recursively evaluates outcomes,
      * and returns the best score based on whether it’s maximizing (AI’s turn) or minimizing (Human’s turn).
+     *
+     * Minmax has exponential growth, at each step it checks all possible moves of the ai and the player (the game tree with b as branching factor 
+     * (moves per turn and d as depth turns ahead to look => O(b^d)). 
+     * The growth is actually factorial, but in big O notation it can be considered exponential. For TTT, at the start, there are 9 possible moves with at 
+     * most 9 possible turns => 9^9. Possible ways to make it faster are pruning: ignore paths that have worse scores than the ones we are examining, so 
+     * if player has score alpha, if ai score is below we can stop examining the path and vice versa, memoization (store already processed paths), limit 
+     * depth and use an euristic to estmate what's left, evaluate independent branches/moves in parallel.
      *
      * @param board       The current game board represented as a 2D character array.
      * @param depth       The depth of the recursive call — used to adjust scores for quicker outcomes.
@@ -208,3 +215,20 @@ public class TicTacToe {
         sc.close();
     }
 ```
+
+## Add a random move at the start to make the AI feel less robotic
+```
+import java.util.Random;
+// ....
+// add a variable count to count the moves
+if (moves == 1) { // human acted first, now is the first ai turn
+    Random rand = new Random();
+    int row, col;
+    do {
+        row = rand.nextInt(3);
+        col = rand.nextInt(3);
+    } while (board[row][col] != ' ');
+    bestMove = new int[]{row, col};
+} else {
+    bestMove = findBestMove(ai, human); // Use Minimax after that
+}
