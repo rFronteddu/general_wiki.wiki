@@ -236,6 +236,7 @@ if (moves == 1) { // human acted first, now is the first ai turn
 } else {
     bestMove = findBestMove(ai, human); // Use Minimax after that
 }
+```
 
 ## Undo/redo with command pattern
 The idea is to use the command pattern to encapsulate a request as an object, thereby letting you parametrize clients with queues, requests, and operations. In TTT, each move can be represented as a command that knows how to execute the move, to undo it, and that can be restored from a history.
