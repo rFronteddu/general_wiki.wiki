@@ -236,3 +236,182 @@ if (moves == 1) { // human acted first, now is the first ai turn
 } else {
     bestMove = findBestMove(ai, human); // Use Minimax after that
 }
+
+## Undo/redo with command pattern
+The idea is to use the command pattern to encapsulate a request as an object, thereby letting you parametrize clients with queues, requests, and operations. In TTT, each move can be represented as a command that knows how to execute the move, to undo it, and that can be restored from a history.
+
+```
+import java.util.Scanner;
+import java.util.Stack;
+
+class Main {
+    static public class Board {
+        private char[][] grid = new char[3][3];
+    
+        public Board() {
+            for (int i = 0; i < 3; i++)
+                for (int j = 0; j < 3; j++)
+                    grid[i][j] = ' ';
+        }
+    
+        public boolean placeMark(int row, int col, char player) {
+            if (grid[row][col] == ' ') {
+                grid[row][col] = player;
+                return true;
+            }
+            return false;
+        }
+
+        public void removeMark(int row, int col) {
+            grid[row][col] = ' ';
+        }
+        
+        public void print() {
+            System.out.println("---------");
+            for (int i = 0; i < 3; i++) {
+                System.out.printf("| %c | %c | %c |%n", grid[i][0], grid[i][1], grid[i][2]);
+                System.out.println("---------");
+            }
+        }
+    }
+    
+    public interface Command {
+        boolean execute();
+        void undo();
+    }
+    
+    static class MoveCommand implements Command {
+        private final Board board;
+        private final int row;
+        private final int col;
+        private final char player;
+        private boolean executed = false;
+
+        public MoveCommand(Board board, int row, int col, char player) {
+            this.board = board;
+            this.row = row;
+            this.col = col;
+            this.player = player;
+        }
+
+        @Override public boolean execute() {
+            if (board.placeMark(row, col, player)) {
+                executed = true;
+                return true;
+            } else {
+                System.out.println("Invalid move!");
+                return false;
+            }
+        }
+        @Override public void undo() {
+            if (executed) {
+                board.removeMark(row, col);
+                executed = false;
+            }
+        }
+    }
+    
+    public static class CommandManager {
+        private final Stack<Command> undoStack = new Stack<>();
+        private final Stack<Command> redoStack = new Stack<>();
+
+        public boolean executeCommand(Command command) {
+            if (!command.execute()) {
+                return false;
+            }
+            undoStack.push(command);
+            redoStack.clear();
+            return true;
+        }
+        
+        public void undo() {
+            // to undo it has to be the player turn, so I have to undo 
+            if (undoStack.size() < 2) {
+                System.out.println("Nothing to undo.");
+                return;
+            }
+
+            // ai move
+            Command command = undoStack.pop();
+            command.undo();
+            redoStack.push(command);
+            // player move
+            command = undoStack.pop();
+            command.undo();
+            redoStack.push(command);
+        }
+        
+        public void redo() {
+            if (redoStack.size() < 2) {
+                System.out.println("Nothing to redo.");
+                return;
+            }
+            // player move
+            Command command = redoStack.pop();
+            command.execute();
+            undoStack.push(command);
+            // ai move
+            command = redoStack.pop();
+            command.execute();
+            undoStack.push(command);
+        }
+    }
+    
+    public static void main(String[] args) {
+        Board board = new Board();
+        CommandManager manager = new CommandManager();
+        Scanner scanner = new Scanner(System.in);
+        char hu = 'X';
+        char ai = 'O';
+        boolean humanTurn = true;
+        while(true) {
+            board.print();
+            if (humanTurn) {
+                System.out.println("Player turn, enter r/u to  redo/undo or row col to add a new move.");
+                String input = scanner.nextLine().trim();
+                if (input.equalsIgnoreCase("u")) {
+                    manager.undo();
+                    continue;
+                } else if (input.equalsIgnoreCase("r")) {
+                    manager.redo();
+                    continue;
+                }
+                    
+                try {
+                    String[] parts = input.split(" ");
+                    int row = Integer.parseInt(parts[0]);
+                    int col = Integer.parseInt(parts[1]);
+                    if (!manager.executeCommand(new MoveCommand(board, row, col, hu))) {
+                        System.out.println("Invalid, try again..");
+                    }
+                    if (hasWon(ai)) {
+                        System.out.println("AI has won!");
+                        break;
+                    }
+                    if (boardFull()) {
+                        System.out.println("It's a tie!");
+                        break;
+                    }
+                    humanTurn = false;
+                } catch (Exception e) {
+                    System.out.println("Invalid, try again..");
+                }
+            } else {
+                System.out.println("AI turn.. thinking...");
+                int[] move = bestMove(ai, hu);
+                manager.executeCommand(new MoveCommand(board, move[0], move[1], ai));
+                if (hasWon(ai)) {
+                    System.out.println("AI has won!");
+                    break;
+                }
+                if(boardFull()) {
+                    System.out.println("It's a tie!");
+                    break;
+                }
+                // get best move execute it, check for tie victory
+                humanTurn = true;
+            }
+        }
+    }
+}
+```
