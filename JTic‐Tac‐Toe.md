@@ -237,6 +237,24 @@ if (moves == 1) { // human acted first, now is the first ai turn
     bestMove = findBestMove(ai, human); // Use Minimax after that
 }
 ```
+## Difficulty levels
+```
+static int[] bestMove(Board board, char ai, char hu, Difficulty level) {
+    switch (level) {
+        case EASY:
+            return randomMove(board); // random move
+        case MEDIUM:
+            // 50% chance random, 50% Minimax
+            if (Math.random() < 0.5)
+                return randomMove(board);
+            else
+                return minimaxMove(board, ai, hu);
+        case HARD:
+        default:
+            return minimaxMove(board, ai, hu); // optimal move
+    }
+}
+```
 
 ## Undo/redo with command pattern
 The idea is to use the [command](https://github.com/rFronteddu/general_wiki/wiki/Command) pattern to encapsulate a request as an object, thereby letting you parametrize clients with queues, requests, and operations. In TTT, each move can be represented as a command that knows how to execute the move, to undo it, and that can be restored from a history.
