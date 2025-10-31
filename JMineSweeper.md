@@ -40,17 +40,17 @@ class Main {
             return board;
         }
         
-        private void dfs(char[][] board, int x, int y) {
-            if(x < 0 || y < 0 || x >= board.length || y >= board[0].length || board[x][y] != 'E') return;
-            int mines = countAdjMines(board, x, y);
+        private void dfs(char[][] board, int row, int col) {
+            if(row < 0 || col < 0 || row >= board.length || col >= board[0].length || board[row][col] != 'E') return;
+            int mines = countAdjMines(board, row, col);
             if(mines > 0) {
-                board[x][y] = (char)('0' + mines);
+                board[row][col] = (char)('0' + mines);
                 return;
             }
             
-            board[x][y] = 'B'; // blank
+            board[row][col] = 'B'; // blank
             for(int[] d : DIRS) {
-                dfs(board, x + d[0], y + d[1]);
+                dfs(board, row + d[0], col + d[1]);
             }
         }
         
