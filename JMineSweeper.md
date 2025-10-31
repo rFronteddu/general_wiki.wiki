@@ -31,12 +31,12 @@ class Main {
         };
         
         public char[][] updateBoard(char[][] board, int[] click) {
-            int x = click[0]; int y = click[1];
-            if(board[x][y] == 'M') {
-                board[x][y] = 'X';
+            int row = click[0]; int col = click[1];
+            if(board[row][col] == 'M') {
+                board[row][col] = 'X';
                 return board;
             }
-            dfs(board, x, y);
+            dfs(board, row, col);
             return board;
         }
         
