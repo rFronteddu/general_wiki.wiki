@@ -6,7 +6,7 @@ The goal is to reveal cells safely — if you click on a mine, you lose; if you 
 * a blank area that recursively reveals more cells (if no mines are nearby).
 
 Given a 2D board with:
-* 'M' = mine
+* 'M' = unrevealed mine square
 * 'E' = unrevealed empty square
 * 'B' = revealed blank (no adjacent mines)
 * '1'–'8' = number of adjacent mines
