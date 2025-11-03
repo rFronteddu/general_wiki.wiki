@@ -57,5 +57,10 @@ Very smooth series exhibit autocovariance functions that stay large even when th
 Recall from classical statistics that if the autocovariance of $x_s$$ and $x_t$ is 0 $x_s$$ and $x_t$ are not linearly related, but there
 still may be some dependence structure between them. If $x_s$$ and $x_t$ are bivariate normal then a 0 autocovariance ensures independence. For s=t the autocovariance reduces to the variance.
 
+### Autocovariance of white noise:
+The white noise series $w_t$ has $E(w_t)$ = 0 and
+
+$$\gamma_w(s, t) = cov(w_s, w_t) = \sigma^2_t for s = t and 0 otherwise$$
+
 
 
