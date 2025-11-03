@@ -60,7 +60,7 @@ still may be some dependence structure between them. If $x_s$$ and $x_t$ are biv
 ### Autocovariance of white noise:
 The white noise series $w_t$ has $E(w_t)$ = 0 and
 
-$$\gamma_w(s, t) = cov(w_s, w_t) = \sigma^2_t for s = t and 0 otherwise$$
+$$\gamma_w(s, t) = cov(w_s, w_t) = \sigma^2_t if: s = t and 0 otherwise$$
 
 
 
