@@ -13,3 +13,20 @@ When we run a program, the OS loads the program into RAM. Any data that is hardc
 * **Definition**: To use a variable, we need to tell the compiler we want one through a declaration statement called **definition** (for example: int x;). At compile-time, the compiler makes a note that we want to use a variable with a certain identifier and whenever we use it later on the compiler can retrieve or update that variable. A variable created via a definition statement is said to be defined at the point where the definition statement is placed.
 * **Allocation**: At **runtime** each object is given an actual storage location that it can use to store values. The process of reserving storage for an object's use is called allocation.
 * **Data Type**: Determines what kind of value the object will store. In C++ the type of an object must be known at compile-time and cannot be changed without recompiling the program (so the compiler knows how much memory that object requires).
+* **Assignment**: After a variable has been defined, you can give it a value using the = operator. This process is called assignment, = is the assignment operator. By default, assignment copies the value of the right-hand side of the = operator to the variable on the left-hand side of the operator. This is called **copy-assignment**.
+* **Initialization**: The process of specifying an initial value for an object. The syntax used to initialize an object is called an **initializer**. Informally, the initial value is often called an initializer as well. For example in int width { 5 }; width is the variable, { 5 } is the initializer, and 5 is the initial value.
+
+Initialization is not straight-forward, here are 5 common forms of initialization:
+```
+int a; // default-initialization (no initializer)
+
+// traditional initialization forms:
+int b = 5; // copy-initialization
+int c ( 6 ); // direct-initialization
+
+// modern initialization
+int d { 7 }; // direct-list-initialization
+int e {}; // value-initialization
+```
+
+As of C++17, copy-initialization, direct-initialization, and direct-list-initialization behave identically in most cases.
