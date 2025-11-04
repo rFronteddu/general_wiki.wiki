@@ -75,3 +75,23 @@ Best practices:
   * An identifier that represents a specific value (e.g. the length of an inseam in millimeters) should have a longer name.
 * Avoid abbreviations, except when they are common and unambiguous 
 * For variable declarations, it can be useful to use a comment to describe what a variable is going to be used for, or to explain anything else that might not be obvious.
+
+## Literals and operators
+```
+std::cout << "Hello world!";
+int x { 5 };
+```
+
+* **Literal**: ”Hello world!”‘ and ‘5’ are literals. A literal (also known as a literal constant) is a fixed value that has been inserted directly into the source code. Literals and variables both have a value (and a type). Unlike a variable (whose value can be set and changed through initialization and assignment respectively), the value of a literal is fixed and cannot be changed. The literal 5 always has value 5. This is why literals are called constants. A literal’s value is placed directly in the executable, and the executable itself can’t be changed after it is created. A variable’s value is placed in memory, and the value of memory can be changed while the executable is running.
+
+* **Operators**: In mathematics, an operation is a process involving zero or more input values (called operands) that produces a new value (called an output value). The specific operation to be performed is denoted by a symbol called an operator. For operators that are symbols, it is common to append the operator’s symbol to the word operator. For example, the plus operator would be written operator+, and the extraction operator would be written operator>>. The number of operands that an operator takes as input is called the operator’s arity. Note that some operators have more than one meaning depending on how they are used. For example, operator- has two contexts.
+
+Operators in C++ come in four different arities:
+  * **Unary** operators act on one operand. An example of a unary operator is the - operator. For example, given -5, operator- takes literal operand 5 and flips its sign to produce new output value -5.
+  * **Binary** operators act on two operands (often called left and right, as the left operand appears on the left side of the operator, and the right operand appears on the right side of the operator). An example of a binary operator is the + operator. For example, given 3 + 4, operator+ takes the left operand 3 and the right operand 4 and applies mathematical addition to produce new output value 7.
+  * **Ternary** operators act on three operands. There is only one of these in C++ (the conditional operator).
+  * **Nullary** operators act on zero operands. There is also only one of these in C++ (the throw operator).
+
+Arithmetic operators execute in the same order as they do in standard mathematics: Parenthesis first, then Exponents, then Multiplication & Division, then Addition & Subtraction. PEMDAS, or expanded to the mnemonic “Please Excuse My Dear Aunt Sally”.
+
+* **Side Effects**: Most operators in C++ just use their operands to calculate a return value. For example, -5 produces return value -5 and 2 + 3 produces return value 5. There are a few operators that do not produce return values (such as delete and throw). Some operators have additional behaviors. An operator (or function) that has some observable effect beyond producing a return value is said to have a side effect.
