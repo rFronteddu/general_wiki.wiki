@@ -47,3 +47,41 @@ Just like it is possible to output more than one bit of text in a single line, i
 ```
 
 * **std::cin is buffered**
+* The individual characters you enter as input are added to the end of an input buffer (inside std::cin). The enter key (pressed to submit the data) is also stored as a '\n' character.
+* The extraction operator ‘>>’ removes characters from the front of the input buffer and converts them into a value that is assigned (via copy-assignment) to the associated variable. This variable can then be used in subsequent statements.
+* Each line of input data in the input buffer is terminated by a '\n' character.
+
+1. If std::cin is not in a good state (e.g. the prior extraction failed and std::cin  has not yet been cleared), no extraction is attempted, and the extraction process aborts immediately.
+2. Leading whitespace characters are discarded from the input buffer.
+3. If the input buffer is now empty, operator >> will wait for the user to enter more data. Any leading whitespace is discarded from the entered data.
+4. operator >> then extracts as many consecutive characters as it can, until it encounters either a newline character or a character that is not valid for the variable being extracted to.
+
+The result of the extraction process is as follows:
+* If the extraction aborted in step 1, then no extraction attempt occurred. Nothing else happens.
+* If any characters were extracted in step 4 above, extraction is a success. The extracted characters are converted into a value that is then copy-assigned to the variable.
+* If no characters could be extracted in step 4 above, extraction has failed. The object being extracted to is copy-assigned the value 0 (as of C++11), and any future extractions will immediately fail (until std::cin is cleared).
+
+Any non-extracted characters (including newlines) remain available for the next extraction attempt.
+
+* Note: std::cin and std::cout always go on the left-hand side of the operator.
+
+## Example
+```
+#include <iostream>  // for std::cout and std::cin
+
+int main()
+{
+    std::cout << "Enter a number: "; // ask user for a number
+    int x{}; // define variable x to hold user input
+    std::cin >> x; // get number from keyboard and store it in variable x
+    std::cout << "You entered " << x << '\n';
+
+    return 0;
+}
+```
+* If we input a letter, it prints 0 becuase an integer can't hold a letter, so extraction fails. x is assigned 0.
+* If we put a number with a fractional part, the fractional part is dropped (not rounded), note that narrowing conversions are only disallowed during list-initialization.
+* A very big number: most likely it will print the biggest number an int can hold.
+* 1234abc: only the number will be printed, letters are left for future extraction
+* abc1234: it will print zero because int can't hold a character so the process will fail
+* " 123": The leading space willb e skipped and ne number printed
