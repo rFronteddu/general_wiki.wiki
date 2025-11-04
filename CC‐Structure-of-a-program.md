@@ -31,5 +31,47 @@ int e {}; // value-initialization
 
 As of C++17, copy-initialization, direct-initialization, and direct-list-initialization behave identically in most cases.
 
-## Ubstabtuatuib
+## Instantiation
 The term instantiation is a fancy word that means a variable has been created (allocated) and initialized (this includes default initialization). An instantiated object is sometimes called an instance. Most often, this term is applied to class type objects, but it is occasionally applied to objects of other types as well.
+
+## Uninitialized variables and Undefiend Behavior
+Unlike some programming languages, C/C++ does not automatically initialize most variables to a given value. When a variable that is not initialized is given a memory address to use to store data, the default value of that variable is whatever (garbage) value happens to already be in that memory address! A variable that has not been given a known value (through initialization or assignment) is called an uninitialized variable.
+
+To recap:
+* **Initialized** = The object is given a known value at the point of definition.
+* **Assignment** = The object is given a known value beyond the point of definition.
+* **Uninitialized** = The object has not been given a known value yet.
+
+Using the values of uninitialized variables can lead to unexpected results. Some compilers, such as Visual Studio, will initialize the contents of memory to some preset value when you’re using a debug build configuration. This will not happen when using a release build configuration. Most modern compilers will attempt to detect if a variable is being used without being given a value. If they are able to detect this, they will generally issue a compile-time warning or error.
+
+Using the value from an uninitialized variable is our first example of undefined behavior. Undefined behavior (often abbreviated UB) is the result of executing code whose behavior is not well-defined by the C++ language.
+
+Unspecified behavior is almost identical to implementation-defined behavior in that the behavior is left up to the implementation to define, but the implementation is not required to document the behavior. We generally want to avoid implementation-defined and unspecified behavior, as it means our program may not work as expected if compiled on a different compiler (or even on the same compiler if we change project settings that affect how the implementation behaves!)
+
+## Keywords and naming identifiers
+C++ reserves a set of 92 words (as of C++23) for its own use. These words are called keywords (or reserved words), and each of these keywords has a special meaning within the C++ language.
+
+C++ also defines special identifiers: override, final, import, and module. These have a specific meaning when used in certain contexts but are not reserved otherwise.
+
+You have already run across some of these keywords, including int and return. Along with a set of operators, these keywords and special identifiers define the entire language of C++ (preprocessor commands excluded).
+
+## Identifier Naming Rules
+As a reminder, the name of a variable (or function, type, or other kind of item) is called an identifier. C++ gives you a lot of flexibility to name identifiers as you wish. However, there are a few rules that must be followed when naming identifiers:
+* The identifier can not be a keyword. Keywords are reserved.
+* The identifier can only be composed of letters (lower or upper case), numbers, and the underscore character. That means the name can not contain symbols (except the underscore) nor whitespace (spaces or tabs).
+* The identifier must begin with a letter (lower or upper case) or an underscore. It can not start with a number.
+* C++ is case sensitive, and thus distinguishes between lower and upper case letters. nvalue is different than nValue is different than NVALUE.
+
+Best practices:
+* It is conventional in C++ that variable names should begin with a lowercase letter. If the variable name is a single word or acronym, the whole thing should be written in lowercase letters. Most often, function names are also started with a lowercase letter. Identifier names that start with a capital letter are typically used for user-defined types (such as structs, classes, and enumerations, all of which we will cover later). 
+* If the variable or function name is multi-word, there are two common conventions: words separated by underscores (sometimes called snake_case), or intercapped (sometimes called camelCase, since the capital letters stick up like the humps on a camel).
+* It’s worth noting that if you’re working in someone else’s code, it’s generally considered better to match the style of the code you are working in than to rigidly follow the naming conventions laid out above.
+* Avoid naming your identifiers starting with an underscore. Although syntactically legal, these names are typically reserved for OS, library, and/or compiler use.
+* The name of your identifiers should make clear what the value they are holding means (particularly if the units aren’t obvious). Identifiers should be named in a way that would help someone who has no idea what your code does be able to figure it out as quickly as possible.
+* A good rule of thumb is to make the length of an identifier proportional to how specific and accessible the identifier is. 
+  * An identifier that exists for only a few statements (e.g. in the body of a short function) can have a shorter name.
+  * An identifier that is accessible from anywhere might benefit from a longer name.
+  * An identifier that represents a non-specific number (e.g. anything the user provides) can have a shorter name.
+  * An identifier that represents a specific value (e.g. the length of an inseam in millimeters) should have a longer name.
+* Avoid abbreviations, except when they are common and unambiguous 
+* For variable declarations, it can be useful to use a comment to describe what a variable is going to be used for, or to explain anything else that might not be obvious.
