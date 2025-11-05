@@ -1,21 +1,21 @@
 # OSI Model
 ## 7 Application Layer
 * Human-computer interaction layer, where applications can access the network services.
-* Used by end-user software such as web browser and email clients. Provides software to send and receive information and present meaningful data to users.
-* HTTP, FTP, POP, SMTP, DNS
+* Software to send/receive information and present meaningful data to users.
+* Used by end-user software such as web browser and email clients. 
+* Protocols: HTTP, FTP, POP, SMTP, DNS
 
 ## 6 Presentation Layer
-* Ensures that data is in a usable format, encryption also happens here.
-* Prepares data for the application layer. Defines encoding between devices, encryption, and compression.  
-* Passes data between application and session layers.
+* Ensures that data is in a usable format + encryption
+  * Prepares data for the application layer. Defines encoding between devices, encryption, and compression.  
+  * Passes data between application and session layers.
 
 ## 5 Session Layer
-* Maintains connections and is responsible for controlling ports and sessions
-* Creates communication channels, called sessions, between devices. 
+* Maintains connections and controls ports and sessions (comm channels between devices)
 
 ## 4 Transport Layer
 * Transmits data using transmission protocols including TCP and UDP
-* Breaks data of the session layer into segments. Also responsible for reassembling these segments on the receiving end. Also carries out flow and error control.
+* Breaks/reassemble session data into/from segments. Also carries out flow and error control.
 
 ## 3 Network Layer
 * Decides which physical path the data will take
