@@ -120,3 +120,6 @@ A **subexpression** is an expression used as an operand. A **full expression** i
 
 Statements are used when we want the program to perform an action. Expressions are used when we want the program to calculate a value.
 ```
+
+## Functions
+A function is a reusable sequence of statements designed to do a particular job.
