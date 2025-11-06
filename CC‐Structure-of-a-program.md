@@ -94,4 +94,29 @@ Operators in C++ come in four different arities:
 
 Arithmetic operators execute in the same order as they do in standard mathematics: Parenthesis first, then Exponents, then Multiplication & Division, then Addition & Subtraction. PEMDAS, or expanded to the mnemonic “Please Excuse My Dear Aunt Sally”.
 
-* **Side Effects**: Most operators in C++ just use their operands to calculate a return value. For example, -5 produces return value -5 and 2 + 3 produces return value 5. There are a few operators that do not produce return values (such as delete and throw). Some operators have additional behaviors. An operator (or function) that has some observable effect beyond producing a return value is said to have a side effect.
+* **Side Effects**: Most operators in C++ just use their operands to calculate a return value. For example, -5 produces return value -5 and 2 + 3 produces return value 5. There are a few operators that do not produce return values (such as delete and throw). Some operators have additional behaviors. An operator (or function) that **has some observable effect beyond producing a return value** is said to have a side effect.
+
+## Expressions
+In general programming, an **expression** is a non-empty sequence of literals, variables, operators, and function calls that calculates a value. The process of executing an expression is called **evaluation**, and the resulting value produced is called the **result** of the expression (also sometimes called the return value).
+
+In C++, the result of an expression is one of the following:
+* A value
+* An object or function
+* Nothing
+
+For example, you can chain std::cout calls because std::cout << x evaluates to std::cout. Similarly x = 2 + 3 evaluates to x.
+
+```
+int x { 2 + 3 };
+```
+
+Can be seen as 
+```
+type identifier { expression };
+
+* Expression cannot be compiled by themselves but can be converted to an **expression statement** by following the expression with a semicolon. For example x = 5 is an expression that to be compiled needs the semicolumn.
+
+A **subexpression** is an expression used as an operand. A **full expression** is an expression that is not a subexpression. A **compound expression** is an expression that contains two or more uses of operators (for example x = 4 + 5 because it contains two operators).
+
+Statements are used when we want the program to perform an action. Expressions are used when we want the program to calculate a value.
+```
