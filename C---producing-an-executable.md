@@ -14,6 +14,49 @@ After compiling, another program called the linker combines the object files and
 
 Finally, the linker outputs the desired output file. Typically this will be an executable file that can be launched
 
+## Forward declarations
+
+```
+#include <iostream>
+
+int main()
+{
+    std::cout << "The sum of 3 and 4 is: " << add(3, 4) << '\n';
+    return 0;
+}
+
+int add(int x, int y)
+{
+    return x + y;
+}
+```
+
+The reason this program doesn’t compile is because the compiler compiles the contents of code files sequentially. It’s useful to generally note that it is fairly common for a single error to produce many redundant or related errors or warnings. It can sometimes be hard to tell whether any error or warning beyond the first is a consequence of the first issue, or whether it is an independent issue that needs to be resolved separately. When addressing compilation errors or warnings in your programs, resolve the first issue listed and then compile again.
+
+There are two common ways to address the issue.
+* Option 1: Reorder the function definitions
+* Option 2: Use a forward declaration
+
+A forward declaration allows us to tell the compiler about the existence of an identifier before actually defining the identifier. In the case of functions, this allows us to tell the compiler about the existence of a function before we define the function’s body. This way, when the compiler encounters a call to the function, it’ll understand that we’re making a function call, and can check to ensure we’re calling the function correctly, even if it doesn’t yet know how or where the function is defined.
+
+To write a forward declaration for a function, we use a function declaration statement (also called a function prototype). The function declaration consists of the function’s return type, name, and parameter types, terminated with a semicolon. The names of the parameters can be optionally included. The function body is not included in the declaration.
+
+```
+int add(int x, int y); 
+```
+
+It is worth noting that function declarations do not need to specify the names of the parameters (as they are not considered to be part of the function declaration). Most often, forward declarations are used to tell the compiler about the existence of some function that has been defined in a different code file. Reordering isn’t possible in this scenario because the caller and the callee are in completely different files! There are times when we have two functions that call each other. Reordering isn’t possible in this case either, as there is no way to reorder the functions such that each is before the other. Forward declarations give us a way to resolve such circular dependencies.
+
+If a forward declaration is made, but the function is never called, the program will compile and run fine. However, if a forward declaration is made and the function is called, but the program never defines the function, the program will compile okay, but the linker will complain that it can’t resolve the function call.
+
+A **declaration** tells the compiler about the existence of an identifier and its associated type information. 
+
+A **definition** is a declaration that actually implements (for functions and types) or instantiates (for variables) the identifier. In C++, all definitions are declarations. Conversely, not all declarations are definitions. Declarations that aren’t definitions are called **pure declarations**.
 
 
+The **one definition rule** (or ODR for short) is a well-known rule in C++. The ODR has three parts:
+* **Within a file**, each function, variable, type, or template in a given scope can only have one definition. Definitions occurring in different scopes (e.g. local variables defined inside different functions, or functions defined inside different namespaces) do not violate this rule.
+* **Within a program**, each function or variable in a given scope can only have one definition. This rule exists because programs can have more than one file (we’ll cover this in the next lesson). Functions and variables not visible to the linker are excluded from this rule
+* Types, templates, inline functions, and inline variables are allowed to have duplicate definitions in different files, so long as each definition is identical.
 
+Violating part 1 of the ODR will cause the compiler to issue a redefinition error. Violating ODR part 2 will cause the linker to issue a redefinition error. Violating ODR part 3 will cause undefined behavior.
