@@ -1,3 +1,5 @@
+[Header Files Best Practices](https://github.com/rFronteddu/general_wiki/wiki/CPP-HEADER-FILE-BEST-PRACTICES)
+
 * **Statements**: A computer program is a sequence of instructions that tell the computer what to do. A **statement** is a type of instruction that causes the program to perform some action. Statements are the smallest independent unit of computation in the C++ language. Most (but not all) statements in C++ end in a semicolon.
 * **Function**: In C++, statements are typically grouped into units called functions. A function is a collection of statements that get executed sequentially (in order, from top to bottom).
 
