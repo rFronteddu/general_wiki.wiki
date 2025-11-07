@@ -60,3 +60,46 @@ The **one definition rule** (or ODR for short) is a well-known rule in C++. The 
 * Types, templates, inline functions, and inline variables are allowed to have duplicate definitions in different files, so long as each definition is identical.
 
 Violating part 1 of the ODR will cause the compiler to issue a redefinition error. Violating ODR part 2 will cause the linker to issue a redefinition error. Violating ODR part 3 will cause undefined behavior.
+
+## Multiple code files
+If we have a function in another file that we want to use, we need to forward declare the function so that the compiler knows the identifier will be filled at link time after all the files have been (individually and separatedly) compiled. 
+
+This limited visibility and short memory is intentional, for a few reasons:
+* It allows the source files of a project to be compiled in any order.
+* When we change a source file, only that source file needs to be recompiled.
+* It reduces the possibility of naming conflicts between identifiers in different files.
+
+Our options for a solution here are the same as before: place the definition of function add before function main, or satisfy the compiler with a forward declaration. Using this method, we can give files access to functions that live in another file.
+
+When an identifier is used in an expression, the identifier must be connected to its definition.
+* If the compiler has seen neither a forward declaration nor a definition for the identifier in the file being compiled, it will error at the point where the identifier is used.
+* Otherwise, if a definition exists in the same file, the compiler will connect the use of the identifier to its definition.
+* Otherwise, if a definition exists in a different file (and is visible to the linker), the linker will connect the use of the identifier to its definition.
+* Otherwise, the linker will issue an error indicating that it couldn’t find a definition for the identifier.
+
+C++ is designed so that each source file can be compiled independently, with no knowledge of what is in other files. Therefore, the order in which files are actually compiled should not be relevant.
+
+## Naming collisions and an introduction to namespaces
+C++ requires that all identifiers be non-ambiguous. If two identical identifiers are introduced into the same program in a way that the compiler or linker can’t tell them apart, the compiler or linker will produce an error. This error is generally referred to as a naming collision (or naming conflict).
+
+If the colliding identifiers are introduced into the same file, the result will be a compiler error. If the colliding identifiers are introduced into separate files belonging to the same program, the result will be a linker error.
+
+Most naming collisions occur in two cases:
+* **Two (or more) identically named functions (or global variables)** are introduced into separate files belonging to the same program. This will result in a linker error, as shown above.
+* **Two (or more) identically named functions (or global variables)** are introduced into the same file. This will result in a compiler error.
+
+A **scope region** is an area of source code where all declared identifiers are considered distinct from names declared in other scopes. Two identifiers with the same name can be declared in separate scope regions without causing a naming conflict. However, within a given scope region, all identifiers must be unique, otherwise a naming collision will result.
+
+A **namespace** provides another type of scope region (called **namespace scope**) that allows you to declare or define names inside of it for the purpose of disambiguation. The names declared in a namespace are isolated from names declared in other scopes, allowing such names to exist without conflict.
+
+A namespace may only contain declarations and definitions. Executable statements are only allowed as part of a definition (e.g. of a function).
+
+In C++, **any name that is not defined inside a class, function, or a namespace** is considered to be part of an implicitly-defined namespace called the **global namespace** (sometimes also called the global scope).
+
+* Identifiers declared inside the global scope are in scope from the point of declaration to the end of the file.
+* Although variables can be defined in the global namespace, this should generally be avoided
+
+
+When you use an identifier that is defined inside a non-global namespace (e.g. the std namespace), you need to tell the compiler that the identifier lives inside the namespace.” There are a few different ways to do this.
+* Explicit namespace qualifier (for example std::). The :: symbol is an operator called the **scope resolution operator**. If no identifier to the left of the :: symbol is provided, the global namespace is assumed. When an identifier includes a namespace prefix, the identifier is called a **qualified name**.
+* Using namespace directive. Another way to access identifiers inside a namespace is to use a using-directive statement. A **using directive** allows us to access the names in a namespace without using a namespace prefix. Avoid using-directives (such as using namespace std;) at the top of your program or in header files. They violate the reason why namespaces were added in the first place.
