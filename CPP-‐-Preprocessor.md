@@ -41,4 +41,8 @@ One more common use of conditional compilation involves using #if 0 to exclude a
 ## Macro substitution within other preprocessor commands
 In most cases, macro substitution does not occur when a macro identifier is used within another preprocessor command. There is at least one exception to this rule: most forms of #if and #elif do macro substitution within the preprocessor command.
 
-Directives are resolved before compilation, from top to bottom on a file-by-file basis.
+Directives are resolved before compilation, from top to bottom on a file-by-file basis. The preprocessor doesn’t understand C++ concepts like functions. So defining something in a function is the same as defining it before it's use. To avoid confusion, you’ll generally want to #define identifiers outside of functions.
+
+Because an #include directive replaces the #include directive with the content of the included file, an #include can copy directives from the included file into the current file. These directives will then be processed in order.
+
+Once the preprocessor has finished, all defined identifiers from that file are discarded. This means that directives are only valid from the point of definition to the end of the file in which they are defined. **Directives defined in one file do not have any impact on other files** (unless they are #included into another file).
