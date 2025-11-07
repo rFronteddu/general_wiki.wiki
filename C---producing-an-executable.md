@@ -79,6 +79,31 @@ When an identifier is used in an expression, the identifier must be connected to
 
 C++ is designed so that each source file can be compiled independently, with no knowledge of what is in other files. Therefore, the order in which files are actually compiled should not be relevant.
 
+### Angled brackets vs double quotes
+When we use angled brackets, we’re telling the preprocessor that this is a header file we didn’t write ourselves. The preprocessor will search for the header only in the directories specified by the include directories. The include directories are configured as part of your project/IDE settings/compiler settings, and typically default to the directories containing the header files that come with your compiler and/or OS. The preprocessor will not search for the header file in your project’s source code directory.
+
+When we use double-quotes, we’re telling the preprocessor that this is a header file that we wrote. The preprocessor will first search for the header file in the current directory. If it can’t find a matching header there, it will then search the include directories.
+
+When C++ was first created, all of the headers in the standard library ended in a .h suffix.
+
+When the language was standardized by the ANSI committee, they decided to move all of the names used in the standard library into the std namespace to help avoid naming conflicts with user-declared identifiers. However, this presented a problem: if they moved all the names into the std namespace, none of the old programs (that included iostream.h) would work anymore!
+
+To work around this issue, C++ introduced new header files that lack the .h extension. These new header files declare all names inside the std namespace. This way, older programs that include #include <iostream.h> do not need to be rewritten, and newer programs can #include <iostream>.
+
+Another common question involves how to include header files from other directories.
+
+One (bad) way to do this is to include a relative path to the header file you want to include as part of the #include line. A better method is to tell your compiler or IDE that you have a bunch of header files in some other location, so that it will look there when it can’t find them in the current directory. This can generally be done by setting an include path or search directory in your IDE project settings (for example, in gcc you use the -I option to specify alternate include directories.
+
+The nice thing about this approach is that if you ever change your directory structure, you only have to change a single compiler or IDE setting instead of every code file.
+
+When your source (.cpp) file #includes a header file, you’ll also get any other header files that are #included by that header (and any header files those include, and so on). These additional header files are sometimes called **transitive includes**, as they’re included implicitly rather than explicitly. However, you generally should not rely on the content of headers that are included transitively.  The implementation of header files may change over time, or be different across different systems.
+
+To maximize the chance that missing includes will be flagged by compiler, order your #includes as follows:
+* The paired header file for this code file (e.g. add.cpp should #include "add.h")
+* Other headers from the same project (e.g. #include "mymath.h")
+* 3rd party library headers (e.g. #include <boost/tuple/tuple.hpp>)
+* Standard library headers (e.g. #include <iostream>)
+
 ## Naming collisions and an introduction to namespaces
 C++ requires that all identifiers be non-ambiguous. If two identical identifiers are introduced into the same program in a way that the compiler or linker can’t tell them apart, the compiler or linker will produce an error. This error is generally referred to as a naming collision (or naming conflict).
 
