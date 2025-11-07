@@ -157,4 +157,27 @@ A temporary object (also sometimes called an anonymous object) is an unnamed obj
 
 In modern C++ (especially since C++17), the compiler has many tricks to avoid generating temporaries where previously it would have needed to. For example, when we use a return value to initialize a variable, this would normally result in the creation of a temporary holding the return value, and then using the temporary to initialize the variable. However, in modern C++, the compiler will often skip creating the temporary and just initialize the variable directly with the return value.
 
-## Forward Declarations and Definitions
+## Header Files
+owever, as programs grow larger (and make use of more files and functions), having to manually add a large number of (possibly different) forward declarations to the top of each file becomes extremely tedious.
+
+**Header files** usually have a .h extension, but you will occasionally see them with a .hpp extension or no extension at all. Conventionally, header files are used to propagate a bunch of related forward declarations into a code file. Header files allow us to put declarations in one place and then import them wherever we need them. This can save a lot of typing in multi-file programs.
+
+When you #include a file, the content of the included file is inserted at the point of inclusion. This provides a useful way to pull in declarations from another file.
+
+header files only consist of two parts:
+* A header guard.
+* The actual content of the header file, which should be the forward declarations for all of the identifiers we want other files to be able to see.
+
+Unlike source files, **header files should not be added to your compile command** (they are implicitly included by #include statements and compiled as part of your source files). If a header file is paired with a code file (e.g. add.h with add.cpp), they should both have the same base name (add). In C++, it is a best practice for code files to #include their paired header file (if one exists). This allows the compiler to catch certain kinds of errors at compile time instead of link time (such as wrong return types) saving a lot of time (Unfortunately, this doesn’t work if it is a parameter with a different type instead of a return type. This is because C++ supports overloaded functions (functions with the same name but different parameter types), so the compiler will assume a function with a mismatched parameter type is a different overload).
+
+Although the preprocessor will happily do so, you should generally not #include .cpp files. These should be added to your project and compiled.
+
+There are number of reasons for this:
+
+Doing so can cause naming collisions between source files.
+* In a large project it can be hard to avoid one definition rules (ODR) issues.
+* Any change to such a .cpp file will cause both the .cpp file and any other .cpp file that includes it to recompile, which can take a long time. Headers tend to change less often than source files.
+* It is non-conventional to do so.
+
+### Including definitions in a header file results in a violation of the ODR
+Avoid putting function or variable definitions in header files. Doing so will generally result in a violation of the one-definition rule (ODR) in cases where the header file is included into more than one source file. The linker will see the repeated definition and trigger an error. An exception to this are inline constructs and templates.
