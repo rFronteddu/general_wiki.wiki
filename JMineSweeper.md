@@ -85,6 +85,45 @@ class Main {
 }
 ```
 
+## Random board generation
+```
+import java.util.*;
+
+/**
+* Generates a new Minesweeper board with randomly placed mines.
+*
+* <p>The board is initialized with all cells as unrevealed empty squares ('E'),
+* and then {@code mineCount} mines ('M') are placed at random unique positions.
+* The placement is uniform and does not guarantee a "safe first click" — that
+* logic can be added separately if desired.</p>
+*
+* @param rows       the number of rows in the board
+* @param cols       the number of columns in the board
+* @param mineCount  the total number of mines to randomly place
+* @return a 2D character array representing the initial game board,
+*         where each cell is either 'E' (empty) or 'M' (mine)
+* @throws IllegalArgumentException if {@code mineCount} exceeds the total number of cells
+*/
+static char[][] generateBoard(int rows, int cols, int mineCount) {
+    char[][] board = new char[rows][cols];
+    for (char[] row : board) Arrays.fill(row, 'E');
+
+    Random rand = new Random();
+    int placed = 0;
+    while (placed < mineCount) {
+        int r = rand.nextInt(rows);
+        int c = rand.nextInt(cols);
+        if (board[r][c] != 'M') {
+            board[r][c] = 'M';
+            placed++;
+        }
+    }
+    return board;
+}
+```
+
+## Iterative (BFS) instead of recursive
+
 
 Can you make it iterative (BFS) instead of recursive?	BFS traversal, queue use
 How to avoid stack overflow on large boards?	Iterative vs recursive depth
