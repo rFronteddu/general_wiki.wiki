@@ -10,8 +10,7 @@ static int closestNumber(int n, int m)  {
         int n2 = (n * m) > 0 ? (m * (q + 1)) : (m * (q - 1));
         
         // if true, then n1 is the required closest number
-        if (Math.abs(n - n1) < Math.abs(n - n2))
-            return n1;
+        if (Math.abs(n - n1) < Math.abs(n - n2)) return n1;
         
         // else n2 is the required closest number   
         return n2;   
