@@ -1,3 +1,4 @@
+```
 static int closestNumber(int n, int m)  {
         // find the quotient
         int q = n / m;
@@ -15,3 +16,4 @@ static int closestNumber(int n, int m)  {
         // else n2 is the required closest number   
         return n2;   
     }
+```
