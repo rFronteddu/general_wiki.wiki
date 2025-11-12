@@ -9,6 +9,7 @@ Content:
 * [Data Systems](https://github.com/rFronteddu/general_wiki/wiki/Data-Systems)
 * [ML](https://github.com/rFronteddu/general_wiki/wiki/Machine-Learning)
 * [Networking](https://github.com/rFronteddu/general_wiki/wiki/Networking)
+* [Software Design](https://github.com/rFronteddu/general_wiki/wiki/Software-Design)
 * [Programming Languages](https://github.com/rFronteddu/general_wiki/wiki/Languages)
 * [System Design](https://github.com/rFronteddu/general_wiki/wiki/System-Design)
 * [Arch](https://github.com/rFronteddu/general_wiki/wiki/Arch)
