@@ -85,3 +85,6 @@ int main()
 * 1234abc: only the number will be printed, letters are left for future extraction
 * abc1234: it will print zero because int can't hold a character so the process will fail
 * " 123": The leading space willb e skipped and ne number printed
+
+## Debugging
+When printing information for debugging purposes, use std::cerr instead of std::cout. One reason for this is that std::cout may be buffered, which means a bit of time may pass between when you ask std::cout to output text and when it actually does. If you output using std::cout and then your program crashes immediately afterward, std::cout may or may not have actually output yet. This can mislead you about where the issue is. On the other hand, std::cerr is unbuffered, which means anything you send to it will output immediately.
