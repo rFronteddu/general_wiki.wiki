@@ -88,3 +88,10 @@ int main()
 
 ## Debugging
 When printing information for debugging purposes, use std::cerr instead of std::cout. One reason for this is that std::cout may be buffered, which means a bit of time may pass between when you ask std::cout to output text and when it actually does. If you output using std::cout and then your program crashes immediately afterward, std::cout may or may not have actually output yet. This can mislead you about where the issue is. On the other hand, std::cerr is unbuffered, which means anything you send to it will output immediately.
+
+You can also force cout to not buffer with:
+```
+#ifdef DEBUG
+std::cout << std::unitbuf; // enable automatic flushing for std::cout (for debugging)
+#endif
+```
