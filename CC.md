@@ -1,3 +1,5 @@
+The most important thing to remember (and hardest thing to do) is to design your program before you start coding.
+
 * [Producing an Executable](https://github.com/rFronteddu/general_wiki/wiki/C---producing-an-executable)
 * [Structure of a program](https://github.com/rFronteddu/general_wiki/wiki/CC%E2%80%90Structure-of-a-program)
 * [Preprocessor](https://github.com/rFronteddu/general_wiki/wiki/CPP-%E2%80%90-Preprocessor)
