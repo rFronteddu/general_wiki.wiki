@@ -110,3 +110,6 @@ int main()
     return 0;
 }
 ```
+
+## Printing bool
+Use std::boolalpha to print true or false
