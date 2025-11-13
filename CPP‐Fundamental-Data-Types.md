@@ -1,3 +1,5 @@
+* [Floating Point Numbers](https://github.com/rFronteddu/general_wiki/wiki/CPP%E2%80%90Floating-Numbers)
+
 Variables are names for a piece of memory that can be used to store information. When a variable is defined, a piece of RAM is set aside for that variable.
 
 * The smallest unit of memory is a binary digit (also called a bit).
