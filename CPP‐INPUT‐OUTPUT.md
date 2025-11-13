@@ -113,3 +113,9 @@ int main()
 
 ## Printing bool
 Use std::boolalpha to print true or false
+
+By default, std::cin only accepts numeric input for Boolean variables: 0 is false, and 1 is true. Any other numeric value will be interpreted as true, and will cause std::cin to enter failure mode. Any non-numeric value will be interpreted as false and will cause std::cin to enter failure mode.
+
+To allow std::cin to accept the words false and true as inputs, you must first input to std::boolalpha.
+
+Note that we use std::cin >> std::boolalpha; to input bool values as true or false, and std::cout << std::boolalpha; to output bool values as true or false. These are independent controls that can be turned on (using std::boolalpha) or off (using std::noboolalpha) separately.
