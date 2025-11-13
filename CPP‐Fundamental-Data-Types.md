@@ -96,6 +96,8 @@ So what about the 8-bit fixed-width types?
 
 In most cases, std::int8_t is an alias for signed char because it is the only available 8-bit signed integral type (bool and char are not considered to be signed integral types). And when this is the case, std::int8_t will behave just like a char on that platform.
 
+* if (x) means “if x is non-zero/non-empty”.
+
 However, in rare cases, if a platform has an implementation-specific 8-bit signed integral type, the implementation may decide to make std::int8_t an alias for that type instead. In that case, std::int8_t will behave like that type, which may be more like an int than a char.
 
 std::uint8_t behaves similarly.
@@ -115,3 +117,11 @@ Some compilers limit the largest creatable object to half the maximum value of s
 Other factors may also play a role, such as how much contiguous memory your computer has available for allocation.
 
 When 8-bit and 16-bit applications were the norm, this limit imposed a significant constraint on the size of objects. In the 32-bit and 64-bit era, this is rarely an issue, and therefore not something you generally need to worry about.
+
+## Chars
+The char data type was designed to hold a single character. A character can be a single letter, number, symbol, or whitespace. The char data type is an integral type, meaning the underlying value is stored as an integer. Similar to how a Boolean value 0 is interpreted as false and non-zero is interpreted as true, the integer stored by a char variable are intepreted as an ASCII character.
+
+ASCII stands for American Standard Code for Information Interchange, and it defines a particular way to represent English characters (plus a few other symbols) as numbers between 0 and 127 (called an ASCII code or code point). For example, ASCII code 97 is interpreted as the character ‘a’.
+
+Character literals are always placed between single quotes (e.g. ‘g’, ‘1’, ‘ ‘).
+
