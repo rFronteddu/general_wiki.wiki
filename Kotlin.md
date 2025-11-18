@@ -267,3 +267,72 @@ fun main() {
     }
 }
 ```
+
+# Classes
+## Properties﻿
+Characteristics of a class's object can be declared in properties. You can declare properties for a class:
+* Within parentheses () after the class name.
+```
+class Contact(val id: Int, var email: String)
+```
+* Within the class body defined by curly braces {}.
+```
+class Contact(val id: Int, var email: String) {
+    val category: String = ""
+}
+````
+
+Prefer read-only (val). You can declare properties without val or var within parentheses but these properties are not accessible after an instance has been created. The content contained within parentheses () is called the class header. You can use a trailing comma when declaring class properties.
+
+Just like with function parameters, class properties can have default values:
+```
+class Contact(val id: Int, var email: String = "example@gmail.com") {
+    val category: String = "work"
+}
+```
+
+## Create instance﻿
+To create an object from a class, you declare a class instance using a constructor.
+
+By default, Kotlin automatically creates a constructor with the parameters declared in the class header.
+
+```
+class Contact(val id: Int, var email: String)
+
+fun main() {
+    val contact = Contact(1, "mary@gmail.com")
+}
+```
+
+## Data classes﻿
+Kotlin has data classes which are particularly useful for storing data. Data classes have the same functionality as classes, but they come automatically with additional member functions. These member functions allow you to easily print the instance to readable output, compare instances of a class, copy instances, and more. As these functions are automatically available, you don't have to spend time writing the same boilerplate code for each of your classes.
+
+To declare a data class, use the keyword data:
+```
+data class User(val name: String, val id: Int)
+```
+
+The most useful predefined member functions of data classes are:
+* toString():  Prints a readable string of the class instance and its properties.
+* equals() or ==: Compares instances of a class.
+* copy(): Creates a class instance by copying another, potentially with some different properties.
+
+To compare data class instances, use the equality operator ==.
+
+To create a copy of a data class instance and change some properties, call the copy() function on the instance and add replacement values for properties as function parameters.
+```
+val user = User("Alex", 1)
+
+// Creates an exact copy of user
+println(user.copy())       
+// User(name=Alex, id=1)
+
+// Creates a copy of user with name: "Max"
+println(user.copy("Max"))  
+// User(name=Max, id=1)
+
+// Creates a copy of user with id: 3
+println(user.copy(id = 3)) 
+// User(name=Alex, id=3)
+```
+
