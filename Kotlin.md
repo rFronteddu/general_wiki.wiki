@@ -336,3 +336,190 @@ println(user.copy(id = 3))
 // User(name=Alex, id=3)
 ```
 
+## Null
+To help prevent issues with null values in your programs, Kotlin has null safety in place. Null safety detects potential problems with null values at compile time, rather than at run time.
+
+Null safety is a combination of features that allow you to:
+* Explicitly declare when null values are allowed in your program.
+* Check for null values.
+* Use safe calls to properties or functions that may contain null values.
+* Declare actions to take if null values are detected.
+
+### Nullable types
+Kotlin supports nullable types which allows the possibility for the declared type to have null values. By default, a type is not allowed to accept null values. Nullable types are declared by explicitly adding ? after the type declaration.
+
+```
+var nullable: String? = "You can keep a null here"
+// This is OK
+nullable = null
+
+// By default, null values aren't accepted
+var inferredNonNull = "The compiler assumes non-nullable"
+
+// Throws a compiler error
+inferredNonNull = null
+```
+
+### Safe Calls
+To safely access properties of an object that might contain a null value, use the safe call operator ?.. The safe call operator returns null if either the object or one of its accessed properties is null. This is useful if you want to avoid the presence of null values triggering errors in your code.
+
+Safe calls can be chained so that if any property of an object contains a null value, then null is returned without an error being thrown. For example:
+
+```
+person.company?.address?.country
+```
+
+The safe call operator can also be used to safely call an extension or member function. In this case, a null check is performed before the function is called. If the check detects a null value, then the call is skipped and null is returned.
+
+```
+fun main() {
+    val nullString: String? = null
+    println(nullString?.uppercase())
+    // null
+}
+```
+
+### Elvis operator
+You can provide a default value to return if a null value is detected by using the Elvis operator ?:.
+
+Write on the left-hand side of the Elvis operator what should be checked for a null value. Write on the right-hand side of the Elvis operator what should be returned if a null value is detected.
+
+```
+fun main() {
+    val nullString: String? = null
+    println(nullString?.length ?: 0)
+    // 0
+}
+```
+
+# Extension Functions
+
+you might want to add extra functionality to a class from a third-party library.
+
+You can do this by adding extension functions to extend a class. You call extension functions the same way you call member functions of a class, using a period ..
+
+The receiver is what the function is called on. In other words, the receiver is where or with whom the information is shared.
+
+To create an extension function, write the name of the class that you want to extend followed by a . and the name of your function. Continue with the rest of the function declaration, including its arguments and return type.
+
+```
+fun String.bold(): String = "<b>$this</b>"
+
+fun main() {
+    // "hello" is the receiver
+    println("hello".bold())
+    // <b>hello</b>
+}
+```
+
+## Scope functions
+
+
+| Function | Access to x via | Return value | Use case |
+| -- | -- | -- | -- |
+| let | it | Lambda result | Perform null checks in your code and later perform further actions with the returned object. |
+| apply | this | x | Initialize objects at the time of creation. |
+| run | this | Lambda result | Initialize objects at the time of creation AND compute a result. |
+| also | it | x | Complete additional actions before returning the object. |
+| with | this | Lambda result | Call multiple functions on an object. |
+
+The most commonly referred to scopes are the global scope and the local scope:
+* **Global scope** – a variable or object that is accessible from anywhere in the program.
+* **Local scope** – a variable or object that is only accessible within the block or function where it is defined.
+
+In Kotlin, there are also scope functions that allow you to create a temporary scope around an object and execute some code.
+
+Scope functions make your code more concise because you don't have to refer to the name of your object within the temporary scope. Depending on the scope function, you can access the object either by referencing it via the keyword this or using it as an argument via the keyword it.
+
+Kotlin has five scope functions in total: let, apply, run, also, and with. Each scope function takes a lambda expression and returns either the object or the result of the lambda expression.
+
+### LET
+Use the let scope function when you want to perform null checks in your code and later perform further actions with the returned object.
+
+```
+val address: String? = getNextAddress()
+val confirm = address?.let { // confirm is null if address is null
+    sendNotification(it)
+}
+```
+### APPLY
+Use the apply scope function to initialize objects, like a class instance, at the time of creation rather than later on in your code. This approach makes your code easier to read and manage.
+
+```
+val client = Client().apply {
+    token = "asdf"
+    connect()
+    authenticate()
+}
+
+fun main() {
+    client.getData()
+    // connected!
+    // authenticated!
+}
+```
+
+### RUN
+
+Similar to apply, you can use the run scope function to initialize an object, but it's better to use run to initialize an object at a specific moment in your code and immediately compute a result.
+
+```
+val client: Client = Client().apply {
+    token = "asdf"
+}
+
+fun main() {
+    val result: String = client.run {
+        connect()
+        // connected!
+        authenticate()
+        // authenticated!
+        getData()
+    }
+}
+```
+
+### ALSO
+
+Use the also scope function to complete an additional action with an object and then return the object to continue using it in your code, like writing a log.
+
+```
+fun main() {
+    val medals: List<String> = listOf("Gold", "Silver", "Bronze")
+    val reversedLongUppercaseMedals: List<String> =
+        medals
+            .map { it.uppercase() }
+            .also { println(it) }
+            // [GOLD, SILVER, BRONZE]
+            .filter { it.length > 4 }
+            .also { println(it) } // Passes a lambdato the .filter() that refers to medals via the it keyword and checks
+            // [SILVER, BRONZE]
+            .reversed()
+    println(reversedLongUppercaseMedals)
+    // [BRONZE, SILVER]
+}
+```
+
+Since the also function returns the object, it is useful for not only logging but debugging, chaining multiple operations, and performing other side-effect operations that don't affect the main flow of your code.
+
+## With﻿
+Unlike the other scope functions, with is not an extension function, so the syntax is different. You pass the receiver object to with as an argument.
+
+Use the with scope function when you want to call multiple functions on an object.
+
+```
+val mainMonitorSecondaryBufferBackedCanvas = Canvas()
+with(mainMonitorSecondaryBufferBackedCanvas) {
+    text(10, 10, "Foo")
+    rect(20, 30, 100, 50)
+    circ(40, 60, 25)
+    text(15, 45, "Hello")
+    rect(70, 80, 150, 100)
+    circ(90, 110, 40)
+    text(35, 55, "World")
+    rect(120, 140, 200, 75)
+    circ(160, 180, 55)
+    text(50, 70, "Kotlin")
+}
+```
+
