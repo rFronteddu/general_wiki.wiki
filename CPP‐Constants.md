@@ -92,3 +92,24 @@ setMax(maxNameLength); // now obvious this 30 is used in a different context
 ```
 Note that magic numbers aren’t always numbers -- they can also be text (e.g. names) or other types.
 
+## Constant Expressions
+By default, expressions evaluate at runtime. In a few other cases, the C++ language requires an expression that can be evaluated at compile-time. For example, constexpr variables require an initializer that can be evaluated at compile-time.
+
+A few common cases where a compile-time evaluatable expression is required:
+* The initializer of a constexpr variable.
+* A non-type template argument.
+* The defined length of a std::array or a C-style array.
+
+The C++ language provides ways for us to be explicit about what parts of code we want to execute at compile-time. The use of language features that result in compile-time evaluation is called compile-time programming.
+
+Compile-time evaluation allows us to write programs that are both more performant and of higher quality (more secure and less buggy)! So while compile-time evaluation does add some additional complexity to the language, the benefits can be substantial.
+
+The following C++ features are the most foundational to compile-time programming:
+* Constexpr variables
+* Constexpr functions
+* Templates
+* static_assert
+
+All of these features have one thing in common: they make use of constant expressions.
+
+### Constant expression
