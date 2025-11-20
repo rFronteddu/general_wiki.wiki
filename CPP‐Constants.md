@@ -42,4 +42,13 @@ For fundamental types, the const qualifier on a return type is simply ignored. F
 Make variables constant whenever possible. Exception cases include by-value function parameters and by-value return types, which should generally not be made constant.
 
 ## Object-like macros with substitution text
+Prefer constant variables to preprocessor macros. 
+* The biggest issue is that macros don’t follow normal C++ scoping rules. Once a macro is #defined, all subsequent occurrences of the macro’s name in the current file will be replaced. If that name is used elsewhere, you’ll get macro substitution where you didn’t want it. This will most likely lead to strange compilation errors.
+* Second, it is often harder to debug code using macros. Although your source code will have the macro’s name, the compiler and debugger never see the macro because it has already been replaced before they run. Many debuggers are unable to inspect a macro’s value, and often have limited capabilities when working with macros.
+* Third, macro substitution behaves differently than everything else in C++. Inadvertent mistakes can be easily made as a result.
 
+## Using constant variables throughout a multi-file program
+### Nomenclature: type qualifiers
+A type qualifier (sometimes called a qualifier for short) is a keyword that is applied to a type that modifies how that type behaves. The const used to declare a constant variable is called a const type qualifier (or const qualifier for short). As of C++23, C++ only has two type qualifiers: const and volatile.
+
+The volatile qualifier is used to tell the compiler that an object may have its value changed at any time. This rarely-used qualifier disables certain types of optimizations.
