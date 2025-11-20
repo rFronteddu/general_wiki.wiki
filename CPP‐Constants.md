@@ -52,3 +52,43 @@ Prefer constant variables to preprocessor macros.
 A type qualifier (sometimes called a qualifier for short) is a keyword that is applied to a type that modifies how that type behaves. The const used to declare a constant variable is called a const type qualifier (or const qualifier for short). As of C++23, C++ only has two type qualifiers: const and volatile.
 
 The volatile qualifier is used to tell the compiler that an object may have its value changed at any time. This rarely-used qualifier disables certain types of optimizations.
+
+## Literals
+Literals (or literal constants) are values that are inserted directly into the code. The type of a literal is deduced from the literal’s value. If the default type of a literal is not as desired, you can change the type of a literal by adding a suffix (u/U, I/L, f, uz, s, sv). Prefer literal suffix L (upper case) over l (lower case).
+
+```
+return 5;                     // 5 is an integer litera
+```
+
+### String literals
+String literals are placed between double quotes to identify them as strings (as opposed to char literals, which are placed between single quotes). For historical reasons, strings are not a fundamental type in C++. Rather, they have a strange, complicated type that is hard to work with. Such strings are often called C strings or C-style strings, as they are inherited from the C-language.
+
+There are two non-obvious things worth knowing about C-style string literals.
+
+* All C-style string literals have an implicit null terminator. Consider a string such as "hello". While this C-style string appears to only have five characters, it actually has six: 'h', 'e', 'l‘, 'l', 'o', and '\0' (a character with ASCII code 0). This trailing ‘\0’ character is a special character called a null terminator, and it is used to indicate the end of the string. A string that ends with a null terminator is called a null-terminated string.
+* Unlike most other literals (which are values, not objects), C-style string literals are const objects that are created at the start of the program and are guaranteed to exist for the entirety of the program. This fact will become important in a few lessons, when we discuss std::string_view.
+
+Unlike C-style string literals, std::string and std::string_view literals create temporary objects. These temporary objects must be used immediately, as they are destroyed at the end of the full expression in which they are created.
+
+### Magic numbers
+A magic number is a literal (usually a number) that either has an unclear meaning or may need to be changed later.
+
+```
+const int maxStudentsPerSchool{ numClassrooms * 30 };
+setMax(30);
+```
+
+What do the literals 30 mean in these contexts? In the former, you can probably guess that it’s the number of students per class, but it’s not immediately obvious. In the latter, who knows. We’d have to go look at the function to know what it does.
+
+Using magic numbers is generally considered bad practice because, in addition to not providing context as to what they are being used for, they pose problems if the value needs to change.
+
+Fortunately, both the lack of context and the issues around updating can be easily addressed by using symbolic constants
+```
+const int maxStudentsPerClass { 30 };
+const int totalStudents{ numClassrooms * maxStudentsPerClass }; // now obvious what this 30 means
+
+const int maxNameLength{ 30 };
+setMax(maxNameLength); // now obvious this 30 is used in a different context
+```
+Note that magic numbers aren’t always numbers -- they can also be text (e.g. names) or other types.
+
