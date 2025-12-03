@@ -1,7 +1,51 @@
+## Brute Force
+Notes:
+* Merge sorted array O(n+m) + O(1) to get median
+* Include #include <climits> to have INT_MAX
+* Uses .push_back(a); to append elements
+* Even median is (double)(v[n/2 - 1] + v[n/2]) / 2
+* Odd mean is (double)(v[n/2])
+```
+ #include <climits>
+
+class Solution {
+public:
+    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
+// brute force
+        vector<int> merged{};
+        auto it_1 = nums1.begin();
+        auto it_2 = nums2.begin();
+// merge the two
+        while(it_1 != nums1.end() || it_2 != nums2.end()) {
+            int a = it_1 != nums1.end() ? *it_1 : INT_MAX;
+            int b = it_2 != nums2.end() ? *it_2 : INT_MAX;
+            if (a < b) {
+                merged.push_back(a);
+                ++it_1;
+            } else {
+                merged.push_back(b);
+                ++it_2;
+            }
+        }
+// now find median
+        if(merged.empty()) return 0;
+        if(merged.size() % 2 == 0) {
+            return (double) (merged[merged.size()/2 - 1] + merged[merged.size()/2]) / 2;
+        } else {
+            return (double)(merged[merged.size()/2]);
+        }
+    }
+};
+```
+## Binary Search Solution
+
+
+
+## Java
 ```
 class Solution {
     public double findMedianSortedArrays(int[] nums1, int[] nums2) { 
-        // first array must be smaller than second for alg
+// first array must be smaller than the second for alg
         return nums1.length <= nums2.length ? median(nums1, nums2) : median(nums2, nums1);
     }
 
