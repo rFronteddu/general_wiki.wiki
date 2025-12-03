@@ -53,7 +53,63 @@ We want to partition both arrays into two parts (a Left Half and a Right Half) s
 * If $Max(L_1) > Min(R_2)$ we move $P_1$ left (high = P_1 - 1) because $MaxL_1$ is too big. We need to move the cut in $nums1$ left to include smaller elements in the Left Half.
 * If $Max(L_2) > Min(R_1)$ we Move $P_1$ right (low = P_1 + 1) becayse $MaxL_2$ is too big. We need to move the cut in $nums1$ right to include $MinR_1$ (which is smaller than $MaxL_2$) into the Left Half.
 
+```
+ #include <climits>
 
+class Solution {
+public:
+    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
+// binary search based solution
+    if(nums1.size() > nums2.size()) {
+        return findMedianSortedArrays(nums2, nums1);
+    }
+
+    int m = nums1.size();
+    int n = nums2.size();
+
+// search space for P1
+    int lo = 0;
+    int hi = m;
+
+    int total_left = (m + n + 1) / 2; // add 1 to ensure at least one el is present
+
+    while(lo <= hi) {
+        // p1 is cut index for nums1, represents number of elements
+        // in left half of nums 1
+        int p1 = lo + (hi - lo) / 2;
+
+        // p2 is cut index for nums2, 
+        int p2 = total_left - p1;
+
+        // max els in left partition of nums1 
+        long long maxL1 = (p1 == 0) ? LLONG_MIN : nums1[p1-1];
+        // min els in right partition of nums1
+        long long minR1 = (p1 == m) ? LLONG_MAX : nums1[p1];
+        // max els in left partition of nums2
+        long long maxL2 = (p2 == 0) ? LLONG_MIN : nums2[p2-1];
+        // min els in right partition of nums2
+        long long minR2 = (p2 == n) ? LLONG_MAX : nums2[p2];
+
+        if(maxL1 <= minR2 && maxL2 <= minR1) {
+            // perfect partition
+            // odd len
+            if((m + n) % 2 != 0) {
+                return (double)std::max(maxL1, maxL2);
+            } else {
+                long long left_max = std::max(maxL1, maxL2);
+                long long right_min = std::min(minR1, minR2);
+                return (double)(left_max+right_min) / 2.0;
+            }
+            
+        } // adjust search
+        else if (maxL1 > minR2) {
+            hi = p1 - 1;
+        } else {
+            lo = p1 + 1;
+        }
+    }
+    return 0.0; // unreachable in theory
+```
 
 
 
