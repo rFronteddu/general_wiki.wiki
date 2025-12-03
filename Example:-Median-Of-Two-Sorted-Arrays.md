@@ -38,16 +38,21 @@ public:
 };
 ```
 ## Binary Search Solution
-1. Partition both arrays into two parts (a Left Half and a Right Half) such that:
+### Partitioning 
+We want to partition both arrays into two parts (a Left Half and a Right Half) such that:
    * **Equal Lengths**: Elements in the combined Left Half equal elements in the combined Right Half (or one greater if the total length is odd). The desired len of the left partition is ceiling((n+m)/2)
    * **Order Property**: Every element in the combined Left Half is less than or equal to every component of the combined Right Half.
-2. Define partitions
+### Define partitions
 * If P1 is the len of the left half of nums1, since we want k elements in total in the Left Half, the left half of nums2 must have P2=k-P1 elements
-3. Binary search condition
+### Binary search condition
   * The **Order Property** tells us that the perfect partition is found when the following two conditions are simultaneously true:
     * $Max(L_1) \le Min(R_2)$ (The largest element in $nums1$'s left half is smaller than the smallest element in $nums2$'s right half).
     * $Max(L_2) \le Min(R_1)$ (The largest element in $nums2$'s left half is smaller than the smallest element in $nums1$'s right half).
   * If both are true, we have a valid combined partition, and the median is found!
+### Adjusting The search
+* If $Max(L_1) > Min(R_2)$ we move $P_1$ left (high = P_1 - 1) because $MaxL_1$ is too big. We need to move the cut in $nums1$ left to include smaller elements in the Left Half.
+* If $Max(L_2) > Min(R_1)$ we Move $P_1$ right (low = P_1 + 1) becayse $MaxL_2$ is too big. We need to move the cut in $nums1$ right to include $MinR_1$ (which is smaller than $MaxL_2$) into the Left Half.
+
 
 
 
