@@ -45,8 +45,8 @@ public:
 * If P1 is the len of the left half of nums1, since we want k elements in total in the Left Half, the left half of nums2 must have P2=k-P1 elements
 3. Binary search condition
   * The **Order Property** tells us that the perfect partition is found when the following two conditions are simultaneously true:
-    * $MaxL_1 \le MinR_2$ (The largest element in $nums1$'s left half is smaller than the smallest element in $nums2$'s right half).
-    * $MaxL_2 \le MinR_1$ (The largest element in $nums2$'s left half is smaller than the smallest element in $nums1$'s right half).
+    * $Max(L_1) \le Min(R_2)$ (The largest element in $nums1$'s left half is smaller than the smallest element in $nums2$'s right half).
+    * $Max(L_2) \le Min(R_1)$ (The largest element in $nums2$'s left half is smaller than the smallest element in $nums1$'s right half).
   * If both are true, we have a valid combined partition, and the median is found!
 
 
