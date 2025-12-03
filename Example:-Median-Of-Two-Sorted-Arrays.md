@@ -38,6 +38,17 @@ public:
 };
 ```
 ## Binary Search Solution
+1. Partition both arrays into two parts (a Left Half and a Right Half) such that:
+   * **Equal Lengths**: Elements in the combined Left Half equal elements in the combined Right Half (or one greater if the total length is odd). The desired len of the left partition is ceiling((n+m)/2)
+   * **Order Property**: Every element in the combined Left Half is less than or equal to every component of the combined Right Half.
+2. Define partitions
+* If P1 is the len of the left half of nums1, since we want k elements in total in the Left Half, the left half of nums2 must have P2=k-P1 elements
+3. Binary search condition
+  * The **Order Property** tells us that the perfect partition is found when the following two conditions are simultaneously true:
+    * $MaxL_1 \le MinR_2$ (The largest element in $nums1$'s left half is smaller than the smallest element in $nums2$'s right half).
+    * $MaxL_2 \le MinR_1$ (The largest element in $nums2$'s left half is smaller than the smallest element in $nums1$'s right half).
+  * If both are true, we have a valid combined partition, and the median is found!
+
 
 
 
