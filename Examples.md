@@ -5,7 +5,7 @@
 
 ## Graphs
 * [Min Cost to Add new roads](https://github.com/rFronteddu/general_wiki/wiki/Example:-Connecting-cities)
-
+* [Circular Dependency Detector](https://github.com/rFronteddu/general_wiki/wiki/Example:-Circular-Dependency-Detector)
 ## PrefixSum
 * [Subarray sum equals k](https://github.com/rFronteddu/general_wiki/wiki/Example:-Subarray-Sum-Equals-K)
 * [Range sum query](https://github.com/rFronteddu/general_wiki/wiki/Example:-Range-Sum-Query)
