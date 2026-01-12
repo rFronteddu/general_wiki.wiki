@@ -140,4 +140,15 @@ plot(New.series); abline(reg=lm(New.series ~ New.time))
 // We cannot simply attribute correlations because two unrelated time series will be correlated if they both contain a trend. 
 ```
 
+We can estimate trends and seasonal effects using a moving average method with decompose.
 
+```
+plot(decompose(Elec.ts))
+Elec.decom <- decompose(Elec.ts, type = "mult")
+plot(Elec.decom)
+Trend <- Elec.decom$trend
+Seasonal <- Elec.decom$seasonal
+ts.plot(cbind(Trend, Trend * Seasonal), lty = 1:2)
+```
+
+If a original series shows increasing variance a multiplicative model is adequate. If it also shows increasing random component a log model may be better.
