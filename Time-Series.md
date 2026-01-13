@@ -152,3 +152,10 @@ ts.plot(cbind(Trend, Trend * Seasonal), lty = 1:2)
 ```
 
 If a original series shows increasing variance a multiplicative model is adequate. If it also shows increasing random component a log model may be better.
+
+The cycle function can be used to extract the seasons for each item of data. The plots can be put in a single graphics window using the layout function, which takes as input a vector (or matrix) for the location of each plot in the display window. The resulting boxplot and annual series are shown in
+```
+layout(1:2)
+plot(aggregate(AP))
+boxplot(AP ~ cycle(AP))
+```
