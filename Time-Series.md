@@ -167,15 +167,7 @@ The autocorrelations of x are stored in the vector acf(x)$acf, with the lag k au
 
 The first entry, acf(waveht)$acf[1], is r0 and equals 1.
 
-Although we want to know about trends and seasonal patterns in a time series,
-we do not necessarily rely on the correlogram to identify them. The main use of the correlogram is to detect autocorrelations in the time series after we
-have removed an estimate of the trend and seasonal variation. In the code
-below, the air passenger series is seasonally adjusted and the trend removed
-using decompose. To plot the random component and draw the correlogram,
-we need to remember that a consequence of using a centred moving average of
-12 months to smooth the time series, and thereby estimate the trend, is that
-the first six and last six terms in the random component cannot be calculated
-and are thus stored in R as NA.
+Although we want to know about trends and seasonal patterns in a time series, we do not necessarily rely on the correlogram to identify them. The main use of the correlogram is to detect autocorrelations in the time series after we have removed an estimate of the trend and seasonal variation. In the code below, the air passenger series is seasonally adjusted and the trend removed using decompose. To plot the random component and draw the correlogram, we need to remember that a consequence of using a centred moving average of 12 months to smooth the time series, and thereby estimate the trend, is that the first six and last six terms in the random component cannot be calculated and are thus stored in R as NA.
 
 ```
 > data(AirPassengers)
@@ -185,17 +177,9 @@ and are thus stored in R as NA.
 > acf(AP.decom$random[7:138])
 ```
 
-The correlogram suggests either a damped cosine shape that
-is characteristic of an autoregressive model of order 2 or that the
-seasonal adjustment has not been entirely effective.
+The correlogram suggests either a damped cosine shape that is characteristic of an autoregressive model of order 2 or that the seasonal adjustment has not been entirely effective.
 
-The latter explanation is
-unlikely because the decomposition does estimate twelve independent monthly
-indices. If we investigate further, we see that the standard deviation of the
-original series from July until June is 109, the standard deviation of the series
-after subtracting the trend estimate is 41, and the standard deviation after
-seasonal adjustment is just 0.03. The reduction in the standard deviation shows that the seasonal adjustment
-has been very effective.
+The latter explanation is unlikely because the decomposition does estimate twelve independent monthly indices. If we investigate further, we see that the standard deviation of the original series from July until June is 109, the standard  deviation of the series after subtracting the trend estimate is 41, and the standard deviation after seasonal adjustment is just 0.03. The reduction in the standard deviation shows that the seasonal adjustment has been very effective.
 
 ```
 sd(AP[7:138])
@@ -206,29 +190,12 @@ sd(AP[7:138])
 [1] 0.0335
 ```
 
-Monthly effective inflows (m3s−1) to the Font Reservoir in Northumberland
-for the period from January 1909 until December 1980 have been provided by
-Northumbrian Water PLC.
+Monthly effective inflows (m3s−1) to the Font Reservoir in Northumberland for the period from January 1909 until December 1980 have been provided by Northumbrian Water PLC.
 
-There is a statistically significant correlation at lag 1. The physical inter-
-pretation is that the inflow next month is more likely than not to be above
-average if the inflow this month is above average. Similarly, if the inflow this
-month is below average it is more likely than not that next month’s inflow
-will be below average. The explanation is that the groundwater supply can be
-thought of as a slowly discharging reservoir. If groundwater is high one month
-it will augment inflows, and is likely to do so next month as well. Given this explanation, you may be surprised that the lag 1 correlation is not higher.
-The explanation for this is that most of the inflow is runoff following rainfall,
-and in Northumberland there is little correlation between seasonally adjusted
-rainfall in consecutive months. An exponential decay in the correlogram is
-typical of a first-order autoregressive model (Chapter 4). The correlogram of
-the adjusted inflows is consistent with an exponential decay. However, given
-the sampling errors for a time series of this length, estimates of autocorre-
-lation at higher lags are unlikely to be statistically significant. This is not a
-practical limitation because such low correlations are inconsequential. When
-we come to identify suitable models, we should remember that there is no one
-correct model and that there will often be a choice of suitable models. We
-may make use of a specific statistical criterion such as Akaike’s information
-criterion
+There is a statistically significant correlation at lag 1. The physical interpretation is that the inflow next month is more likely than not to be above average if the inflow this month is above average. Similarly, if the inflow this month is below average it is more likely than not that next month’s inflow will be below average. The explanation is that the groundwater supply can be thought of as a slowly discharging reservoir. If groundwater is high one month it will augment inflows, and is likely to do so next month as well. Given this explanation, you may be surprised that the lag 1 correlation is not higher.
+The explanation for this is that most of the inflow is runoff following rainfall, and in Northumberland there is little correlation between seasonally adjusted rainfall in consecutive months. An exponential decay in the correlogram is typical of a first-order autoregressive model (Chapter 4). The correlogram of the adjusted inflows is consistent with an exponential decay. However, given the sampling errors for a time series of this length, estimates of autocorrelation at higher lags are unlikely to be statistically significant. This is not a practical limitation because such low correlations are inconsequential. When
+we come to identify suitable models, we should remember that there is no one correct model and that there will often be a choice of suitable models. We may make use of a specific statistical criterion such as Akaike’s information criterion
+
 ```
 www <- "http://www.massey.ac.nz/~pscowper/ts/Fontdsdt.dat"
 > Fontdsdt.dat <- read.table(www, header=T)
