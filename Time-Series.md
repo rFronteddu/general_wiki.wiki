@@ -203,3 +203,9 @@ www <- "http://www.massey.ac.nz/~pscowper/ts/Fontdsdt.dat"
 > plot(ts(adflow), ylab = 'adflow')
 > acf(adflow, xlab = 'lag (months)', main="")
 ```
+
+When R complains about NA (caused for example by moving average) you can omit them from the calculation:
+
+```
+cf(na.omit(Font.deco$random))
+```
