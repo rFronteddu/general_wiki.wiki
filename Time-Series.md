@@ -209,3 +209,24 @@ When R complains about NA (caused for example by moving average) you can omit th
 ```
 cf(na.omit(Font.deco$random))
 ```
+
+The ts.union function binds time series with a common frequency, padding
+with ‘NA’s to the union of their time coverages. If ts.union is used within
+the acf command, R returns the correlograms for the two variables and the
+cross-correlograms in a single figure.
+
+```
+acf(ts.union(App.ts, Act.ts))
+```
+
+The ccf can be calculated for any two time series that overlap, but if they both have trends or similar seasonal effects, these will dominate Here we remove the trend using decompose, which uses a centred moving average of the four quarters
+
+```
+app.ran <- decompose(App.ts)$random
+> app.ran.ts <- window (app.ran, start = c(1996, 3) )
+> act.ran <- decompose (Act.ts)$random
+> act.ran.ts <- window (act.ran, start = c(1996, 3) )
+> acf (ts.union(app.ran.ts, act.ran.ts))
+> ccf (app.ran.ts, act.ran.ts)
+print(acf(ts.union(app.ran.ts, act.ran.ts)))
+```
