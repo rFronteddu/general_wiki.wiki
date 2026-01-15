@@ -230,3 +230,29 @@ app.ran <- decompose(App.ts)$random
 > ccf (app.ran.ts, act.ran.ts)
 print(acf(ts.union(app.ran.ts, act.ran.ts)))
 ```
+
+Fitting a BASS model to yearly sales of VCRs in the US home market between 1980 and 1989 (Bass website) using the R non-linear least squares function nls. The variable T79 is the year from 1979, and the variable Tdelt is the time from 1979 at a finer resolution of 0.1 year for plotting the Bass curves. The cumulative sum function cumsum is useful for monitoring changes in the mean level of the process.
+
+```
+T79 <- 1:10
+> Tdelt <- (1:100) / 10
+> Sales <- c(840,1470,2110,4000, 7590, 10950, 10530, 9470, 7790, 5890)
+> Cusales <- cumsum(Sales)
+> Bass.nls <- nls(Sales ~ M * ( ((P+Q)^2 / P) * exp(-(P+Q) * T79) ) /
+(1+(Q/P)*exp(-(P+Q)*T79))^2, start = list(M=60630, P=0.03, Q=0.38))
+> summary(Bass.nls)
+
+Bcoef <- coef(Bass.nls)
+m <- Bcoef[1]
+p <- Bcoef[2]
+q <- Bcoef[3]
+ngete <- exp(-(p+q) * Tdelt)
+Bpdf <- m * ( (p+q)^2 / p ) * ngete / (1 + (q/p) * ngete)^2
+plot(Tdelt, Bpdf, xlab = "Year from 1979",
+ylab = "Sales per year", type='l')
+points(T79, Sales)
+Bcdf <- m * (1 - ngete)/(1 + (q/p)*ngete)
+plot(Tdelt, Bcdf, xlab = "Year from 1979",
+ylab = "Cumulative sales", type='l')
+points(T79, Cusales)
+```
