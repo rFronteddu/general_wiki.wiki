@@ -11,12 +11,27 @@ Typical pointer setups:
 * left at start, right at end
 * or slow and fast pointers
 
+Ask yourself:
+* Is the array sorted or sortable?
+* Do I need:
+  * Pairs?
+  * In-place updates?
+  * Min/max distance or area?
+* Can I move one pointer to improve the condition?
+If yes → Two pointers is a strong candidate.
+
 ## Typical problems
 * [Reverse String / Array (In-Place)](https://leetcode.com/problems/reverse-string/) (O(n) time, O(1) space)
 * [Pair With Target Sum (Sorted Array)](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
 * [Remove Duplicates I](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
 * [Remove Duplicates II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) *
+* [Container With Most Water](https://leetcode.com/problems/container-with-most-water)
+* [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/)
+* [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/)
+* [3Sum](https://leetcode.com/problems/3sum/)
 
+Trapping Rain Water
+https://leetcode.com/problems/trapping-rain-water/
 
 # Lists and Cycles => O(n)
 A classic problem is to detect if there are cycles in a list. This problem can be solved by using the 2-pointer technique. Imagine two runners. If they are running on a circular path, a faster runner will reach the slower one (see the tortoise and hare math).
