@@ -1,3 +1,20 @@
+# Intro
+Use the two pointers technique when:
+* The input is a sorted array or can be sorted.
+* You’re looking for:
+  * Pairs or subarrays with a condition (sum, difference, etc.).
+  * In-place modifications (no extra space).
+* Window-like problems where ends move toward each other.
+* You need to reduce O(n²) brute force to O(n).
+
+Typical pointer setups:
+* left at start, right at end
+* or slow and fast pointers
+
+## Typical problems
+* [Reverse String / Array (In-Place)](https://leetcode.com/problems/reverse-string/)
+
+
 # Lists and Cycles => O(n)
 A classic problem is to detect if there are cycles in a list. This problem can be solved by using the 2-pointer technique. Imagine two runners. If they are running on a circular path, a faster runner will reach the slower one (see the tortoise and hare math).
 
