@@ -256,3 +256,55 @@ plot(Tdelt, Bcdf, xlab = "Year from 1979",
 ylab = "Cumulative sales", type='l')
 points(T79, Cusales)
 ```
+
+In R, simulation is usu-
+ally straightforward, and most standard statistical distributions are simulated
+using a function that has an abbreviated name for the distribution prefixed
+with an ‘r’ (for ‘random’).1 For example, rnorm(100) is used to simulate 100
+independent standard normal variables, which is equivalent to simulating a
+Gaussian white noise series of length 100.
+
+Other prefixes are also available to calculate properties for standard distributions;
+e.g., the prefix ‘d’ is used to calculate the probability (density) function.
+
+The function set.seed is used to provide a starting point (or seed) in
+the simulations, thus ensuring that the simulations can be reproduced.
+
+```
+set.seed(1)
+w <- rnorm(100)
+plot(w, type = "l")
+```
+
+histogram of a Gaussian white noise series
+```
+x <- seq(-3,3, length = 1000)
+> hist(rnorm(100), prob = T); points(x, dnorm(x), type = "l")
+```
+
+The following commands can be used to simulate random walk data for x:
+
+The first command above places a white noise series into w and uses this
+series to initialise x. The ‘for’ loop then generates the random walk
+
+```
+> x <- w <- rnorm(1000)
+> for (t in 2:1000) x[t] <- x[t - 1] + w[t]
+> plot(x, type = "l"
+```
+
+The first-order differences of a random walk are a white noise series, so the
+correlogram of the series of differences can be used to assess whether a given
+series is reasonably modelled as a random walk.
+
+acf(diff(x))
+
+Pacf can be used to print partial autocorr to find the order of an AR process (AR(p) will have no significant partial correlation after lag p):
+```
+> set.seed(1)
+> x <- w <- rnorm(100)
+> for (t in 2:100) x[t] <- 0.7 * x[t - 1] + w[t]
+> plot(x, type = "l")
+> acf(x)
+> pacf(x)
+```
