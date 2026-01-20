@@ -18,6 +18,7 @@ Ask yourself:
   * In-place updates?
   * Min/max distance or area?
 * Can I move one pointer to improve the condition?
+
 If yes → Two pointers is a strong candidate.
 
 ## Typical problems
