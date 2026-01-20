@@ -308,3 +308,79 @@ Pacf can be used to print partial autocorr to find the order of an AR process (A
 > acf(x)
 > pacf(x)
 ```
+
+n AR(p) model can be fitted to data in R using the ar function. In the code
+below, the autoregressive model x.ar is fitted to the simulated series of the
+last section and an approximate 95% confidence interval for the underlying
+
+parameter is given, where the (asymptotic) variance of the parameter estimate
+is extracted using x.ar$asy.var:
+> x.ar <- ar(x, method = "mle")
+> x.ar$order
+[1] 1
+> x.ar$ar
+84
+4 Basic Stochastic Models
+[1] 0.601
+> x.ar$ar + c(-2, 2) * sqrt(x.ar$asy.var)
+[1] 0.4404 0.7615
+
+The method “mle” used in the fitting procedure above is based on max-
+imising the likelihood function (the probability of obtaining the data given the
+model) with respect to the unknown parameters. The order p of the process
+is chosen using the Akaike Information Criterion penalises models with too many parameter
+
+In the function ar, the model with the smallest AIC is selected as the best-
+fitting AR model.
+
+
+Z.ar <- ar(Z.ts)
+> mean(Z.ts)
+[1] 2.823
+> Z.ar$order
+[1] 1
+> Z.ar$ar
+[1] 0.8903
+> Z.ar$ar + c(-2, 2) * sqrt(Z.ar$asy.var)
+[1] 0.7405 1.0400
+> acf(Z.ar$res[-1])
+
+In the code above, a “−1” is used in the vector of residuals to remove the
+first item from the residual series (Fig. 4.13). (For a fitted AR(1) model, the
+first item has no predicted value because there is no observation at t = 0; in
+general, the first p values will be ‘not available’ (NA) in the residual series of
+a fitted AR(p) model.)
+By default, the mean is subtracted before the parameters are estimated, so a predicted value ˆzt at time t based on the output above is given by
+ˆzt = 2.8 + 0.89(zt−1 − 2.8)
+
+Consider the following AR model fitted to the mean annual temperature
+series:
+> www = "http://www.massey.ac.nz/~pscowper/ts/global.dat"
+> Global = scan(www)
+> Global.ts = ts(Global, st = c(1856, 1), end = c(2005, 12),
+fr = 12)
+86
+4 Basic Stochastic Models
+> Global.ar <- ar(aggregate(Global.ts, FUN = mean), method = "mle")
+> mean(aggregate(Global.ts, FUN = mean))
+[1] -0.1383
+> Global.ar$order
+[1] 4
+> Global.ar$ar
+[1] 0.58762 0.01260 0.11117 0.26764
+> acf(Global.ar$res[-(1:Global.ar$order)], lag = 50)
+
+Based on the output above a predicted mean annual temperature ˆxt at
+time t is given by
+ˆxt = −0.14 + 0.59(xt−1 + 0.14) + 0.013(xt−2 + 0.14)
++0.11(xt−3 + 0.14) + 0.27(xt−4 + 0.14)
+(4.24)
+The correlogram of the residuals has only one (marginally) significant value
+at lag 27, so the underlying residual series could be white noise (Fig. 4.14).
+Thus the fitted AR(4) model (Equation (4.24)) provides a good fit to the
+data. As the AR model has no deterministic trend component, the trends in
+the data can be explained by serial correlation and random variation, implying
+that it is possible that these trends are stochastic (or could arise from a purely
+4.8 Exercises
+87
+stochastic process).
