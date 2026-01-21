@@ -489,118 +489,313 @@ Time
 11.925
 0.202
 
-A lag 1 autocorrelation of 0.8 is used above because this value was used to
-simulate the data (§5.2.3). For historical series, the lag 1 autocorrelation would
-need to be estimated from the correlogram of the residuals of a fitted linear
-model; i.e., a linear model should first be fitted by ordinary least squares
-(OLS) and the lag 1 autocorrelation read off from a correlogram plot of the
-residuals of the fitted model.
-In the example above, the standard errors of the parameters are consid-
-erably greater than those obtained from OLS using lm (§5.3) and are more
-accurate as they take the autocorrelation into account. The parameter esti-
-mates from GLS will generally be slightly different from those obtained with
-OLS, because of the weighting. For example, the slope is estimated as 3.06
-using lm but 3.04 using gls. In principle, the GLS estimators are preferable
-because they have smaller standard errors.
+A lag 1 autocorrelation of 0.8 is used above because this value was used to simulate the data. For historical series, the lag 1 autocorrelation would need to be estimated from the correlogram of the residuals of a fitted linear model; i.e., a linear model should first be fitted by ordinary least squares (OLS) and the lag 1 autocorrelation read off from a correlogram plot of the residuals of the fitted model.
 
-To calculate an approximate 95% confidence interval for the trend in the global
-temperature series (1970–2005), GLS is used to estimate the standard error
-accounting for the autocorrelation in the residual series (Fig. 5.4). In the gls
-function, the residual series is approximated as an AR(1) process with a lag
-1 autocorrelation of 0.7 read from Figure 5.4, which is used as a parameter in
-the gls function:
+
+In the example above, the standard errors of the parameters are considerably greater than those obtained from OLS using lm and are more accurate as they take the autocorrelation into account. The parameter estimates from GLS will generally be slightly different from those obtained with OLS, because of the weighting. For example, the slope is estimated as 3.06 using lm but 3.04 using gls. In principle, the GLS estimators are preferable because they have smaller standard errors.
+
+To calculate an approximate 95% confidence interval for the trend in the global temperature series (1970–2005), GLS is used to estimate the standard error accounting for the autocorrelation in the residual series. In the gls function, the residual series is approximated as an AR(1) process with a lag 1 autocorrelation of 0.7, which is used as a parameter in the gls function:
+
+```
 > temp.gls <- gls(temp ~ time(temp), cor = corAR1(0.7))
 > confint(temp.gls)
-2.5 %
-97.5 %
+2.5 % 97.5 %
 (Intercept) -39.8057 -28.4966
-time(temp)
-0.0144
-0.0201
-Although the confidence intervals above are now wider than they were in §5.3,
-zero is not contained in the intervals, which implies that the estimates are
-statistically significant, and, in particular, that the trend is significant. Thus,
-there is statistical evidence of an increasing trend in global temperatures over
-the period 1970–2005, so that, if current conditions persist, temperatures may
-be expected to continue to rise in the future.
+time(temp) 0.0144 0.0201
+```
 
-The parameters of a straight-line trend with additive seasonal indices can be
-estimated for the temperature series (1970–2005) as follows:
+Although the confidence intervals above are now wider, zero is not contained in the intervals, which implies that the estimates are statistically significant, and, in particular, that the trend is significant. Thus, there is statistical evidence of an increasing trend in global temperatures over the period 1970–2005, so that, if current conditions persist, temperatures may be expected to continue to rise in the future.
+
+The parameters of a straight-line trend with additive seasonal indices can be estimated for the temperature series (1970–2005) as follows:
+```
 > Seas <- cycle(temp)
 > Time <- time(temp)
 > temp.lm <- lm(temp ~ 0 + Time + factor(Seas))
 > coef(temp.lm)
-Time
-factor(Seas)1
-factor(Seas)2
-factor(Seas)3
-0.0177
--34.9973
--34.9880
--35.0100
-factor(Seas)4
-factor(Seas)5
-factor(Seas)6
-factor(Seas)7
--35.0123
--35.0337
--35.0251
--35.0269
-factor(Seas)8
-factor(Seas)9 factor(Seas)10 factor(Seas)11
--35.0248
--35.0383
--35.0525
--35.0656
-factor(Seas)12
--35.0487
+Time factor(Seas)1 factor(Seas)2 factor(Seas)3
+0.0177 -34.9973    -34.9880      -35.0100
 
-A zero is used within the formula to ensure that the model does not have an
-intercept. If the intercept is included in the formula, one of the seasonal terms
-will be dropped and an estimate for the intercept will appear in the output.
-However, the fitted models, with or without an intercept, would be equivalent,
-as can be easily verified by rerunning the algorithm above without the zero in
-the formula. The parameters can also be estimated by GLS by replacing lm
-with gls in the code above.
-Using the above fitted model, a two-year-ahead future prediction for the
-temperature series is obtained as follows:
+factor(Seas)4 factor(Seas)5 factor(Seas)6 factor(Seas)7
+-35.0123      -35.0337      -35.0251      -35.0269
+
+factor(Seas)8 factor(Seas)9 factor(Seas)10 factor(Seas)11
+-35.0248      -35.0383      -35.0525       -35.0656
+
+factor(Seas)12 
+-35.0487
+```
+A zero is used within the formula to ensure that the model does not have an intercept. If the intercept is included in the formula, one of the seasonal terms will be dropped and an estimate for the intercept will appear in the output. However, the fitted models, with or without an intercept, would be equivalent, as can be easily verified by rerunning the algorithm above without the zero in the formula. The parameters can also be estimated by GLS by replacing lm with gls in the code above.  Using the above fitted model, a two-year-ahead future prediction for the temperature series is obtained as follows:
+
+```
 > new.t <- seq(2006, len = 2 * 12, by = 1/12)
 > alpha <- coef(temp.lm)[1]
 > beta <- rep(coef(temp.lm)[2:13], 2)
 > (alpha * new.t + beta)[1:4]
 factor(Seas)1 factor(Seas)2 factor(Seas)3 factor(Seas)4
-0.524
-0.535
-0.514
-0.514
+0.524         0.535         0.514         0.514
+```
 
-Alternatively, the predict function can be used to make forecasts provided
-the new data are correctly labelled within a data.frame:
+Alternatively, the predict function can be used to make forecasts provided the new data are correctly labelled within a data.frame:
+
+```
 > new.dat <- data.frame(Time = new.t, Seas = rep(1:12, 2))
 > predict(temp.lm, new.dat)[1:24]
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
+1     2     3     4     5     6     7     8     9     10    11    12
 0.524 0.535 0.514 0.514 0.494 0.504 0.503 0.507 0.495 0.482 0.471 0.489
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
+13    14    15    16    17    18    19    20    21    22    23    24
 0.542 0.553 0.532 0.531 0.511 0.521 0.521 0.525 0.513 0.500 0.488 0.507
+```
+
+The code below illustrates just one of many possible combinations of harmon-
+ics that could be used to model a wide range of possible underlying seasonal
+pattern Then the
+second plot given below might be a more realistic underlying seasonal pattern
+than the first plot, as it perturbs the standard sine wave by adding another
+two harmonic terms of frequencies 2/12 and 4/12:
+
+> TIME <- seq(1, 12, len = 1000)
+> plot(TIME, sin(2 * pi * TIME/12), type = "l")
+> plot(TIME, sin(2 * pi * TIME/12) + 0.2 * sin(2 * pi * 2 *
+TIME/12) + 0.1 * sin(2 * pi * 4 * TIME/12) + 0.1 *
+cos(2 * pi * 4 * TIME/12), type = "l")
+
+
+It is straightforward to simulate a series based on the harmonic model given
+by Equation (5.10). For example, suppose the underlying model is
+xt = 0.1 + 0.005t + 0.001t2 + sin(2πt/12)+
+0.2 sin(4πt/12) + 0.1 sin(8πt/12) + 0.1 cos(8πt/12) + wt
+(5.11)
+where {wt} is Gaussian white noise with standard deviation 0.5. This model
+has the same seasonal harmonic components as the model represented in Fig-
+ure 5.5b but also contains an underlying quadratic trend. Using the code
+below, a series of length 10 years is simulated, and it is shown in Figure 5.6.
+> set.seed(1)
+> TIME <- 1:(10 * 12)
+> w <- rnorm(10 * 12, sd = 0.5)
+Trend <- 0.1 + 0.005 * TIME + 0.001 * TIME^2
+> Seasonal <- sin(2*pi*TIME/12) + 0.2*sin(2*pi*2*TIME/12) +
+0.1*sin(2*pi*4*TIME/12) + 0.1*cos(2*pi*4*TIME/12)
+> x <- Trend + Seasonal + w
+> plot(x, type = "l")
+
+it would seem reasonable to place the
+harmonic variables in matrices, which can be achieved as follows:
+> SIN <- COS <- matrix(nr = length(TIME), nc = 6)
+> for (i in 1:6) {
+COS[, i] <- cos(2 * pi * i * TIME/12)
+SIN[, i] <- sin(2 * pi * i * TIME/12)
+}
+
+In most cases, the order of the harmonics and polynomial trend will be un-
+known. However, the harmonic coefficients are known to be independent,
+which means that all harmonic coefficients that are not statistically signif-
+icant can be dropped. It is largely a subjective decision on the part of the
+statistician to decide what constitutes a significant variable. An approximate
+t-ratio of magnitude 2 is a common choice and corresponds to an approximate
+5% significance level. This t-ratio can be obtained by dividing the estimated
+coefficient by the standard error of the estimate. The following example illus-
+trates the procedure applied to the simulated series of the last section:
+> x.lm1 <- lm(x ~ TIME + I(TIME^2) + COS[, 1] + SIN[, 1] +
+COS[, 2] + SIN[, 2] + COS[, 3]
++ SIN[, 3] + COS[, 4] +
+SIN[, 4] + COS[, 5] + SIN[, 5]
++ COS[, 6] + SIN[, 6])
+> coef(x.lm1)/sqrt(diag(vcov(x.lm1)))
+(Intercept)
+TIME
+I(TIME^2)
+COS[, 1]
+SIN[, 1]
+COS[, 2]
+1.239
+1.125
+25.933
+0.328
+15.442
+-0.515
+SIN[, 2]
+COS[, 3]
+SIN[, 3]
+COS[, 4]
+SIN[, 4]
+COS[, 5]
+3.447
+0.232
+-0.703
+0.228
+1.053
+-1.150
+SIN[, 5]
+COS[, 6]
+SIN[, 6]
+0.857
+-0.310
+0.382
+
+The preceding output has three significant coefficients. These are used in the
+following model:
+
+> x.lm2 <- lm(x ~ I(TIME^2) + SIN[, 1] + SIN[, 2])
+> coef(x.lm2)/sqrt(diag(vcov(x.lm2)))
+(Intercept)
+I(TIME^2)
+SIN[, 1]
+SIN[, 2]
+4.63
+111.14
+15.79
+3.49
+As can be seen in the output from the last command, the coefficients are all
+significant. The estimated coefficients of the best-fitting model are given by
+> coef(x.lm2)
+(Intercept)
+I(TIME^2)
+SIN[, 1]
+SIN[, 2]
+0.28040
+0.00104
+0.90021
+0.19886
+
+The coefficients above give the following model for predictions at time t:
+ˆxt = 0.280 + 0.00104t2 + 0.900 sin(2πt/12) + 0.199 sin(4πt/12)
+(5.12)
+The AIC can be used to compare the two fitted models:
+> AIC(x.lm1)
+[1] 165
+> AIC(x.lm2)
+[1] 150
+
+As expected, the last model has the smallest AIC and therefore provides the
+best fit to the data. Due to sampling variation, the best-fitting model is not
+identical to the model used to simulate the data, as can easily be verified by
+taking the AIC of the known underlying model:
+> AIC(lm(x ~ TIME +I(TIME^2) +SIN[,1] +SIN[,2] +SIN[,4] +COS[,4]))
+[1] 153
+In R, the algorithm step can be used to automate the selection of the best-
+fitting model by the AIC. For the example above, the appropriate command
+is step(x.lm1), which contains all the predictor variables in the form of the
+first model.
+
+A best fit can equally well be based on choosing the model that leads to
+the smallest estimated standard deviations of the errors, provided the degrees
+of freedom are taken into account.
+
+Harmonic model fitted to temperature series (1970–2005)
+In the code below, a harmonic model with a quadratic trend is fitted to the
+temperature series (1970–2005) The units for the ‘time’ variable
+are in ‘years’, so the divisor of 12 is not needed when creating the harmonic
+variables. To reduce computation error in the OLS procedure due to large
+numbers, the TIME variable is standardized after the COS and SIN predictors
+have been calculated.
+
+> SIN <- COS <- matrix(nr = length(temp), nc = 6)
+> for (i in 1:6) {
+COS[, i] <- cos(2 * pi * i * time(temp))
+SIN[, i] <- sin(2 * pi * i * time(temp))
+}
+> TIME <- (time(temp) - mean(time(temp)))/sd(time(temp))
+> mean(time(temp))
+[1] 1988
+> sd(time(temp))
+[1] 10.4
+> temp.lm1 <- lm(temp ~ TIME + I(TIME^2) +
+COS[,1] + SIN[,1] + COS[,2] + SIN[,2] +
+COS[,3] + SIN[,3] + COS[,4] + SIN[,4] +
+COS[,5] + SIN[,5] + COS[,6] + SIN[,6])
+> coef(temp.lm1)/sqrt(diag(vcov(temp.lm1)))
+(Intercept)
+TIME
+I(TIME^2)
+COS[, 1]
+SIN[, 1]
+COS[, 2]
+18.245
+30.271
+1.281
+0.747
+2.383
+1.260
+SIN[, 2]
+COS[, 3]
+SIN[, 3]
+COS[, 4]
+SIN[, 4]
+COS[, 5]
+1.919
+0.640
+0.391
+0.551
+0.168
+0.324
+SIN[, 5]
+COS[, 6]
+SIN[, 6]
+0.345
+-0.409
+-0.457
+> temp.lm2 <- lm(temp ~ TIME + SIN[, 1] + SIN[, 2])
+> coef(temp.lm2)
+(Intercept)
+TIME
+SIN[, 1]
+SIN[, 2]
+0.1750
+0.1841
+0.0204
+0.0162
+> AIC(temp.lm)
+[1] -547
+> AIC(temp.lm1)
+[1] -545
+> AIC(temp.lm2)
+[1] -561
+Again, the AIC is used to compare the fitted models, and only statistically
+significant terms are included in the final model.
+To check the adequacy of the fitted model, it is appropriate to create a
+time plot and correlogram of the residuals because the residuals form a time
+series
+
+The time plot is used to detect patterns in the series. For
+example, if a higher-ordered polynomial is required, this would show up as a
+curve in the time plot. The purpose of the correlogram is to determine whether
+there is autocorrelation in the series, which would require a further model.
+5.6 Harmonic seasonal models
+107
+> plot(time(temp), resid(temp.lm2), type = "l")
+> abline(0, 0, col = "red")
+> acf(resid(temp.lm2))
+> pacf(resid(temp.lm2))
+
+there is no discernible curve in the series, which implies
+that a straight line is an adequate description of the trend. A tendency for the
+series to persist above or below the x-axis implies that the series is positively
+autocorrelated. This is verified in the correlogram of the residuals, which shows
+a clear positive autocorrelation at lags 1–10
+
+The correlogram in Figure 5.7 is similar to that expected of an AR(p)
+process (§4.5.5). This is verified by the plot of the partial autocorrelations,
+in which only the lag 1 and lag 2 autocorrelations are statistically significant
+(Fig. 5.7). In the code below, an AR(2) model is fitted to the residual series:
+
+> res.ar <- ar(resid(temp.lm2), method = "mle")
+> res.ar$ar
+[1] 0.494 0.307
+> sd(res.ar$res[-(1:2)])
+[1] 0.0837
+> acf(res.ar$res[-(1:2)])
+The correlogram of the residuals of the fitted AR(2) model is given in Figure
+5.8, from which it is clear that the residuals are approximately white noise.
+Hence, the final form of the model provides a good fit to the data. The fitted
+model for the monthly temperature series can be written as
+xt = 0.175 + 0.184(t − 1988)
+10.4
++ 0.0204 sin(2πt) + 0.0162 sin(4πt) + zt (5.13)
+where t is ‘time’ measured in units of ‘years’, the residual series {zt} follow
+an AR(2) process given by
+zt = 0.494zt−1 + 0.307zt−2 + wt
+(5.14)
+and {wt} is white noise with mean zero and standard deviation 0.0837.
+If we require an accurate assessment of the standard error, we should refit
+the model using gls, allowing for an AR(2) structure for the errors (Exer-
+cise 6).
