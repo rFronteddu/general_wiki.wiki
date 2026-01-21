@@ -29,15 +29,15 @@ If yes → Two pointers is a strong candidate.
 * [Container With Most Water](https://leetcode.com/problems/container-with-most-water)
 * [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) *
 * [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) *
-* [3Sum](https://leetcode.com/problems/3sum/)
-
-Trapping Rain Water
-https://leetcode.com/problems/trapping-rain-water/
+* [3Sum](https://leetcode.com/problems/3sum/) *
+* [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
+* [Determine if a linked list has a cycle](https://leetcode.com/problems/linked-list-cycle/)
+* [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/)
+* [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/)
+* [Determine if a number is happy](https://leetcode.com/problems/happy-number/)
 
 # Lists and Cycles => O(n)
-A classic problem is to detect if there are cycles in a list. This problem can be solved by using the 2-pointer technique. Imagine two runners. If they are running on a circular path, a faster runner will reach the slower one (see the tortoise and hare math).
-
-To detect the node that starts the cycle, first you use the 2PT to detect if there is a cycle, then reset the slow pointer and advance both 1 step at a time until they meet again.
+A classic problem is to detect if there are cycles in a list. Imagine two runners. If they are running on a circular path, a faster runner will reach the slower one (see the tortoise and hare math). To detect the node that starts the cycle, first you use the 2PT to detect if there is a cycle, then reset the slow pointer and advance both 1 step at a time until they meet again.
 
 ## 2PT In Linked List Template
 ```
@@ -63,4 +63,4 @@ Example: [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Rev
 # 2PT II
 You can also use two pointers that move at different speed.
 
-Example: [Remove el from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
+Example: [Remove element from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
