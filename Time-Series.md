@@ -523,3 +523,84 @@ statistically significant, and, in particular, that the trend is significant. Th
 there is statistical evidence of an increasing trend in global temperatures over
 the period 1970–2005, so that, if current conditions persist, temperatures may
 be expected to continue to rise in the future.
+
+The parameters of a straight-line trend with additive seasonal indices can be
+estimated for the temperature series (1970–2005) as follows:
+> Seas <- cycle(temp)
+> Time <- time(temp)
+> temp.lm <- lm(temp ~ 0 + Time + factor(Seas))
+> coef(temp.lm)
+Time
+factor(Seas)1
+factor(Seas)2
+factor(Seas)3
+0.0177
+-34.9973
+-34.9880
+-35.0100
+factor(Seas)4
+factor(Seas)5
+factor(Seas)6
+factor(Seas)7
+-35.0123
+-35.0337
+-35.0251
+-35.0269
+factor(Seas)8
+factor(Seas)9 factor(Seas)10 factor(Seas)11
+-35.0248
+-35.0383
+-35.0525
+-35.0656
+factor(Seas)12
+-35.0487
+
+A zero is used within the formula to ensure that the model does not have an
+intercept. If the intercept is included in the formula, one of the seasonal terms
+will be dropped and an estimate for the intercept will appear in the output.
+However, the fitted models, with or without an intercept, would be equivalent,
+as can be easily verified by rerunning the algorithm above without the zero in
+the formula. The parameters can also be estimated by GLS by replacing lm
+with gls in the code above.
+Using the above fitted model, a two-year-ahead future prediction for the
+temperature series is obtained as follows:
+> new.t <- seq(2006, len = 2 * 12, by = 1/12)
+> alpha <- coef(temp.lm)[1]
+> beta <- rep(coef(temp.lm)[2:13], 2)
+> (alpha * new.t + beta)[1:4]
+factor(Seas)1 factor(Seas)2 factor(Seas)3 factor(Seas)4
+0.524
+0.535
+0.514
+0.514
+
+Alternatively, the predict function can be used to make forecasts provided
+the new data are correctly labelled within a data.frame:
+> new.dat <- data.frame(Time = new.t, Seas = rep(1:12, 2))
+> predict(temp.lm, new.dat)[1:24]
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+0.524 0.535 0.514 0.514 0.494 0.504 0.503 0.507 0.495 0.482 0.471 0.489
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+0.542 0.553 0.532 0.531 0.511 0.521 0.521 0.525 0.513 0.500 0.488 0.507
