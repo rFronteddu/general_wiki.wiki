@@ -384,3 +384,142 @@ that it is possible that these trends are stochastic (or could arise from a pure
 4.8 Exercises
 87
 stochastic process).
+
+
+In time series regression, it is common for the error series {zt} in Equation
+(5.1) to be autocorrelated. In the code below a time series with an increas-
+ing straight-line trend (50 + 3t) with autocorrelated errors is simulated and
+plotted:
+> set.seed(1)
+> z <- w <- rnorm(100, sd = 20)
+> for (t in 2:100) z[t] <- 0.8 * z[t - 1] + w[t]
+> Time <- 1:100
+> x <- 50 + 3 * Time + z
+> plot(x, xlab = "time", type = "l")
+
+Linear models are usually fitted by minimising the sum of squared errors,
+� z2
+t = �(xt − α0 − α1u1,t − . . . − αmum,t)2, which is achieved in R using the
+function lm:
+> x.lm <- lm(x ~ Time)
+> coef(x.lm)
+(Intercept)
+Time
+58.55
+3.06
+> sqrt(diag(vcov(x.lm)))
+(Intercept)
+Time
+4.8801
+0.0839
+
+In the code above, the estimated parameters of the linear model are extracted
+using coef
+The standard
+errors are extracted using the square root of the diagonal elements obtained
+from vcov, although these standard errors are likely to be underestimated
+because of autocorrelation in the residuals. The function summary can also be
+used to obtain this information but tends to give additional information, for
+example t-tests, which may be incorrect for a time series regression analysis
+due to autocorrelation in the residuals.
+
+After fitting a regression model, we should consider various diagnostic
+plots. In the case of time series regression, an important diagnostic plot is the
+correlogram of the residuals:
+5.3 Fitted models
+95
+> acf(resid(x.lm))
+> pacf(resid(x.lm))
+
+As expected, the residual time series is autocorrelated only the lag 1 partial autocorrelation is significant, which suggests that
+the residual series follows an AR(1) process. Again this should be as expected,
+given that an AR(1) process was used to simulate these residuals.
+
+
+The follow-
+ing regression model is fitted to the global temperature over this period,
+96
+5 Regression
+and approximate 95% confidence intervals are given for the parameters us-
+ing confint. The explanatory variable is the time, so the function time is
+used to extract the ‘times’ from the ts temperature object.
+> www <- "http://www.massey.ac.nz/~pscowper/ts/global.dat"
+> Global <- scan(www)
+> Global.ts <- ts(Global, st = c(1856, 1), end = c(2005,
+12), fr = 12)
+> temp <- window(Global.ts, start = 1970)
+> temp.lm <- lm(temp ~ time(temp))
+> coef(temp.lm)
+(Intercept)
+time(temp)
+-34.9204
+0.0177
+> confint(temp.lm)
+2.5 %
+97.5 %
+(Intercept) -37.2100 -32.6308
+time(temp)
+0.0165
+0.0188
+> acf(resid(lm(temp ~ time(temp))))
+
+The confidence interval for the slope does not contain zero, which would pro-
+vide statistical evidence of an increasing trend in global temperatures if the
+autocorrelation in the residuals is negligible. However, the residual series is
+positively autocorrelated at shorter lags leading to an underesti-
+mate of the standard error and too narrow a confidence interval for the slope.
+Intuitively, the positive correlation between consecutive values reduces the
+effective record length because similar values will tend to occur together. The
+following section illustrates the reasoning behind this but may be omitted,
+without loss of continuity, by readers who do not require the mathematical
+details.
+
+The following example illustrates how to fit a regression model to the simu-
+lated series of §5.2.3 using generalised least squares:
+> library(nlme)
+> x.gls <- gls(x ~ Time, cor = corAR1(0.8))
+> coef(x.gls)
+(Intercept)
+Time
+58.23
+3.04
+> sqrt(diag(vcov(x.gls)))
+(Intercept)
+Time
+11.925
+0.202
+
+A lag 1 autocorrelation of 0.8 is used above because this value was used to
+simulate the data (§5.2.3). For historical series, the lag 1 autocorrelation would
+need to be estimated from the correlogram of the residuals of a fitted linear
+model; i.e., a linear model should first be fitted by ordinary least squares
+(OLS) and the lag 1 autocorrelation read off from a correlogram plot of the
+residuals of the fitted model.
+In the example above, the standard errors of the parameters are consid-
+erably greater than those obtained from OLS using lm (§5.3) and are more
+accurate as they take the autocorrelation into account. The parameter esti-
+mates from GLS will generally be slightly different from those obtained with
+OLS, because of the weighting. For example, the slope is estimated as 3.06
+using lm but 3.04 using gls. In principle, the GLS estimators are preferable
+because they have smaller standard errors.
+
+To calculate an approximate 95% confidence interval for the trend in the global
+temperature series (1970–2005), GLS is used to estimate the standard error
+accounting for the autocorrelation in the residual series (Fig. 5.4). In the gls
+function, the residual series is approximated as an AR(1) process with a lag
+1 autocorrelation of 0.7 read from Figure 5.4, which is used as a parameter in
+the gls function:
+> temp.gls <- gls(temp ~ time(temp), cor = corAR1(0.7))
+> confint(temp.gls)
+2.5 %
+97.5 %
+(Intercept) -39.8057 -28.4966
+time(temp)
+0.0144
+0.0201
+Although the confidence intervals above are now wider than they were in §5.3,
+zero is not contained in the intervals, which implies that the estimates are
+statistically significant, and, in particular, that the trend is significant. Thus,
+there is statistical evidence of an increasing trend in global temperatures over
+the period 1970–2005, so that, if current conditions persist, temperatures may
+be expected to continue to rise in the future.
