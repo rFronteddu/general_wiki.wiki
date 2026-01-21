@@ -1,14 +1,18 @@
 Core
+* [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
+* [Sliding Window]()
+
+
 - Binary Search
 - DFS
 - BFS
-- Sliding Window
+
 * [Factorization Summary](https://github.com/rFronteddu/general_wiki/wiki/Factorization-Summary)
 * [Efficient Prime Number Check](https://github.com/rFronteddu/general_wiki/wiki/Efficient-Prime-Number-Check)
 * [Consensus Algorithms](https://github.com/rFronteddu/general_wiki/wiki/Consensus-Algorithms)
 * [Basic Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Basic-Data-Structures)
 * [Prefix Sum](https://github.com/rFronteddu/general_wiki/wiki/Prefix-Sum)
-* [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
+
 * [Sort Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Sort-Algorithms)
 * [Recursion](https://github.com/rFronteddu/ds_wiki/wiki/Recursion)
 * [Search Algorithms](https://github.com/rFronteddu/ds_wiki/wiki/Search-Algorithms)
