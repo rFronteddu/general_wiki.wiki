@@ -799,3 +799,273 @@ and {wt} is white noise with mean zero and standard deviation 0.0837.
 If we require an accurate assessment of the standard error, we should refit
 the model using gls, allowing for an AR(2) structure for the errors (Exer-
 cise 6).
+
+Consider the air passenger series from §1.4.1. Time plots of the original series
+and the natural logarithm of the series can be obtained using the code below
+and are shown in Figure 5.9.
+> data(AirPassengers)
+> AP <- AirPassengers
+> plot(AP)
+> plot(log(AP))
+In Figure 5.9(a), the variance can be seen to increase as t increases, whilst
+after the logarithm is taken the variance is approximately constant over the
+period of the record (Fig. 5.9b). Therefore, as the number of people using
+the airline can also only be positive, the logarithm would be appropriate in
+the model formulation for this time series. In the following code, a harmonic
+model with polynomial trend is fitted to the air passenger series. The function
+time is used to extract the time and create a standardised time variable TIME.
+> SIN <- COS <- matrix(nr = length(AP), nc = 6)
+> for (i in 1:6) {
+SIN[, i] <- sin(2 * pi * i * time(AP))
+COS[, i] <- cos(2 * pi * i * time(AP))
+}
+> TIME <- (time(AP) - mean(time(AP)))/sd(time(AP))
+> mean(time(AP))
+
+[1] 1955
+> sd(time(AP))
+[1] 3.48
+> AP.lm1 <- lm(log(AP) ~ TIME + I(TIME^2) + I(TIME^3) + I(TIME^4) +
+SIN[,1] + COS[,1] + SIN[,2] + COS[,2] + SIN[,3] + COS[,3] +
+SIN[,4] + COS[,4] + SIN[,5] + COS[,5] + SIN[,6] + COS[,6])
+> coef(AP.lm1)/sqrt(diag(vcov(AP.lm1)))
+(Intercept)
+TIME
+I(TIME^2)
+I(TIME^3)
+I(TIME^4)
+SIN[, 1]
+744.685
+42.382
+-4.162
+-0.751
+1.873
+4.868
+COS[, 1]
+SIN[, 2]
+COS[, 2]
+SIN[, 3]
+COS[, 3]
+SIN[, 4]
+-26.055
+10.395
+10.004
+-4.844
+-1.560
+-5.666
+COS[, 4]
+SIN[, 5]
+COS[, 5]
+SIN[, 6]
+COS[, 6]
+1.946
+-3.766
+1.026
+0.150
+-0.521
+> AP.lm2 <- lm(log(AP) ~ TIME + I(TIME^2) + SIN[,1] + COS[,1] +
+SIN[,2] + COS[,2] + SIN[,3] + SIN[,4] + COS[,4] + SIN[,5])
+> coef(AP.lm2)/sqrt(diag(vcov(AP.lm2)))
+
+(Intercept)
+TIME
+I(TIME^2)
+SIN[, 1]
+COS[, 1]
+SIN[, 2]
+922.63
+103.52
+-8.24
+4.92
+-25.81
+10.36
+COS[, 2]
+SIN[, 3]
+SIN[, 4]
+COS[, 4]
+SIN[, 5]
+9.96
+-4.79
+-5.61
+1.95
+-3.73
+> AIC(AP.lm1)
+[1] -448
+> AIC(AP.lm2)
+[1] -451
+> acf(resid(AP.lm2))
+
+The residual correlogram indicates that the data are positively autocorre-
+lated (Fig. 5.10). As mentioned in §5.4, the standard errors of the parameter
+estimates are likely to be under-estimated if there is positive serial corre-
+lation in the data. This implies that predictor variables may falsely appear
+‘significant’ in the fitted model. In the code below, GLS is used to check the
+significance of the variables in the fitted model, using the lag 1 autocorrelation
+(approximately 0.6) from Figure
+
+> AP.gls <- gls(log(AP) ~ TIME + I(TIME^2) + SIN[,1] + COS[,1] +
+SIN[,2] + COS[,2] + SIN[,3] + SIN[,4] + COS[,4] + SIN[,5],
+cor = corAR1(0.6))
+> coef(AP.gls)/sqrt(diag(vcov(AP.gls)))
+(Intercept)
+TIME
+I(TIME^2)
+SIN[, 1]
+COS[, 1]
+SIN[, 2]
+398.84
+45.85
+-3.65
+3.30
+-18.18
+11.77
+COS[, 2]
+SIN[, 3]
+SIN[, 4]
+COS[, 4]
+SIN[, 5]
+11.43
+-7.63
+-10.75
+3.57
+-7.92
+In Figure 5.10(b), the partial autocorrelation plot suggests that the resid-
+ual series follows an AR(1) process, which is fitted to the series below:
+> AP.ar <- ar(resid(AP.lm2), order = 1, method = "mle")
+> AP.ar$ar
+[1] 0.641
+> acf(AP.ar$res[-1])
+The correlogram of the residuals of the fitted AR(1) model might be taken
+for white noise given that only one autocorrelation is significant (Fig. 5.11).
+However, the lag of this significant value corresponds to the seasonal lag (12)
+in the original series, which implies that the fitted model has failed to fully
+account for the seasonal variation in the data. Understandably, the reader
+might regard this as curious, given that the data were fitted using the full
+seasonal harmonic model. However, seasonal effects can be stochastic just
+as trends can, and the harmonic model we have used is deterministic.
+
+Example of a simulated and fitted non-linear series
+As non-linear models are generally fitted when the underlying non-linear func-
+tion is known, we will simulate a non-linear series based on Equation (5.18)
+with c0 = 0 and compare parameters estimated using nls with those of the
+known underlying function.
+Below, a non-linear series with AR(1) residuals is simulated and plotted
+(Fig. 5.12):
+> set.seed(1)
+> w <- rnorm(100, sd = 10)
+114
+5 Regression
+> z <- rep(0, 100)
+> for (t in 2:100) z[t] <- 0.7 * z[t - 1] + w[t]
+> Time <- 1:100
+> f <- function(x) exp(1 + 0.05 * x)
+> x <- f(Time) + z
+> plot(x, type = "l")
+> abline(0, 0)
+
+
+
+The series plotted in Figure 5.12 has an apparent increasing exponential
+trend but also contains negative values, so that a direct log-transformation
+cannot be used and a non-linear model is needed. In R, a non-linear model is
+fitted by specifying a formula with the parameters and their starting values
+contained in a list:
+> x.nls <- nls(x ~ exp(alp0 + alp1 * Time), start = list(alp0 = 0.1,
+alp1 = 0.5))
+> summary(x.nls)$parameters
+Estimate
+Std. Error
+t value
+Pr(>|t|)
+alp0
+1.1764
+0.074295
+15.8
+9.20e-29
+alp1
+0.0483
+0.000819
+59.0
+2.35e-78
+The estimates for α0 and α1 are close to the underlying values that were
+used to simulate the data, although the standard errors of these estimates are
+likely to be underestimated because of the autocorrelation in the residuals The generalised least squares function gls can be used to fit non-linear mod-
+els with autocorrelated residuals. However, in practice, computational difficulties
+often arise when using this function with non-linear models.
+
+The generic function for making predictions in R is predict. The function
+essentially takes a fitted model and new data as parameters. The key to using
+this function with a regression model is to ensure that the new data are
+properly defined and labelled in a data.frame.
+In the code below, we use this function in the fitted regression model
+of §5.7.2 to forecast the number of air passengers travelling for the 10-year
+period that follows the record (Fig. 5.13). The forecast is given by applying
+the exponential function (anti-log) to predict because the regression model
+was fitted to the logarithm of the series:
+> new.t <- time(ts(start = 1961, end = c(1970, 12), fr = 12))
+> TIME <- (new.t - mean(time(AP)))/sd(time(AP))
+> SIN <- COS <- matrix(nr = length(new.t), nc = 6)
+> for (i in 1:6) {
+COS[, i] <- cos(2 * pi * i * new.t)
+SIN[, i] <- sin(2 * pi * i * new.t)
+}
+> SIN <- SIN[, -6]
+> new.dat <- data.frame(TIME = as.vector(TIME), SIN = SIN,
+COS = COS)
+> AP.pred.ts <- exp(ts(predict(AP.lm2, new.dat), st = 1961,
+fr = 12))
+> ts.plot(log(AP), log(AP.pred.ts), lty = 1:2)
+> ts.plot(AP, AP.pred.ts, lty = 1:2)
+
+The bias in the means arises as a result of applying the inverse transform
+to a residual series. For example, if the time series are Gaussian white noise
+{wt}, with mean zero and standard deviation σ, then the distribution of the
+inverse-transform (the anti-log) of the series is log-normal with mean e
+1
+2 σ2.
+This can be verified theoretically, or empirically by simulation as in the code
+below:
+> set.seed(1)
+> sigma <- 1
+> w <- rnorm(1e+06, sd = sigma)
+> mean(w)
+[1] 4.69e-05
+5.10 Inverse transform and bias correction
+117
+> mean(exp(w))
+[1] 1.65
+> exp(sigma^2/2)
+[1] 1.65
+The code above indicates that the mean of the anti-log of the Gaussian
+white noise and the expected mean from a log-normal distribution are equal.
+Hence, for a Gaussian white noise residual series, a correction factor of e
+1
+2 σ2
+should be applied to the forecasts of means. The importance of this correction
+factor really depends on the value of σ2. If σ2 is very small, the correction
+factor will hardly change the forecasts at all and so could be neglected with-
+out major concern, especially as errors from other sources are likely to be
+significantly greater.
+
+For the airline series, the forecasts can be adjusted by multiplying the predic-
+tions by e
+1
+2 σ2, where σ is the standard deviation of the residuals, or using an
+empirical correction factor as follows:
+> summary(AP.lm2)$r.sq
+[1] 0.989
+> sigma <- summary(AP.lm2)$sigma
+> lognorm.correction.factor <- exp((1/2) * sigma^2)
+> empirical.correction.factor <- mean(exp(resid(AP.lm2)))
+118
+5 Regression
+> lognorm.correction.factor
+[1] 1.001171
+> empirical.correction.factor
+[1] 1.001080
+> AP.pred.ts <- AP.pred.ts * empirical.correction.factor
+The adjusted forecasts in AP.pred.ts allow for the bias in taking the anti-log
+of the predictions. However, the small σ (and R2 = 0.99) results in a small
+correction factor (of the order 0.1%), which is probably negligible compared
+with other sources of errors that exist in the forecasts. Whilst in this example
+the correction factor is small, there is no reason why it will be small in general.
