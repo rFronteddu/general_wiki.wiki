@@ -31,7 +31,7 @@ If yes → Two pointers is a strong candidate.
 * [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) *
 * [3Sum](https://leetcode.com/problems/3sum/) *
 * [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
-* [Determine if a linked list has a cycle](https://leetcode.com/problems/linked-list-cycle/)
+* [Linked List Cycle I](https://leetcode.com/problems/linked-list-cycle/)
 * [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/)
 * [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/)
 * [Determine if a number is happy](https://leetcode.com/problems/happy-number/)
