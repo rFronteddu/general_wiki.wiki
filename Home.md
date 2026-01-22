@@ -17,3 +17,4 @@ Content:
 * [Swarm Intelligence](https://github.com/rFronteddu/general_wiki/wiki/Swarm-Intelligence)
 * [Program Management](https://github.com/rFronteddu/general_wiki/wiki/Program-Management)
 * [Ops](https://github.com/rFronteddu/general_wiki/wiki/Mental-Ops)
+* [SDR](https://github.com/rFronteddu/general_wiki/wiki/SDR%E2%80%90Roadmap)
