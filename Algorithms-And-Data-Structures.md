@@ -1,6 +1,8 @@
 Core
+* [Input Parsing]()
 * [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
 * [Sliding Window]()
+
 
 
 - Binary Search
