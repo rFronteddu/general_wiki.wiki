@@ -33,7 +33,7 @@ If yes → Two pointers is a strong candidate.
 * [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/)
 * [Linked List Cycle I](https://leetcode.com/problems/linked-list-cycle/)
 * [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) *
-* [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/)
+* [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) **
 * [Determine if a number is happy](https://leetcode.com/problems/happy-number/)
 * [Move Zeroes - Slow–fast (in-place compaction)](https://leetcode.com/problems/move-zeroes/)
 * [Remove Element - Slow–fast (filter in-place)](https://leetcode.com/problems/remove-element/)
