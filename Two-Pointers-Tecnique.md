@@ -37,7 +37,7 @@ If yes → Two pointers is a strong candidate.
 * [Determine if a number is happy](https://leetcode.com/problems/happy-number/) ***
 * [Move Zeroes - Slow–fast (in-place compaction)](https://leetcode.com/problems/move-zeroes/)
 * [Remove Element - Slow–fast (filter in-place)](https://leetcode.com/problems/remove-element/)
-* [Sort Colors - 3 pointers (low, mid, high)](https://leetcode.com/problems/sort-colors/)
+* [Sort Colors - 3 pointers (low, mid, high)](https://leetcode.com/problems/sort-colors/) *
 * [Minimum Size Subarray Sum - Sliding window (two pointers)](https://leetcode.com/problems/minimum-size-subarray-sum/)
 * [Longest Substring Without Repeating Characters - Sliding window + hash set](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 * [Subarray Product Less Than K - Sliding window](https://leetcode.com/problems/subarray-product-less-than-k/)
