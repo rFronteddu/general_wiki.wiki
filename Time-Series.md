@@ -1062,3 +1062,211 @@ of the predictions. However, the small σ (and R2 = 0.99) results in a small
 correction factor (of the order 0.1%), which is probably negligible compared
 with other sources of errors that exist in the forecasts. Whilst in this example
 the correction factor is small, there is no reason why it will be small in general.
+
+
+
+Moving average Models 
+
+An MA(q) model can be fitted to data in R using the arima function with
+the order function parameter set to c(0,0,q). Unlike the function ar, the function arima does not subtract the mean by default and estimates an in-
+tercept term. MA models cannot be expressed in a multiple regression form,
+and, in general, the parameters are estimated with a numerical algorithm. The
+function arima minimises the conditional sum of squares to estimate values of
+the parameters and will either return these if method=c("CSS") is specified
+or use them as initial values for maximum likelihood estimation.
+
+> x.ma <- arima(x, order = c(0, 0, 3))
+> x.ma
+Call:
+arima(x = x, order = c(0, 0, 3))
+Coefficients:
+ma1
+ma2
+ma3
+intercept
+0.790
+0.566
+0.396
+-0.032
+s.e.
+0.031
+0.035
+0.032
+0.090
+sigma^2 estimated as 1.07:
+log likelihood = -1452,
+aic = 2915
+It is possible to set the value for the mean to zero, rather than estimate
+the intercept, by using include.mean=FALSE within the arima function. This
+option should be used with caution and would only be appropriate if you
+wanted {xt} to represent displacement from some known fixed mean.
+
+It is possible to set the value for the mean to zero, rather than estimate
+the intercept, by using include.mean=FALSE within the arima function. This
+option should be used with caution and would only be appropriate if you
+wanted {xt} to represent displacement from some known fixed mean.
+
+
+In the code below, an MA(1) model is fitted to the exchange rate series.
+
+```
+> www <- "http://www.massey.ac.nz/~pscowper/ts/pounds_nz.dat"
+> x <- read.table(www, header = T)
+> x.ts <- ts(x, st = 1991, fr = 4)
+> x.ma <- arima(x.ts, order = c(0, 0, 1))
+> x.ma
+
+acf(x.ma$res[-1])
+```
+
+
+The ARMA process, and the more general ARIMA processes discussed in the
+next chapter, can be simulated using the R function arima.sim, which takes a
+list of coefficients representing the AR and MA parameters. An ARMA(p, q)
+model can be fitted using the arima function with the order function param-
+eter set to c(p, 0, q). The fitting algorithm proceeds similarly to that for
+an MA process. Below, data from an ARMA(1, 1) process are simulated for
+α = −0.6 and β = 0.5 (Equation (6.7)), and an ARMA(1, 1) model fitted to
+the simulated series. As expected, the sample estimates of α and β are close
+to the underlying model parameters.
+> set.seed(1)
+> x <- arima.sim(n = 10000, list(ar = -0.6, ma = 0.5))
+> coef(arima(x, order = c(1, 0, 1)))
+ar1
+ma1 intercept
+-0.59697
+0.50270
+-0.00657
+
+In §6.3, a simple MA(1) model failed to provide an adequate fit to the exchange
+rate series. In the code below, fitted MA(1), AR(1) and ARMA(1, 1) models
+are compared using the AIC. The ARMA(1, 1) model provides the best fit
+to the data, followed by the AR(1) model, with the MA(1) model providing
+the poorest fit. The correlogram in Figure 6.4 indicates that the residuals of
+the fitted ARMA(1, 1) model have small autocorrelations, which is consistent
+with a realisation of white noise and supports the use of the model.
+> x.ma <- arima(x.ts, order = c(0, 0, 1))
+> x.ar <- arima(x.ts, order = c(1, 0, 0))
+> x.arma <- arima(x.ts, order = c(1, 0, 1))
+> AIC(x.ma)
+[1] -3.53
+> AIC(x.ar)
+130
+6 Stationary Models
+[1] -37.4
+> AIC(x.arma)
+[1] -42.3
+> x.arma
+Call:
+arima(x = x.ts, order = c(1, 0, 1))
+Coefficients:
+ar1
+ma1
+intercept
+0.892
+0.532
+2.960
+s.e.
+0.076
+0.202
+0.244
+sigma^2 estimated as 0.0151:
+log likelihood = 25.1,
+aic = -42.3
+> acf(resid(x.arma))
+
+Furthermore,
+the variance increases with time, which suggests a log-transformation may be
+appropriate (Fig. 1.5). A regression model is fitted to the logarithms of the
+original series in the code below.
+6.6 ARMA models: Empirical analysis
+131
+> www <- "http://www.massey.ac.nz/~pscowper/ts/cbe.dat"
+> CBE <- read.table(www, header = T)
+> Elec.ts <- ts(CBE[, 3], start = 1958, freq = 12)
+> Time <- 1:length(Elec.ts)
+> Imth <- cycle(Elec.ts)
+> Elec.lm <- lm(log(Elec.ts) ~ Time + I(Time^2) + factor(Imth))
+> acf(resid(Elec.lm))
+The correlogram of the residuals appears to cycle with a period of 12 months
+suggesting that the monthly indicator variables are not sufficient to account
+for the seasonality in the series this
+can be accounted for using a non-stationary model with a stochastic seasonal
+component.
+
+he best fitting ARMA(p, q) model
+can be chosen using the smallest AIC either by trying a range of combinations
+of p and q in the arima function or using a for loop with upper bounds on
+p and q – taken as 2 in the code shown below. To start with, best.aic is
+initialised to infinity (Inf). After the loop is complete, the best model can
+be found in best.order, and in this case the best model turns out to be an
+AR(2) model.
+
+> best.order <- c(0, 0, 0)
+> best.aic <- Inf
+> for (i in 0:2) for (j in 0:2) {
+fit.aic <- AIC(arima(resid(Elec.lm), order = c(i, 0,
+j)))
+if (fit.aic < best.aic) {
+best.order <- c(i, 0, j)
+best.arma <- arima(resid(Elec.lm), order = best.order)
+best.aic <- fit.aic
+}
+132
+6 Stationary Models
+}
+> best.order
+[1] 2 0 0
+> acf(resid(best.arma))
+
+The predict function can be used both to forecast future values from
+the fitted regression model and forecast the future errors associated with the
+regression model using the ARMA model fitted to the residuals from the
+regression. These two forecasts can then be summed to give a forecasted value
+of the logarithm for electricity production, which would then need to be anti-
+logged and perhaps adjusted using a bias correction factor. As predict is
+a generic R function, it works in different ways for different input objects
+and classes. For a fitted regression model of class lm, the predict function
+requires the new set of data to be in the form of a data frame
+
+ For a fitted ARMA model of class arima, the predict function
+requires just the number of time steps ahead for the desired forecast. In the
+latter case, predict produces an object that has both the predicted values and
+their standard errors, which can be extracted using pred and se, respectively.
+In the code below, the electricity production for each month of the next three
+years is predicted.
+> new.time <- seq(length(Elec.ts), length = 36)
+> new.data <- data.frame(Time = new.time, Imth = rep(1:12,
+3))
+> predict.lm <- predict(Elec.lm, new.data)
+> predict.arma <- predict(best.arma, n.ahead = 36)
+> elec.pred <- ts(exp(predict.lm + predict.arma$pred), start = 1991,
+freq = 12)
+> ts.plot(cbind(Elec.ts, elec.pred), lty = 1:2)
+
+The plot of the forecasted values suggests that the predicted values for
+winter may be underestimated by the fitted model
+
+The data in the file wave.dat are the surface height of water (mm), relative
+to the still water level, measured using a capacitance probe positioned at the
+centre of a wave tank. The continuous voltage signal from this capacitance
+probe was sampled every 0.1 second over a 39.6-second period. The objective
+is to fit a suitable ARMA(p, q) model that can be used to generate a realistic
+wave input to a mathematical model for an ocean-going tugboat in a computer
+simulation. The results of the computer simulation will be compared with tests
+using a physical model of the tugboat in the wave tank.
+The pacf suggests that p should be at least 2 (Fig. 6.8). The best-fitting
+ARMA(p, q) model, based on a minimum variance of residuals, was obtained
+with both p and q equal to 4. The acf and pacf of the residuals from this model
+are consistent with the residuals being a realisation of white noise (Fig. 6.9).
+> www <- "http://www.massey.ac.nz/~pscowper/ts/wave.dat"
+> wave.dat <- read.table(www, header = T)
+> attach (wave.dat)
+> layout(1:3)
+> plot (as.ts(waveht), ylab = 'Wave height')
+> acf (waveht)
+> pacf (waveht)
+> wave.arma <- arima(waveht, order = c(4,0,4))
+> acf (wave.arma$res[-(1:4)])
+> pacf (wave.arma$res[-(1:4)])
+> hist(wave.arma$res[-(1:4)], xlab='height / mm', main='')
