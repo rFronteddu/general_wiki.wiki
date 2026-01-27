@@ -40,7 +40,7 @@ If yes → Two pointers is a strong candidate.
 * [Sort Colors - 3 pointers (low, mid, high)](https://leetcode.com/problems/sort-colors/) *
 * [Is Subsequence - Two forward pointers](https://leetcode.com/problems/is-subsequence/)
 * [Partition Labels -  Expanding right boundary](https://leetcode.com/problems/partition-labels/)
-* [4Sum - Sort + nested + two pointers](https://leetcode.com/problems/4sum/)
+* [4Sum - Sort + nested + two pointers](https://leetcode.com/problems/4sum/) *
 * [Intersection of Two Arrays II - Sort + merge-like pointers](https://leetcode.com/problems/intersection-of-two-arrays-ii/)
 * [Backspace String Compare - Reverse two pointers](https://leetcode.com/problems/backspace-string-compare/)
 * [Next Permutation - Two pointers + reverse suffix](https://leetcode.com/problems/next-permutation/)
