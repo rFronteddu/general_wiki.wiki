@@ -1270,3 +1270,98 @@ are consistent with the residuals being a realisation of white noise (Fig. 6.9).
 > acf (wave.arma$res[-(1:4)])
 > pacf (wave.arma$res[-(1:4)])
 > hist(wave.arma$res[-(1:4)], xlab='height / mm', main='')
+
+We can take first-order differences in R using the difference function diff.
+For example, with the Australian electricity production series, the code below
+plots the data and first-order differences of the natural logarithm of the series.
+Note that in the layout command below the first figure is allocated two 1s
+and is therefore plotted over half (i.e., the first two fourths) of the frame.
+> www <- "http://www.massey.ac.nz/~pscowper/ts/cbe.dat"
+> CBE <- read.table(www, he = T)
+> Elec.ts <- ts(CBE[, 3], start = 1958, freq = 12)
+> layout(c(1, 1, 2, 3))
+> plot(Elec.ts)
+> plot(diff(Elec.ts))
+> plot(diff(log(Elec.ts)))
+
+
+An ARIMA(p, d, q) process can be fitted to data using the R function arima
+with the parameter order set to c(p, d, q). An ARIMA(p, d, q) process can
+be simulated in R by writing appropriate code. For example, in the code below,
+data for the ARIMA(1, 1, 1) model xt = 0.5xt−1+xt−1−0.5xt−2+wt+0.3wt−1
+are simulated and the model fitted to the simulated series to recover the
+parameter estimates.
+> set.seed(1)
+> x <- w <- rnorm(1000)
+> for (i in 3:1000) x[i] <- 0.5 * x[i - 1] + x[i - 1] - 0.5 *
+x[i - 2] + w[i] + 0.3 * w[i - 1]
+> arima(x, order = c(1, 1, 1))
+Call:
+arima(x = x, order = c(1, 1, 1))
+Coefficients:
+ar1
+ma1
+0.423
+0.331
+s.e.
+0.043
+0.045
+sigma^2 estimated as 1.07:
+log likelihood = -1450,
+aic = 2906
+
+ARIMA simulation can be carried out
+using the inbuilt R function arima.sim, which has the parameters model and
+n to specify the model and the simulation length, respectively.
+
+> x <- arima.sim(model = list(order = c(1, 1, 1), ar = 0.5,
+ma = 0.3), n = 1000)
+> arima(x, order = c(1, 1, 1))
+Call:
+arima(x = x, order = c(1, 1, 1))
+Coefficients:
+ar1
+ma1
+0.557
+0.250
+s.e.
+0.037
+0.044
+sigma^2 estimated as 1.08:
+log likelihood = -1457,
+aic = 2921'
+
+
+The Australian beer production series is in the second column of the dataframe
+CBE in §7.2.1. The beer data is dominated by a trend of increasing beer pro-
+duction over the period, so a simple integrated model IMA(1, 1) is fitted to
+allow for this trend and a carryover of production from the previous month.
+The IMA(1, 1) model is often appropriate because it represents a linear trend
+with white noise added. The residuals are analysed using the correlogram (Fig.
+7.2), which has peaks at yearly cycles and suggests that a seasonal term is
+required.
+> Beer.ts <- ts(CBE[, 2], start = 1958, freq = 12)
+> Beer.ima <- arima(Beer.ts, order = c(0, 1, 1))
+> Beer.ima
+Call:
+arima(x = Beer.ts, order = c(0, 1, 1))
+Coefficients:
+ma1
+-0.333
+s.e.
+0.056
+sigma^2 estimated as 360:
+log likelihood = -1723,
+aic = 3451
+> acf(resid(Beer.ima))
+From the output above the fitted model is xt = xt−1+wt−0.33wt−1. Forecasts
+can be obtained using this model, with t set to the value required for the
+forecast. Forecasts can also be obtained using the predict function in R with
+the parameter n.ahead set to the number of values in the future. For example,
+the production for the next year in the record is obtained using predict and
+the total annual production for 1991 obtained by summation:
+> Beer.1991 <- predict(Beer.ima, n.ahead = 12)
+> sum(Beer.19
+[1] 2365
+
+
