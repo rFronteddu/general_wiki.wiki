@@ -43,7 +43,7 @@ If yes → Two pointers is a strong candidate.
 * [4Sum - Sort + nested + two pointers](https://leetcode.com/problems/4sum/) *
 * [Intersection of Two Arrays II - Sort + merge-like pointers](https://leetcode.com/problems/intersection-of-two-arrays-ii/)
 * [Backspace String Compare - Reverse two pointers](https://leetcode.com/problems/backspace-string-compare/) *
-* [Next Permutation - Two pointers + reverse suffix](https://leetcode.com/problems/next-permutation/)
+* [Next Permutation - Two pointers + reverse suffix](https://leetcode.com/problems/next-permutation/) *
 
 # Lists and Cycles => O(n)
 A classic problem is to detect if there are cycles in a list. Imagine two runners. If they are running on a circular path, a faster runner will reach the slower one (see the tortoise and hare math). To detect the node that starts the cycle, first you use the 2PT to detect if there is a cycle, then reset the slow pointer and advance both 1 step at a time until they meet again.
