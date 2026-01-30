@@ -1364,4 +1364,35 @@ the total annual production for 1991 obtained by summation:
 > sum(Beer.19
 [1] 2365
 
+and αi and βj (i = 0, 1, . . . , p; j = 1, . . . , q) are model parameters. In R, a
+GARCH model can be fitted using the garch function in the tseries library
+(Trapletti and Hornik, 2008). An example now follows.
+7.4.4 Simulation and fitted GARCH model
+In the following code data are simulated for the GARCH(1, 1) model at =
+wt
+√ht, where ht = α0 +α1at−1 +β1ht−1 with α1 +β1 < 1 to ensure stability;
+e.g., see Enders (1995). The simulated series are placed in the vector a and
+the correlograms plotted (Fig. 7.6).
+> set.seed(1)
+> alpha0 <- 0.1
+> alpha1 <- 0.4
+> beta1 <- 0.2
+> w <- rnorm(10000)
+> a <- rep(0, 10000)
+> h <- rep(0, 10000)
+> for (i in 2:10000) {
+h[i] <- alpha0 + alpha1 * (a[i - 1]^2) + beta1 * h[i -
+1]
+a[i] <- w[i] * sqrt(h[i])
+}
+> acf(a)
+> acf(a^2)
+The series in a exhibits the GARCH characteristics of uncorrelated values
+(Fig. 7.6a) but correlated squared values (Fig. 7.6b).
+In the following example, a GARCH model is fitted to the simulated series
+using the garch function, which can be seen to recover the original parameters
+since these fall within the 95% confidence intervals. The default is GARCH(1,
+1), which often provides an adequate model, but higher-order models can be
+specified with the parameter order=c(p,q) for some choice of p and q.
+
 
