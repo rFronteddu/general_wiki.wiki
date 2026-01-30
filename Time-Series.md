@@ -1395,4 +1395,127 @@ since these fall within the 95% confidence intervals. The default is GARCH(1,
 1), which often provides an adequate model, but higher-order models can be
 specified with the parameter order=c(p,q) for some choice of p and q.
 
+> library(tseries)
+> a.garch <- garch(a, grad = "numerical", trace = FALSE)
+> confint(a.garch)
+2.5 % 97.5 %
+a0 0.0882
+0.109
+a1 0.3308
+0.402
+b1 0.1928
+0.295
+In the example above, we have used the parameter trace=F to sup-
+press output and a numerical estimate of gradient grad="numerical" that
+is slightly more robust (in the sense of algorithmic convergence) than the
+default
 
+he GARCH model is fitted to the S&P500 return series. The residual series
+of the GARCH model { ˆwt} are calculated from
+ˆwt =
+ϵt
+�ˆht
+7.4 ARCH models
+151
+If the GARCH model is suitable the residual series should appear to be a
+realisation of white noise with zero mean and unit variance. In the case of a
+GARCH(1, 1) model,
+ˆht = ˆα0 + ˆα1ϵ2
+t−1 + ˆβ1ˆht−1
+with ˆh1 = 0 for t = 2, . . . , n.2 The calculations are performed by the function
+garch. The first value in the residual series is not available (NA), so we remove
+the first value using [-1] and the correlograms are then found for the resultant
+residual and squared residual series:
+> sp.garch <- garch(SP500, trace = F)
+> sp.res
+<- sp.garch$res[-1]
+> acf(sp.res)
+> acf(sp.res^2)
+Both correlograms suggest that the residuals of the fitted GARCH model be-
+have like white noise, indicating a satisfactory fit has been obtained (Fig. 7.7).
+
+ecently there have been studies on volatility in climate series (e.g., Romilly,
+2005). Temperature data (1850–2007; see Brohan et al. 2006) for the southern
+hemisphere were extracted from the database maintained by the University
+of East Anglia Climatic Research Unit and edited into a form convenient for
+reading into R. In the following code, the series are read in, plotted (Fig. 7.8),
+and a best-fitting seasonal ARIMA model obtained using the get.best.arima
+function given in §7.3.2. Confidence intervals for the parameters were then
+evaluated (the transpose t() was taken to provide these in rows instead of
+columns).
+
+> stemp <- scan("http://www.massey.ac.nz/~pscowper/ts/stemp.dat")
+> stemp.ts <- ts(stemp, start = 1850, freq = 12)
+> plot(stemp.ts)
+> stemp.best <- get.best.arima(stemp.ts, maxord = rep(2,6))
+> stemp.best[[3]]
+[1] 1 1 2 2 0 1
+> stemp.arima <- arima(stemp.ts, order = c(1,1,2),
+seas = list(order = c(2,0,1), 12))
+
+> t( confint(stemp.arima) )
+ar1
+ma1
+ma2
+sar1
+sar2
+sma1
+2.5 %
+0.832 -1.45 0.326 0.858 -0.0250 -0.97
+97.5 % 0.913 -1.31 0.453 1.004
+0.0741 -0.85
+The second seasonal AR component is not significantly different from zero,
+and therefore the model is refitted leaving this component out:
+> stemp.arima <- arima(stemp.ts, order = c(1,1,2),
+seas = list(order = c(1,0,1), 12))
+> t( confint(stemp.arima) )
+ar1
+ma1
+ma2
+sar1
+sma1
+2.5 %
+0.83 -1.45 0.324 0.924 -0.969
+97.5 % 0.91 -1.31 0.451 0.996 -0.868
+To check for goodness-of-fit, the correlogram of residuals from the ARIMA
+model is plotted (Fig. 7.9a). In addition, to investigate volatility, the correlo-
+gram of the squared residuals is found (Fig. 7.9b).
+
+> stemp.res <- resid(stemp.arima)
+> layout(1:2)
+154
+7 Non-stationary Models
+> acf(stemp.res)
+> acf(stemp.res^2)
+There is clear evidence of volatility since the squared residuals are corre-
+lated at most lags (Fig. 7.9b). Hence, a GARCH model is fitted to the residual
+series:
+> stemp.garch <- garch(stemp.res, trace = F)
+> t(confint(stemp.garch))
+a0
+a1
+b1
+2.5 %
+1.06e-05 0.0330 0.925
+97.5 % 1.49e-04 0.0653 0.963
+> stemp.garch.res <- resid(stemp.garch)[-1]
+> acf(stemp.garch.res)
+> acf(stemp.garch.res^2)
+Based on the output above, we can see that the coefficients of the fitted
+GARCH model are all statistically significant, since zero does not fall in any of
+the confidence intervals. Furthermore, the correlogram of the residuals shows
+no obvious patterns or significant values (Fig. 7.10). Hence, a satisfactory fit
+has been obtained.
+
+
+If a GARCH model is fitted to the residual errors of a fitted time series
+model, it will not influence the average prediction at some point in time since
+the mean of the residual errors is zero. Thus, single-point forecasts from a
+fitted time series model remain unchanged when GARCH models are fitted
+to the residuals. However, a fitted GARCH model will affect the variance of
+simulated predicted values and thus result in periods of changing variance or
+volatility in simulated series.
+The main application of GARCH models is for simulation studies, espe-
+cially in finance, insurance, teletraffic, and climatology. In all these applica-
+tions, the periods of high variability tend to lead to untoward events, and it is
+essential to model them in a realistic manner.
