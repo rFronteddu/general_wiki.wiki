@@ -151,3 +151,12 @@ Multiply them all = chain rule.</p>
 <!--EndFragment-->
 </body>
 </html>
+
+
+
+This two-layer neural network is an example of a dense neural network. A
+dense neural network consists of multiple stacked layers of neurons. Each
+neuron in a layer receives inputs from all neurons in the previous layer and
+sends outputs to all neurons in the following layer, in a classical feed-forward
+architecture. Dense neural networks are also known as fully connected neural
+networks or multilayer perceptrons.
