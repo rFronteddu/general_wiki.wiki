@@ -2,3 +2,23 @@ Supervised learning is a type of machine learning that trains a model on labeled
 
 A single neuron learns one hyperplane.
 Non-convex data requires multiple hyperplanes or higher dimensions.
+
+Ask yourself:
+
+Can I draw one straight line that separates the classes?
+
+If not:
+
+❌ Single neuron
+
+❌ Logistic regression
+
+❌ Linear SVM
+
+You need:
+
+MLP
+
+Kernel method
+
+Feature map
