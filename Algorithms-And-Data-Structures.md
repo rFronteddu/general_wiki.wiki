@@ -1,5 +1,5 @@
 Core
-* [Input Parsing]()
+* [Input Parsing](https://github.com/rFronteddu/general_wiki/wiki/Input-Parsing)
 * [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
 * [Sliding Window](https://github.com/rFronteddu/general_wiki/wiki/Sliding-Window)
 
