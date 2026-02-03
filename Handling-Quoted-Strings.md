@@ -7,7 +7,7 @@ Techniques:
   * ( ) → capturing group
   * [^"]* → any number of characters that are NOT a double quote
   * [^ … ] = negated character class (“anything except”)
-  * * = zero or more
+  * *-> zero or more
   * \" → another literal double quote
 Practice Case
 ```
