@@ -5,7 +5,7 @@ Techniques:
   * -? → an optional minus sign
   * ? means “zero or one”
   * \d+ → one or more digits (0–9)
-  * /+ means “at least one”
+  * +means “at least one”
 * Character scanning
 
 Practice Case
