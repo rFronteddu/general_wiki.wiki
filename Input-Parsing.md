@@ -3,3 +3,6 @@
 * [Unkn Line Count](https://github.com/rFronteddu/general_wiki/wiki/Unknown-Line-Count)
 * [Filtering Garbage](https://github.com/rFronteddu/general_wiki/wiki/Filtering-Garbage)
 * [Extracting Numbers from text](https://github.com/rFronteddu/general_wiki/wiki/Extracting-Numbers-from-text)
+* [Handling Quoted Strings](https://github.com/rFronteddu/general_wiki/wiki/Handling-Quoted-Strings)
+* [Normalize Case + White Space](https://github.com/rFronteddu/general_wiki/wiki/Normalizing-Case---WhiteSpace)
+* [Parsing Dates and Time](https://github.com/rFronteddu/general_wiki/wiki/Parsing-Dates-and-Times)
