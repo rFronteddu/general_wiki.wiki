@@ -6,3 +6,4 @@
 * [Handling Quoted Strings](https://github.com/rFronteddu/general_wiki/wiki/Handling-Quoted-Strings)
 * [Normalize Case + White Space](https://github.com/rFronteddu/general_wiki/wiki/Normalizing-Case---WhiteSpace)
 * [Parsing Dates and Time](https://github.com/rFronteddu/general_wiki/wiki/Parsing-Dates-and-Times)
+* [Parsing Nested Data](https://github.com/rFronteddu/general_wiki/wiki/Parsing-Nested-Data)
