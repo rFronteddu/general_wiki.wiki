@@ -11,7 +11,7 @@
 
 
 ## INTERMEDIATE (dynamic shrinking, frequency maps, constraints)
-* [Longest Substring Without Repeating Characters - Absolute must-know](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+* [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 * [Minimum Size Subarray Sum - Shrink-to-valid window](https://leetcode.com/problems/minimum-size-subarray-sum/)
 * [Fruit Into Baskets - At most 2 distinct](https://leetcode.com/problems/fruit-into-baskets/)
 * [Max Consecutive Ones III - Replace ≤ K elements](https://leetcode.com/problems/max-consecutive-ones-iii/)
