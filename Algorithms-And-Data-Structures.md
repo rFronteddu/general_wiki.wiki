@@ -24,7 +24,7 @@ Core
 * [Segment Tree - Fenwick Tree](https://github.com/rFronteddu/general_wiki/wiki/Segment-Tree---Fenwick-Tree)
 * [Design Patterns](https://github.com/rFronteddu/general_wiki/wiki/Design-Patterns-Ex)
 
-
+----
 * [Factorization Summary](https://github.com/rFronteddu/general_wiki/wiki/Factorization-Summary)
 * [Efficient Prime Number Check](https://github.com/rFronteddu/general_wiki/wiki/Efficient-Prime-Number-Check)
 * [Consensus Algorithms](https://github.com/rFronteddu/general_wiki/wiki/Consensus-Algorithms)
