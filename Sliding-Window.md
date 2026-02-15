@@ -18,11 +18,11 @@
 * [Longest Repeating Character Replacement - Frequency trick](https://leetcode.com/problems/longest-repeating-character-replacement/) *
 * [Subarray Product Less Than K - Multiplicative window](https://leetcode.com/problems/subarray-product-less-than-k/) **
 * [Permutation in String - Fixed window anagram](https://leetcode.com/problems/permutation-in-string/) * 
-* [Find All Anagrams in a String - Frequency matching](https://leetcode.com/problems/find-all-anagrams-in-a-string/)  <------
+* [Find All Anagrams in a String - Frequency matching](https://leetcode.com/problems/find-all-anagrams-in-a-string/)  
 
-## ADVANCED (hard + pattern recognition, recognize atMost trick, deque, multi-window logic)
+## ADVANCED (hard, recognize atMost trick, deque, multi-window logic)
 
-* [Minimum Window Substring - hard sliding window](https://leetcode.com/problems/minimum-window-substring/)
+* [Minimum Window Substring - sliding window](https://leetcode.com/problems/minimum-window-substring/) <------
 * [Sliding Window Maximum - Monotonic deque](https://leetcode.com/problems/sliding-window-maximum/)
 * [Binary Subarrays With Sum - atMost(k) trick](https://leetcode.com/problems/binary-subarrays-with-sum/)
 * [Count Number of Nice Subarrays - atMost difference](https://leetcode.com/problems/count-number-of-nice-subarrays/)
