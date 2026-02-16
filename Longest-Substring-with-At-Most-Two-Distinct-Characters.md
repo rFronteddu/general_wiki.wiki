@@ -31,11 +31,12 @@ class Main {
         String a = "ccaabbb";
         int maxSize = Integer.MIN_VALUE;
         int l = 0;
+        int k = 2; // generalizes to k
         for(int r = 0; r < a.length(); r++) {
             char ca = a.charAt(r);
             map.put(ca, map.getOrDefault(ca, 0) + 1);
             
-            while(map.keySet().size() > 2) {
+            while(map.keySet().size() > k) {
                 char lc = a.charAt(l++);
                 int count = map.get(lc) - 1;
                 if(count == 0) map.remove(lc);
