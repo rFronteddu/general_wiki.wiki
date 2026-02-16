@@ -11,7 +11,7 @@ Input: s = "ccaabbb"
 Output: 5
 Explanation: The substring "aabbb" contains at most 2 distinct characters and has length 5.
 */
-
+```
 import java.util.Map;
 import java.util.HashMap;
 
@@ -46,3 +46,4 @@ class Main {
         System.out.println(maxSize);
     }
 }
+```
