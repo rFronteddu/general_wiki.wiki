@@ -7,7 +7,7 @@
 * Interval intersections
 
 ## Easy - (Merge & Basic Overlap)
-* [Merge Intervals](https://leetcode.com/problems/merge-intervals/)
+* [Merge Intervals](https://leetcode.com/problems/merge-intervals/) *
 * [Insert Interval](https://leetcode.com/problems/insert-interval/)
 * [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/)
 * [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
