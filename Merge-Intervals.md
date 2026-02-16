@@ -9,7 +9,7 @@
 ## Easy - (Merge & Basic Overlap)
 * [Merge Intervals](https://leetcode.com/problems/merge-intervals/) *
 * [Insert Interval](https://leetcode.com/problems/insert-interval/)
-* [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/)
+* [Meeting Rooms](https://github.com/rFronteddu/general_wiki/wiki/Meeting-rooms)
 * [Meeting Rooms II](https://github.com/rFronteddu/general_wiki/wiki/Meeting-rooms)
 * [Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/)
 
