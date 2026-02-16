@@ -10,7 +10,7 @@
 * [Merge Intervals](https://leetcode.com/problems/merge-intervals/) *
 * [Insert Interval](https://leetcode.com/problems/insert-interval/)
 * [Meeting Rooms](https://leetcode.com/problems/meeting-rooms/)
-* [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
+* [Meeting Rooms II](https://github.com/rFronteddu/general_wiki/wiki/Meeting-rooms)
 * [Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/)
 
 ## Medium - Pattern: Greedy & Two-Pointer Intervals
