@@ -1,79 +1,16 @@
 /*
-You are given an array of meeting time intervals: intervals[i] = [start_i, end_i]
-
-Return the minimum number of conference rooms required so that all meetings can take place without conflict.
+You are given an array of meeting time intervals: intervals[i] = [start_i, end_i]. Return the minimum number of conference rooms required so that all meetings can take place without conflict.
 
 Two meetings conflict if their time intervals overlap.
 
 You may assume:
-
-1 <= intervals.length <= 10^4
-0 <= start_i < end_i <= 10^6
+* 1 <= intervals.length <= 10^4
+* 0 <= start_i < end_i <= 10^6
 
 
 Meetings that end exactly when another begins do NOT overlap.
 
-Example:
-[1, 3], [3, 5]
-
-These can use the same room.
-
-Test Cases
-Case 1 – Simple Overlap
-Input:
-[[0,30],[5,10],[15,20]]
-
-Output:
-2
-
-Explanation:
-
-[0,30] overlaps with both others
-
-At time 5–10 → two rooms needed
-
-Case 2 – No Overlap
-Input:
-[[7,10],[2,4]]
-
-Output:
-1
-
-Case 3 – Touching Boundaries
-Input:
-[[1,5],[5,10],[10,15]]
-
-Output:
-1
-
-Case 4 – All Overlapping
-Input:
-[[1,10],[2,9],[3,8],[4,7]]
-
-Output:
-4
-
-Case 5 – Mixed
-Input:
-[[1,4],[2,5],[7,9],[3,6]]
-
-Output:
-3
-
-Case 6 – Single Meeting
-Input:
-[[5,8]]
-
-Output:
-1
-
-Case 7 – Same Start Time
-Input:
-[[1,4],[1,3],[1,2]]
-
-Output:
-3
-*/
+Example: [1, 3], [3, 5] These can use the same room.
 
 ```
 import java.util.Map;
