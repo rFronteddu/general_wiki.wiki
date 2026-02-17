@@ -10,19 +10,20 @@ Return:
 
 Two meetings overlap if:
 * start_j < end_i
+
 ```
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
 class Main {
     static boolean canDo(int[][] m) {
-        Arrays.sort(m, (a,b) -> a[1]-b[1]);
-        int e = m[0][1];
+        if(m == null || m.length <= 1) return true;
+        Arrays.sort(m, (a,b) -> a[0]-b[0]);
+ 
         for(int i = 1; i < m.length; i++) {
-            if(m[i][0] < e) {
+            if(m[i][0] < m[i-1][1]) {
                 return false;
             }
-            e = m[i][1];
         }
         return true;
     }
@@ -101,32 +102,26 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.PriorityQueue;
 
 class Main {
-    static int minRooms(int[][] meetings) {
-        // {0, 30},{5, 10},{15, 20}
-        // r = 1
-        // e = 10
-        // {5, 10} {15, 20} {0, 30} 
-        //              
-        
+    static int minRooms(int[][] meetings) { 
         if(meetings.length == 0) return 0;
-        int rooms = 1;
-        // sort by start
-        Arrays.sort(meetings, (a, b) -> a[1]-b[1]);
-  
-        int e = meetings[0][1];
-        for (int i = 1; i < meetings.length; i++) {
 
-            if (meetings[i][0] < e) {
-                // overlap
-                rooms++;
-            } else {
-                e = meetings[i][1];
+        // sort by start
+        Arrays.sort(meetings, (a, b) -> a[0]-b[0]);
+  
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        pq.add(meetings[0][1]);
+        
+        for (int i = 1; i < meetings.length; i++) {
+            if(pq.peek() <= meetings[i][0]) {
+                pq.poll();
             }
+            pq.add (meetings[i][1]);
         }
         
-        return rooms;
+        return pq.size();
     }
     
     public static void main(String[] args) {
@@ -154,11 +149,15 @@ class Main {
         answers.add(3);
         testCases.add(new int[][]{{0,3},{1,5},{4,7}});
         answers.add(2);
+
+       testCases.add(new int[][]{{1,10},{2,7},{3,19},{8,12},{10,20},{11,30}});
+       answers.add(4);
+
+
         for(int i = 0; i < testCases.size(); i++) {
             int result = minRooms(testCases.get(i));
             System.out.println(result + " expected: " + answers.get(i) + " " + (result == answers.get(i)));
         }
-        
     }
 }
 ```
