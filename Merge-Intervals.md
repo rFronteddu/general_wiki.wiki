@@ -1,11 +1,3 @@
-**When**: Overlapping ranges
-
-**Use cases**:
-* Merge intervals
-* Insert interval
-* Meeting rooms
-* Interval intersections
-
 ## Easy - (Merge & Basic Overlap)
 * [Merge Intervals](https://leetcode.com/problems/merge-intervals/) *
 * [Insert Interval](https://leetcode.com/problems/insert-interval/)
