@@ -6,5 +6,4 @@ The most important thing to remember (and hardest thing to do) is to design your
 * [Initialization](https://github.com/rFronteddu/general_wiki/wiki/CPP--Initialization)
 * [Input / Output](https://github.com/rFronteddu/general_wiki/wiki/CPP%E2%80%90INPUT%E2%80%90OUTPUT)
 * [Type Conversion](https://github.com/rFronteddu/general_wiki/wiki/CPP%E2%80%90Type-Conversion)
-* [Constants](https://github.com/rFronteddu/general_wiki/wiki/CPP%E2%80%90Constants)
 * [Circular Buffer](https://github.com/rFronteddu/general_wiki/wiki/Circular-Buffer)
