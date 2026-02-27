@@ -3,19 +3,19 @@
 * **Statements**: A computer program is a sequence of instructions that tell the computer what to do. A **statement** is a type of instruction that causes the program to perform some action. Statements are the smallest independent unit of computation in the C++ language. Most (but not all) statements in C++ end in a semicolon.
 * **Function**: In C++, statements are typically grouped into units called functions. A function is a collection of statements that get executed sequentially (in order, from top to bottom).
 
-Every C++ program must have a special function named main (all lower case letters). When the program is run, the statements inside of main are executed in sequential order. Programs typically terminate (finish running) after the last statement inside function main has been executed (though programs may abort early in some circumstances, or do some cleanup afterwards).
+Every C++ program must have a special function named **main**. When the program is run, the statements inside of main are executed in sequential order. Programs typically terminate after the last statement inside function main has been executed (though programs may abort early in some circumstances, or do some cleanup afterwards).
 
-* **Identifier**: The name of a function is called its identifier
+* **Identifier**: The **name of a function** is called its identifier
 * **Data value**: single piece of data such a numbers (5, -6), characters between single-quotes ('a', 'H'), and text ("hello", "H"). 
-* **Literals**: Values that are placed directly into the source code. Literals are read-only values. 
+* **Literals**: Values that are placed directly into the source code. Literals are **read-only** values. 
 
 When we run a program, the OS loads the program into RAM. Any data that is hardcoded into the program itself is loaded at this point. The OS also reserves some RAM for the program to use while running (such as for storing values entered by the users, data read from network, etc) so that they can be used again later.
 
-* **Objects and variables**: In C++, direct memory access is discouraged. Instead, we access memory indirectly through an object. An object represents a region of storage (typically RAM or a CPU register) that can hold a value. Objects also have associated properties. By using objects we can avoid worrying about where in memory those object are placed. Object can be unnamed (anonymous) but often they are named using an identifier. An object with a name is called a **variable**.
+* **Objects and variables**: In C++, direct memory access is discouraged. Instead, we access memory indirectly through an object. An object represents a region of storage (typically RAM or a CPU register) that can hold a value. Objects also have associated properties. By using objects we can avoid worrying about where in memory those object are placed. Object can be unnamed (anonymous) or named (variables).
 * **Definition**: To use a variable, we need to tell the compiler we want one through a declaration statement called **definition** (for example: int x;). At compile-time, the compiler makes a note that we want to use a variable with a certain identifier and whenever we use it later on the compiler can retrieve or update that variable. A variable created via a definition statement is said to be defined at the point where the definition statement is placed.
 * **Allocation**: At **runtime** each object is given an actual storage location that it can use to store values. The process of reserving storage for an object's use is called allocation.
 * **Data Type**: Determines what kind of value the object will store. In C++ the type of an object must be known at compile-time and cannot be changed without recompiling the program (so the compiler knows how much memory that object requires).
-* **Assignment**: After a variable has been defined, you can give it a value using the = operator. This process is called assignment, = is the assignment operator. By default, assignment copies the value of the right-hand side of the = operator to the variable on the left-hand side of the operator. This is called **copy-assignment**.
+* **Assignment**: After a variable has been defined, you can give it a value using the = operator. This process is called assignment, = is the assignment operator. By default, **assignment copies** the value of the right-hand side of the = operator to the variable on the left-hand side of the operator. This is called **copy-assignment**.
 * **Initialization**: The process of specifying an initial value for an object. The syntax used to initialize an object is called an **initializer**. Informally, the initial value is often called an initializer as well. For example in int width { 5 }; width is the variable, { 5 } is the initializer, and 5 is the initial value.
 
 Initialization is not straight-forward, here are 5 common forms of initialization:
@@ -34,10 +34,10 @@ int e {}; // value-initialization
 As of C++17, copy-initialization, direct-initialization, and direct-list-initialization behave identically in most cases.
 
 ## Instantiation
-The term instantiation is a fancy word that means a variable has been created (allocated) and initialized (this includes default initialization). An instantiated object is sometimes called an instance. Most often, this term is applied to class type objects, but it is occasionally applied to objects of other types as well.
+Instantiation means a variable has been created (allocated) and initialized (this includes default initialization). An instantiated object is sometimes called an instance. Most often, this term is applied to class type objects, but it is occasionally applied to objects of other types as well.
 
 ## Uninitialized variables and Undefiend Behavior
-Unlike some programming languages, C/C++ does not automatically initialize most variables to a given value. When a variable that is not initialized is given a memory address to use to store data, the default value of that variable is whatever (garbage) value happens to already be in that memory address! A variable that has not been given a known value (through initialization or assignment) is called an uninitialized variable.
+Unlike some programming languages, C/C++ does not automatically initialize most variables to a given value. When a variable that is not initialized is given a memory address to use to store data, the default value of that variable is whatever (garbage) value happens to already be in that memory address! A variable that has **not been given a known value** (through initialization or assignment) is called an uninitialized variable.
 
 To recap:
 * **Initialized** = The object is given a known value at the point of definition.
@@ -46,7 +46,7 @@ To recap:
 
 Using the values of uninitialized variables can lead to unexpected results. Some compilers, such as Visual Studio, will initialize the contents of memory to some preset value when you’re using a debug build configuration. This will not happen when using a release build configuration. Most modern compilers will attempt to detect if a variable is being used without being given a value. If they are able to detect this, they will generally issue a compile-time warning or error.
 
-Using the value from an uninitialized variable is our first example of undefined behavior. Undefined behavior (often abbreviated UB) is the result of executing code whose behavior is not well-defined by the C++ language.
+Using the value from an uninitialized variable is our first example of undefined behavior. **Undefined behavior** (often abbreviated UB) is the result of executing code whose behavior is not well-defined by the C++ language.
 
 Unspecified behavior is almost identical to implementation-defined behavior in that the behavior is left up to the implementation to define, but the implementation is not required to document the behavior. We generally want to avoid implementation-defined and unspecified behavior, as it means our program may not work as expected if compiled on a different compiler (or even on the same compiler if we change project settings that affect how the implementation behaves!)
 
@@ -84,7 +84,7 @@ std::cout << "Hello world!";
 int x { 5 };
 ```
 
-* **Literal**: ”Hello world!”‘ and ‘5’ are literals. A literal (also known as a literal constant) is a fixed value that has been inserted directly into the source code. Literals and variables both have a value (and a type). Unlike a variable (whose value can be set and changed through initialization and assignment respectively), the value of a literal is fixed and cannot be changed. The literal 5 always has value 5. This is why literals are called constants. A literal’s value is placed directly in the executable, and the executable itself can’t be changed after it is created. A variable’s value is placed in memory, and the value of memory can be changed while the executable is running.
+* **Literal**: ”Hello world!”‘ and ‘5’ are literals. A literal (also known as a **literal constant**) is a fixed value that has been inserted directly into the source code. Literals and variables both have a value (and a type). Unlike a variable (whose value can be set and changed through initialization and assignment respectively), the value of a literal is fixed and cannot be changed. The literal 5 always has value 5. This is why literals are called constants. A literal’s value is placed directly in the executable, and the executable itself can’t be changed after it is created. A variable’s value is placed in memory, and the value of memory can be changed while the executable is running.
 
 * **Operators**: In mathematics, an operation is a process involving zero or more input values (called operands) that produces a new value (called an output value). The specific operation to be performed is denoted by a symbol called an operator. For operators that are symbols, it is common to append the operator’s symbol to the word operator. For example, the plus operator would be written operator+, and the extraction operator would be written operator>>. The number of operands that an operator takes as input is called the operator’s arity. Note that some operators have more than one meaning depending on how they are used. For example, operator- has two contexts.
 
@@ -99,7 +99,7 @@ Arithmetic operators execute in the same order as they do in standard mathematic
 * **Side Effects**: Most operators in C++ just use their operands to calculate a return value. For example, -5 produces return value -5 and 2 + 3 produces return value 5. There are a few operators that do not produce return values (such as delete and throw). Some operators have additional behaviors. An operator (or function) that **has some observable effect beyond producing a return value** is said to have a side effect.
 
 ## Expressions
-In general programming, an **expression** is a non-empty sequence of literals, variables, operators, and function calls that calculates a value. The process of executing an expression is called **evaluation**, and the resulting value produced is called the **result** of the expression (also sometimes called the return value).
+An **expression** is a non-empty sequence of literals, variables, operators, and function calls that calculates a value. The process of executing an expression is called **evaluation**, and the resulting value produced is called the **result** of the expression (also sometimes called the return value).
 
 In C++, the result of an expression is one of the following:
 * A value
@@ -116,7 +116,7 @@ Can be seen as
 ```
 type identifier { expression };
 
-* Expression cannot be compiled by themselves but can be converted to an **expression statement** by following the expression with a semicolon. For example x = 5 is an expression that to be compiled needs the semicolumn.
+* Expression cannot be compiled by themselves but can be converted to an **expression statement** by following the expression with a semicolon. For example x = 5 is an expression that to be compiled needs the semicolon.
 
 A **subexpression** is an expression used as an operand. A **full expression** is an expression that is not a subexpression. A **compound expression** is an expression that contains two or more uses of operators (for example x = 4 + 5 because it contains two operators).
 
@@ -138,35 +138,35 @@ When the return statement is executed:
 * The value produced by the return expression is copied back to the caller. This copy is called the return value of the function.
 * The function exits, and control returns to the caller.
 
-The process of returning a copied value back to the caller is named return by value.
+The process of returning a copied value back to the caller is named **return by value**.
 
 A value-returning function that does not return a value will produce undefined behavior. The only exception to the rule that a value-returning function must return a value via a return statement is for function main(). The function main() will implicitly return the value 0 if no return statement is provided.
 
 A **function parameter** is a variable used in the header of a function. Function parameters work almost identically to variables defined inside the function, but with one difference: they are initialized with a value provided by the caller of the function. An **argument** is a value that is passed from the caller to the function when a function call is made.
 
-When a function is called, all of the parameters of the function are created as variables, and the value of each of the arguments is copied into the matching parameter (using copy initialization). This process is called **pass by value**. Function parameters that utilize pass by value are called **value parameters**.
+When a function is called, all of the parameters of the function are created as variables, and the value of each of the arguments is **copied** into the matching parameter (using copy initialization). This process is called **pass by value**. Function parameters that utilize pass by value are called **value parameters**.
 
 In certain cases, you will encounter functions that have parameters that are not used in the body of the function. These are called **unreferenced parameters**.
 
 A parameter without a name is called an **unnamed parameter**.
 
-Variables defined inside the body of a function are called **local variables**. Function parameters are also generally considered to be local variables. Local variables are destroyed in the opposite order of creation at the end of the set of curly braces in which it is defined (or for a function parameter, at the end of the function). An object’s lifetime is defined to be the time between its creation and destruction. Objects may be created earlier, or destroyed later for optimization purposes. Most often, local variables are created when the function is entered, and destroyed in the opposite order of creation when the function is exited. Any use of an object after it has been destroyed will result in undefined behavior. t some point after destruction, the memory used by the object will be **deallocated** (freed up for reuse).
+Variables defined inside the body of a function are called **local variables**. Function parameters are also generally considered to be local variables. **Local variables are destroyed in the opposite order of creation** at the end of the set of curly braces in which it is defined (or for a function parameter, at the end of the function). An object’s lifetime is defined to be the time between its creation and destruction. Objects may be created earlier, or destroyed later for optimization purposes. Most often, local variables are created when the function is entered, and destroyed in the opposite order of creation when the function is exited. Any **use of an object after it has been destroyed will result in undefined behavior**. At some point after destruction, the memory used by the object will be **deallocated** (freed up for reuse).
 
-An identifier’s scope determines where the identifier can be seen and used within the source code. When an identifier can be seen and used, we say it is in scope. When an identifier can not be seen, we can not use it, and we say it is out of scope. Scope is a compile-time property, and trying to use an identifier when it is not in scope will result in a compile error. The identifier of a local variable has local scope. An identifier with local scope (technically called block scope) is usable from the point of definition to the end of the innermost pair of curly braces containing the identifier (or for function parameters, at the end of the function). This ensures local variables cannot be used before the point of definition (even if the compiler opts to create them before then) or after they are destroyed. Local variables defined in one function are also not in scope in other functions that are called. An identifier is out of scope anywhere it cannot be accessed within the code. We say an object goes out of scope at the end of the scope (the end curly brace) in which the object was instantiated.
+An identifier’s scope determines where the identifier can be seen and used within the source code. When an identifier can be seen and used, we say it is in scope. When an identifier can not be seen, we can not use it, and we say it is out of scope. **Scope is a compile-time property**, and trying to use an identifier when it is not in scope will result in a compile error. The identifier of a local variable has local scope. An identifier with local scope (technically called block scope) is usable from the point of definition to the end of the innermost pair of curly braces containing the identifier (or for function parameters, at the end of the function). This ensures local variables cannot be used before the point of definition (even if the compiler opts to create them before then) or after they are destroyed. Local variables defined in one function are also not in scope in other functions that are called. An identifier is out of scope anywhere it cannot be accessed within the code. We say an object goes out of scope at the end of the scope (the end curly brace) in which the object was instantiated.
 
 ## Temporary Objects
 A temporary object (also sometimes called an anonymous object) is an unnamed object that is used to hold a value that is only needed for a short period of time. Temporary objects are generated by the compiler when they are needed. **Return by value returns a temporary object** (that holds a copy of the return value) to the caller. Temporary objects have no scope and no identifier. They are destroyed at the end of the full expression in which they are created, always before the next statement executes.
 
-In modern C++ (especially since C++17), the compiler has many tricks to avoid generating temporaries where previously it would have needed to. For example, when we use a return value to initialize a variable, this would normally result in the creation of a temporary holding the return value, and then using the temporary to initialize the variable. However, in modern C++, the compiler will often skip creating the temporary and just initialize the variable directly with the return value.
+**In modern C++** (especially since C++17), the compiler has many tricks to avoid generating temporaries where previously it would have needed to. For example, when we use a return value to initialize a variable, this would normally result in the creation of a temporary holding the return value, and then using the temporary to initialize the variable. However, in modern C++, the c**ompiler will often skip creating the temporary and just initialize the variable directly with the return value**.
 
 ## Header Files
-owever, as programs grow larger (and make use of more files and functions), having to manually add a large number of (possibly different) forward declarations to the top of each file becomes extremely tedious.
+As programs grow larger (and make use of more files and functions), having to manually add a large number of (possibly different) forward declarations to the top of each file becomes extremely tedious.
 
-**Header files** usually have a .h extension, but you will occasionally see them with a .hpp extension or no extension at all. Conventionally, header files are used to propagate a bunch of related forward declarations into a code file. Header files allow us to put declarations in one place and then import them wherever we need them. This can save a lot of typing in multi-file programs.
+**Header files** usually have a .h or .hpp extension or no extension at all. Conventionally, header files are used to propagate a bunch of related forward declarations into a code file. Header files allow us to put declarations in one place and then import them wherever we need them.
 
 When you #include a file, the content of the included file is inserted at the point of inclusion. This provides a useful way to pull in declarations from another file.
 
-header files only consist of two parts:
+A header files only consist of two parts:
 * A header guard.
 * The actual content of the header file, which should be the forward declarations for all of the identifiers we want other files to be able to see.
 
@@ -184,9 +184,8 @@ Doing so can cause naming collisions between source files.
 ### Including definitions in a header file results in a violation of the ODR
 Avoid putting function or variable definitions in header files. Doing so will generally result in a violation of the one-definition rule (ODR) in cases where the header file is included into more than one source file. The linker will see the repeated definition and trigger an error. An exception to this are inline constructs and templates.
 
-
 ## Header Guards
-It’s quite easy to end up in a situation where a definition in a header file gets included more than once. This can happen when a header file #includes another header file (which is common). We can avoid the above problem via a mechanism called a header guard (also called an include guard). Header guards are conditional compilation directives that take the following form:
+It’s quite easy to end up in a situation where a definition in a header file gets included more than once. This can happen when a header file #includes another header file (which is common). We can avoid the above problem via a mechanism called a **header guard** (also called an include guard). Header guards are conditional compilation directives that take the following form:
 ```
 #ifndef SOME_UNIQUE_NAME_HERE
 #define SOME_UNIQUE_NAME_HERE
