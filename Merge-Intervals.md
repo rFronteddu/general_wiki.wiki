@@ -7,7 +7,7 @@
 ## Medium - Pattern: Greedy & Two-Pointer Intervals
 * [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
 * [Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/)
-* [Employee Free Time](https://leetcode.com/problems/employee-free-time/)
+* [Employee Free Time](https://github.com/rFronteddu/general_wiki/wiki/Employee-Free-Time)
 * [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/)
 * [Car Pooling](https://leetcode.com/problems/car-pooling/)
 
