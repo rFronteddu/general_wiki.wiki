@@ -16,8 +16,8 @@ Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-
 ## Medium - Pattern: Sweep Line / Event Based
 * [My Calendar I](https://leetcode.com/problems/my-calendar-i/)
 * [My Calendar II - don't overthink](https://leetcode.com/problems/my-calendar-ii/) * 
-* [My Calendar III](https://leetcode.com/problems/my-calendar-iii/)  <-----
-* [Range Addition](https://leetcode.com/problems/range-addition/)
+* [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) **
+* [Range Addition](https://leetcode.com/problems/range-addition/) <-----
 * [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/)
 
 ## Hard / Advanced Interval Design
