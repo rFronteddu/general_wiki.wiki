@@ -1,3 +1,5 @@
+Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-Sweep)
+
 ## Easy - (Merge & Basic Overlap)
 * [Merge Intervals](https://leetcode.com/problems/merge-intervals/) *
 * [Insert Interval](https://leetcode.com/problems/insert-interval/)
