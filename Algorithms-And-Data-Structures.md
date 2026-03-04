@@ -2,6 +2,7 @@ Core
 * [Input Parsing](https://github.com/rFronteddu/general_wiki/wiki/Input-Parsing) *
 * [2PT](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
 * [Sliding Window](https://github.com/rFronteddu/general_wiki/wiki/Sliding-Window)
+* [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-Sweep)
 * [Merge Intervals](https://github.com/rFronteddu/general_wiki/wiki/Merge-Intervals)
 * [Cyclic Sort](https://github.com/rFronteddu/general_wiki/wiki/Cyclic-Sort)
 * [In-place Reversal of linked lists](https://github.com/rFronteddu/general_wiki/wiki/In%E2%80%90place-reversal-of-LL)
