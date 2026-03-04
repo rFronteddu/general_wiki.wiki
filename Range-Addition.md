@@ -1,39 +1,26 @@
-Range Addition (LeetCode 370)
-
 You are given:
+* An integer length
+* A list of updates, where each update is of the form:
+  * [startIndex, endIndex, inc]
 
-An integer length
+Problem Description
+* You have an array arr of size length, initially filled with 0s. For each update [startIndex, endIndex, inc], you must:
+  * Add inc to every element in arr from index startIndex to endIndex inclusive.
+  * After applying all updates, return the final modified array.
 
-A list of updates, where each update is of the form:
-
-[startIndex, endIndex, inc]
-🧩 Problem Description
-
-You have an array arr of size length, initially filled with 0s.
-
-For each update [startIndex, endIndex, inc], you must:
-
-Add inc to every element in arr from index startIndex to endIndex inclusive.
-
-After applying all updates, return the final modified array.
-
-📥 Input
-
-int length
-
-int[][] updates
+Input
+* int length
+* int[][] updates
 
 Where:
+* 0 <= startIndex <= endIndex < length
+* -10^5 <= inc <= 10^5
 
-0 <= startIndex <= endIndex < length
+Output
+* Return the final array after applying all updates.
 
--10^5 <= inc <= 10^5
-
-📤 Output
-
-Return the final array after applying all updates.
-
-📌 Example 1
+Example 1
+```
 Input
 length = 5
 updates = [
@@ -41,6 +28,7 @@ updates = [
   [2, 4, 3],
   [0, 2, -2]
 ]
+
 Explanation
 
 Start with:
@@ -60,7 +48,10 @@ After [0,2,-2]:
 [-2, 0, 3, 5, 3]
 Output
 [-2, 0, 3, 5, 3]
-📌 Example 2
+```
+
+Example 2
+```
 Input
 length = 3
 updates = [
@@ -69,8 +60,8 @@ updates = [
 ]
 Output
 [3, 3, 3]
-📌 Constraints
+```
 
-1 <= length <= 10^5
-
-0 <= updates.length <= 10^4
+Constraints
+* 1 <= length <= 10^5
+* 0 <= updates.length <= 10^4
