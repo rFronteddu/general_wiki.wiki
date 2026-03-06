@@ -1,4 +1,4 @@
-Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-Sweep)
+Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-Sweep), [Prefix Sum](https://github.com/rFronteddu/general_wiki/wiki/Prefix-Sum.)
 
 ## Easy - (Merge & Basic Overlap)
 * [Merge Intervals](https://leetcode.com/problems/merge-intervals/) *
