@@ -18,10 +18,10 @@ Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-
 * [My Calendar II - don't overthink](https://leetcode.com/problems/my-calendar-ii/) * 
 * [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) **
 * [Range Addition](https://github.com/rFronteddu/general_wiki/wiki/Range-Addition) **
-* [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) <-----
+* [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) 
 
 ## Hard / Advanced Interval Design
-* [Maximum Number of Events That Can Be Attended](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/)
+* [Maximum Number of Events That Can Be Attended](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/) <-----
 * [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/)
 * [Divide Intervals Into Minimum Number of Groups](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/)
 * [Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/)
