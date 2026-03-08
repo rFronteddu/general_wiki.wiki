@@ -21,8 +21,8 @@ Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-
 * [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) 
 
 ## Hard / Advanced Interval Design
-* [Maximum Number of Events That Can Be Attended](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/) <-----
-* [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/)
+* [Maximum Number of Events That Can Be Attended](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/) ***
+* [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) <-----
 * [Divide Intervals Into Minimum Number of Groups](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/)
 * [Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/)
 * [Amount of New Area Painted Each Day](https://leetcode.com/problems/amount-of-new-area-painted-each-day/)
