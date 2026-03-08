@@ -1,3 +1,6 @@
+Typically, system requirements, constraints and bottlenecks should be well understood to shape the direction of both the interviewer and interviewee.
+
+
 ## **Requirements Clarifications** - Clarify Ambiguities
 * Design questions are often open-ended and they don't have ONE correct answer.
 ## **System Interface Definition**
