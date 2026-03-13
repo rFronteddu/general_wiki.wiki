@@ -27,7 +27,7 @@ If yes → Two pointers is a strong candidate.
 * [Remove Duplicates I](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
 * [Remove Duplicates II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) ** must use correct indexes
 * [Container With Most Water](https://leetcode.com/problems/container-with-most-water)
-* [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) **
+* [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) **  must memorize regex
 * [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) *
 * [3Sum](https://leetcode.com/problems/3sum/) *
 * [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) **
