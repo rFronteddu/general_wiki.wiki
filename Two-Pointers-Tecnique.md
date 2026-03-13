@@ -25,7 +25,7 @@ If yes → Two pointers is a strong candidate.
 * [Reverse String / Array (In-Place)](https://leetcode.com/problems/reverse-string/) (O(n) time, O(1) space)
 * [Pair With Target Sum (Sorted Array)](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
 * [Remove Duplicates I](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
-* [Remove Duplicates II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) *
+* [Remove Duplicates II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/) ** must use correct indexes
 * [Container With Most Water](https://leetcode.com/problems/container-with-most-water)
 * [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) *
 * [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) *
