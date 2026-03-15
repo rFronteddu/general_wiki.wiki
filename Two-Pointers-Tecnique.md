@@ -30,7 +30,7 @@ If yes → Two pointers is a strong candidate.
 * [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) ** memorize regex in c++ and java
 * [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) *
 * [3Sum](https://leetcode.com/problems/3sum/) *
-* [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) *** - how do you get the water?
+* [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) ** - how do you get the water?
 * [Linked List Cycle I](https://leetcode.com/problems/linked-list-cycle/)
 * [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) ** - once they meet, just advance by one
 * [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) **
