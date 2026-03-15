@@ -32,7 +32,7 @@ If yes → Two pointers is a strong candidate.
 * [3Sum](https://leetcode.com/problems/3sum/) *
 * [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) ** - how do you get the water?
 * [Linked List Cycle I](https://leetcode.com/problems/linked-list-cycle/)
-* [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) ** - once they meet, just advance by one
+* [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) * - once they meet, just advance by one
 * [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) **
 * [Determine if a number is happy](https://leetcode.com/problems/happy-number/) ***
 * [Move Zeroes - Slow–fast (in-place compaction)](https://leetcode.com/problems/move-zeroes/)
