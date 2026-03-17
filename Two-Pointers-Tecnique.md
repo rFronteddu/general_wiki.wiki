@@ -34,7 +34,7 @@ If yes → Two pointers is a strong candidate.
 * [Linked List Cycle I](https://leetcode.com/problems/linked-list-cycle/)
 * [Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/) * - once they meet, just advance by one, floyd hare algorithm
 * [Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) *
-* [Determine if a number is happy](https://leetcode.com/problems/happy-number/) ***
+* [Determine if a number is happy](https://leetcode.com/problems/happy-number/) ****
 * [Move Zeroes - Slow–fast (in-place compaction)](https://leetcode.com/problems/move-zeroes/)
 * [Remove Element - Slow–fast (filter in-place)](https://leetcode.com/problems/remove-element/)
 * [Sort Colors - 3 pointers (low, mid, high)](https://leetcode.com/problems/sort-colors/) *
