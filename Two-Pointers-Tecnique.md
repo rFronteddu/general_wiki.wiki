@@ -37,10 +37,10 @@ If yes → Two pointers is a strong candidate.
 * [Determine if a number is happy](https://leetcode.com/problems/happy-number/) **** can you see the problem as a cycle detection?
 * [Move Zeroes - Slow–fast (in-place compaction)](https://leetcode.com/problems/move-zeroes/)
 * [Remove Element - Slow–fast (filter in-place)](https://leetcode.com/problems/remove-element/)
-* [Sort Colors - 3 pointers (low, mid, high)](https://leetcode.com/problems/sort-colors/) * < ---
+* [Sort Colors - 3 pointers (low, mid, high)](https://leetcode.com/problems/sort-colors/) **
 * [Is Subsequence - Two forward pointers](https://leetcode.com/problems/is-subsequence/)
 * [Partition Labels -  Expanding right boundary](https://leetcode.com/problems/partition-labels/)
-* [4Sum - Sort + nested + two pointers](https://leetcode.com/problems/4sum/) *
+* [4Sum - Sort + nested + two pointers](https://leetcode.com/problems/4sum/) * < ---
 * [Intersection of Two Arrays II - Sort + merge-like pointers](https://leetcode.com/problems/intersection-of-two-arrays-ii/)
 * [Backspace String Compare - Reverse two pointers](https://leetcode.com/problems/backspace-string-compare/) *
 * [Next Permutation - Two pointers + reverse suffix](https://leetcode.com/problems/next-permutation/) *
