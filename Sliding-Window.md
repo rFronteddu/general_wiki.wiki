@@ -6,13 +6,13 @@
 * [Maximum Average Subarray I - Fixed window sum](https://leetcode.com/problems/maximum-average-subarray-i/)
 * [Number of Sub-arrays of Size K and Average ≥ Threshold - Fixed window + condition](https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/) 
 * [Maximum Number of Vowels in a Substring of Given Length - Fixed window + frequency](https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/) 
-* [Substrings of Size Three with Distinct Characters - Distinct count](https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/) < ----
+* [Substrings of Size Three with Distinct Characters - Distinct count](https://leetcode.com/problems/substrings-of-size-three-with-distinct-characters/) 
 * [Minimum Difference Between Highest and Lowest of K Scores - Sort + fixed window](https://leetcode.com/problems/minimum-difference-between-highest-and-lowest-of-k-scores/)
 
 
 ## INTERMEDIATE (dynamic shrinking, frequency maps, constraints)
 * [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
-* [Minimum Size Subarray Sum - Shrink-to-valid window](https://leetcode.com/problems/minimum-size-subarray-sum/)
+* [Minimum Size Subarray Sum - Shrink-to-valid window](https://leetcode.com/problems/minimum-size-subarray-sum/) < ----
 * [Fruit Into Baskets - At most 2 distinct](https://leetcode.com/problems/fruit-into-baskets/) *
 * [Max Consecutive Ones III - Replace ≤ K elements](https://leetcode.com/problems/max-consecutive-ones-iii/) *
 * [Longest Repeating Character Replacement - Frequency trick](https://leetcode.com/problems/longest-repeating-character-replacement/) *
