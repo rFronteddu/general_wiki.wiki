@@ -13,39 +13,15 @@ Correct index formulas:
 * value v in [0..n] -> index = v
 
 ## Easy
+* [Missing Number]() = Find the missing number in [0..n].
+* [Find All Numbers Disappeared in an Array]() Numbers are [1..n]. Some missing.
+* [Find the Duplicate Number]() One number repeated.
+* [Set Mismatch]() One duplicated and one missing.
+* [Find All Duplicates in an Array]()
+* [Third Maximum Number]() Not pure cyclic sort but useful practice.
 
-🔗 [Missing Number]() = Find the missing number in [0..n].
-
-2
-
-🔗 Find All Numbers Disappeared in an Array
-Numbers are [1..n]. Some missing.
-
-3
-
-🔗 Find the Duplicate Number
-One number repeated.
-
-4
-
-🔗 Set Mismatch
-One duplicated and one missing.
-
-5
-
-🔗 Find All Duplicates in an Array
-
-6
-
-🔗 Third Maximum Number
-Not pure cyclic sort but useful practice.
-
-🟡 Medium (Classic Cyclic Sort)
-7
-
-🔗 First Missing Positive
-
-One of the most important cyclic-sort problems.
+## Medium (Classic Cyclic Sort)
+* [First Missing Positive]() One of the most important cyclic-sort problems.
 
 8
 
