@@ -17,7 +17,7 @@
 * [Max Consecutive Ones III - Replace ≤ K elements](https://leetcode.com/problems/max-consecutive-ones-iii/)
 * [Longest Repeating Character Replacement - Frequency trick](https://leetcode.com/problems/longest-repeating-character-replacement/) *
 * [Subarray Product Less Than K - Multiplicative window](https://leetcode.com/problems/subarray-product-less-than-k/) *
-* [Permutation in String - Fixed window anagram](https://leetcode.com/problems/permutation-in-string/) *** (you must use the fixed window approach)
+* [Permutation in String - Fixed window anagram](https://leetcode.com/problems/permutation-in-string/) ** (you must use the fixed window approach)
 * [Find All Anagrams in a String - Frequency matching](https://leetcode.com/problems/find-all-anagrams-in-a-string/)* (use elegant solution)   
 
 ## ADVANCED (hard, recognize atMost trick, deque, multi-window logic)
