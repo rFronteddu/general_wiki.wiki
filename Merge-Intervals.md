@@ -1,7 +1,7 @@
 Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-Sweep), [Prefix Sum](https://github.com/rFronteddu/general_wiki/wiki/Prefix-Sum.)
 
 ## Easy - (Merge & Basic Overlap)
-* [Merge Intervals](https://leetcode.com/problems/merge-intervals/) *
+* [Merge Intervals](https://leetcode.com/problems/merge-intervals/)
 * [Insert Interval](https://leetcode.com/problems/insert-interval/)
 * [Meeting Rooms](https://github.com/rFronteddu/general_wiki/wiki/Meeting-rooms) ***
 * [Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/)
