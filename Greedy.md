@@ -8,13 +8,9 @@
 
 ## Medium (Classic Greedy Interview Problems)
 * [Jump Game](https://leetcode.com/problems/jump-game/) Greedy: maintain farthest reachable index.
-
 * [Jump Game II](https://leetcode.com/problems/jump-game-ii/) Greedy BFS-style range expansion.
-
 * [Gas Station](https://leetcode.com/problems/gas-station/) Greedy reset when total becomes negative.
-
 * [Partition Labels](https://leetcode.com/problems/partition-labels/) Greedy intervals based on last occurrences.
-
 * [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) Classic interval scheduling greedy.
 
 ## Hard (Advanced Greedy)
