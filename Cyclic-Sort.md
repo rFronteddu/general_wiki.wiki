@@ -38,6 +38,14 @@ Correct index formulas:
 * [Minimum Swaps to Arrange a Binary Grid](https://leetcode.com/problems/minimum-swaps-to-arrange-a-binary-grid/) Swap-based positioning idea.
 * [Minimum Number of Swaps to Make the String Balanced](https://leetcode.com/problems/minimum-number-of-swaps-to-make-the-string-balanced/) Conceptually similar swap reasoning.
 
+## Must known:
+* Missing Number
+* Find All Numbers Disappeared in an Array
+* Find All Duplicates in an Array
+* Set Mismatch
+* Find the Duplicate Number
+* First Missing Positive
+
 ## The 4 Core Cyclic Sort Interview Patterns
 ### Pattern 1 — Missing number
 Problems:
