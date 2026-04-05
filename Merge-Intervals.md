@@ -7,7 +7,7 @@ Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-
 * [Remove Covered Intervals](https://leetcode.com/problems/remove-covered-intervals/) * <----
 
 ## Medium - Pattern: Greedy & Two-Pointer Intervals
-* [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
+* [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) * greedy
 * [Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/)
 * [Employee Free Time](https://github.com/rFronteddu/general_wiki/wiki/Employee-Free-Time) *
 * [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/)
