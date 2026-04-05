@@ -1,14 +1,4 @@
-
-
-When: Local optimum works globally
-Use cases:
-
-Activity selection
-
-Jump game
-
-Interval scheduling
-
+# Exercises
 ## Easy (Greedy Basics)
 * [Assign Cookies](https://leetcode.com/problems/assign-cookies/) Greedy idea: give the smallest cookie that satisfies the child.
 * [Best Time to Buy and Sell Stock II](https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/) Greedy: take every profitable increase.
