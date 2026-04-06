@@ -1,13 +1,3 @@
-When: Shortest path, levels
-Use cases:
-
-Level order traversal
-
-Shortest path in unweighted graph
-
-Tree zigzag traversal
-
-
 Breadth-First Search (BFS) is the go-to strategy when you need to explore a graph or tree layer by layer. Because it radiates outward from the starting point, it is the mathematically guaranteed way to find the shortest path in any unweighted graph.
 
 
