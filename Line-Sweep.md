@@ -1,16 +1,4 @@
-## Problems:
-* [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
-* [Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/)
-* [Employee Free Time](https://leetcode.com/problems/employee-free-time/)
-* [My Calendar II](https://leetcode.com/problems/my-calendar-ii/)
-* [My Calendar III](https://leetcode.com/problems/my-calendar-iii/)
-* [Car Pooling](https://leetcode.com/problems/car-pooling/)
-* [Maximum Population Year](https://leetcode.com/problems/maximum-population-year/)
-* [Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/)
-* [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/)
-* [Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/)
-* [Points That Intersect With Cars](https://leetcode.com/problems/points-that-intersect-with-cars/)
-* [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/)
+
 
 ## Line Sweep
 Imagine a vertical or horizontal line sweeping across a plane, processing events in sorted order.
@@ -63,3 +51,17 @@ This instantly tells you:
 Because many problems reduce to:
 * “What is happening between sorted boundary events?”
 * Instead of checking every pair (O(n²)), you sort once (O(n log n)) and sweep once (O(n)).
+
+## Problems:
+* [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
+* [Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/)
+* [Employee Free Time](https://leetcode.com/problems/employee-free-time/)
+* [My Calendar II](https://leetcode.com/problems/my-calendar-ii/)
+* [My Calendar III](https://leetcode.com/problems/my-calendar-iii/)
+* [Car Pooling](https://leetcode.com/problems/car-pooling/)
+* [Maximum Population Year](https://leetcode.com/problems/maximum-population-year/)
+* [Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/)
+* [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/)
+* [Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/)
+* [Points That Intersect With Cars](https://leetcode.com/problems/points-that-intersect-with-cars/)
+* [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/)
