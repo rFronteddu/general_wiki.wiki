@@ -4,24 +4,15 @@
 Imagine a vertical or horizontal line sweeping across a plane, processing events in sorted order.
 
 It is heavily used in:
-* Interval problems
-* Computational geometry
-* Calendar/booking problems
-* Overlap detection
-* Skyline problems
+* Interval problems, Computational geometry, Calendar/booking problems, Overlap detection, Skyline problems, 
 
 ## Core Idea
-* Convert objects into events
-* Sort events
-* Process them in order
-* Maintain some dynamic structure while sweeping
+* Convert objects into events -> Sort events -> Process them in order -> Maintain some dynamic structure while sweeping
 * You are essentially simulating time (or x-axis movement).
 
 ## Classic Example — Interval Overlaps
-
 Suppose we have intervals: [1,5][2,6][7,9]
 ### Step 1: Convert to events, each interval becomes:
-
 * (start, +1)
 * (end, -1)
 
