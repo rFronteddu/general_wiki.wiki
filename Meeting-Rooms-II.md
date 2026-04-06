@@ -9,14 +9,15 @@ Return the minimum number of conference rooms required so that all meetings can 
 Two meetings overlap if one starts before another ends. If a meeting ends exactly when another begins, they do not overlap.
 
 Example
+```
 Input: [[0,30],[5,10],[15,20]]
 Output: 2
+```
 
 Explanation
+* Room 1: [0,30]
+* Room 2: [5,10], [15,20]
 
-Room 1: [0,30]
-Room 2: [5,10], [15,20]
-Java Test Harness
 
 ```
 import java.util.*;
