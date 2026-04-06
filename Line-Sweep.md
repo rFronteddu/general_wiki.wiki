@@ -53,7 +53,7 @@ Because many problems reduce to:
 * Instead of checking every pair (O(n²)), you sort once (O(n log n)) and sweep once (O(n)).
 
 ## Problems:
-* [Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/)
+* [Meeting Rooms II](https://github.com/rFronteddu/general_wiki/wiki/Meeting-Rooms-II)
 * [Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/)
 * [Employee Free Time](https://leetcode.com/problems/employee-free-time/)
 * [My Calendar II](https://leetcode.com/problems/my-calendar-ii/)
