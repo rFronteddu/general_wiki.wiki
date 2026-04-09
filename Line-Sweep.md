@@ -49,9 +49,9 @@ Because many problems reduce to:
 * [My Calendar II](https://leetcode.com/problems/my-calendar-ii/) * treemap 
 * [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) 
 * [Car Pooling](https://leetcode.com/problems/car-pooling/)
-* [Maximum Population Year](https://leetcode.com/problems/maximum-population-year/) < ----
-* [Rectangle Area](https://leetcode.com/problems/rectangle-area/description/)
-* [Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/)
+* [Maximum Population Year](https://leetcode.com/problems/maximum-population-year/)
+* [Rectangle Area](https://leetcode.com/problems/rectangle-area/description/) ***
+* [Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/) < ----
 * [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/)
 * [Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/)
 * [Points That Intersect With Cars](https://leetcode.com/problems/points-that-intersect-with-cars/)
