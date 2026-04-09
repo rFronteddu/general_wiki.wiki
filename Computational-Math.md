@@ -8,7 +8,7 @@ Common problems:
 
 
 ## Easy (Foundational Geometry / Math)
-* [Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/ - Check if rectangles intersect, bounding box logic, 
+* [Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/) - Check if rectangles intersect, bounding box logic, 
 * [Largest Triangle Area](https://leetcode.com/problems/largest-triangle-area/) - axis-aligned intersection
 * [Projection Area of 3D Shapes](https://leetcode.com/problems/projection-area-of-3d-shapes/) geometry formula, cross product, shoelace
 * [Count Lattice Points Inside a Circle](https://leetcode.com/problems/count-lattice-points-inside-a-circle/) - grid geometry, area decomposition, distance formula
