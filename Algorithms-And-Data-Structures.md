@@ -1,5 +1,6 @@
 Core
 * [Input Parsing](https://github.com/rFronteddu/general_wiki/wiki/Input-Parsing) *
+* [Computational Math](https://github.com/rFronteddu/general_wiki/wiki/Computational-Math)
 * [Two Pointers](https://github.com/rFronteddu/ds_wiki/wiki/Two-Pointers-Tecnique)
 * [Sliding Window](https://github.com/rFronteddu/general_wiki/wiki/Sliding-Window)
 * [Merge Intervals](https://github.com/rFronteddu/general_wiki/wiki/Merge-Intervals)
