@@ -47,9 +47,9 @@ Because many problems reduce to:
 * [Meeting Rooms II](https://github.com/rFronteddu/general_wiki/wiki/Meeting-Rooms-II)
 * [Meeting Rooms III](https://leetcode.com/problems/meeting-rooms-iii/) 
 * [My Calendar II](https://leetcode.com/problems/my-calendar-ii/) * treemap 
-* [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) < ----
+* [My Calendar III](https://leetcode.com/problems/my-calendar-iii/) 
 * [Car Pooling](https://leetcode.com/problems/car-pooling/)
-* [Maximum Population Year](https://leetcode.com/problems/maximum-population-year/)
+* [Maximum Population Year](https://leetcode.com/problems/maximum-population-year/) < ----
 * [Rectangle Area II](https://leetcode.com/problems/rectangle-area-ii/)
 * [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/)
 * [Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/)
