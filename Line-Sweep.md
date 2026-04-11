@@ -54,4 +54,4 @@ Because many problems reduce to:
 * [The Skyline Problem](https://leetcode.com/problems/the-skyline-problem/) ***
 * [Number of Flowers in Full Bloom](https://leetcode.com/problems/number-of-flowers-in-full-bloom/) ** 
 * [Points That Intersect With Cars](https://leetcode.com/problems/points-that-intersect-with-cars/) ** 
-* [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) < ----
+* [Minimum Interval to Include Each Query](https://leetcode.com/problems/minimum-interval-to-include-each-query/) ** sweep line + min heap
