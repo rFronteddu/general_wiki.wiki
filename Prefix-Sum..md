@@ -65,18 +65,10 @@ Formula:
 ## Problems:
 ### East
 
-* [Range Sum Query – Immutable](https://leetcode.com/problems/range-sum-query-immutable/)
-  * Precompute prefix
-  * Query in O(1)
-* [Find Pivot Index - Sliding + Prefix](https://leetcode.com/problems/find-pivot-index/)
-  * leftSum = totalSum - leftSum - nums[i]
-* [Corporate Flight Bookings - Range Updates (Difference Array)](https://leetcode.com/problems/corporate-flight-bookings/)
-  * diff[l] += seats
-  * diff[r+1] -= seats
-  * Then compute prefix.
-* [Subarray Sum Equals K - Prefix Sum + HashMap](https://leetcode.com/problems/subarray-sum-equals-k/)
-  * prefixSum - k
-  * lookup in hashmap.
+* [Range Sum Query](https://leetcode.com/problems/range-sum-query-immutable/)
+* [Find Pivot Index -](https://leetcode.com/problems/find-pivot-index/) -  Sliding, Prefix
+* [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) -  Range Updates
+* [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) - Prefix Sum, HashMap
 * [Continuous Subarray Sum - Prefix + HashMap Variant](https://leetcode.com/problems/continuous-subarray-sum/)
   * prefixSum % k
   * Used to detect multiples.
