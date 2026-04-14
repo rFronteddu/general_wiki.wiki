@@ -1,9 +1,9 @@
 ## Problems:
 
 * [Range Sum Query](https://leetcode.com/problems/range-sum-query-immutable/) - base *
-* [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) -  Sliding, Prefix  *
-* [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) -  Range Updates *
-* [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) - Prefix Sum, HashMap
+* [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) -  sliding *
+* [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) -  range updates *
+* [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) - map *
 * [Continuous Subarray Sum - Prefix + HashMap Variant](https://leetcode.com/problems/continuous-subarray-sum/)
   * prefixSum % k
   * Used to detect multiples.
