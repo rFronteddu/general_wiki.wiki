@@ -1,7 +1,7 @@
 ## Problems:
 
-* [Range Sum Query](https://leetcode.com/problems/range-sum-query-immutable/) - base *
-* [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) -  sliding *
+* [Range Sum Query](https://leetcode.com/problems/range-sum-query-immutable/) - base
+* [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) -  sliding
 * [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) -  range updates *
 * [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) - map *
 * [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) - modulo, used to detect multiples. * <---
