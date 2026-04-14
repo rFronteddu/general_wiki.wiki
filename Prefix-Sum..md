@@ -4,21 +4,12 @@
 * [Find Pivot Index](https://leetcode.com/problems/find-pivot-index/) -  sliding *
 * [Corporate Flight Bookings](https://leetcode.com/problems/corporate-flight-bookings/) -  range updates *
 * [Subarray Sum Equals K](https://leetcode.com/problems/subarray-sum-equals-k/) - map *
-* [Continuous Subarray Sum - Prefix + HashMap Variant](https://leetcode.com/problems/continuous-subarray-sum/)
-  * prefixSum % k
-  * Used to detect multiples.
-* [Contiguous Array - Binary Prefix Trick](https://leetcode.com/problems/contiguous-array/)
-  * 0 → -1
-  * 1 → +1
-  * Equal prefix sums → equal number of 0s and 1s.
-* [Binary Subarrays With Sum - Counting Subarrays](https://leetcode.com/problems/binary-subarrays-with-sum/)
-  * prefix + hashmap counting
-* [Count of Range Sum - Hard Prefix + Ordered Structure](https://leetcode.com/problems/count-of-range-sum/)
-  * prefix + merge sort / balanced tree
-* [Range Sum Query 2D – Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/)
-  * rectangle = inclusion-exclusion
-* [Shortest Subarray with Sum at Least K- Advanced Prefix + Monotonic Deque](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/)
-  * prefix + monotonic deque
+* [Continuous Subarray Sum](https://leetcode.com/problems/continuous-subarray-sum/) - modulo, used to detect multiples. <---
+* [Contiguous Array](https://leetcode.com/problems/contiguous-array/) - binary prefix trick
+* [Binary Subarrays With Sum](https://leetcode.com/problems/binary-subarrays-with-sum/) - map
+* [Count of Range Sume](https://leetcode.com/problems/count-of-range-sum/) - merge sort, balanced tree
+* [Range Sum Query 2D – Immutable](https://leetcode.com/problems/range-sum-query-2d-immutable/) - rectangle inclusion/exclusion
+* [Shortest Subarray with Sum at Least K- Advanced Prefix + Monotonic Deque](https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/) - monotonic deque
 
 ## Theory
 
