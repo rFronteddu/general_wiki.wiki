@@ -44,7 +44,7 @@ void merge(std::vector<int>& arr, int left, int mid, int right) {
 }
 
 void mergeSort(std::vector<int>& arr, int left, int right) {
-    if (left < right) {
+    if (left >= right) {
         int mid = left + (right - left) / 2;
 
         // Sort first and second halves
