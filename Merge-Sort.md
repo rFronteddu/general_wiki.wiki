@@ -19,7 +19,7 @@ Merging two sorted lists can be done in linear time complexity O(N) where N is t
 
 ![](https://assets.leetcode.com/uploads/2019/04/06/merge_sort_merge.gif)
 
-* [Algorithm](https://github.com/rFronteddu/general_wiki/wiki/JAVA:-Merge-Sort)
+* [JAVA](https://github.com/rFronteddu/general_wiki/wiki/JAVA:-Merge-Sort), [C++](https://github.com/rFronteddu/general_wiki/wiki/C---Merge-Sort)
 
 ## Bottom-up approach
 In the bottom up approach, we divide the list into sublists of a single element at the beginning. Each of the sublists is then sorted already. Then from this point on, we merge the sublists two at a time until a single list remains.
