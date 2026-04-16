@@ -1,4 +1,5 @@
 #include <iostream>
+```
 #include <vector>
 
 // Merges two subarrays of array[].
@@ -64,3 +65,4 @@ int main() {
     for (int num : data) std::cout << num << " ";
     return 0;
 }
+```
