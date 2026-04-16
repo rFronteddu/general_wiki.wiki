@@ -19,28 +19,13 @@ void merge(std::vector<int>& arr, int left, int mid, int right) {
     // Merge the temp vectors back into arr[left..right]
     int i = 0, j = 0, k = left;
     while (i < n1 && j < n2) {
-        if (l[i] <= r[j]) {
-            arr[k] = l[i];
-            i++;
-        } else {
-            arr[k] = r[j];
-            j++;
-        }
-        k++;
+        if (l[i] <= r[j]) arr[k++] = l[i++];
+        else arr[k++] = r[j++];
     }
 
     // Copy the remaining elements if any
-    while (i < n1) {
-        arr[k] = l[i];
-        i++;
-        k++;
-    }
-
-    while (j < n2) {
-        arr[k] = r[j];
-        j++;
-        k++;
-    }
+    while (i < n1) arr[k++] = l[i++];
+    while (j < n2) arr[k++] = r[j++];
 }
 
 void mergeSort(std::vector<int>& arr, int left, int right) {
