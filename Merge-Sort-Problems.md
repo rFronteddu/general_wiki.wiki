@@ -1,0 +1,5 @@
+1. [Count of Smaller Numbers After Self](https://leetcode.com/problems/count-of-smaller-numbers-after-self/description/)
+2. [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/)
+3. [Count of Range Sum](https://leetcode.com/problems/count-of-range-sum/)
+4. [Sort an Array](https://leetcode.com/problems/sort-an-array/)
+5. [Merge Intervals](https://leetcode.com/problems/merge-intervals/)
