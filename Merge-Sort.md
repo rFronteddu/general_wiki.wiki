@@ -1,4 +1,6 @@
 # Merge Sort
+[JAVA](https://github.com/rFronteddu/general_wiki/wiki/JAVA:-Merge-Sort), [C++](https://github.com/rFronteddu/general_wiki/wiki/C---Merge-Sort)
+
 ![Merge Sort](https://miro.medium.com/v2/resize:fit:912/1*o60kOps3Vkm7xAyKlad5jA.gif)
 
 A classic examples of the divide-and-conquer algorithm.
@@ -18,8 +20,6 @@ The recursion would reach the base case where the input list is either empty or 
 Merging two sorted lists can be done in linear time complexity O(N) where N is the total lengths of the two lists to merge.
 
 ![](https://assets.leetcode.com/uploads/2019/04/06/merge_sort_merge.gif)
-
-* [JAVA](https://github.com/rFronteddu/general_wiki/wiki/JAVA:-Merge-Sort), [C++](https://github.com/rFronteddu/general_wiki/wiki/C---Merge-Sort)
 
 ## Bottom-up approach
 In the bottom up approach, we divide the list into sublists of a single element at the beginning. Each of the sublists is then sorted already. Then from this point on, we merge the sublists two at a time until a single list remains.
