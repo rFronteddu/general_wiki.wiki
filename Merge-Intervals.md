@@ -8,7 +8,7 @@ Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-
 
 ## Medium - Pattern: Greedy & Two-Pointer Intervals
 * [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) * greedy
-* [Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/) sweep line <----
+* [Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/) sweep line
 * [Employee Free Time](https://github.com/rFronteddu/general_wiki/wiki/Employee-Free-Time) *
 * [Minimum Number of Arrows to Burst Balloons](https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/)
 * [Car Pooling](https://leetcode.com/problems/car-pooling/)
@@ -22,7 +22,7 @@ Useful Trick: [Line Sweep](https://github.com/rFronteddu/general_wiki/wiki/Line-
 
 ## Hard / Advanced Interval Design
 * [Maximum Number of Events That Can Be Attended](https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/) ***
-* [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/) <-----
+* [Data Stream as Disjoint Intervals](https://leetcode.com/problems/data-stream-as-disjoint-intervals/)
 * [Divide Intervals Into Minimum Number of Groups](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/)
 * [Count Integers in Intervals](https://leetcode.com/problems/count-integers-in-intervals/)
 * [Amount of New Area Painted Each Day](https://leetcode.com/problems/amount-of-new-area-painted-each-day/)
