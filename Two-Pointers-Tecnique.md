@@ -1,6 +1,6 @@
 
 ## Typical problems
-* [Reverse String / Array (In-Place)](https://leetcode.com/problems/reverse-string/) (O(n) time, O(1) space)
+* [Reverse String / Array (In-Place)](https://leetcode.com/problems/reverse-string/)
 * [Pair With Target Sum (Sorted Array)](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
 * [Remove Duplicates I](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
 * [Remove Duplicates II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/)
