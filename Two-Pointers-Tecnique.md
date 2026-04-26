@@ -1,25 +1,3 @@
-# Intro
-Use the two pointers technique when:
-* The input is a sorted array or can be sorted.
-* You’re looking for:
-  * Pairs or subarrays with a condition (sum, difference, etc.).
-  * In-place modifications (no extra space).
-* Window-like problems where ends move toward each other.
-* You need to reduce O(n²) brute force to O(n).
-
-Typical pointer setups:
-* left at start, right at end
-* or slow and fast pointers
-
-Ask yourself:
-* Is the array sorted or sortable?
-* Do I need:
-  * Pairs?
-  * In-place updates?
-  * Min/max distance or area?
-* Can I move one pointer to improve the condition?
-
-If yes → Two pointers is a strong candidate.
 
 ## Typical problems
 * [Reverse String / Array (In-Place)](https://leetcode.com/problems/reverse-string/) (O(n) time, O(1) space)
@@ -73,3 +51,26 @@ Example: [Reverse Array](https://github.com/rFronteddu/ds_wiki/wiki/Example:-Rev
 You can also use two pointers that move at different speed.
 
 Example: [Remove element from array in place, return new len](https://github.com/rFronteddu/ds_wiki/wiki/Example:--Remove-all-instances-of-a-value-in-place-and-return-the-new-len)
+
+# Intro
+Use the two pointers technique when:
+* The input is a sorted array or can be sorted.
+* You’re looking for:
+  * Pairs or subarrays with a condition (sum, difference, etc.).
+  * In-place modifications (no extra space).
+* Window-like problems where ends move toward each other.
+* You need to reduce O(n²) brute force to O(n).
+
+Typical pointer setups:
+* left at start, right at end
+* or slow and fast pointers
+
+Ask yourself:
+* Is the array sorted or sortable?
+* Do I need:
+  * Pairs?
+  * In-place updates?
+  * Min/max distance or area?
+* Can I move one pointer to improve the condition?
+
+If yes → Two pointers is a strong candidate.
