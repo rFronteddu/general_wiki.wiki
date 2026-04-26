@@ -15,3 +15,4 @@
 * $$cos(2a)=1-2sin^2(a)$$
 * $$sin^2(a)=(1/2)*(1-cos(2a))$$
 * $$sin(2a)=2sin(a)cos(a)$$
+* tan(x+y)=(tan(x)+tan(y))/(1-tan(x)tan(y)).
