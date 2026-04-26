@@ -1,6 +1,9 @@
 ## Trigonometry Identities
 * cos(a) = ADJ/HYP
 * sin(a) = OPP/HYP
+<img width="750" height="710" alt="image" src="https://github.com/user-attachments/assets/0b9a3b07-c9cc-4533-9971-a52b84caf7e2" />
+
+
 * sin(a+b)=sin(a)cos(b)+sin(b)cos(a)
 * sin(a-c)=sin(a)cos(c)-sin(c)cos(a)
 * cos(a+b)=cos(a)cos(b)-sin(a)sin(b)
