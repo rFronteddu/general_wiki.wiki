@@ -5,7 +5,7 @@
 * [Remove Duplicates I](https://leetcode.com/problems/remove-duplicates-from-sorted-array/)
 * [Remove Duplicates II](https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/)
 * [Container With Most Water](https://leetcode.com/problems/container-with-most-water)
-* [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) * memorize regex in c++ and java
+* [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) memorize regex in c++ and java
 * [Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array/) *
 * [3Sum](https://leetcode.com/problems/3sum/)
 * [Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) * - how do you trap water?
