@@ -7,6 +7,12 @@
 * sin(A)/a = sin(B)/b = sin(C)/c
 * Where A, B, C are the angle measures of the triangle, and a, b, and c, are the opposite side lengths.
 
+## Law of cosine
+* The law of cosines states that in any triangle, the square of a side is equal to the sum of the squares of the other two sides minus twice the product of the other two sides and the cosine of the opposite angle. 
+
+<img width="584" height="365" alt="image" src="https://github.com/user-attachments/assets/cafd2ff8-efd8-4fd0-beca-f90331e29cfa" />
+
+
 ## Reciprocal and quotient identities
 * sec(a) = 1/cos(a)
 * csc(a) = 1/sin(a)
