@@ -2,6 +2,10 @@
 * sin(a) = OPP/HYP
 <img width="750" height="710" alt="image" src="https://github.com/user-attachments/assets/0b9a3b07-c9cc-4533-9971-a52b84caf7e2" />
 
+## Law of sines
+* The law of sines states that in any triangle, the ratio of the sine of an angle to the opposite side length is equal for all three angles and sides. 
+* sin(A)/a = sin(B)/b = sin(C)/c
+* Where A, B, C are the angle measures of the triangle, and a, b, and c, are the opposite side lengths.
 
 ## Reciprocal and quotient identities
 * sec(a) = 1/cos(a)
