@@ -11,7 +11,7 @@ Common problems:
 * [Rectangle Overlap](https://leetcode.com/problems/rectangle-overlap/) - Check if rectangles intersect, bounding box logic, axis-aligned intersection
 * [Largest Triangle Area](https://leetcode.com/problems/largest-triangle-area/) - shoelace
 * [Projection Area of 3D Shapes](https://leetcode.com/problems/projection-area-of-3d-shapes/) - grid geometry
-* [Count Lattice Points Inside a Circle](https://leetcode.com/problems/count-lattice-points-inside-a-circle/) - , area decomposition, distance formula
+* [Count Lattice Points Inside a Circle](https://leetcode.com/problems/count-lattice-points-inside-a-circle/) area decomposition, distance formula
 
 ## Medium (Important Interview Patterns)
 * [Rectangle Area](https://leetcode.com/problems/rectangle-area/) - area decomposition, intersection math, area(A) + area(B) − overlap
