@@ -1,5 +1,6 @@
 Content:
 
+* [Creative Thinking](https://github.com/rFronteddu/general_wiki/wiki/Creative-Thinking)
 * [AWS](https://github.com/rFronteddu/general_wiki/wiki/AWS)
 * [Algorithms And Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Algorithms-And-Data-Structures)
 * [Math](https://github.com/rFronteddu/general_wiki/wiki/Math)
