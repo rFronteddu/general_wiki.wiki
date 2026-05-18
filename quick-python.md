@@ -2,6 +2,17 @@
 
 
 ## Asyncio
+List of RPCs:
+```python
+import asyncio
+...
+r_calls = []
+r_calls.append(f) # f is an async def function
+...
+results = await asyncio.gather(*r_calls)
+```
+
+
 A loop that waits asynchronously
 ```python
 async def ticker():
