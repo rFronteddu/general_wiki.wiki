@@ -2,6 +2,7 @@
 * [Map](https://github.com/rFronteddu/general_wiki/wiki/quick-python#map)
 * [Asyncio](https://github.com/rFronteddu/general_wiki/wiki/quick-python#asyncio)
 * [Hash](https://github.com/rFronteddu/general_wiki/wiki/quick-python#hash)
+* [Random](https://github.com/rFronteddu/general_wiki/wiki/quick-python#random)
 
 ## Set
 Set to list
