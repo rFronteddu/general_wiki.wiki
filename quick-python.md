@@ -1,5 +1,6 @@
 * [Set](https://github.com/rFronteddu/general_wiki/wiki/quick-python#set)
 * [Map](https://github.com/rFronteddu/general_wiki/wiki/quick-python#map)
+* [Threading](https://github.com/rFronteddu/general_wiki/wiki/quick-python/#threading)
 * [Asyncio](https://github.com/rFronteddu/general_wiki/wiki/quick-python#asyncio)
 * [Hash](https://github.com/rFronteddu/general_wiki/wiki/quick-python#hash)
 * [Random](https://github.com/rFronteddu/general_wiki/wiki/quick-python#random)
