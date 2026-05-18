@@ -1,3 +1,4 @@
+* [Set](https://github.com/rFronteddu/general_wiki/wiki/quick-python#set)
 * [Map](https://github.com/rFronteddu/general_wiki/wiki/quick-python#map)
 * [Asyncio](https://github.com/rFronteddu/general_wiki/wiki/quick-python#asyncio)
 
@@ -186,4 +187,16 @@ async def receive_loop():
     while True:
         msg = await read_message()
         asyncio.create_task(handle_message(msg))
+```
+
+## Hash
+Stable Hash:
+```python
+import hashlib
+
+def owner_for_key(key: str) -> str:
+    digest = hashlib.sha256(key.encode()).hexdigest()
+    value = int(digest, 16)
+    index = value % len(node.node_ids)
+    return node.node_ids[index]
 ```
