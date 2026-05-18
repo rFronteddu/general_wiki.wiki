@@ -1,3 +1,5 @@
+* [Quick Python](https://github.com/rFronteddu/general_wiki/wiki/quick-python)
+
 ## Setup
 * [Get python](https://www.python.org/downloads/)
 * In VS Code, install extensions: python (by Microsoft), Jinja (syntax highlighting), Flask Snippets, SQLite Viewer (to quickly inspect DB)
