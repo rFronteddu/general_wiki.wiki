@@ -44,8 +44,47 @@ from collections import defaultdict
 x = defaultdict[set]
 ```
 
+## Threading
+```python
+import threading
+...
+class QNode(Node):
+    def __init__(
+        self,
+        ...
+    ):
+        super().__init__(...)
+        self.lock = threading.Lock()
+    
+        self.gossip_t = threading.Thread(
+            target=self._periodic_gossip,
+            daemon=True,
+        )
+        ...
+    def _periodic_gossip(self):
+        while(True):
+            time.sleep(1)
+            with self._lock()
+
+
+    def run(self):
+        super().run()
+        self.gossip_t.start()
+```
+
+
 
 ## Asyncio
+Locks
+```python
+import asyncio
+lock = asyncio.Lock()
+...
+async with lock: 
+...
+```
+
+
 List of RPCs:
 ```python
 import asyncio
