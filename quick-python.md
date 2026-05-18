@@ -1,3 +1,4 @@
+* [Map](https://github.com/rFronteddu/general_wiki/wiki/quick-python#map)
 * [Asyncio](https://github.com/rFronteddu/general_wiki/wiki/quick-python#asyncio)
 
 ## Map
