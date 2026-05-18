@@ -1,6 +1,12 @@
 * [Map](https://github.com/rFronteddu/general_wiki/wiki/quick-python#map)
 * [Asyncio](https://github.com/rFronteddu/general_wiki/wiki/quick-python#asyncio)
 
+## Set
+Set to list
+```python
+l = list(map_set)
+```
+
 ## Map
 Map for each
 ```python
