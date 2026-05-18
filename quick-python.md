@@ -1,5 +1,39 @@
 * [Asyncio](https://github.com/rFronteddu/general_wiki/wiki/quick-python#asyncio)
 
+## Map
+Map for each
+```python
+for k, v in x_map.items():
+    ...
+```
+
+To access elements in order
+...python
+for k, v in sorted(x_map.items()):
+```
+
+Get or default
+```python
+x_map.get(k, -1)
+```
+
+Given a map/dictionary whose values are lists, get all items in the list for key k starting at index start.
+```python
+m = []
+for index in range (start, len(log[k])):
+    m.append(log[k][index])
+
+OR
+
+m = log[k][start:]
+```
+
+Creates boilerplate for map
+```python
+from collections import defaultdict
+x = defaultdict[set]
+```
+
 
 ## Asyncio
 List of RPCs:
