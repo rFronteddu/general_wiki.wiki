@@ -201,3 +201,11 @@ def owner_for_key(key: str) -> str:
     index = value % len(node.node_ids)
     return node.node_ids[index]
 ```
+
+## Random
+```python
+import random
+
+d = random.uniform(min, max)
+i = random.randint(min, max)
+```
