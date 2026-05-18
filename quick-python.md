@@ -250,3 +250,11 @@ import random
 d = random.uniform(min, max)
 i = random.randint(min, max)
 ```
+Random sample
+```python
+import random
+
+peers = ["n0", "n1", "n2", "n3", "n4", "n5"]
+
+chosen = random.sample(peers, k=4)
+```
