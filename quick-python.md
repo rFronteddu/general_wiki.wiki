@@ -2,6 +2,20 @@
 
 
 ## Asyncio
+A loop that waits asynchronously
+```python
+async def ticker():
+    while True:
+        print("tick")
+        await asyncio.sleep(1)
+
+async def main():
+    await ticker()
+
+asyncio.run(main())
+```
+
+
 Run multiple workers
 ```python
 import asyncio
@@ -19,4 +33,105 @@ async def main():
     )
 
 asyncio.run(main())
+```
+
+Blocking to concurrent:
+```
+tasks = [asyncio.create_task(fetch(url)) for url in urls]
+results = await asyncio.gather(*tasks)
+```
+
+Blocking to asyncio
+```python
+import asyncio
+import time
+
+def blocking_work():
+    time.sleep(2)
+    return "done"
+
+async def main():
+    result = await asyncio.to_thread(blocking_work)
+    print(result)
+
+asyncio.run(main())
+```
+
+Producer Consumer
+```python
+import asyncio
+
+async def producer(queue):
+    for i in range(5):
+        await queue.put(i)
+        print("produced", i)
+    await queue.put(None)  # sentinel
+
+async def consumer(queue):
+    while True:
+        item = await queue.get()
+        if item is None:
+            break
+        print("consumed", item)
+        queue.task_done()
+
+async def main():
+    queue = asyncio.Queue()
+
+    await asyncio.gather(
+        producer(queue),
+        consumer(queue),
+    )
+
+asyncio.run(main())
+```
+
+Prevent interleaving:
+```python
+lock = asyncio.Lock()
+counter = 0
+
+async def increment():
+    global counter
+
+    async with lock:
+        old = counter
+        await asyncio.sleep(0)  # simulate yield
+        counter = old + 1
+```
+
+Practical template
+```python
+import asyncio
+
+async def handle_item(item):
+    print("start", item)
+    await asyncio.sleep(1)
+    print("done", item)
+    return item * 2
+
+async def main():
+    items = [1, 2, 3, 4, 5]
+
+    tasks = [
+        asyncio.create_task(handle_item(item))
+        for item in items
+    ]
+
+    results = await asyncio.gather(*tasks)
+    print(results)
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+Practical template 2:
+```python
+async def handle_message(msg):
+    ...
+
+async def receive_loop():
+    while True:
+        msg = await read_message()
+        asyncio.create_task(handle_message(msg))
 ```
