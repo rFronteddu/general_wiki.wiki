@@ -1,5 +1,10 @@
 * cos(a) = ADJ/HYP
 * sin(a) = OPP/HYP
+
+<img width="686" height="386" alt="image" src="https://github.com/user-attachments/assets/8bba2416-cce2-4590-9911-96d2317842d5" />
+
+
+
 <img width="750" height="710" alt="image" src="https://github.com/user-attachments/assets/0b9a3b07-c9cc-4533-9971-a52b84caf7e2" />
 
 ## Law of sines
