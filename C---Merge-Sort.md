@@ -29,16 +29,16 @@ void merge(std::vector<int>& arr, int left, int mid, int right) {
 }
 
 void mergeSort(std::vector<int>& arr, int left, int right) {
-    if (left >= right) {
-        int mid = left + (right - left) / 2;
+    if (left >= right) return;
+    int mid = left + (right - left) / 2;
 
-        // Sort first and second halves
-        mergeSort(arr, left, mid);
-        mergeSort(arr, mid + 1, right);
+    // Sort first and second halves
+    mergeSort(arr, left, mid);
+    mergeSort(arr, mid + 1, right);
 
-        // Merge the sorted halves
-        merge(arr, left, mid, right);
-    }
+    // Merge the sorted halves
+    merge(arr, left, mid, right);
+    
 }
 
 int main() {
