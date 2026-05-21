@@ -1,3 +1,4 @@
+* [List](https://github.com/rFronteddu/general_wiki/wiki/quick-python#list)
 * [Set](https://github.com/rFronteddu/general_wiki/wiki/quick-python#set)
 * [Map](https://github.com/rFronteddu/general_wiki/wiki/quick-python#map)
 * [Threading](https://github.com/rFronteddu/general_wiki/wiki/quick-python/#threading)
