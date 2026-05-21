@@ -5,6 +5,15 @@
 * [Hash](https://github.com/rFronteddu/general_wiki/wiki/quick-python#hash)
 * [Random](https://github.com/rFronteddu/general_wiki/wiki/quick-python#random)
 
+## List
+### List Comprehensions
+
+Fruits name that start with 'a'
+```python
+fruits = ["apple", "orange", "banana", "ananas"]
+a_fruits = [x for x in fruits if x.startswith("a") ]
+```
+
 ## Set
 Set to list
 ```python
