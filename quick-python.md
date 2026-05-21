@@ -8,11 +8,37 @@
 
 ## List
 ### List Comprehensions
+Syntax
+```
+newlist = [expression for item in iterable if condition == True]
+```
 
 Fruits name that start with 'a'
 ```python
 fruits = ["apple", "orange", "banana", "ananas"]
 a_fruits = [x for x in fruits if x.startswith("a") ]
+```
+
+Range of numbers
+```python
+numbers = [x for x in range(10)]
+```
+
+Expression can be manipulated to apply to all outcome elements
+```python
+fruits = ["apple", "orange", "banana"]
+not_apple_upper_fruits = [x.upper() for x in fruits if x != "apple"]
+```
+
+Expression can be whatever - Ok for each element not apple
+```python
+fruits = ["apple", "orange", "banana"]
+not_apple_upper_fruits = ["ok" for x in fruits if x != "apple"]
+```
+Can also contain conditions to manipulate outcome
+```python
+fruits = ["apple", "orange", "banana"]
+not_apple_upper_fruits = [x if x != "banana" else "orange" for x in fruits if x != "apple"] => ["orange", "orange"]
 ```
 
 ## Set
