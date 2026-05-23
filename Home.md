@@ -2,7 +2,7 @@ Content:
 
 * [Creative Thinking](https://github.com/rFronteddu/general_wiki/wiki/Creative-Thinking)
 * [AWS](https://github.com/rFronteddu/general_wiki/wiki/AWS)
-* [Unix](https://github.com/rFronteddu/general_wiki/wiki/linux)
+* [Linux](https://github.com/rFronteddu/general_wiki/wiki/linux)
 * [Algorithms And Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Algorithms-And-Data-Structures)
 * [Math](https://github.com/rFronteddu/general_wiki/wiki/Math)
 * [Application Design](https://github.com/rFronteddu/general_wiki/wiki/Applications-Design-Notes)
