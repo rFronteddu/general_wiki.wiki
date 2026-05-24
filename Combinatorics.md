@@ -1,8 +1,10 @@
 # Summary
-* **Permutations** = n!: number of ways to arrange a set
-* Number of permutations of n elements with k slots: $`V(n, k) = \frac{n!}{(n - k)!}`$
 * Rule of Sum: if A and B are two finite sets with no members in common, then | A U B | = |A| + |B|.
 * Rule of Product: if A and B are two finite sets, then | A x B | = |A| * |B|.
+* **Permutations** = n!: number of ways to arrange a (ordered) set
+* **# n elements in k slots**: $`V(n, k) = \frac{n!}{(n - k)!}`$
+* **Combinations**: $`\binom{n}{k} = \frac{{n!}}{{k! \cdot (n - k)!}}`$
+
 
 # Combinatorics
 * [Rules of sum and product](https://github.com/rFronteddu/general_wiki/wiki/Combinatorics#rules-of-sum-and-product)
@@ -52,6 +54,14 @@ A k-permutation of S is a n ordered sequence of k-elements of S, with no element
 
 since we have n ways to choose the first element, n-1 ways to choose the second element, and so on, until we have selected k elements, the last being a selection from the remaining n-k+1 elements.
 
+Note that if we try to arrange n elements in k slots, we will have (n-k)! extra counts for each set of k slots, that's why we divide by (n-k)!
+
+For example, for 5 letters in 3 slots, 
+* A B C | D E
+* A B C | E D
+* ...........
+=> ABC is counted 2 times, since this happens for all permutations of the first 3 slots, we divide by (5-3)! to remove the extra counting. (5-3)! is the number of permutations of the slots we missing by selecting only the first 3 slots.
+
 ## Combinations
 A k-combination of an n-set S is simply a k-subset of S. For example, the 4-set {a,b,c,d} has six 2-combinations: ab, ac, ad, bc, bd, cd.
 
@@ -62,9 +72,11 @@ We can construct a k-combination of an n-set by choosing k distinct elements fro
 
 $`\binom{n}{k} = \frac{{n!}}{{k! \cdot (n - k)!}}`$
 
+Given n elements, (n-k)! removes counting for remaining spaces, k! removes extra counting of sets with same elements
+
 **Notes**: 
 * From the formula, the number of ways to choose 0 elements from an n-set is 1 (0!=1)
-* $`\binom{n}{k}`$ reads n chooses k denotes the nubmer of k-combinations of an-set.
+* $`\binom{n}{k}`$ reads n chooses k denotes the number of k-combinations of an-set.
 * $`\binom{n}{k}=\binom{n}{n-k}`$
 * Combinations are symmetrical, we can pick p many elements in as many ways as we can omit n-p many elements.
 * The symmetry property arises because, for any valid combination, you can create a corresponding complementary combination. For example, if you have chosen a subset of “k” items, you can also consider the complement of that subset, which consists of the remaining “n - k” items that were not chosen. These two subsets, the chosen subset, and its complement, together form the entire set of “n” items.
