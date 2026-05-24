@@ -37,3 +37,14 @@ There are three UIDs associated with every process:
 Most of the time, the real UID and the effective UID are the same, but in such cases as the passwd command, they will change.
 
 Beyond the standard read, write, and execute permissions, Linux offers special permissions for advanced access control such as the **sticky bit** a permission setting that can be applied to a directory. When a directory has the sticky bit set, files within that directory can only be deleted or renamed by the file's owner, the directory's owner, or the root user.
+
+### Tar/untar
+Archive and compress
+```
+tar czvf myarchive.tar.gz file1 file2 directory1
+```
+
+Reverse:
+```
+tar xzvf myarchive.tar.gz
+```
