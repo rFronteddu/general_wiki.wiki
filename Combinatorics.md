@@ -2,8 +2,8 @@
 * Rule of Sum: if A and B are two finite sets with no members in common, then | A U B | = |A| + |B|.
 * Rule of Product: if A and B are two finite sets, then | A x B | = |A| * |B|.
 * **Permutations** = n!: number of ways to arrange a (ordered) set
-* **# n elements in k slots**: $`V(n, k) = \frac{n!}{(n - k)!}`$
-* **Combinations**: $`\binom{n}{k} = \frac{{n!}}{{k! \cdot (n - k)!}}`$
+* **# n ordered elements in k slots**: $`V(n, k) = \frac{n!}{(n - k)!}`$
+* **Combinations** (n chosen k): $`\binom{n}{k} = \frac{{n!}}{{k! \cdot (n - k)!}}`$
 
 
 # Combinatorics
