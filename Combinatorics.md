@@ -1,8 +1,13 @@
+# Summary
+* Permutations: number of ways to arrange a set.
+* Rule of Sum: if A and B are two finite sets with no members in common, then | A U B | = |A| + |B|.
+* Rule of Product: if A and B are two finite sets, then | A x B | = |A| * |B|.
+
 # Combinatorics
 * [Rules of sum and product](https://github.com/rFronteddu/general_wiki/wiki/Combinatorics#rules-of-sum-and-product)
 
 ## Rules of sum and product
-We can sometimes express a set of items that we wish to count as a union of disjoint sets or as a **Cartesian product** of sets (which is the set of all ordered pairs such that the first element of the pair is an element of A and the second is an element of B). 
+A set of items that we wish to count can be expressed as a union of disjoint sets or as a **Cartesian product** of sets (which is the set of all ordered pairs such that the first element of the pair is an element of A and the second is an element of B). 
 
 ### Rule of sum
 The **rule of sum** says that the number of ways to choose one element from one of two disjoint sets is the sum of the cardinalities of the sets. That is, if A and B are two finite sets with no members in common, then | A U B | = |A| + |B|.
@@ -32,7 +37,6 @@ A **substring** s' of a string s is an ordered sequence of consecutive elements 
 * (n+k)! = n! * (n+1) * … * (n+k)
 * (n-k)! = $`\frac{n!}{(n-k+1)(n-k+2) \cdots (n-k+k)}`$
 * If n > k: => $`\frac{n!}{k!}`$ the only numbers remaining after the division are the ones between (k, n]
-
 
 ## Permutations
 A permutation of a finite set S is an ordered sequence of all elements of S, with each element appearing exactly once.
