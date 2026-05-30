@@ -2,3 +2,4 @@
 * [GPT](https://github.com/rFronteddu/general_wiki/wiki/GPT)
 * [LLM](https://github.com/rFronteddu/general_wiki/wiki/LLM)
 * [Deep Learning](https://github.com/rFronteddu/general_wiki/wiki/Deep-Learning-CC)
+* [Performance](https://github.com/rFronteddu/general_wiki/wiki/AI-Performance)
