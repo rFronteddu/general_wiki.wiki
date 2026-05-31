@@ -4,6 +4,7 @@ Content:
 * [AWS](https://github.com/rFronteddu/general_wiki/wiki/AWS)
 * [Linux](https://github.com/rFronteddu/general_wiki/wiki/linux)
 * [Algorithms And Data Structures](https://github.com/rFronteddu/general_wiki/wiki/Algorithms-And-Data-Structures)
+* [Parallel Computing](https://github.com/rFronteddu/general_wiki/wiki/Parallel-Computing)
 * [Cryptography](https://github.com/rFronteddu/general_wiki/wiki/Cryptography)
 * [Math](https://github.com/rFronteddu/general_wiki/wiki/Math)
 * [Application Design](https://github.com/rFronteddu/general_wiki/wiki/Applications-Design-Notes)
