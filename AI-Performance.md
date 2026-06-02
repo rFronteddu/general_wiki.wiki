@@ -664,3 +664,46 @@ taking the risk because you need that extra sliver of memory for your model to f
 your limited-memory GPU cluster.
 
 #### GPU Memory Oversubscription, Fragmentation, and Out-of-Memory Handling
+Unlike CPU RAM, by default there is no such thing as GPU “swap” memory. If you
+try to allocate more GPU memory than available, you will get an unfriendly OOM
+error along with an even-unfriendlier process crash
+
+There are a couple of mecha‐
+nisms to mitigate this issue: allow memory to grow dynamically, embrace unified
+memory across CPU and GPU, and utilize memory pools and caching allocators.
+
+By default, some frameworks (e.g., TensorFlow) grab all of the available GPU mem‐
+ory at startup to avoid fragmentation and improve performance. If you don’t know
+this, it can be very bad in scenarios where you are sharing the GPU. PyTorch, by
+default, allocates GPU memory only as needed.
+
+CUDA’s Unified Memory system lets you allocate memory without predefining
+whether it resides on the CPU or GPU. The CUDA Runtime handles moving pages as
+needed. Modern NVIDIA GPUs like Hopper and Blackwell include hardware support
+for on-demand paging using the Page Migration Engine (PME)
+
+However, while PME provides
+flexibility, relying on it can introduce performance penalties compared to having
+enough GPU memory for your workload. This mechanism is mostly a convenience for practitioners trying to run models that
+don’t fit into GPU RAM.
+
+If you run into the GPU OOM error, which you surely will at some point, it’s likely caused by memory fragmentation or excessive memory caching. You can try to clear the cache using PyTorch’s  Torch.cuda.empty_cache(), but it almost always means your workload legitimately needs that much memory.
+
+PyTorch also provides tools like torch.cuda.memory_stats() and torch.cuda.mem
+ory_summary() to help diagnose fragmentation by showing allocated versus reserved
+memory. NVIDIA’s Nsight Systems also shows GPU memory usage patterns to help
+identify memory leaks, long-lived allocations that correlate with leaks, CPU-GPU interconnect activity, and GPUDirect Storage timeline tracing. Additionally, the
+Nsight Compute profiler provides low-level kernel analysis, including occupancy,
+throughput, and NVLink usage. We’ll cover all of these in the upcoming chapters.
+
+Docker provides the --gpus flag to select and expose GPUs to a container, but it does not support setting a GPU memory limit. If you need hard isolation for GPU memory or compute, use MIG to partition the device or use Multi-Process Service (MPS) with active thread percentage for fair sharing. Configure limits in Kubernetes using MIG resources like nvidia.com/mig-2g.45gb when you require strict partitioning.
+
+In general, running out of GPU memory is something you can manage at the application level. For instance, you can reduce the data batch size, model weight precision, or even the model parameter count, if that’s an option.
+
+A best practice is to monitor GPU memory usage with nvidia-smi or NVML APIs during model training and inferencing. If you’re close to the memory limit, consider workarounds like reducing batch size, using activation checkpointing for training, or other techniques to lower memory usage.
+ 
+Also, you should ensure that your CPU memory isn’t being swapped, as this would indirectly hurt your GPU utilization and goodput because each time your GPU tries to fetch something from the CPU host, but the host memory page has been swapped to disk, your performance will be bottlenecked by the much slower disk I/O. 
+
+The only time you want to unload the GPU driver is for troubleshooting or upgrading the driver.
+
+### Container Runtime Optimizations for GPUs 
