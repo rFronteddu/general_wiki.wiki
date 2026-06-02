@@ -707,3 +707,127 @@ Also, you should ensure that your CPU memory isn’t being swapped, as this woul
 The only time you want to unload the GPU driver is for troubleshooting or upgrading the driver.
 
 ### Container Runtime Optimizations for GPUs 
+For modern GPUs running with the latest NVIDIA Container Toolkit, GPU performance within a properly configured environment is virtually identical (< 2% difference) to running the code directly on the bare-metal host outside of the container. 
+
+#### NVIDIA Container Toolkit and CUDA Compatibility
+One challenge when using containers with GPUs is making sure that the CUDA libraries inside the container match the driver on the host. 
+
+The general rule is that the host’s NVIDIA driver version must be at least as recent as the minimum driver version required by the CUDA version inside the container. 
+
+#### NVIDIA Container Runtime
+Alternatively, NVIDIA’s container runtime can actually inject the host driver libraries into the container at runtime, so you don’t even need to ship the NVIDIA driver inside the image. 
+
+#### Avoiding Container Overlay Filesystem Overhead
+The main difference when running in a Docker container versus running directly on the host might be in I/O. Containers often use a union filesystem that transparently overlays multiple underlying filesystems, like the host filesystem and the container filesystem, into a single, unified view.
+
+In a union filesystem such as OverlayFS, files and directories from multiple sources will appear as if they belong to one filesystem. This mechanism is especially useful for containers, where the read-only filesystem from the base image layer is combined with a writable container layer. There is some overhead when using an overlay filesystem, however. 
+
+Model training often involves heavy I/O operations when reading datasets, loading a model, and writing model checkpoints. To work around this, you can mount a host directory—or network filesystem into the container using bind mounts. 
+
+Bind mounts bypass the overlay and therefore perform similarly to disk I/O directly on the host. If the host filesystem is something like an NVMe SSD or an NFS mount, you get the full performance of that underlying storage device. We purposely do not package a multi-terabyte dataset inside the image. Instead, we bring the data in through the mounts.
+
+In fact, it’s a best practice to avoid heavy data reads/writes against the container’s writable layer. Instead, mount your data directory and output directory from the host into the container. You want to ensure that I/O is not bottlenecked by the overhead of the container’s CoW mechanism.
+
+#### Kubernetes for Topology-Aware Container Orchestration and Networking
+The NVIDIA device plugin for Kubernetes is a lightweight component
+that advertises GPU hardware to the schedu‐
+ler. It mounts those device nodes into your pods when you request nvidia.com/gpu
+under resources.limits and optionally under resources.requests, if you want to
+set both explicitly. This way, when you deploy a container on Kubernetes with this
+device plugin, Kubernetes takes care of making the GPUs available to the container.
+The device plugin is topology aware, as well. This means it can prefer to allocate mul‐
+tiple GPUs from the same NVLink Switch or the same NUMA node for a given pod.
+
+When using Kubernetes to orchestrate GPU-based containers, you want it to allocate
+resources to containers in a manner that is aware of the hardware topology, including
+the NUMA node and network bandwidth configurations. However, by default,
+Kubernetes is not topology-aware. It treats each GPU as a resource but doesn’t know if GPU 0 and GPU 1 are on the same NUMA node or if they use the same NVLink
+interconnect. This could make a big difference.
+
+To avoid resource contention, you should try to either reserve the resources that you
+need or request the entire node for your job. For the container/pod placements, you
+should align pods with CPU affinities and NUMA nodes using the Kubernetes Topol‐
+ogy Manager component to bind the container’s CPUs to the same NUMA node as
+the GPUs that the container was allocated.
+
+#### Orchestrating Containers with Kubernetes Topology Manager
+Kubernetes Topology Manager can provide detailed topology information. For example, it can detect that GPU 0 is connected to NUMA node 0, NVLink domain A, and PCIe bus Z. The Kubernetes scheduler can then use this information to allocate containers to GPUs in an optimal way for efficient processing and communication.
+
+Topology-aware GPU scheduling is still maturing. In many clusters, administrators explicitly label nodes using Kubernetes labels to capture the GPU and system topology. These labels ensure that multi-GPU pods land on servers whose GPUs share the same NVLink interconnect or reside within the same NUMA domain.
+
+For our purposes, if you’re running multi-GPU jobs in Kubernetes, make sure to
+enable topology-aware scheduling. This typically involves configuring --topologymanager-policy to best-effort, restricted, or, in some cases, single-numanode. This policy configuration helps multi-GPU and CPU + GPU workloads achieve
+lower latency by avoiding remote memory access. This complements the OS-level
+NUMA tuning.
+
+When scheduling collective-heavy training, prefer placements that
+keep traffic inside the fast NVLink domain before crossing the slower network fabric.
+
+#### Job Scheduling with Kubernetes and SLURM
+Commonly, the Simple Linux Utility for Resource Management (SLURM) is used for training clusters, while Kubernetes is typically favored for inference clusters. However, hybrid solutions have emerged that integrate SLURM with Kubernetes. The open source Slinky project is an example solution to simplify cluster management across training and inference workloads
+
+If not properly set, a scheduler might treat all GPUs as identical and provide nonideal allocations for your multi-GPU container requests. Proper configuration can avoid unnecessary cross-NUMA-node and cross-NVLink GPU communication overhead.
+
+#### Slicing a GPU with MIG
+This single-node constraint can cause pods to never run—even if the combined MIG resources can be found across different nodes of the cluster. The request can be satisfied only if the requested
+MIG resources are available on a single node
+
+#### Optimizing Network Communication for Kubernetes
+Using host networking allows a container to access the InfiniBand interconnect exactly as the host does—without any additional translation or firewall layers. This is particularly useful for MPI jobs because it eliminates the need to configure port mappings for every MPI rank.
+
+However, if host networking is not an option due to security policies, you must ensure that your Kubernetes container network interface (CNI) and any overlay network can handle the required traffic. In such cases, you may need to open specific ports to support the handshake of NCCL and data exchange, using environment variables like NCCL_PORT_RANGE and NCCL_SOCKET_IFNAME to help establish connections.
+
+When using a Kubernetes environment and you want to enable RDMA, consider installing the Kubernetes RDMA device plugin from Mellanox.
+
+#### Improving Resource Guarantees
+To safeguard against resource contention, Kubernetes lets you define resource requests and limits for pods. 
+
+These limits are enforced using Linux cgroups, so if your container exceeds its allocation, it can be throttled or even terminated by the OOM killer. It’s common practice
+to use resource requests—and optionally the CPU Manager feature to pin cores—to
+ensure that performance-critical jobs get exclusive access to the necessary CPU
+resources so that other processes cannot steal CPU time from your reserved cores.
+
+Ideally, a GPU node is fully dedicated to your job. However, if it’s not, you should
+ensure that the node is carefully partitioned using Linux cgroup controllers for I/O
+and CPU so that other workloads don’t interfere.
+
+Fortunately, Kubernetes supports CPU isolation, which ensures that pods get the
+dedicated CPU cores and memory they request—and prevents other pods from being
+scheduled on the same CPU core as yours. This avoids extra overhead from context
+switching and resource contention.
+
+In practice, performance-sensitive Kubernetes jobs should request
+all of the CPUs and GPUs of a given node so that nothing else
+interferes or contends with the jobs’ resources. Easier said than
+done, but this is the ideal job configuration from a performance
+and consistency standpoint.
+
+#### Memory Isolation and Avoiding the OOM Killer
+If an unbounded container uses too much memory on the host, the infamous Linux
+“OOM killer” will start killing processes—and potentially your Kubernetes job—even
+if your job wasn’t the one using too much memory.
+
+In Kubernetes, a Pod with no requests/limits is treated as BestEf
+fort and is the most likely to be evicted. To obtain Guaranteed
+QoS, every container must set requests == limits for both CPU
+and memory. Setting a high limit alone will result in a Burstable
+QoS, not Guaranteed
+
+
+#### Dealing with I/O Isolation
+As of this writing, Kubernetes does not offer native, first-class I/O isolation out of the
+box, unfortunately. While Linux does support I/O controls using cgroup controllers,
+Kubernetes itself does not automatically enforce I/O limits in the same way it does for
+CPU and memory.
+
+If you need to ensure that heavy I/O workloads on a GPU node don’t interfere with
+one another, you might need to manually configure I/O controls at the node level.
+This can involve adjusting the cgroup v2 I/O controller or using other OS-level con‐
+figurations to partition I/O resources. 
+
+It’s a good idea to always ensure that the host machine is tuned since containers can’t
+change kernel parameters like hugepage settings or CPU governor limits.
+
+
+
+
