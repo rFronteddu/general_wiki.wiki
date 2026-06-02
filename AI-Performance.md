@@ -825,9 +825,54 @@ one another, you might need to manually configure I/O controls at the node level
 This can involve adjusting the cgroup v2 I/O controller or using other OS-level con‐
 figurations to partition I/O resources. 
 
-It’s a good idea to always ensure that the host machine is tuned since containers can’t
-change kernel parameters like hugepage settings or CPU governor limits.
+It’s a good idea to always ensure that the host machine is tuned since containers can’t change kernel parameters like hugepage settings or CPU governor limits.
 
+## Chapter 4
+### Overlapping Communication and Computation (Pipelining)
+By tuning bucket sizes and scheduling these transfers appropriately, one can achieve a
+higher degree of overlap and prevent communication delays from stalling the com‐
+pute pipeline. Tools such as the PyTorch profiler and NVIDIA Nsight Systems offer
+insight into whether your computation and communication are overlapping, allowing
+engineers to adjust these parameters for maximal efficiency
 
+By combining larger batch sizes, gradient accumulation, asynchronous transfers,
+compression, and bucketing into one cohesive strategy, large, distributed AI models
+can overcome network limitations and reduce idle time. This design minimizes syn‐
+chronization events while achieving high throughput and optimal GPU utilization
+
+#### Asynchronous Execution with Streams
+AI frameworks hide most of this complexity. PyTorch’s DistributedData Parallel automatically installs hooks on the backward pass so that each gradient bucket triggers an asynchronous NCCL all-reduce on a dedicated communication CUDA stream, while the default CUDA stream continues computing gradients for subsequent layers
+
+To maintain proper overlapping, avoid unnecessary synchronization points with torch.cuda.synchronize() or inadvertently triggering a full device sync by moving tensors to the CPU with torch.Tensor.item().
+
+#### Reducing Communication Frequency and Volume
+Bucketing, as implemented in PyTorch’s Distributed Data Parallel (DDP) communication mechanism, also reduces per-call overhead by grouping many small tensors into larger messages. However, bucket sizing is a trade-off. Very large buckets maxi‐
+mize bandwidth utilization but delay the start of communication since you wait for more gradients to accumulate before kicking off the all-reduce. Very small buckets start transfers earlier but incur more overhead due to many small NCCL calls. 
+As of this writing, the default bucket size in PyTorch DDP is 25 MB. This is a balance that overlaps well in most cases. However, if you have a model with very large layers, you might increase this to reduce overhead. If you have a model with many small layers, you might actually benefit from smaller buckets to start communication sooner. Ultimately, achieving maximal overlap may require profiling different bucket sizes to see which yields the best iteration time.
+
+#### Achieving Maximal Overlap in Practice
+The takeaway is that a well-tuned DDP should overlap most of the gradient commnication with computation.
+
+PyTorch’s DDP’s default overlap strategy is often described as wait-free back-propagation (WFBP), which bucketizes gradients and launches reductions as soon as each bucket is ready
+
+Avoid operations that inadvertently move tensors from the GPU to the CPU (e.g., calling .item() on a tensor) until you’re sure that all asynchronous GPU work is finished. Otherwise, you will force a synchronization, stall the computation, and slow down your training or inference workload. This typically happens when adding print() or log() statements for debugging. These can be disastrous for performance.
+
+Also, manual calls to torch.cuda.synchronize() should be minimized and used only for accurate benchmarking—or when required for correctness. Otherwise, they will serialize GPU
+work and negatively impact performance
+
+DDP’s design and PyTorch’s operations are already asynchronous and handle dependencies correctly. Explicit synchronization is
+rarely needed in user code.
+
+### High-Speed, Low-Overhead Data Transfers with RDMA
+Prefer RDMA paths where available and verified. And always confirm (and continuously reconfirm) with logs and micro-benchmarks that the RDMA data path is active.
+
+n container environments like Docker and Kubernetes, ensure the container has direct access to the host’s InfiniBand devices (e.g., /dev/infiniband). Otherwise, NCCL may silently fall back to TCP sockets instead of GPUDirect RDMA—and without any obvious errors to highlight the degradation. This results in throughput dropping from tens of GB/s to only a few Gb/s, with no obvious error messages.
+
+A related container pitfall arises when the container’s GID assignments don’t match the host, as in some “rdma-shared” Docker images. This prevents GPUDirect registration and uses CPU-driven RDMA copies instead of using true GPU-based RDMA.
+
+Always verify that it is true GPUDirect RDMA. Confirm that the
+kernel module is loaded with lsmod | grep nvidia_peermem, and
+check dmesg for initialization. For an end-to-end check, run NCCL with NCCL_DEBUG=INFO to confirm NET/IB paths and use RDMA
+perftests with --use_cuda to validate GPU-to-GPU transfers. Verifying will help prevent stealthy performance degradations
 
 
