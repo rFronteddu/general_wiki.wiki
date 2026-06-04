@@ -987,3 +987,7 @@ of the most basic data-parallel strategies from a systems performance standpoint
 nn.DataParallel (DP) and torch.distributed.DistributedDataParallel (DDP).
 It’s important to understand their differences as choosing the wrong one can severely
 impact performance:
+* Data parallelism (DP): DP is an easy-to-use API that involves a single process, or single Python thread, controlling multiple GPUs. 
+* Fully sharded data parallelism (FSDP): FSDP avoids full model replicas by sharding activations, gradients, and parameters across GPUs, greatly reducing memory overhead. 
+* Distributed Data Parallel (DDP): DDP uses one process per GPU device and relies on NCCL to communicate gradients. Like most simple data parallel strategies (FSDP being the exception), each process has its own copy of the model.
+
