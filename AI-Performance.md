@@ -1032,4 +1032,4 @@ NIXL is not a replacement for NCCL but a complement. NCCL still handles synchron
 * NCCL (collective communication) Primary use case: Many-to-many collectives (e.g., all-reduce, all-gather) for tightly coupled GPU groups in training
 * NIXL (point-to-point communication) Primary use case: One-to-one or one-to-few transfers (e.g., sending large tensors or caches) for distributed inference or pipelining.
 
-## GPU-Based Storage I/O Optimizations
+* [GPU-Based Storage I/O Optimizations](https://github.com/rFronteddu/general_wiki/wiki/GPU%E2%80%90Based-Storage-I-O-Optimizations)
