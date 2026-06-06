@@ -3,6 +3,8 @@ DataLoader, we pass a closure-based worker_init_fn that reapplies the precompute
 
 Because some launchers, container runtimes, or kernels do not reliably propagate NUMA policy to children, we explicitly reapply and verify the binding in every forked worker. It’s not safe to rely on inheritance alone.
 
+Set pin_memory=True and use non_blocking=True on H2D copies so that page-locked host buffers stay on the correct NUMA node. Prefer persistent_workers=True to avoid re-forking workers and losing their affinity between epochs. Do not call torch.cuda.* in worker_init_fn. Instead, pass the GPU index using a closure or environment variable. Data preparation and batch loading can then happen entirely in local memory. This way, your GPUs stay busy and never need to pause for a remote‐NUMA hop. With this code, you get robust, topology‐aware affinity on any Linux server with libnuma and numactl installed.
+
 ```python
 import os
 import re
