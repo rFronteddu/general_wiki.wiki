@@ -5,3 +5,4 @@
 * **Stealing from the Top**: The thief steals work from the top of the victim's deque (FIFO). This ensures the largest possible chunks of computation are stolen, reducing the total number of steals and respecting sequential caching advantages.
 
 * [Compressed Sparse Row Format](https://github.com/rFronteddu/general_wiki/wiki/Compressed-Sparse-Row)
+* [Data Parallel Operations](https://github.com/rFronteddu/general_wiki/wiki/Data-Parallel-Operations)
