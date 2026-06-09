@@ -1,1 +1,4 @@
-Gather/Scatter
+* Fold
+* Scan
+* Segmented Scan
+* Gather/Scatter
