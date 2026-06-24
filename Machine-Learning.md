@@ -3,3 +3,4 @@
 * [LLM](https://github.com/rFronteddu/general_wiki/wiki/LLM)
 * [Deep Learning](https://github.com/rFronteddu/general_wiki/wiki/Deep-Learning-CC)
 * [Performance](https://github.com/rFronteddu/general_wiki/wiki/AI-Performance)
+* [AI Infra Debug](https://github.com/rFronteddu/general_wiki/wiki/AI-Infra-Debug)
