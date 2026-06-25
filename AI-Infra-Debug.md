@@ -1,4 +1,5 @@
 - [A model inference endpoint is slow](https://github.com/rFronteddu/general_wiki/wiki/A-model-inference-endpoint-is-slow)
+* [A batch job uses too much GPU memory](https://github.com/rFronteddu/general_wiki/wiki/A-batch-job-uses-too-much-GPU-memory)
 
 ## Strategy
 1. **Baseline measurements**: “Before changing anything, I measured X, Y, Z. The bottleneck appears to be A.”
