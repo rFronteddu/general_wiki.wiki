@@ -1,6 +1,6 @@
 1. Meaning
-2. Common causes:
-3. Add timers around each stage.
+2. Common causes
+3. Add timers around each stage
 4. Common fixes
 5. Metrics
 
@@ -61,7 +61,7 @@ def predict(request):
     return result
 ```
 
-## Common causes:
+## Common causes
 - The model is loaded on every request.
 - The model is not on GPU.
 - The input is moved CPU -> GPU repeatedly in a bad way.
