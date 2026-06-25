@@ -1,7 +1,7 @@
 1. Symptoms
 2. Common causes
 3. Add timers around each stage
-4. Common fixes
+4. Fixes
 5. Metrics
 
 ## Symptoms
@@ -72,7 +72,7 @@ def predict(request):
 - Serialization is slow.
 - The first request is slow because of warmup.
 
-## Common fixes
+## Fixes
 - Make sure model is loaded once, not per request:
 ```
 model = load_model()
