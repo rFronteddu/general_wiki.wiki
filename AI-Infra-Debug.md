@@ -566,63 +566,55 @@ Result:
 
 
 ### A service has bad latency under load
+One request may be okay, but many concurrent users make it slow.
 
-This means: one request may be okay, but many concurrent users make it slow.
+What to measure: latency under concurrency:
+- single request latency
+- p50 latency
+- p95 latency
+- p99 latency
+- requests per second
+- error rate
 
-What you measure
+Use custom tools, wrk, hey, ab, or Locust.
 
-You need latency under concurrency:
-
-single request latency
-p50 latency
-p95 latency
-p99 latency
-requests per second
-error rate
-
-If they have a load tool, use theirs. If not, ask if wrk, hey, ab, or Locust is available.
-
-Example with hey:
-
+Example with hey.wrk:
+```
 hey -n 1000 -c 20 http://localhost:8000/predict
-
-Example with wrk:
-
 wrk -t4 -c32 -d60s http://localhost:8000/predict
+```
+
 Common causes
-Server handles requests serially.
-Model inference blocks the event loop.
-Too many concurrent requests overwhelm GPU memory.
-No batching.
-No queue/backpressure.
-Too many workers each load their own model copy.
-Database/object storage call is slow.
-Cold starts.
-Large response serialization.
-What to inspect
+- Server handles requests serially.
+- Model inference blocks the event loop.
+- Too many concurrent requests overwhelm GPU memory.
+- No batching.
+- No queue/backpressure.
+- Too many workers each load their own model copy.
+- Database/object storage call is slow.
+- Cold starts.
+- Large response serialization.
 
 If it is FastAPI/async Python, look for blocking work inside async endpoint.
 
 Suspicious:
-
+```
 @app.post("/predict")
 async def predict(req):
     result = slow_blocking_model_call(req)
     return result
-
-Async does not magically make CPU/GPU work non-blocking.
-
-Check number of workers. If each worker loads a model, this can duplicate GPU memory:
-
+```
+- Async does not magically make CPU/GPU work non-blocking.
+- Check number of workers. If each worker loads a model, this can duplicate GPU memory:
+```
 ps aux | grep python
 nvidia-smi
-
-If you see many Python processes each using GPU memory, that may be the issue.
+```
+- If you see many Python processes each using GPU memory, that may be the issue.
 
 Safe fixes
-
-Add simple concurrency control:
-
+- Add simple concurrency control to  reduce overload and improve p95/p99, even if p50 stays similar.:
+```
 import asyncio
 
 semaphore = asyncio.Semaphore(4)
@@ -631,19 +623,14 @@ semaphore = asyncio.Semaphore(4)
 async def predict(req):
     async with semaphore:
         return run_model(req)
+```
 
-This can reduce overload and improve p95/p99, even if p50 stays similar.
+- Add batching if system supports it.
+- Add queue/backpressure: If too many requests arrive, queue them or reject gracefully instead of letting latency explode.
+- Separate model time from request overhead.
 
-Add batching if system supports it.
-
-Add queue/backpressure:
-
-If too many requests arrive, queue them or reject gracefully instead of letting latency explode.
-
-Separate model time from request overhead.
-
-What you report
-Baseline under 20 concurrent clients:
+What to report
+- Baseline under 20 concurrent clients:
 - throughput: X req/s
 - p50: A ms
 - p95: B ms
