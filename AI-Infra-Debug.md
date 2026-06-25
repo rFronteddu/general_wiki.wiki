@@ -1,3 +1,5 @@
+- [A model inference endpoint is slow](https://github.com/rFronteddu/general_wiki/wiki/A-model-inference-endpoint-is-slow)
+
 ## Strategy
 1. **Baseline measurements**: “Before changing anything, I measured X, Y, Z. The bottleneck appears to be A.”
 2. **Concrete improvement**: For example: reduced latency, improved GPU utilization, removed a memory bottleneck, improved batching, reduced redundant work, or found a config issue.
@@ -80,8 +82,6 @@ t1 = time.perf_counter()
 
 print(f"GPU elapsed: {t1 - t0:.3f}s")
 ```
-
-- [A model inference endpoint is slow](https://github.com/rFronteddu/general_wiki/wiki/A-model-inference-endpoint-is-slow)
 
 ### A batch job uses too much GPU memory
 A script runs a model over many inputs and either crashes with CUDA OOM or uses more memory than expected.
