@@ -1,10 +1,10 @@
-1. Meaning
+1. Symptoms
 2. Common causes
 3. Add timers around each stage
 4. Common fixes
 5. Metrics
 
-## Meaning
+## Symptoms
 An API endpoint receives input, runs a model, returns output, and response time is bad.
 
 ## Break into stages
