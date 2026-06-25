@@ -1,7 +1,7 @@
-* **Measure goodput**: More than FLOPS or utilization, measure the ratio of time the GPU spends performing useful work (e.g., forward/backprop computations) vs waiting on data or other overhead as goodput focuses on effective, useful GPU utilization. To measure this ratio use
+* **Measure goodput**: More than FLOPS/utilization, measure ratio of time the GPU spends performing useful work vs waiting on data or other overhead. Use
   * Use NVIDIA Nsight Systems/Compute 
   * PyTorch profiler
-* **Prefer skillful engineering optimizations instead of brute-force spending**: Clever software and system optimizations can bridge the gap when hardware is limited, enabling results that would otherwise require far more expensive infrastructure (DeepSeek’s achievement).
+* **Prefer skillful engineering optimizations instead of brute-force spending**
 * **Look for order-of-magnitude impact with incremental optimizations**: At scale, small-percentage efficiency gain can save millions of dollars. Avoid redundant computations and slow data pipelines.
 * **Approach performance tuning with a profile-driven mindset**: Use profilers to identify and mitigate the true bottlenecks (compute utilization, memory bandwidth, memory latency, cache misses, or communication/network delays).
 * **Maintain a holistic view**: The best performance engineers consider hardware-software codesign: sometimes algorithm changes can alleviate hardware limits, and sometimes new hardware features enable new algorithms.
