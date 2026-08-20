@@ -1,1 +1,1 @@
-* [Binary Search](https://github.com/rFronteddu/ds_wiki/wiki/Binary-Search)
+* [UCS](https://github.com/rFronteddu/general_wiki/wiki/Uniform-Cost-Search)
