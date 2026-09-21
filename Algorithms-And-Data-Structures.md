@@ -47,3 +47,6 @@ Core
 * [Permutations](https://github.com/rFronteddu/general_wiki/wiki/Permutations)
 * [Boyer Moore Voting Algorithm](https://github.com/rFronteddu/general_wiki/wiki/Boyer%E2%80%90Moore%E2%80%99s-Voting-Algorithm)
 * [Number closest to n and divisible by m](https://github.com/rFronteddu/general_wiki/wiki/Find-the-number-closest-to-n-and-divisible-by-m)
+
+Interesting Data Structures:
+- [Timing wheel](https://github.com/rFronteddu/general_wiki/wiki/Timing-Wheel)
