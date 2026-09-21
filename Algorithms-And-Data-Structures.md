@@ -1,3 +1,5 @@
+[Under Repetition](https://github.com/rFronteddu/general_wiki/wiki/Under-Repetition)
+
 Core
 * [Input Parsing](https://github.com/rFronteddu/general_wiki/wiki/Input-Parsing) *
 * [Computational Math](https://github.com/rFronteddu/general_wiki/wiki/Computational-Math)
