@@ -1,3 +1,4 @@
+A timing wheel is basically a circular array of buckets. Each bucket holds timers that expire around the same time.
 ```
                  current
                     ↓
